@@ -14,7 +14,7 @@
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gAur" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v33 · ONLINE</span><span id="gClk">--:--:--</span></div>
+<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v36 · ONLINE</span><span id="gClk">--:--:--</span></div>
 <div class="gTel tr"><span id="gDate" aria-hidden="true"></span><span aria-hidden="true">TORRES VEDRAS</span></div>
 <div class="gTel bl" aria-hidden="true"><span>PROTOCOLO</span><b>PAR-Q+ 2025 · ACSM 2026</b></div>
 <div class="gTel br" aria-hidden="true"><span>ENCRIPTAÇÃO</span><b>PBKDF2 · SHA-256</b></div>
@@ -102,6 +102,12 @@
 <option>Regresso ao treino / pós-lesão</option>
 <option>Desempenho desportivo</option>
 </select></label>
+<div class="mpBox"><div class="mpH"><b>Meta pessoal do cliente</b><small>Nas palavras do cliente, com um número e uma data. Fica guardada e é avaliada a cada reavaliação.</small></div>
+<div class="mpG"><label class="f mpW">O que quer conseguir<input id="mp_txt" autocomplete="off" placeholder="Ex.: voltar a correr 5 km sem parar / entrar nas calças de 2023"></label>
+<label class="f">Como medimos<select id="mp_met"></select></label><label class="f">Valor alvo<input id="mp_alvo" type="number" step="0.1" inputmode="decimal"></label><label class="f">Até<input id="mp_data" type="date"></label>
+<label class="f mpW">Hábito combinado <span style="font-weight:400;color:#8a857c">(opcional)</span><input id="mp_hab" autocomplete="off" placeholder="Ex.: treinar 3x por semana e 8 000 passos por dia"></label>
+<label class="f">Cumpriu o hábito desde a última avaliação?<select id="mp_ades"><option value="">—</option><option value="0">Quase nunca</option><option value="1">Às vezes</option><option value="2">Na maioria das semanas</option><option value="3">Sempre</option></select></label></div>
+<div id="mpEst" class="mpEst"></div></div>
 </div>
 </section>
 
@@ -141,6 +147,8 @@
 <label><input type="checkbox" id="fu_grav"><span>Grávida</span></label></div>
 <div class="alert" id="pqAlert"></div>
 <label class="auth" id="authWrap" hidden><input type="checkbox" id="pq_auth">Autorização médica escrita apresentada</label>
+<div class="medBar"><button type="button" id="bMed">⇪ Importar documento médico</button><small>Relatório, análises ou declaração de aptidão (PDF ou foto). A informação vai para a ficha de saúde do cliente, com alertas e considerações para o treino.</small><input type="file" id="fMed" accept=".pdf,image/*,.txt" hidden></div>
+<div id="saudeRes" class="extRes sdRes" hidden></div>
 </section>
 
 <section class="card" id="sec-ant">
@@ -172,6 +180,8 @@
 <label><input type="radio" name="met" id="m_jp7" value="jp7">7 pregas</label>
 <label><input type="radio" name="met" id="m_bio" value="bio">Bioimpedância</label>
 </div>
+<div class="impBar"><button type="button" id="bImp">⇪ Importar pesagem de outro profissional</button><small>PDF, foto do relatório, CSV ou Excel (InBody, Tanita, Omron…). Também podes arrastar o ficheiro para aqui.</small><input type="file" id="fImp" accept=".pdf,image/*,.csv,.txt,.xlsx,.xls" hidden></div>
+<div id="extRes" class="extRes" hidden></div>
 <div class="isakBar"><label class="isakT"><input type="checkbox" id="isakOn"><span><b>Medição repetida (ISAK)</b> · 2 medições por local, a 3.ª só se diferirem mais de 5%. A app usa a média ou a mediana.</span></label><p id="isakSum" hidden></p></div>
 <div class="grid" id="pregas">
 <label class="f" data-p="peito">Peitoral<span class="u"><input id="p_peito" type="number" inputmode="decimal" step="0.5" value="14"><span>mm</span></span></label>
@@ -272,6 +282,8 @@ textarea.ta{width:100%;min-height:120px;border:1px solid var(--line);border-radi
 <div id="cmpWrap" hidden><h3>Desde a última avaliação</h3><div class="delta" id="cmp"></div></div>
 <div id="evoWrap" hidden><h3>Evolução</h3><div class="evo" id="evo"></div></div>
 <button type="button" class="plBtn" id="bPlano"><span>Rascunho do plano inicial</span><small>Baseado nesta avaliação · ACSM 2026 · pronto a copiar para a Premium Coach</small></button>
+<div id="saudeAside" class="sdAside" hidden></div>
+<div id="mpRes" class="mpRes" hidden></div>
 <h3>Metas até à próxima avaliação</h3>
 <ul class="metas" id="metas"></ul>
 <div id="prev" hidden></div>
@@ -590,12 +602,12 @@ main .card:nth-of-type(2){animation-delay:.05s}main .card:nth-of-type(3){animati
 .res{animation-delay:.12s}
 
 /* v31 */
-.isakBar{margin:0 0 12px}.isakT{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#cfc8bb;cursor:pointer;padding:10px 12px;border:1px solid rgba(226,196,133,.18);border-radius:12px;background:rgba(226,196,133,.04)}
-.isakT input{margin-top:2px;accent-color:#e2c485}.isakT b{color:#e2c485;font-weight:600}
+.isakBar{margin:0 0 12px}.isakT{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink);cursor:pointer;padding:10px 12px;border:1px solid rgba(226,196,133,.18);border-radius:12px;background:rgba(226,196,133,.04)}
+.isakT input{margin-top:2px;accent-color:#e2c485}.isakT b{color:var(--gold);font-weight:600}
 #isakSum{margin:8px 2px 0;font-size:12.5px}#isakSum.ok{color:var(--ok)}#isakSum.warn{color:var(--warn)}
 .rep{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}.rep input{width:64px!important;min-width:0;padding:6px 8px!important;font-size:13px!important;border-radius:9px!important}
 .rep input[data-r="3"]{display:none}.rep input[data-r="3"].need{display:block;border-color:var(--warn)!important}
-.rep em{font-style:normal;font-size:11.5px;color:#a39d92;text-transform:none;letter-spacing:0}.rep em.ok{color:var(--ok)}.rep em.warn{color:var(--warn)}
+.rep em{font-style:normal;font-size:11.5px;color:var(--mute);text-transform:none;letter-spacing:0}.rep em.ok{color:var(--ok)}.rep em.warn{color:var(--warn)}
 input.isakV{opacity:.85;background-image:linear-gradient(90deg,rgba(226,196,133,.08),transparent)!important}
 .delta .mdc{display:inline-flex;gap:6px;align-items:center}.delta .mdc b{font-weight:600}.delta .mdc i{font-style:normal;font-size:11px;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.06);color:#a39d92}
 .delta .mdc.up b{color:var(--ok)}.delta .mdc.up i{color:var(--ok);background:rgba(110,200,140,.1)}.delta .mdc.down b{color:var(--bad)}.delta .mdc.down i{color:var(--bad);background:rgba(230,110,100,.1)}.delta .mdc.neu b{color:#cfc8bb}
@@ -662,6 +674,55 @@ body.aprOn{overflow:hidden}
 .negK small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a39d92}.negK b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:38px;line-height:1.05;color:#f3ede2}.negK em{font-style:normal;font-size:12px;color:#a39d92;overflow:hidden;text-overflow:ellipsis}
 .negK.warn b{color:var(--warn)}.negK.bad b{color:var(--bad)}.negB{width:100%;height:auto;margin-top:4px}.negB text{font-size:9px;fill:#8f897f}.negB text.v{fill:#e2c485;font-size:10px}
 .lbT{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:#141414;color:#f3ede2;font:inherit;font-size:14px;line-height:1.5;margin:6px 0 4px}
+
+/* v34: meta pessoal */
+.mpBox{grid-column:1/-1;margin-top:6px;padding:14px 16px;border-radius:14px;border:1px solid rgba(226,196,133,.22);background:rgba(226,196,133,.035)}
+.mpH{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}.mpH b{color:var(--gold);font-weight:600}.mpH small{color:var(--mute);font-size:12px}
+.mpG{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}.mpG .mpW{grid-column:1/-1}@media(max-width:700px){.mpG{grid-template-columns:1fr}}
+.mpEst{margin-top:6px}.mpEst .mpQ{display:none}
+.mpQ{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;font-style:italic;color:var(--ink);margin:2px 0 8px}
+.mpS{display:inline-block;font-size:12px;letter-spacing:.04em;padding:3px 10px;border-radius:999px;background:light-dark(rgba(0,0,0,.05),rgba(255,255,255,.06));color:var(--ink);margin-bottom:8px}
+.mpS.up{background:rgba(110,200,140,.12);color:var(--ok)}.mpS.warn{background:rgba(230,170,80,.12);color:var(--warn)}.mpS.down{background:rgba(230,110,100,.12);color:var(--bad)}
+.mpBar{margin:6px 0 8px}.mpTr{position:relative;height:10px;border-radius:999px;background:var(--line)}.mpTr i{display:block;height:100%;border-radius:999px;background:#e2c485}
+.mpTr i.up{background:var(--ok)}.mpTr i.warn{background:var(--warn)}.mpTr i.down{background:var(--bad)}.mpExp{position:absolute;top:-4px;width:2px;height:18px;background:var(--ink);opacity:.7;border-radius:2px;transform:translateX(-1px)}
+.mpLg{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:11.5px;color:var(--mute)}.mpLg span{display:flex;flex-direction:column}.mpLg .c{align-items:center}.mpLg .r{align-items:flex-end}.mpLg b{color:var(--ink);font-size:14px;font-weight:600}
+.mpBar.big .mpTr{height:14px}.mpBar.big .mpLg b{font-size:16px}
+.mpP{font-size:13px;color:var(--ink);margin:6px 0}.mpM{font-size:13px;color:var(--gold);margin:6px 0}.mpA{font-size:12.5px;color:var(--warn);margin:6px 0}
+.mpRes{margin:4px 0 14px;padding:14px 16px;border-radius:14px;border:1px solid rgba(226,196,133,.25);background:linear-gradient(135deg,rgba(226,196,133,.07),transparent)}.mpRes h3{margin-top:0!important}
+.mpRes,.aMeta{--ink:#f3ede2;--mute:#a39d92;--gold:#e2c485;--line:rgba(255,255,255,.08)}.aMeta{max-width:900px}.aMeta .mpQ{font-size:clamp(26px,3vw,40px);margin-bottom:16px}.aMeta .mpS{font-size:15px;padding:6px 16px}.aMeta .mpP,.aMeta .mpM{font-size:clamp(16px,1.5vw,20px)}.aMeta .mpBar.big .mpTr{height:18px}.aMeta .mpLg{font-size:14px}.aMeta .mpLg b{font-size:22px}
+
+/* v35: pesagem externa */
+.impBar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:-4px 0 14px}.impBar button{padding:10px 16px;border-radius:999px;border:1px dashed rgba(226,196,133,.55);background:rgba(226,196,133,.06);color:var(--gold);font:inherit;font-size:14px;cursor:pointer}
+.impBar small{color:var(--mute);font-size:12px;flex:1;min-width:200px}#sec-comp.exDrop{outline:2px dashed #e2c485;outline-offset:4px}
+.extRes{margin:0 0 16px;padding:14px 16px;border-radius:14px;border:1px solid rgba(226,196,133,.25);background:rgba(226,196,133,.035)}
+.exH{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.exH>div{flex:1;display:flex;flex-direction:column}.exH b{color:var(--gold)}.exH small{color:var(--mute);font-size:12px}
+.exH button{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer}
+.exV{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.exV span{padding:8px 12px;border-radius:12px;background:light-dark(rgba(0,0,0,.035),rgba(255,255,255,.04));display:flex;flex-direction:column;min-width:96px}.exV small{font-size:10.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}.exV b{font-size:17px;color:var(--ink)}
+.exA{list-style:none;margin:0;padding:0;display:grid;gap:8px}.exA li{padding:10px 12px;border-radius:12px;border-left:3px solid rgba(226,196,133,.6);background:light-dark(rgba(0,0,0,.035),rgba(0,0,0,.2));display:flex;flex-direction:column;gap:3px}
+.exA li.ok{border-left-color:var(--ok)}.exA li.warn{border-left-color:var(--warn)}.exA li.bad{border-left-color:var(--bad)}.exA b{font-size:13.5px;color:var(--ink)}.exA span{font-size:12.5px;color:var(--mute)}
+.exEv{margin:0 0 10px;font-size:13px}.exEv b{color:var(--ink);font-weight:600}.exEv div{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}.exEv .ok{color:var(--ok)}.exEv .bad{color:var(--bad)}
+#setBox:has(.exG){max-width:min(1100px,96vw)}.exG{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;max-height:62vh;overflow:auto;margin-bottom:12px}.exG:not(:has(.exP)){grid-template-columns:1fr}
+@media(max-width:800px){.exG{grid-template-columns:1fr}}.exP img{width:100%;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#fff}
+.exR{display:grid;grid-template-columns:1fr 1fr;gap:10px}.exR3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}@media(max-width:600px){.exR3{grid-template-columns:1fr 1fr}}
+.exF .rgL{margin-bottom:8px}.exF .rgL input{width:100%}.exF .rgL.lido input{border-color:rgba(110,200,140,.55)}.exF .rgL.lido{color:var(--ok)}
+.exC{border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:8px 12px;margin:8px 0;display:grid;gap:6px;font-size:13px;color:var(--ink)}.exC legend{font-size:12px;color:var(--mute);padding:0 6px}
+.exU{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--gold);margin-top:8px}
+
+#setBox .exF,#setBox .exC,#setBox .exU{--ink:#f3ede2;--mute:#a39d92;--gold:#e2c485;--line:rgba(255,255,255,.14)}
+
+/* v36: ficha de saúde */
+.medBar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 10px}.medBar button{padding:10px 16px;border-radius:999px;border:1px dashed rgba(226,196,133,.55);background:rgba(226,196,133,.06);color:var(--gold);font:inherit;font-size:14px;cursor:pointer}
+.medBar small{color:var(--mute);font-size:12px;flex:1;min-width:220px}
+.sdA{margin:6px 0;padding:8px 12px;border-radius:10px;font-size:13px;line-height:1.45;border-left:3px solid var(--warn);background:light-dark(rgba(217,166,46,.08),rgba(217,166,46,.1));color:var(--ink)}
+.sdA.bad{border-left-color:var(--bad);background:light-dark(rgba(217,83,79,.08),rgba(217,83,79,.12))}.sdA.ok{border-left-color:var(--ok);background:light-dark(rgba(63,166,107,.08),rgba(63,166,107,.1))}
+.sdG{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}.sdG>div{padding:10px 12px;border-radius:12px;background:light-dark(rgba(0,0,0,.035),rgba(255,255,255,.04))}
+.sdG h4,.sdC h4{margin:0 0 6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.sdR{border:1px solid var(--warn)}
+.sdL{margin:0;padding-left:16px;font-size:13px;color:var(--ink)}.sdL li{margin:3px 0}.sdL small{color:var(--mute);margin-left:6px;font-size:11px}
+.sdC{padding:12px 14px;border-radius:12px;border:1px solid rgba(226,196,133,.3)}.sdC ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink);display:grid;gap:5px}.sdN{font-size:11.5px;color:var(--mute);margin:8px 0 0}
+.sdAside{margin:0 0 14px;padding:12px 14px;border-radius:14px;border:1px solid rgba(217,166,46,.35);--ink:#f3ede2;--mute:#a39d92}.sdAside h3{margin-top:0!important}
+.mdTxt{white-space:pre-wrap;font-size:11.5px;color:#cfc8bb;background:#0f0f10;border-radius:10px;padding:10px;max-height:56vh;overflow:auto;margin:0}
+.mdChk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}#setBox textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#141414;color:#f3ede2;font:inherit;font-size:13px}
+#setBox select{padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#141414;color:#f3ede2;font:inherit}
 </style>
 <script><!--@inclui js/entrada.js--></script>
 

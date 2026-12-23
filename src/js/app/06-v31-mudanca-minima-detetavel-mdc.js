@@ -207,6 +207,14 @@ async function gerarPDF(x,ret){
     else P(x.pqfuOk?'Perguntas de seguimento (págs. 2–3) feitas, todas com resposta Não: pode aumentar a atividade, começando devagar e de forma gradual.':'Perguntas de seguimento (págs. 2–3) não registadas.',{fs:8.5})}
   if(x.pqAdiar&&(x.pqAdiar.doente||x.pqAdiar.grav))P('Adiar o aumento de atividade: '+[x.pqAdiar.doente&&'doença temporária',x.pqAdiar.grav&&'gravidez (falar com o médico/obstetra; ePARmed-X+)'].filter(Boolean).join('; ')+'.',{fs:8.5,b:true})
   y+=2;
+  {const Z=saudeResumo(x.saude);if(Z){H('Ficha de saúde (documentos médicos apresentados)');
+    T(['Documento','Data','Médico / entidade','Aptidão'],Z.D.map(d=>[d.tipo,dPT(d.data||d.importado),d.autor||'–',d.aptidao||'–']));
+    [['Condições',Z.diag],['Medicação atual',Z.med],['Restrições ao exercício',Z.rest],['Alergias',Z.alerg],['Cirurgias',Z.cir],['Valores (documento mais recente)',Z.val.map(t=>({t}))],['Recomendações do médico',Z.rec.map(t=>({t}))]].forEach(([l,a])=>{if(a.length)P(l+': '+a.map(z=>z.t).join('; '),{fs:8.5})});
+    const C=[...Z.cond,...Z.meds].map(k=>SRULE[k]).filter(Boolean);if(C.length){P('Considerações para o treino (orientação geral, a confirmar pelo médico):',{b:true,fs:8.5});C.forEach(t=>P('•  '+t,{fs:8.5}))}
+    P('Informação transcrita dos documentos apresentados pelo cliente; não constitui interpretação clínica.',{fs:7.5,c:[120,120,120]});y+=2}}
+  if(x.externa){const E=x.externa,v=(k,u)=>E[k]!=null?f1(E[k])+u:'–';H('Pesagem externa ('+[E.aparelho,E.origem].filter(Boolean).join(' · ')+(E.data?', '+dPT(E.data):'')+')');
+    T(['Peso','% massa gorda','Massa gorda','Massa magra','M. muscular esquelética','Gordura visceral','Água'],[[v('peso',' kg'),v('mg','%'),v('mgKg',' kg'),v('mm',' kg'),v('smm',' kg'),E.visc!=null?String(Math.round(E.visc)):'–',E.agua!=null?f1(E.agua)+'%':E.aguaL!=null?f1(E.aguaL)+' L':'–']]);
+    P('Método diferente das pregas cutâneas: comparar só com pesagens do mesmo aparelho e nas mesmas condições (Kyle et al., 2004, ESPEN).',{fs:7.5,c:[120,120,120]});y+=2}
   // 3 antropometria
   H('Antropometria e composição corporal');
   const rows=[
@@ -402,6 +410,9 @@ async function gerarPDFCliente(x,ret){
         try{if(antF){const w2=(cw2-2)/2,h2=w2*4/3;if(a)doc.addImage(a,'JPEG',x0,y+5,w2,h2);if(b)doc.addImage(b,'JPEG',x0+w2+2,y+5,w2,h2)}else if(b)doc.addImage(b,'JPEG',x0,y+5,cw2,cw2*4/3)}catch(e){}});
       y+=ih+10}}
   // metas
+  if(x.meta&&(x.meta.txt||x.meta.pct!=null||x.meta.hab)){const m=x.meta,fm=v=>Number(v).toLocaleString('pt-PT',{maximumFractionDigits:m.dec,minimumFractionDigits:m.dec});H('A tua meta pessoal');if(m.txt)P(`"${m.txt}"`);
+    if(m.pct!=null)P(`${m.lab}: início ${fm(m.ini.v)} ${m.un} (${dPT(m.ini.d)}) · hoje ${fm(m.cur)} ${m.un} · meta ${fm(m.alvo)} ${m.un}${m.data?' até '+dPT(m.data):''}. Progresso: ${Math.max(0,m.pct)}%${m.estado?' · '+m.estado:''}.`);
+    if(m.prevista&&m.cls!=='down')P(`Ao ritmo atual, a meta chega por volta de ${dPT(m.prevista)}.`);if(m.hab)P(`Hábito combinado: ${m.hab}${m.ades!=null?' · cumprido: '+ADES[m.ades].toLowerCase():''}.`);if(m.msg)P(m.msg)}
   H(`As tuas metas até ${dPT(x.reav||addDays(x.data,56))}`);
   (x.metas&&x.metas.length?x.metas:metas(x)).forEach(t=>P('•  '+t));
   if(x.previsao){y+=1;P('Previsão: '+x.previsao,{fs:9.5,c:[154,122,63]})}

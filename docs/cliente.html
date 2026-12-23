@@ -61,6 +61,12 @@ button.b.pri{background:linear-gradient(135deg,#e8d29e,#b48d52);color:#141210;bo
 .rad svg{width:100%;max-width:340px;display:block;margin:0 auto}.rad{color:var(--mu);font-size:12px;text-align:center}
 .md{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.m{border:1px solid var(--line);border-radius:16px;padding:14px}.m span{font-size:11.5px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em}.m b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;font-weight:500}.m em{font-style:normal;font-size:12px;color:var(--mu)}
 .m.up{border-color:rgba(76,187,127,.4)}.m.up b,.m.up em{color:var(--ok)}.m.down{border-color:rgba(224,106,95,.4)}.m.down b,.m.down em{color:var(--bad)}
+
+.mpC .mq{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:28px;line-height:1.2;color:var(--tx);margin:8px 0 12px}
+.mpC .ms{display:inline-block;font-size:13px;padding:4px 12px;border:1px solid;border-radius:999px;margin-bottom:12px}
+.mb{margin:6px 0 10px}.mt2{position:relative;height:14px;border-radius:999px;background:rgba(255,255,255,.08)}.mt2 i{display:block;height:100%;border-radius:999px}
+.mt2 span{position:absolute;top:-4px;width:2px;height:22px;background:#fff;opacity:.75;transform:translateX(-1px)}
+.ml{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:11.5px;color:var(--mu)}.ml span{display:flex;flex-direction:column}.ml b{color:var(--tx);font-size:16px}
 ol.mt{padding-left:20px}ol.mt li{margin:8px 0;line-height:1.5}
 .cta{border:1px solid rgba(226,196,133,.35);background:rgba(226,196,133,.06);border-radius:20px;padding:20px;text-align:center}
 @media print{.bar{display:none}body{background:#fff;color:#111}.card,.k,.m{border-color:#ddd;background:#fff}p,.k b,h1,h2{color:#111}}
@@ -112,6 +118,7 @@ async function pre(token){let c=null;try{const r=await rpc('ler_convite',{t:toke
     <div class="row"><label class="f">Telemóvel<input id="tel" type="tel" inputmode="tel" autocomplete="tel" value="${esc(S.tel||'')}"></label><label class="f">E-mail<input id="email" type="email" inputmode="email" autocomplete="email" value="${esc(S.email||'')}"></label></div>
     <div class="row"><label class="f">Objetivo principal<select id="obj">${['','Perda de gordura','Hipertrofia','Força','Resistência e condicionamento','Mobilidade e postura','Saúde e bem-estar','Regresso ao treino / pós-lesão','Desempenho desportivo'].map(o=>`<option${S.obj===o?' selected':''} value="${o}">${o||'Escolher'}</option>`).join('')}</select></label>
     <label class="f">Atividade física atual<select id="ativ">${[['1.2','Sedentário'],['1.375','Ligeira (1–3x/sem)'],['1.55','Moderada (3–5x/sem)'],['1.725','Elevada (6–7x/sem)'],['1.9','Muito elevada (2x/dia ou trabalho físico)']].map(([v,t])=>`<option value="${v}"${(S.ativ||'1.375')===v?' selected':''}>${t}</option>`).join('')}</select></label></div>
+    <label class="f">A tua meta pessoal, nas tuas palavras<input id="meta" autocomplete="off" placeholder="Ex.: voltar a correr 5 km sem parar" value="${esc(S.meta||'')}"></label>
     <label class="f">Algo que o treinador deva saber? (lesões, preferências, horários)<textarea id="obs" rows="3">${esc(S.obs||'')}</textarea></label></div>`,
    ()=>`<span class="lvl">Passo 2 de 5 · Saúde (PAR-Q+)</span><h2>Prontidão para a atividade física</h2><p class="mu">Questionário internacional PAR-Q+. Responde com sinceridade: serve para treinares em segurança.</p>
     <div class="card">${PARQ.map((q,i)=>`<div class="q"><span>${i+1}. ${esc(q)}</span><div class="yn"><label><input type="radio" name="pq${i}" value="0"${S.pq&&S.pq[i]===false?' checked':''}>Não</label><label><input type="radio" name="pq${i}" value="1"${S.pq&&S.pq[i]?' checked':''}>Sim</label></div></div>`).join('')}</div>`,
@@ -126,7 +133,7 @@ async function pre(token){let c=null;try{const r=await rpc('ler_convite',{t:toke
     ${[['dados','Autorizo o tratamento dos meus dados pessoais e de saúde para a prescrição e acompanhamento do treino.',1],['verdade','Declaro que as respostas que dei são verdadeiras e que participo nos testes de forma voluntária, podendo parar a qualquer momento.',1],['fotos','Autorizo fotografias de progresso (frente, lado e costas), guardadas de forma privada e usadas só para acompanhar a minha evolução. Nunca são publicadas sem nova autorização escrita.',0],['sup','Autorizo o uso das minhas respostas de saúde e alimentação para orientação de suplementação.',0],['partilha','Autorizo que o relatório seja partilhado com o meu médico ou outro profissional de saúde, se necessário.',0]].map(([k,t,o])=>`<label class="ck"><input type="checkbox" data-cs="${k}"${S.cons&&S.cons[k]?' checked':''}><span>${t}<small>${o?'Obrigatório':'Opcional'}</small></span></label>`).join('')}</div>
     <p class="mu" style="margin-bottom:8px">Assinatura (com o dedo)</p><div class="sigW"><canvas id="sig"></canvas><button type="button" id="sigL">Limpar</button></div>`];
   const ler=()=>{const g=id=>$(id)?$(id).value.trim():undefined;
-    if(passo===0){S.nome=g('nome');S.nasc=g('nasc');S.tel=g('tel');S.email=g('email');S.obj=g('obj');S.ativ=g('ativ');S.obs=g('obs');const sx=document.querySelector('input[name=sx]:checked');S.sexo=sx?sx.value:S.sexo}
+    if(passo===0){S.nome=g('nome');S.nasc=g('nasc');S.tel=g('tel');S.email=g('email');S.obj=g('obj');S.ativ=g('ativ');S.obs=g('obs');S.meta=g('meta');const sx=document.querySelector('input[name=sx]:checked');S.sexo=sx?sx.value:S.sexo}
     if(passo===1)S.pq=PARQ.map((_,i)=>{const v=document.querySelector(`input[name=pq${i}]:checked`);return v?v.value==='1':null});
     if(passo===2){S.pqfu=[...document.querySelectorAll('[data-fu]:checked')].map(x=>x.dataset.fu);S.doente=$('doente').checked;S.grav=$('grav').checked}
     if(passo===3)['v_vd','v_vm','v_md','v_mm','v_wd','v_wm','v_sit','v_sono'].forEach(k=>S[k]=g(k));
@@ -145,7 +152,7 @@ async function pre(token){let c=null;try{const r=await rpc('ler_convite',{t:toke
   $('bNext').onclick=async()=>{ler();const e=valida();if(e){$('err').textContent=e;return}if(passo<passos.length-1){passo++;pintar();return}
     const b=$('bNext');b.disabled=true;b.textContent='A encriptar e enviar…';
     try{const rec={nome:S.nome,nasc:S.nasc,sexo:S.sexo,tel:S.tel,email:S.email,obj:S.obj,ativ:S.ativ,obs:S.obs?'Notas do cliente (pré-avaliação): '+S.obs:'',pq:S.pq,pqfu:S.pqfu||[],pqfuOk:(S.pq||[]).some(Boolean),pqAdiar:{doente:!!S.doente,grav:!!S.grav},
-        cons:S.cons,assin:cv.toDataURL('image/png'),campos:Object.fromEntries(['v_vd','v_vm','v_md','v_mm','v_wd','v_wm','v_sit','v_sono'].map(k=>[k,S[k]||''])),origemPre:true,respondido:new Date().toISOString()};
+        cons:S.cons,assin:cv.toDataURL('image/png'),campos:Object.fromEntries(['v_vd','v_vm','v_md','v_mm','v_wd','v_wm','v_sit','v_sono'].map(k=>[k,S[k]||''])),meta:S.meta?{txt:S.meta,met:'peso'}:null,origemPre:true,respondido:new Date().toISOString()};
       const pub=await crypto.subtle.importKey('jwk',c.pub,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);const ak=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12));
       const d=await crypto.subtle.encrypt({name:'AES-GCM',iv},ak,new TextEncoder().encode(JSON.stringify(rec))),k=await crypto.subtle.encrypt({name:'RSA-OAEP'},pub,await crypto.subtle.exportKey('raw',ak));
       const r=await rpc('entregar_pre',{t:token,c:JSON.stringify({v:1,k:b64u(k),iv:b64u(iv),d:b64u(d)})});if(!r.ok||!(await r.json()))throw 0;
@@ -153,6 +160,14 @@ async function pre(token){let c=null;try{const r=await rpc('ler_convite',{t:toke
     catch(x){b.disabled=false;b.textContent='Tentar de novo';$('err').textContent='Não foi possível enviar. Verifica a internet e tenta de novo.'}};
   pintar()}
 
+
+const ADES=['Quase nunca','Às vezes','Na maioria das semanas','Sempre'];
+function mpR(m){if(!m||!(m.txt||m.pct!=null||m.hab))return '';const fm=v=>Number(v).toLocaleString('pt-PT',{maximumFractionDigits:m.dec||0,minimumFractionDigits:m.dec||0});
+  const p=m.pct==null?null:Math.max(0,Math.min(100,m.pct)),col={up:'var(--ok)',warn:'var(--warn)',down:'var(--bad)'}[m.cls]||'var(--g)';
+  return `<div class="card mpC"><span class="lvl">A tua meta</span>${m.txt?`<p class="mq">“${esc(m.txt)}”</p>`:''}${m.estado?`<span class="ms" style="color:${col};border-color:${col}">${esc(m.estado)}</span>`:''}
+  ${p!=null&&m.ini?`<div class="mb"><div class="mt2"><i style="width:${p}%;background:${col}"></i>${m.esperado!=null?`<span style="left:${m.esperado}%"></span>`:''}</div><div class="ml"><span>Início<b>${fm(m.ini.v)} ${esc(m.un)}</b><small>${dPT(m.ini.d)}</small></span><span style="align-items:center">Hoje<b>${fm(m.cur)} ${esc(m.un)}</b><small>${Math.max(0,m.pct)}% do caminho</small></span><span style="align-items:flex-end">Meta<b>${fm(m.alvo)} ${esc(m.un)}</b><small>${m.data?dPT(m.data):''}</small></span></div>${m.esperado!=null?'<p class="small" style="margin:8px 0 0">A linha branca marca onde precisas de estar hoje para chegar a tempo.</p>':''}</div>`:''}
+  ${m.prevista&&m.cls!=='down'?`<p>Ao ritmo atual, chegas lá por volta de <b>${dPT(m.prevista)}</b>${m.data?(m.prevista<=m.data?', dentro do prazo.':'.'):'.'}</p>`:''}
+  ${m.hab?`<p>Hábito combinado: <b>${esc(m.hab)}</b>${m.ades!=null?` · cumprido: <b>${ADES[m.ades].toLowerCase()}</b>`:''}</p>`:''}${m.msg?`<p style="color:var(--g)">${esc(m.msg)}</p>`:''}</div>`}
 /* ---------- relatório partilhado ---------- */
 async function rel(v){const [token,key]=v.split('.');let j=null;try{const r=await rpc('ler_partilha',{t:token});j=r.ok?await r.json():null}catch(e){}
   if(!j){fim('Link indisponível','Este relatório expirou ou foi retirado. Pede um novo link ao teu treinador.');return}
@@ -165,6 +180,7 @@ async function rel(v){const [token,key]=v.split('.');let j=null;try{const r=awai
   ${x.cats.length?`<div class="card"><h2>Aptidão física</h2>${x.radar?`<div class="rad">${x.radar}</div>`:''}${x.cats.map(c=>`<div class="cat"><span>${esc(c.nome)}</span><div><i class="${ok(Math.round(c.avg))}" style="width:${Math.max(4,Math.min(100,c.avg/5*100)).toFixed(0)}%;background:var(--${ok(Math.round(c.avg))==='ok'?'ok':ok(Math.round(c.avg))})"></i></div><b>${f1(c.avg)}</b></div>`).join('')}
     ${x.fitAge&&x.idade?`<p style="margin-top:14px">A tua <b>idade de aptidão</b> é <b style="color:var(--g)">${x.fitAge} anos</b>${x.fitAge<x.idade?`, ${x.idade-x.fitAge} anos abaixo da tua idade real. Excelente!`:x.fitAge>x.idade?` (idade real: ${x.idade}). É exatamente aqui que o treino faz diferença.`:', igual à tua idade real.'}</p>`:''}</div>`:''}
   ${x.mud.length?`<div class="card"><h2>O que mudou</h2><p class="mu">Desde ${dPT(x.prevData)}. Só dizemos “mudança real” quando a diferença ultrapassa o erro de medição publicado.</p><div class="md">${x.mud.map(m=>`<div class="m ${esc(m.cls)}"><span>${esc(m.l)}</span><b>${esc(m.txt)}</b><em>${m.real===true?'✓ mudança real':m.real===false?'≈ dentro do erro':''}</em></div>`).join('')}</div></div>`:''}
+  ${mpR(x.meta)}
   ${x.metas.length?`<div class="card"><h2>Os teus objetivos</h2><ol class="mt">${x.metas.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${x.previsao?`<p class="mu">${esc(x.previsao)}</p>`:''}</div>`:''}
   <div class="cta"><span class="lvl">Próximo passo</span><h2 style="margin-top:8px">${x.reav?`Reavaliação a ${dPT(x.reav)}`:'Vamos ao trabalho'}</h2><p class="mu">Voltamos a medir para confirmar o progresso com números.</p></div>
   <p class="small" style="margin-top:22px">${esc(x.pt.nome)} · ${esc(x.pt.funcao)} · ${esc(x.pt.local)}<br>Relatório privado e encriptado. Link válido até ${new Date(j.expira).toLocaleDateString('pt-PT')}. Não substitui aconselhamento médico.</p>`;

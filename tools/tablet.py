@@ -75,6 +75,8 @@ r('<small>Baseado nesta avaliação · ACSM 2026 · pronto a copiar para a Premi
 r("Marcar no Google Calendar</button>","Adicionar ao Google Calendar</button>")
 shutil.copy(os.path.join(RAIZ,'assets','lib','xlsx.full.min.js'),OUT+'/lib/')
 r("loadJs('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js')","loadJs('lib/xlsx.full.min.js')")
+for f in ['pdf.min.js','pdf.worker.min.js']:shutil.copy(os.path.join(RAIZ,'assets','lib',f),OUT+'/lib/')
+r("const PDFJS='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',PDFJSW='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';","const PDFJS='lib/pdf.min.js',PDFJSW='lib/pdf.worker.min.js';")
 
 # Drive: partilha dos 2 PDFs (escolhe "Drive" no menu do Android)
 a=s.index('async function paraDrive(x,btn){'); b=s.index("$('bPdf').addEventListener")
@@ -143,8 +145,8 @@ open(OUT+'/manifest.webmanifest','w').write('''{
   ]
 }
 ''')
-open(OUT+'/sw.js','w').write('''const C='avaliacao-lp-v18';
-const FILES=['./','index.html','manifest.webmanifest','lib/jspdf.umd.min.js','lib/jspdf.plugin.autotable.min.js','lib/xlsx.full.min.js','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','''+','.join("'fonts/"+f+"'" for f in sorted(os.listdir(FF)))+'''];
+open(OUT+'/sw.js','w').write('''const C='avaliacao-lp-v19';
+const FILES=['./','index.html','manifest.webmanifest','lib/jspdf.umd.min.js','lib/jspdf.plugin.autotable.min.js','lib/xlsx.full.min.js','lib/pdf.min.js','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','''+','.join("'fonts/"+f+"'" for f in sorted(os.listdir(FF)))+'''];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;

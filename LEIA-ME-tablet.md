@@ -25,6 +25,10 @@ O código da app fica público. As avaliações e as fotos dos clientes **nunca*
 3. Noutro aparelho: faz o mesmo e, quando a app pedir, escreve o **código de recuperação** do primeiro aparelho. A partir daí os dois partilham o mesmo cofre.
 Tudo sai do aparelho já encriptado: o servidor (Supabase, Europa) não consegue ler nada.
 
+## Importar pesagens e documentos médicos
+- Composição corporal › **Importar pesagem de outro profissional**: PDF, CSV ou Excel (InBody, Tanita…). Nesta versão, as fotos de relatórios são preenchidas à mão; na versão do Claude, o Claude lê-as.
+- PAR-Q+ › **Importar documento médico**: a informação vai para a ficha de saúde do cliente, com alertas e considerações para o treino. Fica guardada só a informação extraída, encriptada.
+
 ## Pré-avaliação e relatório para o cliente
 - Clientes › **Enviar link ao cliente**: QR ou WhatsApp. O cliente responde no telemóvel ao PAR-Q+, estilo de vida e consentimento com assinatura. As respostas chegam encriptadas e abrem a avaliação já preenchida.
 - No histórico, **Link cliente** cria um relatório interativo privado (30 dias). Podes revogá-lo em **RGPD**.

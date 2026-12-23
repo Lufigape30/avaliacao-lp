@@ -42,7 +42,7 @@ function previsao(){const S=serie(R).filter(y=>y.mg!=null);const el=$('prev');el
   const sem=Math.ceil((mg-alvo)/-sl);if(sem>78){el.innerHTML=`<b>Previsão</b><span>Ao ritmo atual (${f1(sl)} pp/semana), chegar aos ${alvo}% leva mais de ano e meio. Vale a pena acelerar.</span>`;return}
   el.innerHTML=`<b>Previsão</b><span>Ao ritmo atual (${f1(sl)} pp/semana), os <em>${alvo}%</em> de massa gorda chegam por volta de <em>${dPT(addDays(S.at(-1).data,sem*7))}</em> (≈${sem} semanas). Estimativa pela tendência das avaliações, não é uma garantia.</span>`;R.previsao=el.textContent.replace(/^Previsão/,'').trim()}
 function compare(){
-  $('metas').innerHTML=metas(R).map(t=>`<li>${esc(t)}</li>`).join('');R.metas=metas(R);
+  $('metas').innerHTML=metas(R).map(t=>`<li>${esc(t)}</li>`).join('');R.metas=metas(R);try{mpUI()}catch(e){}try{extUI()}catch(e){}try{saudeUI()}catch(e){}
   if(R.data){R.reav=addDays(R.data,56);$('reav').innerHTML=`Próxima reavaliação sugerida: <b>${dPT(R.reav)}</b> (8 semanas) · ${(()=>{const sv=LIST.find(y=>docId(y)===docId(R));return sv&&sv.agendada===R.reav?'<span style="color:var(--ok)">Na agenda ✓</span>':`<button type="button" class="lnk" data-cal-nome="${esc(R.nome)}" data-cal-d="${R.reav}" style="background:none;border:0;padding:0;color:#e2c485;text-decoration:underline;cursor:pointer;font:inherit">Marcar no Google Calendar</button>`})()}`}
   evo();navUI();fotosUI();
   const prev=LIST.filter(x=>x.nome.toLowerCase()===R.nome.toLowerCase()&&x.data<R.data).sort((a,b)=>a.data<b.data?1:-1)[0];
