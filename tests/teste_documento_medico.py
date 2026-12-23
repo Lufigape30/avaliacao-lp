@@ -1,7 +1,7 @@
 import sys
 from playwright.sync_api import sync_playwright
 import subprocess,time,os
-DOCS=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),"docs");FICH=os.path.join(os.path.dirname(os.path.abspath(__file__)),"ficheiros"),sys
+DOCS=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),"docs");FICH=os.path.join(os.path.dirname(os.path.abspath(__file__)),"ficheiros")
 IA=False
 srv=subprocess.Popen(["python3","-m","http.server","8796"],cwd=DOCS,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
 MOCK="""window.claude={use:async n=>n==='sample'?Object.assign(async()=>({text:''}),{limits:async()=>({images:true}),json:async(p,o)=>({tipo:'relatório médico',data:'2026-11-20',autor:'Dr. João Matos',nome:'Ana Silva',diagnosticos:['Hipertensão arterial essencial','Lombalgia crónica com hérnia discal L4-L5'],medicacao:[{nome:'Bisoprolol',dose:'5 mg 1x/dia'},{nome:'Amlodipina',dose:'5 mg'}],alergias:[],cirurgias:[],restricoes:['Evitar cargas axiais elevadas e saltos durante 3 meses'],aptidao:'apto com restrições',valores:[{nome:'Colesterol LDL',valor:'142',unidade:'mg/dL',referencia:'<116'}],recomendacoes:['Caminhar 30 min/dia'],revisao:'2027-02-20'})}):null};"""
