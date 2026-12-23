@@ -56,12 +56,22 @@ function BPX(){const b=bpNow(),v=`${num('pas')??'–'}/${num('pad')??'–'} mmHg
    :{lvl:3,porque:`Tensão em repouso de ${v} (${b.lab}). O PAR-Q+ indica avaliação médica antes de aumentar a atividade física quando a tensão em repouso é igual ou superior a 160/90 mmHg.`,
     fazer:['Parar a avaliação de esforço.','Confirmar com uma segunda medição após 5 minutos de repouso.','Encaminhar para o médico de família antes de testes de esforço ou treino intenso.'],
     dizer:'A tua tensão em repouso está acima do valor seguro para fazermos testes de esforço. Pede uma consulta ao teu médico; com o ok dele, avançamos com toda a segurança.'}}
+/* adiar o aumento de atividade (PAR-Q+, pág. 4): doença temporária e gravidez */
+function ADX(){const d=$('fu_doente').checked,g=$('fu_grav').checked,F=[],P=[];let dz='';
+  if(d){P.push('Com uma doença temporária (constipação, gripe, febre), o PAR-Q+ manda esperar até a pessoa se sentir melhor. A febre aumenta a frequência cardíaca e a desidratação, e os resultados dos testes não seriam fiáveis.');
+    F.push('Não fazer testes de esforço nem testes máximos hoje.','Se o cliente se sentir bem, fazer só as medições em repouso (peso, perímetros, pregas) e remarcar os testes físicos.','Com febre ou mal-estar geral: adiar toda a avaliação.','Retomar de forma gradual depois de recuperar.');
+    dz='Hoje não é o dia certo para fazermos esforço: com o corpo a combater a doença, os testes não mostravam o teu valor real e não seria seguro. Fazemos só as medições e marcamos os testes para quando estiveres recuperado.'}
+  if(g){P.push('Na gravidez, o PAR-Q+ indica falar com o profissional de saúde (médico/obstetra) ou preencher o ePARmed-X+ antes de aumentar a atividade física. Sem contraindicações obstétricas, o exercício regular é recomendado durante a gravidez (ACOG, 2020).');
+    F.push('Pedir a indicação do obstetra (de preferência escrita) antes de começar ou aumentar o treino.','Não fazer testes máximos nem testes de esforço até haver essa indicação.','Não estimar a % de massa gorda (pregas e bioimpedância não são válidas na gravidez): registar só peso, perímetros e a semana de gestação.','Evitar exercícios deitada de barriga para cima durante muito tempo a partir do 2.º trimestre, e atividades com risco de queda ou impacto no abdómen.','Parar e encaminhar perante hemorragia, dor no peito, tonturas, falta de ar antes do esforço, contrações ou perda de líquido.');
+    dz=(dz?dz+' ':'')+'Durante a gravidez, o treino é muito benéfico, mas primeiro preciso da indicação do teu obstetra para adaptarmos tudo à tua fase. Até lá, fazemos só as medições básicas e conversamos sobre os teus objetivos.'}
+  return {lvl:2,porque:P.join(' '),fazer:F,dizer:dz,sos:g?'se surgir hemorragia, dor no peito ou abdominal intensa, desmaio ou perda de líquido: parar e ligar 112.':false}}
 function abrirAlerta(i){
-  const x=i==='bp'?BPX():PQX[i],red=x.lvl===3;
+  if(i==null||(i!=='bp'&&i!=='adiar'&&!PQX[i])){if($('fu_doente').checked||$('fu_grav').checked)i='adiar';else return}
+  const x=i==='bp'?BPX():i==='adiar'?ADX():PQX[i],red=x.lvl===3;
   $('mbox').style.setProperty('--c',red?'var(--bad)':'var(--warn)');
   $('mbox').innerHTML=`<span class="lvl">${red?'PARAR A AVALIAÇÃO':'ATENÇÃO'}</span>
-  <h3 id="mTitle">${red?'Encaminhar para o médico antes de continuar':'Pedir autorização médica antes de esforço intenso'}</h3>
-  <p>${i==='bp'?`<b>Tensão arterial:</b> ${num('pas')??'–'}/${num('pad')??'–'} mmHg`:`<b>Pergunta ${i+1}:</b> ${PARQ[i]}`}</p>
+  <h3 id="mTitle">${i==='adiar'?($('fu_grav').checked?'Pedir a indicação do obstetra antes de aumentar a atividade':'Adiar os testes de esforço até recuperar'):red?'Encaminhar para o médico antes de continuar':'Pedir autorização médica antes de esforço intenso'}</h3>
+  <p>${i==='bp'?`<b>Tensão arterial:</b> ${num('pas')??'–'}/${num('pad')??'–'} mmHg`:i==='adiar'?`<b>Adiar o aumento de atividade (PAR-Q+, pág. 4):</b> ${[$('fu_doente').checked&&'doença temporária',$('fu_grav').checked&&'gravidez'].filter(Boolean).join(' e ')}`:`<b>Pergunta ${i+1}:</b> ${PARQ[i]}`}</p>
   <h4>Porquê</h4><p>${x.porque}</p>
   <h4>O que fazer agora</h4><ul>${x.fazer.map(f=>`<li>${f}</li>`).join('')}</ul>
   <h4>Como explicar ao cliente</h4><p class="say" id="mSay">"${x.dizer}"</p>
@@ -85,7 +95,7 @@ function pqUI(){
   a.classList.toggle('on',!!lvl);a.classList.toggle('red',lvl===3);
   const qs=sel.map((v,i)=>v?i:-1).filter(i=>i>=0);
   a.innerHTML=!lvl?'':auth?'<b>Autorização médica registada.</b> Respeita as indicações e limites que o médico tiver escrito.':
-   `<b>${lvl===3?'PARAR: encaminhar para o médico antes de qualquer teste de esforço.':'Atenção: pedir autorização médica antes de testes máximos ou de treino intenso.'}</b><ul>${qs.map(i=>`<li>P${i+1}: ${PQX[i].porque}</li>`).join('')}${b&&b.stop?`<li>Tensão arterial: ${BPX().porque}</li>`:''}${fuSel().map(k=>`<li>Seguimento ${k}: ${fuTxt(k)[1]}</li>`).join('')}${fuSel().length?'<li>Com um "Sim" no seguimento, o PAR-Q+ indica completar o <a href="https://eparmedx.com" target="_blank" rel="noopener">ePARmed-X+</a> e obter mais informação antes de aumentar a atividade.</li>':''}${pqAdiar()?'<li>Doença temporária ou gravidez: adiar o aumento de atividade até recuperar ou até falar com o médico/obstetra (PAR-Q+, pág. 4).</li>':''}</ul><button type="button" id="pqVer" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid currentColor;background:transparent;font-weight:600;cursor:pointer">Ver o que fazer e o que dizer</button>`;
+   `<b>${lvl===3?'PARAR: encaminhar para o médico antes de qualquer teste de esforço.':!qs.length&&($('fu_doente').checked||$('fu_grav').checked)?'Atenção: adiar o aumento de atividade (PAR-Q+, pág. 4).':'Atenção: pedir autorização médica antes de testes máximos ou de treino intenso.'}</b><ul>${qs.map(i=>`<li>P${i+1}: ${PQX[i].porque}</li>`).join('')}${b&&b.stop?`<li>Tensão arterial: ${BPX().porque}</li>`:''}${fuSel().map(k=>`<li>Seguimento ${k}: ${fuTxt(k)[1]}</li>`).join('')}${fuSel().length?'<li>Com um "Sim" no seguimento, o PAR-Q+ indica completar o <a href="https://eparmedx.com" target="_blank" rel="noopener">ePARmed-X+</a> e obter mais informação antes de aumentar a atividade.</li>':''}${pqAdiar()?'<li>Doença temporária ou gravidez: adiar o aumento de atividade até recuperar ou até falar com o médico/obstetra (PAR-Q+, pág. 4).</li>':''}</ul><button type="button" id="pqVer" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid currentColor;background:transparent;font-weight:600;cursor:pointer">Ver o que fazer e o que dizer</button>`;
   $('testes').classList.toggle('locked',lvl===3&&!auth);
 }
 $('pqAlert').addEventListener('click',e=>{if(e.target.id==='pqVer'){if(bpLvl()===3)return abrirAlerta('bp');const i=pqSel().map((v,k)=>v?k:-1).filter(k=>k>=0).sort((x,y)=>PQX[y].lvl-PQX[x].lvl)[0];abrirAlerta(i)}});
