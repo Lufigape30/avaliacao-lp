@@ -1,0 +1,24 @@
+name: Testes
+on:
+  push:
+  pull_request:
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar dependências
+        run: |
+          pip install playwright pillow
+          python -m playwright install --with-deps chromium
+      - name: Montar a app a partir dos módulos
+        run: |
+          python tools/montar.py
+          python tools/tablet.py
+      - name: A versão publicada (docs/) está atualizada?
+        run: git diff --exit-code -- docs/ || (echo "Corre tools/montar.py e tools/tablet.py e faz commit de docs/." && exit 1)
+      - name: Testes automáticos
+        run: python tests/correr.py

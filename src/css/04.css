@@ -1,0 +1,21 @@
+
+.secnav{position:sticky;top:0;z-index:30;background:#0f0f0f;border-bottom:1px solid #2c2c2c}
+.secnav .snw{max-width:min(1760px,96vw);margin:auto;padding:8px 20px;display:flex;gap:10px;align-items:center}
+.secnav #secnav{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.tabs{display:flex;flex:none;background:#1b1b1b;border:1px solid #2c2c2c;border-radius:21px;padding:3px}
+.tabs button{min-height:34px;padding:0 14px;border-radius:17px;border:0;background:transparent;color:#cfc8bb;font:600 13px Montserrat,sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px}
+.tabs button.on{background:var(--goldg);color:#111}
+.tabs b{font-size:11px;min-width:18px;height:18px;border-radius:9px;background:var(--bad);color:#fff;display:none;place-items:center;padding:0 5px}
+.tabs b.on{display:grid}
+body.cli #secnav,body.cli main,body.cli .abar{display:none!important}
+body:not(.cli) #vCli{display:none}
+.secnav a{flex:none;display:flex;align-items:center;gap:7px;min-height:38px;padding:0 12px;border-radius:19px;border:1px solid #2c2c2c;color:#e6e0d4;text-decoration:none;font-size:13px;font-weight:600}
+.secnav a i{width:9px;height:9px;border-radius:50%;background:#555}
+.secnav a.ok i{background:var(--ok)}.secnav a.warn i{background:var(--warn)}.secnav a.bad i{background:var(--bad)}
+.secnav a b{font-weight:500;color:#a39d92}
+html{scroll-padding-top:64px}
+.draft{display:none;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:12px;border:1px solid var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);margin-bottom:18px;font-size:14px}
+.draft.on{display:flex}.draft span{flex:1 1 220px}
+.draft button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer}
+.draft button.pri{background:var(--goldg);color:#111;border:0}
+input.warnv,select.warnv{border-color:var(--warn)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--warn) 35%,transparent)}

@@ -1,0 +1,9 @@
+
+header{background:#0f0f0f;color:#f3f0ea;border-bottom:1px solid #2c2c2c}
+.hd{max-width:min(1760px,96vw);margin:auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.hd svg{width:52px;height:52px;flex:none}
+.brand b{display:block;font-size:18px;letter-spacing:.04em}
+.brand b span{background:var(--goldg);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{display:block;font-size:12px;letter-spacing:.2em;color:#cfc8bb}
+.hd h1{margin-left:auto;font-size:clamp(20px,3vw,30px);font-weight:600}
+.hd h1 em{font-style:normal;background:var(--goldg);-webkit-background-clip:text;background-clip:text;color:transparent}

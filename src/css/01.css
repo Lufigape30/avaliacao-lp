@@ -1,0 +1,9 @@
+
+:root{color-scheme:light dark;--bg:light-dark(#f5f2ec,#0f0f0f);--card:light-dark(#ffffff,#1a1a1a);--line:light-dark(#e4ddd0,#2c2c2c);--ink:light-dark(#151515,#f3f0ea);--mute:light-dark(#6b6459,#a39d92);--gold:light-dark(#9a7a3f,#d4b274);--goldg:linear-gradient(135deg,#b8955e,#e2c485 55%,#b8955e);--ok:#3fa66b;--warn:#d9a62e;--bad:#d9534f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+input,select,button{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

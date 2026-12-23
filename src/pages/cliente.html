@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0b0c">
+<title>Luís Pereira · Personal Trainer</title>
+<style>
+/*FONTCSS*/
+:root{--g:#e2c485;--g2:#b48d52;--bg:#0b0b0c;--card:#141415;--line:rgba(255,255,255,.08);--tx:#f3ede2;--mu:#a39d92;--ok:#4cbb7f;--warn:#e0a54a;--bad:#e06a5f}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(900px 500px at 90% -10%,rgba(226,196,133,.14),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(180,141,82,.1),transparent 60%),var(--bg)}
+.w{max-width:760px;margin:0 auto;padding:22px 18px 120px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:26px}.logo{width:44px;height:44px;border-radius:50%;border:1px solid rgba(226,196,133,.55);display:grid;place-items:center;font-family:'Cormorant Garamond',Georgia,serif;color:var(--g);font-size:18px;font-weight:600}
+.top b{display:block;font-size:14px;letter-spacing:.04em}.top small{color:var(--mu);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(34px,8vw,54px);line-height:1.05;margin:6px 0 14px;letter-spacing:-.01em}
+h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:30px;margin:0 0 6px}
+.lvl{font-size:11px;letter-spacing:.26em;color:var(--g);text-transform:uppercase}
+p{line-height:1.55;color:#d6d0c4}.mu{color:var(--mu);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:16px 0}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mu);margin:12px 0}
+input,select,textarea{font:inherit;font-size:16px;color:var(--tx);background:#0f0f10;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(226,196,133,.5);border-color:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.seg{display:flex;gap:8px}.seg label{flex:1;text-align:center;padding:12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;cursor:pointer;color:var(--tx)}.seg input{display:none}.seg label:has(input:checked){border-color:var(--g);background:rgba(226,196,133,.1);color:var(--g)}
+.q{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}.q:last-child{border:0}.q span{font-size:15px;line-height:1.45}
+.yn{display:flex;gap:6px;flex:none}.yn label{padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);cursor:pointer;font-size:14px}.yn input{display:none}
+.yn label:has(input[value="0"]:checked){border-color:var(--ok);color:var(--ok);background:rgba(76,187,127,.08)}.yn label:has(input[value="1"]:checked){border-color:var(--warn);color:var(--warn);background:rgba(224,165,74,.1)}
+details.fu{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}details.fu summary{cursor:pointer;font-size:15px}details.fu label{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:14px;line-height:1.45;color:#d6d0c4}
+input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--g);margin:0}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:12px 0;font-size:14.5px;line-height:1.5;color:#d6d0c4}.ck small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
+.sigW{position:relative;border:1px dashed rgba(226,196,133,.5);border-radius:14px;background:#fbfaf7;touch-action:none}canvas{display:block;width:100%;height:190px;border-radius:14px}
+.sigW button{position:absolute;right:10px;top:10px;background:#111;color:#fff;border:0;border-radius:999px;padding:6px 12px;font-size:12px}
+.steps{display:flex;gap:6px;margin:0 0 6px}.steps i{flex:1;height:4px;border-radius:999px;background:rgba(255,255,255,.1)}.steps i.on{background:linear-gradient(90deg,var(--g2),var(--g))}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:14px 18px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(11,11,12,.96) 30%);display:flex;gap:10px;justify-content:center}
+.bar>div{max-width:760px;width:100%;display:flex;gap:10px}
+button.b{font:inherit;font-size:16px;padding:15px 18px;border-radius:14px;border:1px solid rgba(226,196,133,.45);background:transparent;color:var(--g);cursor:pointer;flex:1}
+button.b.pri{background:linear-gradient(135deg,#e8d29e,#b48d52);color:#141210;border:0;font-weight:600;flex:2}button.b:disabled{opacity:.4}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin:10px 0 0}
+.done{text-align:center;padding:60px 10px}.done .logo{margin:0 auto 18px;width:72px;height:72px;font-size:28px}
+.small{font-size:12.5px;color:var(--mu);line-height:1.6}
+/* relatório */
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.k{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.k small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}.k b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:44px;line-height:1.05}.k i{font-style:normal;color:var(--mu);font-size:13px;margin-left:4px}
+.k em{display:block;font-style:normal;font-size:12.5px;margin-top:4px}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.cat{display:grid;grid-template-columns:130px 1fr 44px;gap:12px;align-items:center;margin:10px 0;font-size:14px}.cat div{height:9px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}.cat div i{display:block;height:100%;border-radius:999px;background:var(--g)}
+.cat b{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;text-align:right}
+.rad svg{width:100%;max-width:340px;display:block;margin:0 auto}.rad{color:var(--mu);font-size:12px;text-align:center}
+.md{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.m{border:1px solid var(--line);border-radius:16px;padding:14px}.m span{font-size:11.5px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em}.m b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;font-weight:500}.m em{font-style:normal;font-size:12px;color:var(--mu)}
+.m.up{border-color:rgba(76,187,127,.4)}.m.up b,.m.up em{color:var(--ok)}.m.down{border-color:rgba(224,106,95,.4)}.m.down b,.m.down em{color:var(--bad)}
+ol.mt{padding-left:20px}ol.mt li{margin:8px 0;line-height:1.5}
+.cta{border:1px solid rgba(226,196,133,.35);background:rgba(226,196,133,.06);border-radius:20px;padding:20px;text-align:center}
+@media print{.bar{display:none}body{background:#fff;color:#111}.card,.k,.m{border-color:#ddd;background:#fff}p,.k b,h1,h2{color:#111}}
+</style>
+</head>
+<body>
+<div class="w" id="app"><div class="top"><div class="logo">LP</div><div><b>Luís Pereira</b><small>Personal Trainer</small></div></div><p class="mu" id="load">A abrir…</p></div>
+<div class="bar" id="bar" hidden><div><button class="b" id="bPrev" type="button">Voltar</button><button class="b pri" id="bNext" type="button">Continuar</button></div></div>
+<script>
+/*PARQ*/
+/*FU*/
+const SB={url:'https://muhrztjesbjvwcnhidcy.supabase.co',key:'sb_publishable_XMuPi1WskpCaxwmA8yJtcw_5TqwFuce'};
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const b64u=u=>{let s='';const a=new Uint8Array(u);for(let i=0;i<a.length;i+=0x8000)s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const ub=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const rpc=(f,b)=>fetch(SB.url+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify(b)});
+const H=new URLSearchParams(location.hash.slice(1));
+const app=$('app'),head=app.innerHTML.replace(/<p class="mu" id="load">.*<\/p>/,'');
+function fim(t1,t2){$('bar').hidden=true;app.innerHTML=head+`<div class="done"><div class="logo">LP</div><h1>${t1}</h1><p>${t2}</p></div>`}
+const f1=x=>x==null?'–':Number(x).toLocaleString('pt-PT',{maximumFractionDigits:1,minimumFractionDigits:1});
+const dPT=d=>d?new Date(d+'T12:00').toLocaleDateString('pt-PT'):'–';
+
+/* ---------- pré-avaliação ---------- */
+async function pre(token){let c=null;try{const r=await rpc('ler_convite',{t:token});c=r.ok?await r.json():null}catch(e){}
+  if(!c){fim('Link indisponível','Este link já foi usado ou expirou. Pede um novo ao teu treinador.');return}
+  const I=c.info||{},pn=String(I.nome||'').split(/\s+/)[0];let passo=0;const S={};
+  const passos=[
+   ()=>`<span class="lvl">Passo 1 de 5 · Os teus dados</span><h2>${pn?`Olá, ${esc(pn)}!`:'Olá!'}</h2><p>Antes da tua avaliação física, responde a estas perguntas. Demora cerca de 5 minutos e as respostas são encriptadas no teu telemóvel: só o teu treinador as consegue ler.</p>
+    <div class="card"><label class="f">Nome completo<input id="nome" autocomplete="name" value="${esc(S.nome??I.nome??'')}"></label>
+    <div class="row"><label class="f">Data de nascimento<input id="nasc" type="date" value="${esc(S.nasc||'')}"></label><div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mu);margin:12px 0">Sexo<div class="seg"><label><input type="radio" name="sx" value="m"${S.sexo==='m'?' checked':''}>Masculino</label><label><input type="radio" name="sx" value="f"${S.sexo==='f'?' checked':''}>Feminino</label></div></div></div>
+    <div class="row"><label class="f">Telemóvel<input id="tel" type="tel" inputmode="tel" autocomplete="tel" value="${esc(S.tel||'')}"></label><label class="f">E-mail<input id="email" type="email" inputmode="email" autocomplete="email" value="${esc(S.email||'')}"></label></div>
+    <div class="row"><label class="f">Objetivo principal<select id="obj">${['','Perda de gordura','Hipertrofia','Força','Resistência e condicionamento','Mobilidade e postura','Saúde e bem-estar','Regresso ao treino / pós-lesão','Desempenho desportivo'].map(o=>`<option${S.obj===o?' selected':''} value="${o}">${o||'Escolher'}</option>`).join('')}</select></label>
+    <label class="f">Atividade física atual<select id="ativ">${[['1.2','Sedentário'],['1.375','Ligeira (1–3x/sem)'],['1.55','Moderada (3–5x/sem)'],['1.725','Elevada (6–7x/sem)'],['1.9','Muito elevada (2x/dia ou trabalho físico)']].map(([v,t])=>`<option value="${v}"${(S.ativ||'1.375')===v?' selected':''}>${t}</option>`).join('')}</select></label></div>
+    <label class="f">Algo que o treinador deva saber? (lesões, preferências, horários)<textarea id="obs" rows="3">${esc(S.obs||'')}</textarea></label></div>`,
+   ()=>`<span class="lvl">Passo 2 de 5 · Saúde (PAR-Q+)</span><h2>Prontidão para a atividade física</h2><p class="mu">Questionário internacional PAR-Q+. Responde com sinceridade: serve para treinares em segurança.</p>
+    <div class="card">${PARQ.map((q,i)=>`<div class="q"><span>${i+1}. ${esc(q)}</span><div class="yn"><label><input type="radio" name="pq${i}" value="0"${S.pq&&S.pq[i]===false?' checked':''}>Não</label><label><input type="radio" name="pq${i}" value="1"${S.pq&&S.pq[i]?' checked':''}>Sim</label></div></div>`).join('')}</div>`,
+   ()=>{const sim=(S.pq||[]).some(Boolean);return `<span class="lvl">Passo 3 de 5 · Saúde</span><h2>${sim?'Mais algumas perguntas':'Hoje e agora'}</h2>
+    ${sim?`<p class="mu">Respondeste “Sim” a uma ou mais perguntas. Abre só as condições que se aplicam a ti e assinala o que for verdade.</p><div class="card">${FU.map(([n,t,qs])=>`<details class="fu"${(S.pqfu||[]).some(k=>k.slice(0,-1)===n)?' open':''}><summary>${n}. ${esc(t)}</summary>${qs.map(([k,q])=>`<label><input type="checkbox" data-fu="${n}${k}"${(S.pqfu||[]).includes(n+k)?' checked':''}><span>${esc(q)}</span></label>`).join('')}</details>`).join('')}</div>`:''}
+    <div class="card"><label class="ck"><input type="checkbox" id="doente"${S.doente?' checked':''}><span>Neste momento estou com uma doença temporária (ex.: gripe, febre)</span></label><label class="ck"><input type="checkbox" id="grav"${S.grav?' checked':''}><span>Estou grávida</span></label></div>`},
+   ()=>`<span class="lvl">Passo 4 de 5 · Estilo de vida</span><h2>A tua semana típica</h2><p class="mu">IPAQ versão curta (últimos 7 dias). Conta só períodos de pelo menos 10 minutos seguidos.</p>
+    <div class="card">${[['v_vd','v_vm','Atividade vigorosa','correr, carregar pesos, ciclismo rápido'],['v_md','v_mm','Atividade moderada','carregar pesos leves, ciclismo a ritmo normal'],['v_wd','v_wm','Caminhada','a pé, em casa, no trabalho ou no lazer']].map(([d,m,t,ex])=>`<p style="margin:12px 0 0"><b>${t}</b> <span class="mu">(${ex})</span></p><div class="row"><label class="f">Dias por semana<input id="${d}" type="number" inputmode="numeric" min="0" max="7" value="${esc(S[d]??'')}"></label><label class="f">Minutos por dia<input id="${m}" type="number" inputmode="numeric" min="0" step="5" value="${esc(S[m]??'')}"></label></div>`).join('')}
+    <div class="row"><label class="f">Horas sentado por dia (dia útil)<input id="v_sit" type="number" inputmode="decimal" min="0" step="0.5" value="${esc(S.v_sit??'')}"></label><label class="f">Horas de sono por noite (média)<input id="v_sono" type="number" inputmode="decimal" min="0" step="0.5" value="${esc(S.v_sono??'')}"></label></div></div>`,
+   ()=>`<span class="lvl">Passo 5 de 5 · Consentimento</span><h2>Os teus dados, as tuas regras</h2>
+    <div class="card"><p class="small"><b style="color:var(--tx)">Responsável:</b> ${esc(I.responsavel||'Luís Pereira')}, personal trainer${I.contacto?` (${esc(I.contacto)})`:''}. <b style="color:var(--tx)">Finalidade:</b> avaliação física, prescrição e acompanhamento do treino. <b style="color:var(--tx)">Base legal:</b> o teu consentimento explícito (art. 9.º, n.º 2, al. a) do RGPD). <b style="color:var(--tx)">Conservação:</b> ${I.prazo?`até ${I.prazo} anos após a última avaliação`:'durante o acompanhamento e o tempo legalmente necessário'}. <b style="color:var(--tx)">Segurança:</b> encriptação de ponta a ponta. Podes pedir acesso, correção, portabilidade ou apagamento a qualquer momento, e retirar o consentimento. Tens direito a reclamar junto da CNPD.</p>
+    ${[['dados','Autorizo o tratamento dos meus dados pessoais e de saúde para a prescrição e acompanhamento do treino.',1],['verdade','Declaro que as respostas que dei são verdadeiras e que participo nos testes de forma voluntária, podendo parar a qualquer momento.',1],['fotos','Autorizo fotografias de progresso (frente, lado e costas), guardadas de forma privada e usadas só para acompanhar a minha evolução. Nunca são publicadas sem nova autorização escrita.',0],['sup','Autorizo o uso das minhas respostas de saúde e alimentação para orientação de suplementação.',0],['partilha','Autorizo que o relatório seja partilhado com o meu médico ou outro profissional de saúde, se necessário.',0]].map(([k,t,o])=>`<label class="ck"><input type="checkbox" data-cs="${k}"${S.cons&&S.cons[k]?' checked':''}><span>${t}<small>${o?'Obrigatório':'Opcional'}</small></span></label>`).join('')}</div>
+    <p class="mu" style="margin-bottom:8px">Assinatura (com o dedo)</p><div class="sigW"><canvas id="sig"></canvas><button type="button" id="sigL">Limpar</button></div>`];
+  const ler=()=>{const g=id=>$(id)?$(id).value.trim():undefined;
+    if(passo===0){S.nome=g('nome');S.nasc=g('nasc');S.tel=g('tel');S.email=g('email');S.obj=g('obj');S.ativ=g('ativ');S.obs=g('obs');const sx=document.querySelector('input[name=sx]:checked');S.sexo=sx?sx.value:S.sexo}
+    if(passo===1)S.pq=PARQ.map((_,i)=>{const v=document.querySelector(`input[name=pq${i}]:checked`);return v?v.value==='1':null});
+    if(passo===2){S.pqfu=[...document.querySelectorAll('[data-fu]:checked')].map(x=>x.dataset.fu);S.doente=$('doente').checked;S.grav=$('grav').checked}
+    if(passo===3)['v_vd','v_vm','v_md','v_mm','v_wd','v_wm','v_sit','v_sono'].forEach(k=>S[k]=g(k));
+    if(passo===4){S.cons=Object.fromEntries([...document.querySelectorAll('[data-cs]')].map(x=>[x.dataset.cs,x.checked]))}};
+  const valida=()=>{if(passo===0){if(!S.nome)return 'Escreve o teu nome.';if(!S.nasc)return 'Indica a data de nascimento.';if(!S.sexo)return 'Escolhe o sexo (para as tabelas de referência).'}
+    if(passo===1&&S.pq.some(v=>v==null))return 'Responde a todas as perguntas.';
+    if(passo===4){if(!S.cons.dados||!S.cons.verdade)return 'Para continuar, assinala as duas autorizações obrigatórias.';if(!sigOK)return 'Falta a assinatura.'}return ''};
+  let cv,ctx,sigOK=false;
+  function pintar(){app.innerHTML=head+`<div class="steps">${passos.map((_,i)=>`<i class="${i<=passo?'on':''}"></i>`).join('')}</div>`+passos[passo]()+'<p class="err" id="err"></p>';
+    $('bar').hidden=false;$('bPrev').style.visibility=passo?'visible':'hidden';$('bNext').textContent=passo===passos.length-1?'Enviar ao treinador':'Continuar';scrollTo(0,0);
+    if(passo===4){cv=$('sig');const dpr=devicePixelRatio||1,r=cv.getBoundingClientRect();cv.width=r.width*dpr;cv.height=r.height*dpr;ctx=cv.getContext('2d');ctx.scale(dpr,dpr);ctx.lineWidth=2.4;ctx.lineCap='round';ctx.strokeStyle='#111';sigOK=false;let on=false;
+      const p=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+      cv.onpointerdown=e=>{on=true;cv.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(...p(e))};cv.onpointermove=e=>{if(!on)return;ctx.lineTo(...p(e));ctx.stroke();sigOK=true};cv.onpointerup=()=>on=false;
+      $('sigL').onclick=()=>{ctx.clearRect(0,0,cv.width,cv.height);sigOK=false}}}
+  $('bPrev').onclick=()=>{ler();if(passo){passo--;pintar()}};
+  $('bNext').onclick=async()=>{ler();const e=valida();if(e){$('err').textContent=e;return}if(passo<passos.length-1){passo++;pintar();return}
+    const b=$('bNext');b.disabled=true;b.textContent='A encriptar e enviar…';
+    try{const rec={nome:S.nome,nasc:S.nasc,sexo:S.sexo,tel:S.tel,email:S.email,obj:S.obj,ativ:S.ativ,obs:S.obs?'Notas do cliente (pré-avaliação): '+S.obs:'',pq:S.pq,pqfu:S.pqfu||[],pqfuOk:(S.pq||[]).some(Boolean),pqAdiar:{doente:!!S.doente,grav:!!S.grav},
+        cons:S.cons,assin:cv.toDataURL('image/png'),campos:Object.fromEntries(['v_vd','v_vm','v_md','v_mm','v_wd','v_wm','v_sit','v_sono'].map(k=>[k,S[k]||''])),origemPre:true,respondido:new Date().toISOString()};
+      const pub=await crypto.subtle.importKey('jwk',c.pub,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);const ak=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12));
+      const d=await crypto.subtle.encrypt({name:'AES-GCM',iv},ak,new TextEncoder().encode(JSON.stringify(rec))),k=await crypto.subtle.encrypt({name:'RSA-OAEP'},pub,await crypto.subtle.exportKey('raw',ak));
+      const r=await rpc('entregar_pre',{t:token,c:JSON.stringify({v:1,k:b64u(k),iv:b64u(iv),d:b64u(d)})});if(!r.ok||!(await r.json()))throw 0;
+      history.replaceState(null,'',location.pathname);fim('Obrigado'+(S.nome?', '+esc(S.nome.split(/\s+/)[0]):'')+'!','As tuas respostas chegaram ao teu treinador, encriptadas. Até breve na avaliação!')}
+    catch(x){b.disabled=false;b.textContent='Tentar de novo';$('err').textContent='Não foi possível enviar. Verifica a internet e tenta de novo.'}};
+  pintar()}
+
+/* ---------- relatório partilhado ---------- */
+async function rel(v){const [token,key]=v.split('.');let j=null;try{const r=await rpc('ler_partilha',{t:token});j=r.ok?await r.json():null}catch(e){}
+  if(!j){fim('Link indisponível','Este relatório expirou ou foi retirado. Pede um novo link ao teu treinador.');return}
+  let x;try{const k=await crypto.subtle.importKey('raw',ub(key),'AES-GCM',false,['decrypt']),[iv,ct]=j.cifra.split('.');x=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(iv)},k,ub(ct))))}
+  catch(e){fim('Link incompleto','O link não está completo. Abre-o diretamente a partir da mensagem que recebeste.');return}
+  const pn=String(x.nome).split(/\s+/)[0],dc=c=>c&&c[0]?`<em class="${c[0]}">${esc(c[1])}</em>`:'';
+  const ok=s=>s>=3?'ok':s>=2?'warn':'bad';
+  app.innerHTML=head+`<span class="lvl">Avaliação física · ${dPT(x.data)}</span><h1>${esc(pn)}, aqui estão os teus resultados.</h1>
+  ${x.comp.length?`<div class="card"><h2>Composição corporal</h2><div class="kg">${x.comp.map(([l,v,u,c,d])=>`<div class="k"><small>${esc(l)}</small><b>${Number(v).toLocaleString('pt-PT',{minimumFractionDigits:d,maximumFractionDigits:d})}</b><i>${u}</i>${dc(c)}</div>`).join('')}</div></div>`:''}
+  ${x.cats.length?`<div class="card"><h2>Aptidão física</h2>${x.radar?`<div class="rad">${x.radar}</div>`:''}${x.cats.map(c=>`<div class="cat"><span>${esc(c.nome)}</span><div><i class="${ok(Math.round(c.avg))}" style="width:${Math.max(4,Math.min(100,c.avg/5*100)).toFixed(0)}%;background:var(--${ok(Math.round(c.avg))==='ok'?'ok':ok(Math.round(c.avg))})"></i></div><b>${f1(c.avg)}</b></div>`).join('')}
+    ${x.fitAge&&x.idade?`<p style="margin-top:14px">A tua <b>idade de aptidão</b> é <b style="color:var(--g)">${x.fitAge} anos</b>${x.fitAge<x.idade?`, ${x.idade-x.fitAge} anos abaixo da tua idade real. Excelente!`:x.fitAge>x.idade?` (idade real: ${x.idade}). É exatamente aqui que o treino faz diferença.`:', igual à tua idade real.'}</p>`:''}</div>`:''}
+  ${x.mud.length?`<div class="card"><h2>O que mudou</h2><p class="mu">Desde ${dPT(x.prevData)}. Só dizemos “mudança real” quando a diferença ultrapassa o erro de medição publicado.</p><div class="md">${x.mud.map(m=>`<div class="m ${esc(m.cls)}"><span>${esc(m.l)}</span><b>${esc(m.txt)}</b><em>${m.real===true?'✓ mudança real':m.real===false?'≈ dentro do erro':''}</em></div>`).join('')}</div></div>`:''}
+  ${x.metas.length?`<div class="card"><h2>Os teus objetivos</h2><ol class="mt">${x.metas.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${x.previsao?`<p class="mu">${esc(x.previsao)}</p>`:''}</div>`:''}
+  <div class="cta"><span class="lvl">Próximo passo</span><h2 style="margin-top:8px">${x.reav?`Reavaliação a ${dPT(x.reav)}`:'Vamos ao trabalho'}</h2><p class="mu">Voltamos a medir para confirmar o progresso com números.</p></div>
+  <p class="small" style="margin-top:22px">${esc(x.pt.nome)} · ${esc(x.pt.funcao)} · ${esc(x.pt.local)}<br>Relatório privado e encriptado. Link válido até ${new Date(j.expira).toLocaleDateString('pt-PT')}. Não substitui aconselhamento médico.</p>`;
+}
+
+addEventListener('hashchange',()=>location.reload());
+if(H.get('pre'))pre(H.get('pre'));else if(H.get('r'))rel(H.get('r'));else fim('Olá!','Esta página abre a partir de um link enviado pelo teu treinador.');
+</script>
+</body>
+</html>
