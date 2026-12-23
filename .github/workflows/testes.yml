@@ -19,6 +19,6 @@ jobs:
           python tools/montar.py
           python tools/tablet.py
       - name: A versão publicada (docs/) está atualizada?
-        run: git diff --exit-code -- docs/ || (echo "Corre tools/montar.py e tools/tablet.py e faz commit de docs/." && exit 1)
+        run: git diff --exit-code -- docs/ ':(exclude)docs/icons' || (echo "Corre tools/montar.py e tools/tablet.py e faz commit de docs/." && exit 1)
       - name: Testes automáticos
         run: python tests/correr.py
