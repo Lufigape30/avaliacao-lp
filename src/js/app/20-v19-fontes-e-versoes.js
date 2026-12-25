@@ -1,8 +1,10 @@
 /* v19: fontes e versões */
-var FONTES_REV='2026-12-22';
+var FONTES_REV='2026-12-25';
 var FONTES=[
  ['Triagem','PAR-Q+ 2025 com perguntas de seguimento; ePARmed-X+','PAR-Q+ Collaboration','2025','https://eparmedx.com'],
  ['Treino de força','ACSM Position Stand: Resistance Training Prescription… Healthy Adults','Med Sci Sports Exerc 58(4):851–872','2026','https://doi.org/10.1249/MSS.0000000000003897'],
+ ['Treino com pouco tempo','No Time to Lift? Time-efficient training programs','Iversen et al., Sports Med 51(10):2079–2095','2021','https://doi.org/10.1007/s40279-021-01490-1'],
+ ['Dor e exercício','Should exercises be painful in chronic musculoskeletal pain?','Smith et al., Br J Sports Med 51(23):1679–1687','2017','https://doi.org/10.1136/bjsports-2016-097383'],
  ['Atividade física','Diretrizes da OMS para atividade física e comportamento sedentário','Bull et al., Br J Sports Med','2020','https://doi.org/10.1136/bjsports-2020-102955'],
  ['Tensão arterial','Diretrizes ESH para a hipertensão arterial (a ESC 2024 usa a categoria "tensão elevada" 120–139/70–89; a app segue a ESH)','Mancia et al., J Hypertens','2023','https://doi.org/10.1097/HJH.0000000000003480'],
  ['IMC, cintura, RCQ','Pontos de corte OMS; cintura OMS/IDF para europeus','OMS','2008–2011','https://www.who.int/publications/i/item/9789241501491'],

@@ -11,6 +11,7 @@
 10-excel.js
 11-v27-avaliacao-guiada-proximo-passo-em-fa.js
 12-v19-modo-pista-cronometros-contador-voz.js
+12b-v39-motor-do-plano.js
 13-v19-rascunho-do-plano-inicial.js
 14-v21-plano-inicial-direto-para-a-premium-.js
 15-v21-grelha-postural-com-medicao-de-incli.js
@@ -20,5 +21,6 @@
 19-registo-de-acessos-ver-e-exportar.js
 22-v37-ponte-medico-e-pulso.js
 23-v38-avaliacao-a-distancia.js
+24-v39-erros-armazenamento-tempo.js
 20-v19-fontes-e-versoes.js
 21-v28-ecra-inteiro-ajustado.js

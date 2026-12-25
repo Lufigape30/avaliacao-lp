@@ -46,11 +46,11 @@ def parte1(C,nome,ano,sexo,pq5='0',a=False):
     au('02obj');esc(C,'obj','Perda de gordura');C.fill("#meta","subir as escadas sem parar");nxt(C)
     au('03pq');falta(C,'7 perguntas')
     for i in range(7):esc(C,f'pq{i}',pq5 if i==5 else '0')
-    nxt(C);au('04fu');nxt(C);au('05sem');esc(C,'v_vd',0);esc(C,'v_md',2);falta(C,'Escolhe quanto tempo') if False else None;esc(C,'v_mm',30);esc(C,'v_wd',5);esc(C,'v_wm',30);nxt(C)
+    nxt(C);au('04fu');nxt(C);au('04dor');falta(C,'Escolhe uma zona');esc(C,'ad_dor','nada');esc(C,'ad_dor','joe');assert C.locator('[name=ad_dor]:checked').count()==1;falta(C,'quão forte');au('04dorb');esc(C,'ad_dorN','lig');nxt(C);au('05sem');esc(C,'v_vd',0);esc(C,'v_md',2);falta(C,'Escolhe quanto tempo') if False else None;esc(C,'v_mm',30);esc(C,'v_wd',5);esc(C,'v_wm',30);nxt(C)
     au('06hab')
     for _ in range(3):C.locator("[data-st=v_sono] button").nth(1).click()
     C.locator("[data-st=v_sit] button").nth(1).click();esc(C,'ativ','1.375');nxt(C)
-    au('07ade');esc(C,'ad_exp','parou');esc(C,'ad_dias',2);esc(C,'ad_min',30);nxt(C);au('07bade');esc(C,'ad_bar','tempo');esc(C,'ad_bar','nada');assert C.locator("[name=ad_bar]:checked").count()==1;esc(C,'ad_bar','tempo');esc(C,'ad_bar','dores');esc(C,'ad_bar','saber');assert C.locator("[name=ad_bar]:checked").count()==2
+    au('07ade');esc(C,'ad_exp','parou');esc(C,'ad_dias',2);esc(C,'ad_min',30);nxt(C);au('07loc');falta(C,'onde vais');esc(C,'ad_loc','casa');falta(C,'o que tens');esc(C,'ad_mat','nada');esc(C,'ad_mat','halt');esc(C,'ad_mat','elas');assert C.locator('[name=ad_mat]:checked').count()==2;nxt(C);au('07bade');esc(C,'ad_bar','tempo');esc(C,'ad_bar','nada');assert C.locator("[name=ad_bar]:checked").count()==1;esc(C,'ad_bar','tempo');esc(C,'ad_bar','dores');esc(C,'ad_bar','saber');assert C.locator("[name=ad_bar]:checked").count()==2
     esc(C,'ad_conf',5);esc(C,'ad_cont','cham');nxt(C)
     au('08con');falta(C,'autorizações');C.click("[data-cs=dados] >> xpath=..");C.click("[data-cs=verdade] >> xpath=..");falta(C,'assinatura');assina(C);nxt(C)
 try:
@@ -94,6 +94,11 @@ try:
   print(f);assert f['peso']=='72.4' and f['cin']=='88.5' and f['chair']=='15' and f['flex']=='10' and 2<=f['bal']<=5 and f['b1'] and f['b2'] and f['sono']=='8' and f['cf'] and f['nasc']=='1980-02-04'
   assert "joelho direito" in A.inner_text("#distMsg");assert "Acompanhamento reforçado" in A.inner_text("#adOut"),A.inner_text("#adOut");assert "Sem norma" in A.inner_text("#o_chair");assert A.locator("#fotos img").count()==1
   A.screenshot(path="/tmp/d_A1.png");A.locator("#adOut").scroll_into_view_if_needed();A.wait_for_timeout(300);A.screenshot(path="/tmp/d_A2.png");A.click("#bSave");A.wait_for_timeout(1500);assert A.evaluate("__lpList().length")==1 and A.evaluate("__lpList()[0].dist.ids.length")==5
+  # v39: o rascunho do plano parte das respostas
+  assert [A.input_value('#'+k) for k in ('ad_loc','ad_mat','ad_dor','ad_dorN')]==['casa','halt,elas','joe','lig']
+  A.evaluate("document.querySelector('#bPlano').click()");A.wait_for_timeout(400);t=A.inner_text("#plBox");A.locator("#plBox").screenshot(path="/tmp/d_plano.png")
+  assert "foi o que disse conseguir" in t and "joelho" in t and "Treino em casa (halteres, elásticos)" in t and "Leg press" not in t and "Afundo" not in t and "superséries" in t,t
+  A.select_option("[data-ov=loc]","gin");A.wait_for_timeout(200);t=A.inner_text("#plBox");assert "escolhido por ti agora" in t and "Leg press" in t,t;A.click("#plX")
   # PDFs com a nota
   with A.expect_download(timeout=30000) as d:A.evaluate("document.querySelector('#bPdf').click()")
   d.value.save_as("/tmp/d_med.pdf")
@@ -116,7 +121,7 @@ try:
   A.evaluate("""(()=>{const x=JSON.parse(JSON.stringify(__lpList()[0]));x.data='2026-10-01';x.dist=null;x.peso=75;x.cintura=93;x.campos.t_chair='11';window.__x=x})()""")
   l5=link("Marta Sousa","curta");c5,C=cliente(l5);assert "10 minutos" in C.inner_text("#app");nxt(C)
   for i in range(7):esc(C,f'pq{i}','0')
-  nxt(C);nxt(C);assert C.input_value("#altura")=="165";C.fill("#peso","70");C.fill("#cin1","86");C.fill("#cin2","86");nxt(C);C.click("#semT");C.wait_for_timeout(250);assert "Fotos" in C.inner_text("h2");nxt(C);C.click("#bNext");C.wait_for_timeout(1800);assert "Obrigado" in C.inner_text("h1")
+  nxt(C);nxt(C);esc(C,'ad_dor','nada');nxt(C);assert C.input_value("#altura")=="165";C.fill("#peso","70");C.fill("#cin1","86");C.fill("#cin2","86");nxt(C);C.click("#semT");C.wait_for_timeout(250);assert "Fotos" in C.inner_text("h2");nxt(C);C.click("#bNext");C.wait_for_timeout(1800);assert "Obrigado" in C.inner_text("h1")
   recebe();A.click("[data-pre='0']");A.wait_for_timeout(900);assert "Atenção" in A.inner_text("#msg") or A.evaluate("__lpList().length")==1
   assert A.input_value("#tel")=="912345678" and A.input_value("#ad_conf")=='5' and A.is_checked("#cs_dados")
   A.evaluate("(()=>{const e=document.getElementById('data');e.value='2027-02-20';e.dispatchEvent(new Event('input',{bubbles:true}))})()");A.wait_for_timeout(300);t=A.inner_text("#cmp");assert "-2,4 kg" in t.replace('−','-'),t       # casa com casa

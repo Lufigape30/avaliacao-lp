@@ -94,6 +94,7 @@ body.tela .cr{position:fixed;inset:0;width:100%;height:100%;margin:0;border-radi
 .fts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.fts>div{text-align:center}.ft{aspect-ratio:3/4;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);color:var(--mu);display:grid;place-items:center}.ft img{width:100%;height:100%;object-fit:cover}.ft svg{height:86%}.fts .b{width:100%;padding:13px 4px;margin-top:8px;font-size:15px}
 #cam{position:fixed;inset:0;z-index:60;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:calc(12px + env(safe-area-inset-bottom))}#cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#cam video.esp{transform:scaleX(-1)}#cam>svg{position:absolute;top:6%;height:72%;left:50%;transform:translateX(-50%)}
 #camT{position:absolute;top:8px;left:12px;right:12px;text-align:center;background:rgba(0,0,0,.55);border-radius:12px;padding:10px;color:#fff;margin:0}#camT.g{font-size:90px;background:none;top:30%;font-weight:700;text-shadow:0 2px 18px #000}.camB{position:relative;display:flex;gap:10px;padding:0 12px;width:100%;justify-content:center}.camB button{white-space:nowrap;min-height:54px;border-radius:14px;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.6);color:#fff;font:inherit;font-size:15px;padding:0 14px}#camG{background:var(--g);color:#141210;font-weight:600;border:0}#cam .lk{position:relative}
+body.flx:has(#errB:not([hidden])) .w{padding-bottom:260px}
 @media(prefers-reduced-motion:reduce){.fa{animation:none}.fb{display:none}}
 </style>
 </head>
@@ -101,6 +102,7 @@ body.tela .cr{position:fixed;inset:0;width:100%;height:100%;margin:0;border-radi
 <div class="w" id="app"><div class="top"><div class="logo">LP</div><div><b>Luís Pereira</b><small>Personal Trainer</small></div></div><p class="mu" id="load">A abrir…</p></div>
 <div class="bar" id="bar" hidden><div><button class="b" id="bPrev" type="button">Voltar</button><button class="b pri" id="bNext" type="button">Continuar</button></div></div>
 <script>
+/*ERROS*/
 /*PARQ*/
 /*FU*/
 const SB={url:'https://muhrztjesbjvwcnhidcy.supabase.co',key:'sb_publishable_XMuPi1WskpCaxwmA8yJtcw_5TqwFuce'};

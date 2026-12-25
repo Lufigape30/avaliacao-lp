@@ -4,7 +4,7 @@
    Por isso os valores ficam marcados e nunca se comparam com os presenciais. */
 document.querySelector('#sec-cli h2').insertAdjacentHTML('afterend','<div id="distMsg" class="distM" hidden></div>');
 function distUI(){const w=$('distMsg');w.hidden=!DIST;if(!DIST)return;
-  const L=(DIST.ids||[]).map(i=>DNOME[i]).filter(Boolean),S={saude:'Não fez testes físicos: respondeu “Sim” na triagem de saúde. Fala com o cliente antes de avançar.',saltou:'O cliente preferiu não fazer os testes físicos.',parte1:'O cliente enviou só as respostas (parte 1), sem medidas nem testes.'}[DIST.semTestes];
+  const L=(DIST.ids||[]).map(i=>DNOME[i]).filter(Boolean),S={saude:'Não fez testes físicos: respondeu “Sim” na triagem de saúde ou tem dor forte. Fala com o cliente antes de avançar.',saltou:'O cliente preferiu não fazer os testes físicos.',parte1:'O cliente enviou só as respostas (parte 1), sem medidas nem testes.'}[DIST.semTestes];
   w.innerHTML=`<p><b>Avaliação à distância</b> ${L.length?'Medido pelo cliente em casa: '+esc(L.join(', '))+'. Se voltares a medir um destes valores, escreve por cima e ele passa a contar como teu.':''}</p>${S?`<p class="w">${S}</p>`:''}${DIST.dor?`<p class="w">Sentiu dor ou mal-estar nos testes: ${esc(DIST.dor)}. Esclarece antes de prescrever.</p>`:''}${(DIST.ids||[]).includes('t_chair')?'<p class="hint">Em casa contam-se, em média, mais 1 a 2 levantares do que com um profissional.</p>':''}`}
 // um valor reescrito por ti deixa de ser “à distância”
 document.querySelector('main').addEventListener('input',e=>{if(!DIST||!e.isTrusted||!distTem(e.target.id))return;DIST={...DIST,ids:DIST.ids.filter(i=>i!==e.target.id)};calc()},true);
@@ -25,9 +25,9 @@ function distNovo(k){if(precisaNuvem())return;const C=clientesAtivos();
     painelLink('Avaliação à distância · '+nome,`Válido ${dias} dias, uso único. O cliente pode parar a meio e continuar no mesmo telemóvel. Tudo é encriptado: nem o servidor consegue ler.`,L.link,
      `Olá ${pn}! ${modo==='curta'?'Está na altura de ver o teu progresso':'Vamos começar pela tua avaliação'}. Faz tudo em casa, no telemóvel, em cerca de ${modo==='curta'?10:15} minutos. Vais precisar de balança, fita métrica e uma cadeira firme. Podes parar a meio e continuar depois. — Luís`,tel)}}
 
-async function distAbrir(i){const L=await preLista(),x=L[i];if(!x)return;const D=x.dist||{},dt=D.data||today();
+async function distAbrir(i){const L=await preLista(),x=L[i];if(!x)return;const D=x.dist||{},dt=D.data||today();if(x.erros){window.__lpErr.deCliente(x.erros);delete x.erros}
   const ant=LIST.filter(y=>kNome(y.nome)===(x.k||kNome(x.nome))&&y.origem!=='pc').sort((a,b)=>a.data<b.data?1:-1)[0];
-  const rec={...x,data:dt};['recebido','fotosB64','tipo','tok','k','modo'].forEach(k=>delete rec[k]);
+  const rec={...x,data:dt};['recebido','fotosB64','tipo','tok','k','modo','erros'].forEach(k=>delete rec[k]);
   if(x.modo==='curta'&&ant){rec.nome=ant.nome;['email','tel','obj','ativ','sexo','nasc','meta','saude','assin','cons'].forEach(k=>{if(rec[k]==null||rec[k]==='')rec[k]=ant[k]});rec.cons={...(ant.cons||{}),...(rec.cons||{}),...(D.consF?{fotos:true}:{})};delete rec.cons.sup;
     if(rec.altura==null)rec.altura=ant.altura;const c0=ant.campos||{};rec.campos={...Object.fromEntries(AD_IDS.map(k=>[k,c0[k]||''])),...rec.campos}}
   else if(D.consF)rec.cons={...(rec.cons||{}),fotos:true};

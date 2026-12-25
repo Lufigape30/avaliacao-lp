@@ -58,7 +58,7 @@ function abrirPreNovo(){if(precisaNuvem())return;$('setBox').innerHTML=`<span cl
 $('vCli').addEventListener('click',async e=>{if(e.target.id==='bPre'){abrirPreNovo();return}if(e.target.id==='bDist'){distNovo();return}
   const a=e.target.dataset.pre,d=e.target.dataset.prex;if(a==null&&d==null)return;const L=await preLista();
   if(a!=null&&L[+a].tipo==='dist'){await distAbrir(+a);return}
-  if(a!=null){const x={...L[+a],data:today()};delete x.recebido;abrirRegisto(x);sujo=true;guardarRascunho();PRE.splice(+a,1);await preGuardar();view('av');scrollTo(0,0);acesso('Abriu pré-avaliação',x.nome);say('Pré-avaliação carregada: confirma o PAR-Q+ com o cliente e segue para as medições.')}
+  if(a!=null){const x={...L[+a],data:today()};delete x.recebido;if(x.erros){window.__lpErr.deCliente(x.erros);delete x.erros}abrirRegisto(x);sujo=true;guardarRascunho();PRE.splice(+a,1);await preGuardar();view('av');scrollTo(0,0);acesso('Abriu pré-avaliação',x.nome);say('Pré-avaliação carregada: confirma o PAR-Q+ com o cliente e segue para as medições.')}
   if(d!=null){if(e.target.dataset.sure){PRE.splice(+d,1);await preGuardar();say('Pré-avaliação descartada.')}else{e.target.dataset.sure=1;e.target.textContent='Confirmar'}}});
 async function preReceber(){const V=window.__lpV;let r=await sbReq('/rest/v1/pre_respostas?select=id,cifra,criado&order=id.asc');if(!r.ok)return 0;const rows=await r.json();if(!rows.length)return 0;
   await preLista();let n=0;for(const w of rows){try{const x=await abrirPreCifra(w.cifra);x.recebido=Date.parse(w.criado)||Date.now();PRE.push(x);n++;

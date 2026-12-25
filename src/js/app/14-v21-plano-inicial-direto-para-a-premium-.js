@@ -1,19 +1,19 @@
 /* v21: plano inicial direto para a Premium Coach */
-function planoPayload(p,alunoId){const rest={Força:150,Hipertrofia:90}[p.obj]||75,nS=p.ini?2:3,reps=p.P[0].replace('–','-'),rir=Math.round(p.P[4].split('–').map(Number).reduce((x,y)=>x+y)/p.P[4].split('–').length)||2;
-  const dias=p.ini?[['0','4'],['2']]:[['0','3'],['1','4']];
-  const sessoes=p.S.map(([n,L],k)=>({nome:p.ini?`Treino ${n} — corpo inteiro`:`Treino ${n}`,diasAtribuidos:dias[k],
-    exercicios:L.flatMap(([pad,txt,ids])=>ids.map(id=>({exercicioId:id,observacao:pad==='Core'||id==='00336'?'Core: coluna neutra, respirar sem bloquear.':`${pad}. Técnica primeiro; terminar cada série com ${rir} repetições em reserva.`,
-      series:Array.from({length:nS},()=>id==='00336'?{reps:1,duracao:40,pausa:45}:{reps,rir,pausa:pad==='Braços'||pad==='Core'||pad.startsWith('Gémeos')||pad==='Posterior da coxa'?60:rest})})))}));
-  return{alunoId,destino:'aluno',nome:`Plano inicial — ${p.obj}`,divisao:p.ini?'Fullbody A/B':'Upper/Lower',nivel:p.ini?'Iniciante':'Intermediário',duracaoValor:8,duracaoUnidade:'semanas',
-    descricao:`Criado a partir da avaliação física de ${dPT(p.data)}.${p.cuid.length?' '+p.cuid.join(' '):''} Progressão: dupla progressão (no topo das repetições com a reserva pretendida, +2,5–5% de carga). Semana 7 mais leve; reavaliação em ${dPT(p.reav)}. Base: ACSM Position Stand 2026.`,sessoes}}
-async function planoPC(){const box=$('plPCbox'),p=planoGerar();
-  if((p.cuid[0]||'').startsWith('NÃO iniciar')){box.innerHTML='<p class="plm">O PAR-Q+ exige avaliação médica antes de treinar: o plano não é criado.</p>';return}
+function planoPayload(p,alunoId){const nums=t=>t.split('–').map(Number),rir=Math.round(nums(p.P[4]).reduce((x,y)=>x+y)/nums(p.P[4]).length)||2;
+  const sessoes=p.S.map(s=>({nome:/^[ABC]$/.test(s.nome)?`Treino ${s.nome} — corpo inteiro`:`Treino ${s.nome}`,...(p.semDias?{}:{diasAtribuidos:s.dias.map(String)}),
+    exercicios:s.E.filter(it=>it.id).map(it=>{const o=it.parN&&s.E.find(q=>q!==it&&q.parN===it.parN),sub=it.alt&&PX[it.alt].id;
+      return{exercicioId:it.id,observacao:`${it.e.s}${it.lado?' Fazer dos dois lados.':''}${o?` Em par com: ${o.nome}.`:''}`,
+       series:Array.from({length:it.ns},()=>it.e.dur?{reps:1,duracao:it.e.dur,pausa:it.pausa}:{reps:it.rep.replace('–','-'),rir:it.e.iso?Math.min(rir,3):rir,pausa:it.pausa}),...(sub?{substitutos:[{exercicioId:sub}]}:{})}})}));
+  return{alunoId,destino:'aluno',nome:`Plano inicial — ${p.obj}`,divisao:p.split.replace(/ \(.*/,''),nivel:p.ini?'Iniciante':'Intermediário',duracaoValor:8,duracaoUnidade:'semanas',
+    descricao:`Criado a partir da avaliação física de ${dPT(p.data)}. Aquecimento de ${p.aq} minutos antes de cada treino. Progressão: no topo das repetições com a reserva pretendida, +2,5–5% de carga. Semana 6 mais leve; reavaliação em ${dPT(p.reav)}. Cárdio: ${p.cTxt}.`,sessoes}}
+async function planoPC(){const box=$('plPCbox'),p=planoGerar(PLOV),mao=[...new Set(p.S.flatMap(s=>s.E.filter(i=>!i.id).map(i=>i.nome)))];
+  if(p.cuid.some(t=>t.startsWith('NÃO iniciar'))){box.innerHTML='<p class="plm">O PAR-Q+ exige avaliação médica antes de treinar: o plano não é criado.</p>';return}
   const mcp=await window.claude?.use?.('mcp');if(!mcp){box.innerHTML='<p class="plm">Ligação à Premium Coach indisponível aqui. Abre a app no claude.ai.</p>';return}
   box.innerHTML='<p class="plm">A procurar o aluno…</p>';let al=[],aviso='';
   try{const r=pl(await mcp.callTool(PC,'listarAlunos',{termoBusca:p.nome}));al=r.alunos||[];aviso=r.aviso||''}catch(e){box.innerHTML='<p class="plm">A Premium Coach não respondeu.</p>';return}
   if(!al.length){box.innerHTML='<p class="plm">Não há alunos na Premium Coach.</p>';return}
   box.innerHTML=`<div class="plpc"><label>Aluno<select id="plSel">${aviso?'<option value="">Escolher aluno…</option>':''}${al.map(a=>`<option value="${esc(a.id)}">${esc(a.nome)}${a.status==='inativo'?' (inativo)':''}</option>`).join('')}</select></label>
-   <p class="plm">Primeiro verifico o programa sem gravar. O cárdio não segue: acrescenta-o na Premium Coach como sessão ao ar livre ou exercício na passadeira/bicicleta.</p><button type="button" class="pri" id="plVal">Verificar o programa</button><div id="plRes"></div></div>`;
+   <p class="plm">Primeiro verifico o programa sem gravar. O cárdio não segue: acrescenta-o na Premium Coach como sessão ao ar livre ou exercício na passadeira/bicicleta.</p><button type="button" class="pri" id="plVal">Verificar o programa</button><div id="plRes"></div></div>`;if(mao.length)$('plRes').insertAdjacentHTML('beforebegin',`<p class="plm">Não existem no catálogo da Premium Coach e tens de os juntar à mão: ${esc(mao.join(', '))}.</p>`);
   $('plVal').onclick=async()=>{const id=$('plSel').value;if(!id){$('plRes').innerHTML='<p class="plm">Escolhe o aluno.</p>';return}
     $('plVal').disabled=true;$('plRes').innerHTML='<p class="plm">A verificar…</p>';const pay=planoPayload(p,id);
     try{const r=pl(await mcp.callTool(PC,'criarProgramaTreino',{...pay,apenasValidar:true}));const nr=r.naoResolvidos||[];
