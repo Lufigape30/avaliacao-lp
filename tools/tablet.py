@@ -136,7 +136,8 @@ open(OUT+'/manifest.webmanifest','w').write('''{
   "lang": "pt-PT",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
   "orientation": "any",
   "background_color": "#111111",
   "theme_color": "#111111",
@@ -147,7 +148,7 @@ open(OUT+'/manifest.webmanifest','w').write('''{
   ]
 }
 ''')
-open(OUT+'/sw.js','w').write('''const C='avaliacao-lp-v26';
+open(OUT+'/sw.js','w').write('''const C='avaliacao-lp-v27';
 const FILES=['./','index.html','manifest.webmanifest','lib/jspdf.umd.min.js','lib/jspdf.plugin.autotable.min.js','lib/xlsx.full.min.js','lib/pdf.min.js','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','''+','.join("'fonts/"+f+"'" for f in sorted(os.listdir(FF)))+'''];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
