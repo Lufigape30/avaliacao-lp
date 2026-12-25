@@ -126,3 +126,5 @@
  .gPin{margin-top:0}.gTit{white-space:normal}
 }
 @media (prefers-reduced-motion:reduce){#lpGate *,#lpGate{animation:none!important}}
+/* v38: figura da marca dentro do orbe */
+.gOrb img{object-fit:contain;padding:6px;background:radial-gradient(circle,#17171a,#0b0b0c 75%)}

@@ -20,3 +20,4 @@
 22-v37-ponte-medico-e-pulso.js
 20-v19-fontes-e-versoes.js
 21-v28-ecra-inteiro-ajustado.js
+23-v38-figura-da-marca.js

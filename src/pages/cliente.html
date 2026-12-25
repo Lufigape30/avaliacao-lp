@@ -39,6 +39,7 @@ input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--g);marg
 button.b{font:inherit;font-size:16px;padding:15px 18px;border-radius:14px;border:1px solid rgba(226,196,133,.45);background:transparent;color:var(--g);cursor:pointer;flex:1}
 button.b.pri{background:linear-gradient(135deg,#e8d29e,#b48d52);color:#141210;border:0;font-weight:600;flex:2}button.b:disabled{opacity:.4}
 .err{color:var(--bad);font-size:14px;min-height:20px;margin:10px 0 0}
+.fig{display:block;height:150px;width:auto;margin:0 0 18px -4px}.fig.c{height:190px;margin:0 auto 22px}
 .done{text-align:center;padding:60px 10px}.done .logo{margin:0 auto 18px;width:72px;height:72px;font-size:28px}
 .small{font-size:12.5px;color:var(--mu);line-height:1.6}
 /* relatório */
@@ -84,7 +85,9 @@ const ub=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.cha
 const rpc=(f,b)=>fetch(SB.url+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify(b)});
 const H=new URLSearchParams(location.hash.slice(1));
 const app=$('app'),head=app.innerHTML.replace(/<p class="mu" id="load">.*<\/p>/,'');
-function fim(t1,t2){$('bar').hidden=true;app.innerHTML=head+`<div class="done"><div class="logo">LP</div><h1>${t1}</h1><p>${t2}</p></div>`}
+const FIG='/*FIG*/',figH=c=>`<img class="fig ${c||''}" src="${FIG}" alt="">`;
+/* a figura só aparece nas páginas do cliente; no pedido ao médico e nos avisos fica o LP */
+function fim(t1,t2,cli){$('bar').hidden=true;app.innerHTML=head+`<div class="done">${cli?figH('c'):'<div class="logo">LP</div>'}<h1>${t1}</h1><p>${t2}</p></div>`}
 const f1=x=>x==null?'–':Number(x).toLocaleString('pt-PT',{maximumFractionDigits:1,minimumFractionDigits:1});
 const dPT=d=>d?new Date(d+'T12:00').toLocaleDateString('pt-PT'):'–';
 
@@ -137,7 +140,7 @@ async function pre(token){let c=null;try{const r=await rpc('ler_convite',{t:toke
       const pub=await crypto.subtle.importKey('jwk',c.pub,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);const ak=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12));
       const d=await crypto.subtle.encrypt({name:'AES-GCM',iv},ak,new TextEncoder().encode(JSON.stringify(rec))),k=await crypto.subtle.encrypt({name:'RSA-OAEP'},pub,await crypto.subtle.exportKey('raw',ak));
       const r=await rpc('entregar_pre',{t:token,c:JSON.stringify({v:1,k:b64u(k),iv:b64u(iv),d:b64u(d)})});if(!r.ok||!(await r.json()))throw 0;
-      history.replaceState(null,'',location.pathname);fim('Obrigado'+(S.nome?', '+esc(S.nome.split(/\s+/)[0]):'')+'!','As tuas respostas chegaram ao teu treinador, encriptadas. Até breve na avaliação!')}
+      history.replaceState(null,'',location.pathname);fim('Obrigado'+(S.nome?', '+esc(S.nome.split(/\s+/)[0]):'')+'!','As tuas respostas chegaram ao teu treinador, encriptadas. Até breve na avaliação!',1)}
     catch(x){b.disabled=false;b.textContent='Tentar de novo';$('err').textContent='Não foi possível enviar. Verifica a internet e tenta de novo.'}};
   pintar()}
 
@@ -156,7 +159,7 @@ async function rel(v){const [token,key]=v.split('.');let j=null;try{const r=awai
   catch(e){fim('Link incompleto','O link não está completo. Abre-o diretamente a partir da mensagem que recebeste.');return}
   const pn=String(x.nome).split(/\s+/)[0],dc=c=>c&&c[0]?`<em class="${c[0]}">${esc(c[1])}</em>`:'';
   const ok=s=>s>=3?'ok':s>=2?'warn':'bad';
-  app.innerHTML=head+`<span class="lvl">Avaliação física · ${dPT(x.data)}</span><h1>${esc(pn)}, aqui estão os teus resultados.</h1>
+  app.innerHTML=head+`${figH()}<span class="lvl">Avaliação física · ${dPT(x.data)}</span><h1>${esc(pn)}, aqui estão os teus resultados.</h1>
   ${x.comp.length?`<div class="card"><h2>Composição corporal</h2><div class="kg">${x.comp.map(([l,v,u,c,d])=>`<div class="k"><small>${esc(l)}</small><b>${Number(v).toLocaleString('pt-PT',{minimumFractionDigits:d,maximumFractionDigits:d})}</b><i>${u}</i>${dc(c)}</div>`).join('')}</div></div>`:''}
   ${x.cats.length?`<div class="card"><h2>Aptidão física</h2>${x.radar?`<div class="rad">${x.radar}</div>`:''}${x.cats.map(c=>`<div class="cat"><span>${esc(c.nome)}</span><div><i class="${ok(Math.round(c.avg))}" style="width:${Math.max(4,Math.min(100,c.avg/5*100)).toFixed(0)}%;background:var(--${ok(Math.round(c.avg))==='ok'?'ok':ok(Math.round(c.avg))})"></i></div><b>${f1(c.avg)}</b></div>`).join('')}
     ${x.fitAge&&x.idade?`<p style="margin-top:14px">A tua <b>idade de aptidão</b> é <b style="color:var(--g)">${x.fitAge} anos</b>${x.fitAge<x.idade?`, ${x.idade-x.fitAge} anos abaixo da tua idade real. Excelente!`:x.fitAge>x.idade?` (idade real: ${x.idade}). É exatamente aqui que o treino faz diferença.`:', igual à tua idade real.'}</p>`:''}</div>`:''}
@@ -195,7 +198,7 @@ async function pulso(v){const A=await abrirConvite(v);if(A.erro){fim('Link indis
     const h=val('hab');if(I.hab&&h==null){$('err').textContent='Diz-nos se cumpriste o hábito combinado.';return}r.hab=h==null?null:+h;
     const cf=val('conf');if(cf==null){$('err').textContent='Falta a tua confiança de 0 a 10.';return}r.conf=+cf;r.dorTxt=$('dorW').hidden?'':$('dorTxt').value.trim();r.nota=$('nota').value.trim();r.respondido=new Date().toISOString();
     const b=$('bNext');b.disabled=true;b.textContent='A enviar…';
-    try{await devolver(A.c,A.token,r);fim('Obrigado'+(I.nome?', '+esc(I.nome):'')+'!',r.conf<=6||r.dor<=2||r.en<=2?'Já recebi. Vou ter isto em conta no teu próximo treino e falamos em breve.':'Já recebi. Continua assim, estamos no bom caminho!')}
+    try{await devolver(A.c,A.token,r);fim('Obrigado'+(I.nome?', '+esc(I.nome):'')+'!',r.conf<=6||r.dor<=2||r.en<=2?'Já recebi. Vou ter isto em conta no teu próximo treino e falamos em breve.':'Já recebi. Continua assim, estamos no bom caminho!',1)}
     catch(x){b.disabled=false;b.textContent='Tentar de novo';$('err').textContent='Não foi possível enviar. Verifica a internet e tenta de novo.'}}}
 
 /* ---------- parecer médico ---------- */
