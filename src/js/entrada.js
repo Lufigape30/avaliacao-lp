@@ -120,7 +120,7 @@
        x.beginPath();x.fillStyle=`rgba(227,203,147,${al})`;x.shadowColor='rgba(227,203,147,.9)';x.shadowBlur=8*dpr;x.arc(px,py,p.r*dpr,0,7);x.fill()}
      raf=requestAnimationFrame(draw)};raf=requestAnimationFrame(draw)}
  // arranque
- (function setIcon(n){if(window.__lpFig){$g('gImg').src=window.__lpFig}else if(n<200)setTimeout(()=>setIcon(n+1),40)})(0)
+ (function setIcon(n){if(window.__lpIcon){$g('gImg').src=window.__lpIcon}else if(n<200)setTimeout(()=>setIcon(n+1),40)})(0)
  pad();
  if(ses()){G.hidden=true}else{document.body.style.overflow='hidden';hi();setMode(st.get()?'enter':'new');fx();stats();setTimeout(stats,1500);setTimeout(stats,4000)}
 })();

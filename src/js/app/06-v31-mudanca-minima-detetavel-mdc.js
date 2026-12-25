@@ -317,15 +317,12 @@ async function guardarPDF(dl,doc,nome){
 const AMIG={ok:['Dentro do recomendado',[63,166,107]],warn:['A melhorar',[217,166,46]],bad:['Prioridade',[217,83,79]]};
 async function gerarPDFCliente(x,ret){
   if(!ret)say('A preparar o PDF do cliente…');
-  await figPdf;
   const dl=ret?1:await prepPDF();if(!dl)return;
   const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'});
   const G=[184,149,94],K=[20,20,20],M=15,PW=210,CW=PW-2*M;let y=0;const fem=x.sexo==='f',nome1=String(x.nome).split(' ')[0];
   {// capa
    doc.setFillColor(11,11,12);doc.rect(0,0,PW,297,'F');const lg=LOGOPDF();
-   if(FIGPDF){const h=84,w=h*FIGPDF.r;try{doc.addImage(FIGPDF.d,'PNG',PW/2-w/2,38,w,h,undefined,'FAST')}catch(e){}
-    if(lg)try{doc.addImage(lg,'PNG',PW/2-8,226,16,16,undefined,'FAST')}catch(e){}}
-   else if(lg){try{doc.addImage(lg,'PNG',PW/2-27,62,54,54,undefined,'FAST')}catch(e){}}
+   if(lg){try{doc.addImage(lg,'PNG',PW/2-27,62,54,54,undefined,'FAST')}catch(e){}}
    doc.setDrawColor(...G);doc.setLineWidth(.25);doc.line(PW/2-30,132,PW/2+30,132);
    doc.setFont('times','normal');doc.setFontSize(30);doc.setTextColor(242,238,230);doc.text(W('Relatório de'),PW/2,152,{align:'center'});
    doc.setFont('times','italic');doc.setFontSize(30);doc.setTextColor(227,203,147);doc.text(W('Avaliação Física'),PW/2,166,{align:'center'});
