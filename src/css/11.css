@@ -95,3 +95,17 @@ body{padding-bottom:84px}
 .metas{margin:0;padding-left:20px;font-size:14px}.metas li{margin-bottom:5px}
 .reav{font-size:13px;color:#cfc8bb;margin:8px 0 0}
 .reav a{color:#e2c485;font-weight:600}
+
+/* v37: entre avaliações */
+.entW .entCfg{font-size:12.5px;color:#a39d92}.entW .entCfg button{margin-left:6px;padding:4px 10px;border-radius:999px;border:1px solid rgba(226,196,133,.4);background:transparent;color:#e2c485;font:inherit;font-size:12px;cursor:pointer}
+.entT{margin:16px 0 6px!important;font-size:12px!important;letter-spacing:.16em;text-transform:uppercase;color:#e2c485!important;font-weight:600}.entT small{color:#a39d92;letter-spacing:0}
+.entC{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;padding:14px;border-radius:14px;background:rgba(0,0,0,.28);margin-top:8px;border-left:3px solid #e0a54a}.entC.bad{border-left-color:#e06a5f}
+.entN{flex:1;min-width:240px}.entN>b{font-size:15px}.entN p{margin:8px 0 0;font-size:13px;line-height:1.5;color:#cfc8bb}.entN p b{color:#f3ede2}
+.entS{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.entS span{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid}.entS .warn{color:#e0a54a;border-color:rgba(224,165,74,.45)}.entS .bad{color:#e06a5f;border-color:rgba(224,106,95,.5)}
+.entB{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.entB button{padding:9px 14px;border-radius:999px;border:1px solid rgba(226,196,133,.45);background:transparent;color:#e2c485;font:inherit;font-size:13.5px;cursor:pointer}
+.entD{display:flex;flex-wrap:wrap;gap:8px}.entD span{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:999px;background:rgba(0,0,0,.28);font-size:14px}
+.entD button{padding:7px 12px;border-radius:999px;border:0;background:linear-gradient(135deg,#e8d29e,#b48d52);color:#141210;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.entOk{margin:8px 0 0;color:#4cbb7f;font-size:13.5px}.preC b.ok{color:#4cbb7f}.preC b.warn{color:#e0a54a}.preC b.bad{color:#e06a5f}
+.entTr{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 12px}.entTr small{display:block;color:#a39d92;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}.entSp{width:100%;height:40px;display:block}
+.entTab{overflow:auto;max-height:46vh}.entTab table{width:100%;border-collapse:collapse;font-size:13px}.entTab th{text-align:left;color:#a39d92;font-weight:500;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap}
+.entTab td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.05);color:#e7e1d6}.entTab td.ok{color:#4cbb7f}.entTab td.bad{color:#e06a5f}.entTab tr.entNt td{color:#a39d92;font-size:12.5px;padding-top:0}

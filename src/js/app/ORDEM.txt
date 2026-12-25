@@ -17,5 +17,6 @@
 17-v31-medicao-repetida-isak.js
 18-v31-modo-apresentacao-ao-cliente.js
 19-registo-de-acessos-ver-e-exportar.js
+22-v37-ponte-medico-e-pulso.js
 20-v19-fontes-e-versoes.js
 21-v28-ecra-inteiro-ajustado.js

@@ -58,6 +58,16 @@ button.b.pri{background:linear-gradient(135deg,#e8d29e,#b48d52);color:#141210;bo
 .ml{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:11.5px;color:var(--mu)}.ml span{display:flex;flex-direction:column}.ml b{color:var(--tx);font-size:16px}
 ol.mt{padding-left:20px}ol.mt li{margin:8px 0;line-height:1.5}
 .cta{border:1px solid rgba(226,196,133,.35);background:rgba(226,196,133,.06);border-radius:20px;padding:20px;text-align:center}
+
+/* v37 pulso e parecer médico */
+.esc{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0 2px}.esc.e4{grid-template-columns:repeat(2,1fr)}.esc.e11{grid-template-columns:repeat(11,1fr);gap:4px}
+.esc label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;padding:8px 4px;border:1px solid rgba(255,255,255,.14);border-radius:12px;cursor:pointer;text-align:center;font-size:11.5px;line-height:1.2;color:var(--mu)}
+.esc label b{font-size:17px;color:var(--tx);font-weight:600}.esc.e11 label{min-height:44px;padding:6px 0}.esc.e4 label{min-height:46px;font-size:14px;color:var(--tx)}
+.esc input{display:none}.esc label:has(input:checked){border-color:var(--g);background:rgba(226,196,133,.12);color:var(--g)}.esc label:has(input:checked) b{color:var(--g)}
+.escL{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mu)}.pq{margin:4px 0 18px}.pq>p{margin:0;font-size:15.5px;color:var(--tx)}
+.mot li{margin:6px 0;line-height:1.5}.dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}.dl dt{color:var(--mu)}.dl dd{margin:0}
+.par label{display:flex;gap:12px;align-items:center;padding:13px 14px;border:1px solid rgba(255,255,255,.14);border-radius:12px;margin:8px 0;cursor:pointer;font-size:15px}
+.par input{width:20px;height:20px;accent-color:var(--g);flex:none}.par label:has(input:checked){border-color:var(--g);background:rgba(226,196,133,.08)}
 @media print{.bar{display:none}body{background:#fff;color:#111}.card,.k,.m{border-color:#ddd;background:#fff}p,.k b,h1,h2{color:#111}}
 </style>
 </head>
@@ -157,8 +167,65 @@ async function rel(v){const [token,key]=v.split('.');let j=null;try{const r=awai
   <p class="small" style="margin-top:22px">${esc(x.pt.nome)} · ${esc(x.pt.funcao)} · ${esc(x.pt.local)}<br>Relatório privado e encriptado. Link válido até ${new Date(j.expira).toLocaleDateString('pt-PT')}. Não substitui aconselhamento médico.</p>`;
 }
 
+
+/* ---------- comum: abrir o que o treinador enviou e devolver encriptado ---------- */
+async function abrirConvite(v){const [token,key]=String(v).split('.');let c=null;try{const r=await rpc('ler_convite',{t:token});c=r.ok?await r.json():null}catch(e){}
+  if(!c)return {erro:'Este link já foi usado ou expirou. Pede um novo ao teu treinador.'};
+  try{const k=await crypto.subtle.importKey('raw',ub(key),'AES-GCM',false,['decrypt']),[iv,ct]=String(c.info.c).split('.');
+    return {token,c,I:JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(iv)},k,ub(ct))))}}catch(e){return {erro:'O link não está completo. Abre-o diretamente a partir da mensagem que recebeste.'}}}
+async function devolver(c,token,rec){const pub=await crypto.subtle.importKey('jwk',c.pub,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);const ak=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12));
+  const d=await crypto.subtle.encrypt({name:'AES-GCM',iv},ak,new TextEncoder().encode(JSON.stringify(rec))),k=await crypto.subtle.encrypt({name:'RSA-OAEP'},pub,await crypto.subtle.exportKey('raw',ak));
+  const r=await rpc('entregar_pre',{t:token,c:JSON.stringify({v:1,k:b64u(k),iv:b64u(iv),d:b64u(d)})});if(!r.ok||!(await r.json()))throw 0;history.replaceState(null,'',location.pathname)}
+const escala=(nome,ops,sel,cls)=>`<div class="esc ${cls||''}">${ops.map(([v,t])=>`<label><input type="radio" name="${nome}" value="${v}"${String(sel)===String(v)?' checked':''}>${t}</label>`).join('')}</div>`;
+const val=n=>{const x=document.querySelector(`input[name="${n}"]:checked`);return x?x.value:null};
+
+/* ---------- pulso entre avaliações ---------- */
+async function pulso(v){const A=await abrirConvite(v);if(A.erro){fim('Link indisponível',A.erro);return}const {I}=A;
+  const Q=[['en','Como tens andado de energia?','Muito cansado(a)','Cheio(a) de energia'],['so','Como tens dormido?','Muito mal','Muito bem'],['st','Como está o teu nível de stress?','Muito alto','Muito baixo'],['dor','Tens tido dores musculares ou nas articulações?','Muitas','Nenhumas']];
+  const cinco=(n)=>escala(n,[1,2,3,4,5].map(i=>[i,`<b>${i}</b>`]),null);
+  app.innerHTML=head+`<span class="lvl">Pulso · cerca de 20 segundos</span><h1 style="font-size:clamp(30px,7vw,44px)">Olá${I.nome?', '+esc(I.nome):''}! Como estão a correr estas semanas?</h1>
+  <p class="mu">Responde pelo que sentiste nos últimos dias. As respostas são encriptadas: só o teu treinador as lê.</p>
+  <div class="card">${Q.map(([k,t,a,b])=>`<div class="pq"><p>${t}</p>${cinco(k)}<div class="escL"><span>${a}</span><span>${b}</span></div>${k==='dor'?'<label class="f" id="dorW" hidden>Onde?<input id="dorTxt" autocomplete="off" placeholder="Ex.: joelho direito, lombar"></label>':''}</div>`).join('')}
+  ${I.hab?`<div class="pq"><p>Combinámos: <b style="color:var(--g)">“${esc(I.hab)}”</b>. Desde a última vez, cumpriste…</p>${escala('hab',[[0,'Quase nunca'],[1,'Às vezes'],[2,'Na maioria das semanas'],[3,'Sempre']],null,'e4')}</div>`:''}
+  <div class="pq"><p>Quão confiante estás de que vais manter o treino nas próximas 4 semanas?</p>${escala('conf',[0,1,2,3,4,5,6,7,8,9,10].map(i=>[i,`<b>${i}</b>`]),null,'e11')}<div class="escL"><span>Nada confiante</span><span>Totalmente</span></div></div>
+  <label class="f">Queres dizer alguma coisa ao teu treinador? (opcional)<textarea id="nota" rows="2"></textarea></label></div><p class="err" id="err"></p>`;
+  $('bar').hidden=false;$('bPrev').style.visibility='hidden';$('bNext').textContent='Enviar';
+  app.addEventListener('change',()=>{const d=val('dor');$('dorW').hidden=!(d&&+d<=3);$('err').textContent=''});
+  $('bNext').onclick=async()=>{const r={tipo:'pulso',tok:A.token,k:I.k,nome:I.nome};for(const [k] of Q){const x=val(k);if(x==null){$('err').textContent='Responde a todas as perguntas (falta pouco).';return}r[k]=+x}
+    const h=val('hab');if(I.hab&&h==null){$('err').textContent='Diz-nos se cumpriste o hábito combinado.';return}r.hab=h==null?null:+h;
+    const cf=val('conf');if(cf==null){$('err').textContent='Falta a tua confiança de 0 a 10.';return}r.conf=+cf;r.dorTxt=$('dorW').hidden?'':$('dorTxt').value.trim();r.nota=$('nota').value.trim();r.respondido=new Date().toISOString();
+    const b=$('bNext');b.disabled=true;b.textContent='A enviar…';
+    try{await devolver(A.c,A.token,r);fim('Obrigado'+(I.nome?', '+esc(I.nome):'')+'!',r.conf<=6||r.dor<=2||r.en<=2?'Já recebi. Vou ter isto em conta no teu próximo treino e falamos em breve.':'Já recebi. Continua assim, estamos no bom caminho!')}
+    catch(x){b.disabled=false;b.textContent='Tentar de novo';$('err').textContent='Não foi possível enviar. Verifica a internet e tenta de novo.'}}}
+
+/* ---------- parecer médico ---------- */
+async function med(v){const A=await abrirConvite(v);if(A.erro){fim('Link indisponível',A.erro.replace('ao teu treinador','ao utente ou ao treinador'));return}const {I}=A,pt=I.pt||{};document.title='Pedido de parecer médico · '+(pt.nome||'');
+  app.innerHTML=head+`<span class="lvl">Pedido de parecer médico · confidencial</span><h1 style="font-size:clamp(28px,6.5vw,42px)">Exercício físico para ${esc(I.nome)}</h1>
+  <p>Exmo.(a) Senhor(a) Doutor(a), ${esc(pt.nome||'')}, personal trainer, pede o seu parecer sobre a prática de exercício do(a) seu(sua) utente. Responder demora cerca de 1 minuto. A resposta é encriptada no seu dispositivo e só o treinador a consegue ler.</p>
+  <div class="card"><h2>Motivos</h2><ul class="mot">${(I.motivos||[]).map(m=>`<li>${esc(m)}</li>`).join('')}</ul>
+   <h2 style="margin-top:14px">Dados da avaliação (${dPT(I.aval||I.data)})</h2><dl class="dl">${(I.dados||[]).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}${I.nasc?`<dt>Data de nascimento</dt><dd>${dPT(I.nasc)}</dd>`:''}</dl>
+   ${(I.cond||[]).length||(I.med||[]).length?`<h2 style="margin-top:14px">Informação de saúde dada pelo utente</h2>${I.cond.length?`<p>Condições: ${esc(I.cond.join('; '))}</p>`:''}${I.med.length?`<p>Medicação: ${esc(I.med.join('; '))}</p>`:''}`:''}
+   <h2 style="margin-top:14px">Plano proposto</h2><p>${esc(I.plano)}</p><h2 style="margin-top:14px">Pergunta</h2><p><b>${esc(I.pergunta)}</b></p></div>
+  <div class="card"><h2>O seu parecer</h2><div class="par">${[['apto','Apto(a) para exercício, sem restrições'],['restr','Apto(a) com as restrições indicadas abaixo'],['nao','Não apto(a) de momento'],['consulta','Preciso de observar o utente em consulta']].map(([k,t])=>`<label><input type="radio" name="par" value="${k}">${t}</label>`).join('')}</div>
+   <label class="f">Restrições ou recomendações (uma por linha)<textarea id="rest" rows="3" placeholder="Ex.: evitar manobra de Valsalva; sem exercícios de impacto até nova avaliação"></textarea></label>
+   <div class="row"><label class="f">FC máxima ou intensidade recomendada (opcional)<input id="fc" placeholder="Ex.: até 130 bpm / esforço moderado"></label><label class="f">Válido até / próxima revisão (opcional)<input id="valido" type="date"></label></div>
+   <label class="f">Observações (opcional)<textarea id="obsM" rows="2"></textarea></label>
+   <div class="row"><label class="f">Nome do médico<input id="medico" autocomplete="name"></label><label class="f">Cédula profissional (Ordem dos Médicos)<input id="cedula" inputmode="numeric" autocomplete="off"></label></div>
+   <p class="mu" style="margin-bottom:8px">Assinatura</p><div class="sigW"><canvas id="sig"></canvas><button type="button" id="sigL">Limpar</button></div>
+   <label class="ck"><input type="checkbox" id="decl"><span>Confirmo que sou médico(a) e que este parecer se baseia no meu conhecimento clínico do utente.</span></label></div>
+  <p class="small">${esc(pt.nome||'')} · ${esc(pt.titulo||'')} · ${esc(pt.local||'')}${pt.email?' · '+esc(pt.email):''}. O utente autorizou a partilha destes dados com o seu médico. Triagem segundo o PAR-Q+ 2025 e as recomendações de pré-participação do ACSM. Link válido até ${new Date(A.c.expira).toLocaleDateString('pt-PT')}, uso único.</p><p class="err" id="err"></p>`;
+  $('bar').hidden=false;$('bPrev').style.visibility='hidden';$('bNext').textContent='Enviar parecer';
+  const cv=$('sig'),dpr=devicePixelRatio||1,rc=cv.getBoundingClientRect();cv.width=rc.width*dpr;cv.height=rc.height*dpr;const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);ctx.lineWidth=2.4;ctx.lineCap='round';ctx.strokeStyle='#111';let sigOK=false,on=false;
+  const pp=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};cv.onpointerdown=e=>{on=true;cv.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(...pp(e))};cv.onpointermove=e=>{if(!on)return;ctx.lineTo(...pp(e));ctx.stroke();sigOK=true};cv.onpointerup=()=>on=false;$('sigL').onclick=()=>{ctx.clearRect(0,0,cv.width,cv.height);sigOK=false};
+  $('bNext').onclick=async()=>{const par=val('par'),g=id=>$(id).value.trim(),E=t=>{$('err').textContent=t};
+    if(!par)return E('Escolha o parecer.');if(par==='restr'&&!g('rest'))return E('Indique as restrições.');if(!g('medico'))return E('Indique o seu nome.');if(!g('cedula'))return E('Indique a cédula profissional.');if(!sigOK)return E('Falta a assinatura.');if(!$('decl').checked)return E('Confirme a declaração.');
+    const b=$('bNext');b.disabled=true;b.textContent='A encriptar e enviar…';
+    try{await devolver(A.c,A.token,{tipo:'med',tok:A.token,k:I.k,nome:I.nome,parecer:par,rest:g('rest'),fc:g('fc'),valido:g('valido'),obs:g('obsM'),medico:g('medico'),cedula:g('cedula'),assin:cv.toDataURL('image/png'),data:new Date().toISOString().slice(0,10)});
+      fim('Obrigado, Doutor(a).',`O parecer chegou ao treinador, encriptado, e fica na ficha de saúde de ${esc(String(I.nome).split(/\s+/)[0])}. Pode fechar esta página.`)}
+    catch(x){b.disabled=false;b.textContent='Tentar de novo';E('Não foi possível enviar. Verifique a ligação à internet e tente de novo.')}}}
+
 addEventListener('hashchange',()=>location.reload());
-if(H.get('pre'))pre(H.get('pre'));else if(H.get('r'))rel(H.get('r'));else fim('Olá!','Esta página abre a partir de um link enviado pelo teu treinador.');
+if(H.get('pre'))pre(H.get('pre'));else if(H.get('r'))rel(H.get('r'));else if(H.get('pulso'))pulso(H.get('pulso'));else if(H.get('med'))med(H.get('med'));else fim('Olá!','Esta página abre a partir de um link enviado pelo teu treinador.');
 </script>
 </body>
 </html>
