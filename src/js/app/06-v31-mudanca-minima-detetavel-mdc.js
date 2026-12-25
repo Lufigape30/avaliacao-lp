@@ -6,10 +6,12 @@ const MDC={peso:{l:'Peso',v:1,u:' kg',src:'o peso oscila até ~1 kg de um dia pa
  t_sr:{l:'Sentar e alcançar',v:4.5,u:' cm',src:'teste-reteste: MDD95 4,5 cm (PMC9240627)'},
  t_walk:{l:'6 min a andar',v:50,u:' m',src:'MDC ≈45 m e diferença clinicamente importante ≈54 m (PMC/ClinicalTrials, Redelmeier 1997)'}};
 function mudancas(prev){const out=[],pc=prev.campos||{},num=v=>{const x=parseFloat(v);return isFinite(x)?x:null};
-  const add=(l,a,b,u,inv,k)=>{if(a==null||b==null)return;const x=a-b,good=inv?x<0:x>0,z=k&&MDC[k],real=z?Math.abs(x)>=z.v:null,zero=Math.abs(x)<0.05;
+  const add=(l,a,b,u,inv,k,id)=>{if(a==null||b==null)return;
+    if(id&&distTem(id,R)!==distTem(id,prev)){out.push({l,txt:'não comparável',x:0,real:null,good:false,src:'Uma medição foi feita por ti e a outra pelo cliente em casa: métodos diferentes não se comparam.',cls:'neu',metodo:1});return}
+    const x=a-b,good=inv?x<0:x>0,z=k&&MDC[k],real=z?Math.abs(x)>=z.v:null,zero=Math.abs(x)<0.05;
     out.push({l,txt:`${x>0?'+':''}${f1(x)}${u}`,x,real,good,src:z&&z.src,cls:zero||real===false?'neu':good?'up':'down'})};
-  add('Peso',R.peso,prev.peso,' kg',true,'peso');add('%MG',R.mg,prev.mg,' pp',true,'mg');add('Massa magra',R.mm,prev.mm,' kg',false);add('Cintura',R.cintura,prev.cintura,' cm',true,'cintura');
-  [['t_grip','Preensão',' kg'],['t_sr','Sentar e alcançar',' cm'],['t_walk','6 min a andar',' m'],['t_chair','Cadeira 30 s',' rep'],['t_cooper','Cooper',' m']].forEach(([id,l,u])=>{if($(id))add(l,n(id),num(pc[id]),u,false,MDC[id]?id:null)});
+  add('Peso',R.peso,prev.peso,' kg',true,'peso','peso');add('%MG',R.mg,prev.mg,' pp',true,'mg');add('Massa magra',R.mm,prev.mm,' kg',false);add('Cintura',R.cintura,prev.cintura,' cm',true,'cintura','cintura');
+  [['t_grip','Preensão',' kg'],['t_sr','Sentar e alcançar',' cm'],['t_walk','6 min a andar',' m'],['t_chair','Cadeira 30 s',' rep'],['t_flex','Flexões',' rep'],['t_bal','Equilíbrio',' s'],['t_cooper','Cooper',' m']].forEach(([id,l,u])=>{if($(id))add(l,n(id),num(pc[id]),u,false,MDC[id]?id:null,id)});
   return out}
 
 function reavUI(){
@@ -36,7 +38,7 @@ function hist(){reavUI();
   const ESTT={atr:'Reavaliação em atraso',sem7:'Reavaliação esta semana',ok:'Em dia',sem:'Sem reavaliação marcada'};
   $('hist').innerHTML=gs.length?gs.map(ix=>{ix.sort((u,v)=>a[u].data<a[v].data?1:-1);const x0=a[ix[0]];
     const es=est(ix);return `<section class="hc st-${es}"><header><b>${esc(x0.nome)}</b><small>${ix.length} avaliação(ões) · última ${esc(dPT(x0.data))}${x0.reav?' · próxima '+esc(dPT(x0.reav)):''}</small><span class="hst ${es}">${ESTT[es]}</span>${spark(ix)}<button type="button" class="rgB" data-rgpd="${esc(x0.nome)}" title="Proteção de dados: exportar ou apagar">RGPD</button><button data-r="${ix[0]}">Reavaliar</button></header>`+
-    ix.map(i=>{const x=a[i];return `<div><p>${esc(dPT(x.data))} · ${x.mg!=null?esc(f1(x.mg))+'% MG':esc(f1(x.peso))+' kg'}${x.testes&&x.testes.avg!=null?' · aptidão '+esc(f1(x.testes.avg)):''}</p>${x.origem==='pc'?'':`<button data-l="${i}">Abrir</button><button data-sh="${i}" title="Link privado com o relatório interativo">Link cliente</button><button data-p="${i}">PDF médico</button><button data-c="${i}">PDF cliente</button>`}${x.origem==='pc'?`<small style="flex:1;color:#a39d92">Importada da Premium Coach</small>`:`<button data-g="${i}">Drive</button><button data-em="${i}">Email</button><button data-pc="${i}">Premium Coach</button>`}<button data-d="${i}" aria-label="Apagar">Apagar</button></div>`}).join('')+'</section>'}).join(''):'<p style="font-size:13px;color:#a39d92;margin:0">Nenhum cliente encontrado.</p>';
+    ix.map(i=>{const x=a[i];return `<div><p>${esc(dPT(x.data))} · ${x.mg!=null?esc(f1(x.mg))+'% MG':esc(f1(x.peso))+' kg'}${x.testes&&x.testes.avg!=null?' · aptidão '+esc(f1(x.testes.avg)):''}${x.dist?' · <span class="dtg">À distância</span>':''}</p>${x.origem==='pc'?'':`<button data-l="${i}">Abrir</button><button data-sh="${i}" title="Link privado com o relatório interativo">Link cliente</button><button data-p="${i}">PDF médico</button><button data-c="${i}">PDF cliente</button>`}${x.origem==='pc'?`<small style="flex:1;color:#a39d92">Importada da Premium Coach</small>`:`<button data-g="${i}">Drive</button><button data-em="${i}">Email</button><button data-pc="${i}">Premium Coach</button>`}<button data-d="${i}" aria-label="Apagar">Apagar</button></div>`}).join('')+'</section>'}).join(''):'<p style="font-size:13px;color:#a39d92;margin:0">Nenhum cliente encontrado.</p>';
 }
 const say=t=>{try{window.__sayHook&&window.__sayHook(t)}catch(e){}$('msg').textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>$('msg').textContent='',4000)};
 
@@ -70,7 +72,7 @@ function abrirRegisto(x){
     set('pas',x.pas);set('pad',x.pad);set('fcr',x.fcr);bpWas=bpLvl()===3;
     const c=x.cons||{};$('cs_dados').checked=!!c.dados;$('cs_verdade').checked=!!c.verdade;$('cs_partilha').checked=!!c.partilha;$('cs_fotos').checked=!!c.fotos;$('cs_sup').checked=!!c.sup;sigAntiga=!!x.assin&&!c.sup;supSet(x.sup&&x.sup.i);pintarSig(x.assin);
     const pe=x.per||{};set('per_braco',pe.braco);set('per_torax',pe.torax);set('per_coxa',pe.coxa);set('per_gemeo',pe.gemeo);
-    FOTOS={...(x.fotos||{})};
+    FOTOS={...(x.fotos||{})};DIST=x.dist||null;
     sujo=false;calc();
 }
 function reavaliar(x){
@@ -215,6 +217,7 @@ async function gerarPDF(x,ret){
   if(x.externa){const E=x.externa,v=(k,u)=>E[k]!=null?f1(E[k])+u:'–';H('Pesagem externa ('+[E.aparelho,E.origem].filter(Boolean).join(' · ')+(E.data?', '+dPT(E.data):'')+')');
     T(['Peso','% massa gorda','Massa gorda','Massa magra','M. muscular esquelética','Gordura visceral','Água'],[[v('peso',' kg'),v('mg','%'),v('mgKg',' kg'),v('mm',' kg'),v('smm',' kg'),E.visc!=null?String(Math.round(E.visc)):'–',E.agua!=null?f1(E.agua)+'%':E.aguaL!=null?f1(E.aguaL)+' L':'–']]);
     P('Método diferente das pregas cutâneas: comparar só com pesagens do mesmo aparelho e nas mesmas condições (Kyle et al., 2004, ESPEN).',{fs:7.5,c:[120,120,120]});y+=2}
+  if(x.dist)P(distNota(x),{fs:8.5,b:true});
   // 3 antropometria
   H('Antropometria e composição corporal');
   const rows=[
@@ -369,6 +372,7 @@ async function gerarPDFCliente(x,ret){
   if(x.rca)lin.push(['Cintura em relação à altura',x.rca.toFixed(2).replace('.',','),cls.rca(x.rca)[0],x.rca<.5?'A cintura está abaixo de metade da altura':'A cintura está acima de metade da altura']);
   if(x.bp)lin.push(['Tensão arterial',`${x.pas??'–'}/${x.pad??'–'} mmHg`,x.bp.dot,x.bp.lab]);
   (x.testes&&x.testes.all||[]).filter(t=>t.score!=null).forEach(t=>lin.push([t.nome,t.val,dotC(t.score),t.lab]));
+  if(x.dist&&(x.dist.ids||[]).length)lin.push(['Como foi medido','Em casa',null,'Medidas e testes feitos por ti. Comparamos só com avaliações feitas da mesma forma']);
   if(lin.length){H('Os teus resultados');
     doc.autoTable({startY:y,head:[['Medida','Hoje','Como está','Detalhe']],body:lin.map(([a,b,k,d])=>[W(a),W(b),k?AMIG[k][0]:'',W(d)]),theme:'plain',margin:{left:M,right:M},
       styles:{font:'helvetica',fontSize:9,cellPadding:2.2,textColor:[40,40,40]},headStyles:{textColor:[154,122,63],fontStyle:'bold',lineWidth:{bottom:.4},lineColor:G},
@@ -479,7 +483,7 @@ function limparTudo(){
   $('nome').value='';$('data').value=today();$('sx_m').checked=true;$('m_jp3').checked=true;$('ativ').value='1.375';TIDS.forEach(i=>{if($(i).tagName==='SELECT')$(i).selectedIndex=0});
   PARQ.forEach((_,i)=>$('q'+(i+1)).checked=false);$('pq_auth').checked=false;FUIDS.forEach(k=>$('fu_'+k).checked=false);['fu_ok','fu_doente','fu_grav'].forEach(k=>$(k).checked=false);fuCount();bpWas=false;
   ['cs_dados','cs_verdade','cs_partilha','cs_fotos','cs_sup'].forEach(i=>$(i).checked=false);sigAntiga=false;supSet();limparSig();
-  $('obj').value='';$('obs').value='';FOTOS={};
+  $('obj').value='';$('obs').value='';FOTOS={};DIST=null;AD_IDS.forEach(k=>$(k).value='');
   apagarRascunho();sujo=false;calc();
 }
 $('asum').addEventListener('click',e=>{const t=e.target.closest('[data-ir]');if(t){e.preventDefault();e.stopPropagation();irPara(t.dataset.ir)}},true);

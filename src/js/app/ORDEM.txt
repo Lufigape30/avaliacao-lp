@@ -1,4 +1,5 @@
 01-inicio.js
+01b-v38-adesao-e-distancia.js
 02-v21-estilo-de-vida-ipaq-curto-sono.js
 03-v19-coerencia-com-a-avaliacao-anterior.js
 04-v19-radar-mapa-corporal-previsao.js
@@ -18,5 +19,6 @@
 18-v31-modo-apresentacao-ao-cliente.js
 19-registo-de-acessos-ver-e-exportar.js
 22-v37-ponte-medico-e-pulso.js
+23-v38-avaliacao-a-distancia.js
 20-v19-fontes-e-versoes.js
 21-v28-ecra-inteiro-ajustado.js

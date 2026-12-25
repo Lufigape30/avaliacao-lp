@@ -109,3 +109,11 @@ body{padding-bottom:84px}
 .entTr{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 12px}.entTr small{display:block;color:#a39d92;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}.entSp{width:100%;height:40px;display:block}
 .entTab{overflow:auto;max-height:46vh}.entTab table{width:100%;border-collapse:collapse;font-size:13px}.entTab th{text-align:left;color:#a39d92;font-weight:500;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap}
 .entTab td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.05);color:#e7e1d6}.entTab td.ok{color:#4cbb7f}.entTab td.bad{color:#e06a5f}.entTab tr.entNt td{color:#a39d92;font-size:12.5px;padding-top:0}
+/* v38: à distância e adesão */
+.preB{display:flex;gap:8px;flex-wrap:wrap}.dtg{display:inline-block;font-size:11px;letter-spacing:.04em;padding:2px 9px;border-radius:999px;border:1px solid rgba(127,168,196,.55);color:#9cc3dc}
+.distM{color:var(--ink);margin:12px 0;padding:14px 16px;border-radius:14px;border:1px solid rgba(127,168,196,.45);background:rgba(127,168,196,.09);font-size:14px;line-height:1.5}.distM[hidden]{display:none}.distM p{margin:0 0 6px}.distM p:last-child{margin:0}.distM .w{color:light-dark(#8a5a00,#e0b45a)}
+.adT{margin:26px 0 4px!important}.adO{margin-top:14px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);border-left:4px solid var(--ok);font-size:14.5px;line-height:1.5}.adO.warn{border-left-color:var(--warn)}.adO.bad{border-left-color:var(--bad)}.adO p{margin:0 0 6px}.adO ul{margin:0;padding-left:18px}.adO li{margin:5px 0}.adO .hint{margin:8px 0 0}
+/* v38: botões ilegíveis (herdavam o estilo do navegador) */
+.preW .preH button:not([data-ent]),.preC button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(226,196,133,.4);background:rgba(226,196,133,.06);color:#e2c485;font:600 14px Montserrat,sans-serif;cursor:pointer}
+.preW .preH button.pri,.preC button.pri,.mbtns button.pri{background:linear-gradient(135deg,#e8d29e,#b48d52);color:#141210;border:0}
+.preW button:hover{filter:brightness(1.08)}

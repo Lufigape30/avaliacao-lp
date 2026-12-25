@@ -11,7 +11,8 @@ App de avaliação física do Luís Pereira (personal trainer). Funciona no tabl
 | `src/js/cofre.js` | Encriptação (AES-256-GCM; chave protegida pelo PIN e pelo código de recuperação) |
 | `src/js/entrada.js` | Página de entrada, PIN e bloqueio |
 | `src/js/app/` | A app, por módulos (a ordem está em `ORDEM.txt`) |
-| `src/pages/cliente.html` | Página do cliente: pré-avaliação e relatório partilhado |
+| `src/pages/cliente.html` | Página do cliente: relatório partilhado, pulso e parecer médico |
+| `src/pages/cliente-fluxo.js` | Percurso do cliente no telemóvel: pré-avaliação e avaliação à distância |
 | `supabase/` | Base de dados da Nuvem LP (tabelas, regras de acesso, funções) |
 | `tools/` | `montar.py` (junta os módulos) e `tablet.py` (gera a versão instalável) |
 | `docs/` | Versão publicada no GitHub Pages (gerada, não editar à mão) |
@@ -36,4 +37,5 @@ Settings › Pages › Source: *Deploy from a branch* › Branch `main`, pasta `
 
 - As avaliações, fotos, rascunhos e o registo de acessos ficam encriptados no aparelho.
 - A Nuvem LP (Supabase) só recebe texto cifrado. A chave nunca sai dos aparelhos do Luís.
+- Na avaliação à distância, o progresso do cliente fica no telemóvel dele, encriptado com a chave do link, e é apagado no envio.
 - Os links de pré-avaliação e de relatório são de uso limitado. A chave do relatório vai depois do `#` e nunca chega ao servidor.

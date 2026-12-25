@@ -91,14 +91,14 @@ function pulsoReceber(x,quando){const e=ENT.env.find(z=>z.id===x.tok),k=x.k||(e&
 
 /* ---------- receber tudo o que chega pelos convites ---------- */
 preReceber=async function(){try{await entSync()}catch(e){}let r=await sbReq('/rest/v1/pre_respostas?select=id,cifra,criado&order=id.asc');if(!r.ok)return 0;const rows=await r.json();if(!rows.length)return 0;
-  await preLista();await entLer();let n=0;const np=[],nm=[];
+  await preLista();await entLer();let n=0;const np=[],nm=[],nd=[];
   for(const w of rows){let x;try{x=await abrirPreCifra(w.cifra)}catch(e){continue}const q=Date.parse(w.criado)||Date.now();
     if(x.tipo==='pulso'){const nn=pulsoReceber(x,q);if(nn)np.push(nn);await entGravar()}
     else if(x.tipo==='med'){const nn=cartaReceber(x,q);if(nn)nm.push(nn);await entGravar()}
-    else{x.recebido=q;PRE.push(x);n++;await preGuardar();acesso('Recebeu pré-avaliação',x.nome)}
+    else{x.recebido=q;PRE.push(x);n++;await preGuardar();acesso(x.tipo==='dist'?'Recebeu avaliação à distância':'Recebeu pré-avaliação',x.nome);if(x.tipo==='dist')nd.push(x.nome)}
     await sbReq('/rest/v1/pre_respostas?id=eq.'+w.id,{method:'DELETE'})}
-  const m=[];if(n)m.push(n===1?`Nova pré-avaliação de ${PRE.at(-1).nome||'um cliente'}.`:`${n} novas pré-avaliações.`);if(np.length)m.push(np.length===1?`${np[0]} respondeu ao pulso.`:`${np.length} pulsos respondidos.`);if(nm.length)m.push(`Parecer médico de ${nm.join(', ')} recebido: está na ficha de saúde.`);
-  if(m.length)say(m.join(' '));try{await entSync()}catch(e){}return n+np.length+nm.length};
+  const m=[];if(nd.length){m.push(nd.length===1?`Avaliação à distância de ${nd[0]||'um cliente'} recebida.`:`${nd.length} avaliações à distância recebidas.`);n-=nd.length}if(n)m.push(n===1?`Nova pré-avaliação de ${PRE.at(-1).nome||'um cliente'}.`:`${n} novas pré-avaliações.`);if(np.length)m.push(np.length===1?`${np[0]} respondeu ao pulso.`:`${np.length} pulsos respondidos.`);if(nm.length)m.push(`Parecer médico de ${nm.join(', ')} recebido: está na ficha de saúde.`);
+  if(m.length)say(m.join(' '));try{await entSync()}catch(e){}return n+nd.length+np.length+nm.length};
 
 /* ---------- ponte com o médico ---------- */
 function cartaDados(){const M=[];PARQ.forEach((q,i)=>{if($('q'+(i+1)).checked)M.push('PAR-Q+: “Sim” a “'+q+'”')});

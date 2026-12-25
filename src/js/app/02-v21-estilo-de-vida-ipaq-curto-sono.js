@@ -1,5 +1,5 @@
 /* v21: estilo de vida (IPAQ curto, sono) */
-var VIDA=['v_vd','v_vm','v_md','v_mm','v_wd','v_wm','v_sit','v_sono'];
+var VIDA=['v_vd','v_vm','v_md','v_mm','v_wd','v_wm','v_sit','v_sono','ad_exp','ad_dias','ad_min','ad_bar1','ad_bar2','ad_conf','ad_cont'];
 function ipaq(){const g=id=>n(id),dd=id=>{const v=g(id);return v==null?null:Math.max(0,Math.min(7,Math.round(v)))},mm=id=>{const v=g(id);return v==null?null:(v<10?0:Math.min(180,v))};
   const vd=dd('v_vd'),vm=mm('v_vm'),md=dd('v_md'),m=mm('v_mm'),wd=dd('v_wd'),wm=mm('v_wm');
   if([vd,md,wd].every(v=>v==null))return null;

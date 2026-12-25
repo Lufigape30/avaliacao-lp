@@ -319,7 +319,7 @@ const CATS=[
  {id:'senior',nome:'Senior Fitness Test (60+)',desc:'Bateria de Rikli & Jones para avaliar a autonomia funcional. Recomendada a partir dos 60 anos.',tests:[
   {id:'chair',nome:'Levantar e sentar da cadeira (30 s)',why:'Força dos membros inferiores.',
    como:['Cadeira de 43 cm encostada à parede, braços cruzados no peito.','Levantar até extensão completa e sentar, o máximo de vezes em 30 s.','Contar as repetições completas.'],
-   inp:[['t_chair','Repetições','reps',1]],f:(v,c)=>$('t_chair').value===''?null:{val:v.t_chair+' reps',...sftRes('chair',v.t_chair,c)}},
+   inp:[['t_chair','Repetições','reps',1]],f:(v,c)=>$('t_chair').value===''?null:{val:v.t_chair+' reps',...(c.a<60&&distTem('t_chair')?{score:null,lab:'Sem norma abaixo dos 60: compara consigo próprio',exp:'Vale a evolução entre avaliações à distância'}:sftRes('chair',v.t_chair,c))}},
   {id:'arm',nome:'Flexão do antebraço (30 s)',why:'Força dos membros superiores.',
    como:['Sentado, halter de 2,3 kg (mulheres) ou 3,6 kg (homens) na mão dominante.','Fletir o cotovelo em amplitude completa o máximo de vezes em 30 s.'],
    inp:[['t_arm','Repetições','reps',1]],f:(v,c)=>$('t_arm').value===''?null:{val:v.t_arm+' reps',...sftRes('arm',v.t_arm,c)}},
@@ -439,6 +439,8 @@ const cls={
 };
 
 let R={};
+/* v38: registo feito à distância (medidas e testes do próprio cliente); null nas avaliações presenciais */
+var DIST=null;
 function idadeDe(nasc,ref){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(nasc||''))return '';
   const [y,m,d]=nasc.split('-').map(Number),[Y,M,D]=(ref||today()).split('-').map(Number);
@@ -464,9 +466,9 @@ function calc(){
   const get=tmb?tmb*fa:null;
   const pqL=riskLvl(),pqAuth=$('pq_auth').checked,parq=pqL>0&&!pqAuth;pqUI();consUI();
   const pas=n('pas'),pad=n('pad'),fcr=n('fcr'),bp=bpCls(pas,pad);
-  R={nome:$('nome').value.trim()||'Sem nome',data:$('data').value,nasc:$('nasc').value,pqL,pqAuth,sexo:s,idade:a,peso:p,altura:h,cintura:c,anca:an,imc,mg,mgKg,mm,rca,rcq,tmb,get,eq,parq,met:met(),pas,pad,fcr,bp,obj:$('obj').value,obs:$('obs').value.trim(),per:{braco:n('per_braco'),torax:n('per_torax'),coxa:n('per_coxa'),gemeo:n('per_gemeo')},fotos:{...FOTOS},cons:{dados:$('cs_dados').checked,verdade:$('cs_verdade').checked,partilha:$('cs_partilha').checked,fotos:$('cs_fotos').checked,sup:$('cs_sup').checked}};
+  R={dist:DIST,nome:$('nome').value.trim()||'Sem nome',data:$('data').value,nasc:$('nasc').value,pqL,pqAuth,sexo:s,idade:a,peso:p,altura:h,cintura:c,anca:an,imc,mg,mgKg,mm,rca,rcq,tmb,get,eq,parq,met:met(),pas,pad,fcr,bp,obj:$('obj').value,obs:$('obs').value.trim(),per:{braco:n('per_braco'),torax:n('per_torax'),coxa:n('per_coxa'),gemeo:n('per_gemeo')},fotos:{...FOTOS},cons:{dados:$('cs_dados').checked,verdade:$('cs_verdade').checked,partilha:$('cs_partilha').checked,fotos:$('cs_fotos').checked,sup:$('cs_sup').checked}};
 
-  $('who').textContent=`${R.nome} · ${s==='m'?'Masculino':'Feminino'}${a?`, ${a} anos`:''} · ${R.data?new Date(R.data+'T12:00').toLocaleDateString('pt-PT'):''}`;
+  $('who').textContent=`${R.nome} · ${s==='m'?'Masculino':'Feminino'}${a?`, ${a} anos`:''} · ${R.data?new Date(R.data+'T12:00').toLocaleDateString('pt-PT'):''}${DIST?' · à distância':''}`;
   $('hMg').textContent=mg!=null?f1(mg)+'%':'–';
   $('hMgC').textContent=mg!=null?cls.mg(mg,s)[1]:'preenche as pregas';
   $('hMm').textContent=f1(mm);
@@ -488,7 +490,7 @@ function calc(){
     $('znN').textContent=`FC máx. estimada ${Z.fcmax} bpm (Tanaka). ${Z.met}`+(pqSel()[4]?' Toma medicação: se afetar a FC, usa também a perceção de esforço (escala 0–10).':'')}
   $('rows').innerHTML=rows.map(([l,v,k,t])=>`<div class="row"><i class="dot ${k?k[0]:''}"></i><span>${l}<span class="c">${v==null?'Por preencher':k?k[1]:''}</span></span><span class="v">${v==null?'–':t}</span></div>`).join('');
 
-  const T=calcTests({s,a,p,imc,parq,sed:fa<=1.2});R.testes=T;
+  if($('distMsg'))distUI();const T=calcTests({s,a,p,imc,parq,sed:fa<=1.2});R.testes=T;
   const P=[];
   if(parq)P.push(pqL===3?'PARAR: encaminhar para o médico antes de qualquer teste de esforço ou treino (PAR-Q+).':'Pedir autorização médica antes de testes máximos ou treino intenso (PAR-Q+).');
   else if(pqL&&pqAuth)P.push('Autorização médica apresentada: respeitar as indicações escritas pelo médico.');
@@ -559,7 +561,10 @@ function metas(x){
 }
 const addDays=(d,k)=>{const t=new Date(d+'T12:00');t.setDate(t.getDate()+k);return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
 const gcal=(nome,d)=>{const a=d.replace(/-/g,''),b=addDays(d,1).replace(/-/g,'');return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Reavaliação física – '+nome)+'&dates='+a+'/'+b+'&details='+encodeURIComponent('Reavaliação física (6–8 semanas após a última avaliação).')};
-function serie(x){const k=String(x.nome).toLowerCase(),m=new Map();LIST.filter(y=>String(y.nome).toLowerCase()===k).forEach(y=>m.set(y.data,y));m.set(x.data,x);return [...m.values()].sort((a,b)=>a.data<b.data?-1:1).slice(-8)}
+/* v38: comparar com a última avaliação feita da mesma forma; só na falta dela usa a última de todas */
+const mesmoModo=(a,b)=>!!(a&&b&&!!a.dist===!!b.dist);
+function anterior(x){const L=LIST.filter(y=>String(y.nome).toLowerCase()===String(x.nome).toLowerCase()&&y.data<x.data).sort((a,b)=>a.data<b.data?1:-1);return L.find(y=>mesmoModo(y,x))||L[0]}
+function serie(x){const k=String(x.nome).toLowerCase(),m=new Map();LIST.filter(y=>String(y.nome).toLowerCase()===k&&!!y.dist===!!x.dist).forEach(y=>m.set(y.data,y));m.set(x.data,x);return [...m.values()].sort((a,b)=>a.data<b.data?-1:1).slice(-8)}
 const EVO=[['Peso','peso',' kg',true],['% massa gorda','mg','%',true],['Cintura','cintura',' cm',true],['Aptidão (0–5)',y=>y.testes&&y.testes.avg,'',false]];
 let svgN=0;
 function svgLinha(pts,inv){const W=300,H=90,p=12;const vs=pts.map(q=>q.v),mn=Math.min(...vs),mx=Math.max(...vs),rg=mx-mn||1,id='eg'+(++svgN);

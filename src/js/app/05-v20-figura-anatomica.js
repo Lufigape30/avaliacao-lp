@@ -45,9 +45,9 @@ function compare(){
   $('metas').innerHTML=metas(R).map(t=>`<li>${esc(t)}</li>`).join('');R.metas=metas(R);try{mpUI()}catch(e){}try{extUI()}catch(e){}try{saudeUI()}catch(e){}
   if(R.data){R.reav=addDays(R.data,56);$('reav').innerHTML=`Próxima reavaliação sugerida: <b>${dPT(R.reav)}</b> (8 semanas) · ${(()=>{const sv=LIST.find(y=>docId(y)===docId(R));return sv&&sv.agendada===R.reav?'<span style="color:var(--ok)">Na agenda ✓</span>':`<button type="button" class="lnk" data-cal-nome="${esc(R.nome)}" data-cal-d="${R.reav}" style="background:none;border:0;padding:0;color:#e2c485;text-decoration:underline;cursor:pointer;font:inherit">Marcar no Google Calendar</button>`})()}`}
   evo();navUI();fotosUI();
-  const prev=LIST.filter(x=>x.nome.toLowerCase()===R.nome.toLowerCase()&&x.data<R.data).sort((a,b)=>a.data<b.data?1:-1)[0];
+  const prev=anterior(R),pm=mesmoModo(prev,R)?prev:undefined;
   $('cmpWrap').hidden=!prev;
-  R.previsao=null;faUI();vidaUI();radarUI(prev);bodyUI(prev);previsao();coerencia(prev);
+  R.previsao=null;faUI();vidaUI();adUI();radarUI(pm);bodyUI(pm);previsao();coerencia(prev);
   if(!prev)return;
   R.mud=mudancas(prev);
   $('cmp').innerHTML=`<span style="color:#a39d92">vs ${new Date(prev.data+'T12:00').toLocaleDateString('pt-PT')}</span>`+

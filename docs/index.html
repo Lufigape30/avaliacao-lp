@@ -39,7 +39,7 @@ input,select,button{font:inherit;font-size:16px;color:inherit}
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gAur" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v37 · ONLINE</span><span id="gClk">--:--:--</span></div>
+<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v38 · ONLINE</span><span id="gClk">--:--:--</span></div>
 <div class="gTel tr"><span id="gDate" aria-hidden="true"></span><span aria-hidden="true">TORRES VEDRAS</span></div>
 <div class="gTel bl" aria-hidden="true"><span>PROTOCOLO</span><b>PAR-Q+ 2025 · ACSM 2026</b></div>
 <div class="gTel br" aria-hidden="true"><span>ENCRIPTAÇÃO</span><b>PBKDF2 · SHA-256</b></div>
@@ -553,6 +553,8 @@ textarea.ta{width:100%;min-height:120px;border:1px solid var(--line);border-radi
 </div>
 <p class="hint" style="margin-top:10px"><b>Vigorosa:</b> respiração muito acelerada (correr, ciclismo rápido, aulas intensas, cargas pesadas). <b>Moderada:</b> respiração um pouco acelerada (bicicleta a ritmo normal, transportar cargas leves; não inclui caminhar).</p>
 <div class="vres" id="vRes"></div>
+<h3 class="adT">Perfil de adesão</h3><p class="hint">Sete perguntas rápidas para acertares na dose de treino e de acompanhamento. Na pré-avaliação, o cliente já responde pelo telemóvel.</p>
+<div class="grid" id="adG"></div><div id="adOut"></div>
 </section>
 <section class="card" id="sec-obs">
 <h2><i>9</i>Observações do avaliador</h2>
@@ -714,6 +716,14 @@ body{padding-bottom:84px}
 .entTr{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 12px}.entTr small{display:block;color:#a39d92;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}.entSp{width:100%;height:40px;display:block}
 .entTab{overflow:auto;max-height:46vh}.entTab table{width:100%;border-collapse:collapse;font-size:13px}.entTab th{text-align:left;color:#a39d92;font-weight:500;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap}
 .entTab td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.05);color:#e7e1d6}.entTab td.ok{color:#4cbb7f}.entTab td.bad{color:#e06a5f}.entTab tr.entNt td{color:#a39d92;font-size:12.5px;padding-top:0}
+/* v38: à distância e adesão */
+.preB{display:flex;gap:8px;flex-wrap:wrap}.dtg{display:inline-block;font-size:11px;letter-spacing:.04em;padding:2px 9px;border-radius:999px;border:1px solid rgba(127,168,196,.55);color:#9cc3dc}
+.distM{color:var(--ink);margin:12px 0;padding:14px 16px;border-radius:14px;border:1px solid rgba(127,168,196,.45);background:rgba(127,168,196,.09);font-size:14px;line-height:1.5}.distM[hidden]{display:none}.distM p{margin:0 0 6px}.distM p:last-child{margin:0}.distM .w{color:light-dark(#8a5a00,#e0b45a)}
+.adT{margin:26px 0 4px!important}.adO{margin-top:14px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);border-left:4px solid var(--ok);font-size:14.5px;line-height:1.5}.adO.warn{border-left-color:var(--warn)}.adO.bad{border-left-color:var(--bad)}.adO p{margin:0 0 6px}.adO ul{margin:0;padding-left:18px}.adO li{margin:5px 0}.adO .hint{margin:8px 0 0}
+/* v38: botões ilegíveis (herdavam o estilo do navegador) */
+.preW .preH button:not([data-ent]),.preC button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(226,196,133,.4);background:rgba(226,196,133,.06);color:#e2c485;font:600 14px Montserrat,sans-serif;cursor:pointer}
+.preW .preH button.pri,.preC button.pri,.mbtns button.pri{background:linear-gradient(135deg,#e8d29e,#b48d52);color:#141210;border:0}
+.preW button:hover{filter:brightness(1.08)}
 </style>
 <aside>
 <div class="res">
@@ -766,7 +776,7 @@ body{padding-bottom:84px}
 <div class="msg" id="msg" role="status" aria-live="polite"></div>
 <section id="vCli" aria-label="Clientes"><div class="res vcw"><h2>Clientes</h2><p class="who">Reavaliações, histórico, cópias de segurança e exportação.</p><p id="cliEmpty" class="who" hidden>Ainda não há avaliações guardadas. Guarda a primeira em "Avaliação".</p>
 <div id="negWrap" class="negW" hidden></div>
-<div id="preWrap" class="preW" hidden><div class="preH"><h3>Pré-avaliação pelo telemóvel</h3><button type="button" id="bPre" class="pri">Enviar link ao cliente</button></div><div id="preL"></div></div>
+<div id="preWrap" class="preW" hidden><div class="preH"><h3>Pré-avaliação e avaliação à distância</h3><span class="preB"><button type="button" id="bPre" class="pri">Pré-avaliação</button><button type="button" id="bDist">Avaliação à distância</button></span></div><div id="preL"></div></div>
 <div id="reavWrap" hidden><h3>Reavaliações</h3><div class="rv-sum" id="rvSum"></div><div class="rv" id="rv"></div></div>
 <div id="histWrap" hidden><h3>Histórico</h3><div class="hfil" id="hfil" role="tablist"></div><p class="sync" id="sync">A ligar à nuvem…</p><div class="hbar"><button type="button" id="bBak">Cópia de segurança</button><label>Repor cópia<input type="file" id="fBak" accept="application/json,.json" hidden></label><button type="button" id="bXls">Exportar Excel</button></div><input id="hq" type="search" placeholder="Procurar cliente…" aria-label="Procurar cliente" style="width:100%;height:44px;border-radius:10px;border:1px solid #3a3a3a;background:#1b1b1b;color:#f3f0ea;padding:0 12px;margin-bottom:8px;font-size:16px"><div class="hist" id="hist"></div></div>
 </div></section>
@@ -1156,7 +1166,7 @@ const CATS=[
  {id:'senior',nome:'Senior Fitness Test (60+)',desc:'Bateria de Rikli & Jones para avaliar a autonomia funcional. Recomendada a partir dos 60 anos.',tests:[
   {id:'chair',nome:'Levantar e sentar da cadeira (30 s)',why:'Força dos membros inferiores.',
    como:['Cadeira de 43 cm encostada à parede, braços cruzados no peito.','Levantar até extensão completa e sentar, o máximo de vezes em 30 s.','Contar as repetições completas.'],
-   inp:[['t_chair','Repetições','reps',1]],f:(v,c)=>$('t_chair').value===''?null:{val:v.t_chair+' reps',...sftRes('chair',v.t_chair,c)}},
+   inp:[['t_chair','Repetições','reps',1]],f:(v,c)=>$('t_chair').value===''?null:{val:v.t_chair+' reps',...(c.a<60&&distTem('t_chair')?{score:null,lab:'Sem norma abaixo dos 60: compara consigo próprio',exp:'Vale a evolução entre avaliações à distância'}:sftRes('chair',v.t_chair,c))}},
   {id:'arm',nome:'Flexão do antebraço (30 s)',why:'Força dos membros superiores.',
    como:['Sentado, halter de 2,3 kg (mulheres) ou 3,6 kg (homens) na mão dominante.','Fletir o cotovelo em amplitude completa o máximo de vezes em 30 s.'],
    inp:[['t_arm','Repetições','reps',1]],f:(v,c)=>$('t_arm').value===''?null:{val:v.t_arm+' reps',...sftRes('arm',v.t_arm,c)}},
@@ -1276,6 +1286,8 @@ const cls={
 };
 
 let R={};
+/* v38: registo feito à distância (medidas e testes do próprio cliente); null nas avaliações presenciais */
+var DIST=null;
 function idadeDe(nasc,ref){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(nasc||''))return '';
   const [y,m,d]=nasc.split('-').map(Number),[Y,M,D]=(ref||today()).split('-').map(Number);
@@ -1301,9 +1313,9 @@ function calc(){
   const get=tmb?tmb*fa:null;
   const pqL=riskLvl(),pqAuth=$('pq_auth').checked,parq=pqL>0&&!pqAuth;pqUI();consUI();
   const pas=n('pas'),pad=n('pad'),fcr=n('fcr'),bp=bpCls(pas,pad);
-  R={nome:$('nome').value.trim()||'Sem nome',data:$('data').value,nasc:$('nasc').value,pqL,pqAuth,sexo:s,idade:a,peso:p,altura:h,cintura:c,anca:an,imc,mg,mgKg,mm,rca,rcq,tmb,get,eq,parq,met:met(),pas,pad,fcr,bp,obj:$('obj').value,obs:$('obs').value.trim(),per:{braco:n('per_braco'),torax:n('per_torax'),coxa:n('per_coxa'),gemeo:n('per_gemeo')},fotos:{...FOTOS},cons:{dados:$('cs_dados').checked,verdade:$('cs_verdade').checked,partilha:$('cs_partilha').checked,fotos:$('cs_fotos').checked,sup:$('cs_sup').checked}};
+  R={dist:DIST,nome:$('nome').value.trim()||'Sem nome',data:$('data').value,nasc:$('nasc').value,pqL,pqAuth,sexo:s,idade:a,peso:p,altura:h,cintura:c,anca:an,imc,mg,mgKg,mm,rca,rcq,tmb,get,eq,parq,met:met(),pas,pad,fcr,bp,obj:$('obj').value,obs:$('obs').value.trim(),per:{braco:n('per_braco'),torax:n('per_torax'),coxa:n('per_coxa'),gemeo:n('per_gemeo')},fotos:{...FOTOS},cons:{dados:$('cs_dados').checked,verdade:$('cs_verdade').checked,partilha:$('cs_partilha').checked,fotos:$('cs_fotos').checked,sup:$('cs_sup').checked}};
 
-  $('who').textContent=`${R.nome} · ${s==='m'?'Masculino':'Feminino'}${a?`, ${a} anos`:''} · ${R.data?new Date(R.data+'T12:00').toLocaleDateString('pt-PT'):''}`;
+  $('who').textContent=`${R.nome} · ${s==='m'?'Masculino':'Feminino'}${a?`, ${a} anos`:''} · ${R.data?new Date(R.data+'T12:00').toLocaleDateString('pt-PT'):''}${DIST?' · à distância':''}`;
   $('hMg').textContent=mg!=null?f1(mg)+'%':'–';
   $('hMgC').textContent=mg!=null?cls.mg(mg,s)[1]:'preenche as pregas';
   $('hMm').textContent=f1(mm);
@@ -1325,7 +1337,7 @@ function calc(){
     $('znN').textContent=`FC máx. estimada ${Z.fcmax} bpm (Tanaka). ${Z.met}`+(pqSel()[4]?' Toma medicação: se afetar a FC, usa também a perceção de esforço (escala 0–10).':'')}
   $('rows').innerHTML=rows.map(([l,v,k,t])=>`<div class="row"><i class="dot ${k?k[0]:''}"></i><span>${l}<span class="c">${v==null?'Por preencher':k?k[1]:''}</span></span><span class="v">${v==null?'–':t}</span></div>`).join('');
 
-  const T=calcTests({s,a,p,imc,parq,sed:fa<=1.2});R.testes=T;
+  if($('distMsg'))distUI();const T=calcTests({s,a,p,imc,parq,sed:fa<=1.2});R.testes=T;
   const P=[];
   if(parq)P.push(pqL===3?'PARAR: encaminhar para o médico antes de qualquer teste de esforço ou treino (PAR-Q+).':'Pedir autorização médica antes de testes máximos ou treino intenso (PAR-Q+).');
   else if(pqL&&pqAuth)P.push('Autorização médica apresentada: respeitar as indicações escritas pelo médico.');
@@ -1396,7 +1408,10 @@ function metas(x){
 }
 const addDays=(d,k)=>{const t=new Date(d+'T12:00');t.setDate(t.getDate()+k);return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
 const gcal=(nome,d)=>{const a=d.replace(/-/g,''),b=addDays(d,1).replace(/-/g,'');return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Reavaliação física – '+nome)+'&dates='+a+'/'+b+'&details='+encodeURIComponent('Reavaliação física (6–8 semanas após a última avaliação).')};
-function serie(x){const k=String(x.nome).toLowerCase(),m=new Map();LIST.filter(y=>String(y.nome).toLowerCase()===k).forEach(y=>m.set(y.data,y));m.set(x.data,x);return [...m.values()].sort((a,b)=>a.data<b.data?-1:1).slice(-8)}
+/* v38: comparar com a última avaliação feita da mesma forma; só na falta dela usa a última de todas */
+const mesmoModo=(a,b)=>!!(a&&b&&!!a.dist===!!b.dist);
+function anterior(x){const L=LIST.filter(y=>String(y.nome).toLowerCase()===String(x.nome).toLowerCase()&&y.data<x.data).sort((a,b)=>a.data<b.data?1:-1);return L.find(y=>mesmoModo(y,x))||L[0]}
+function serie(x){const k=String(x.nome).toLowerCase(),m=new Map();LIST.filter(y=>String(y.nome).toLowerCase()===k&&!!y.dist===!!x.dist).forEach(y=>m.set(y.data,y));m.set(x.data,x);return [...m.values()].sort((a,b)=>a.data<b.data?-1:1).slice(-8)}
 const EVO=[['Peso','peso',' kg',true],['% massa gorda','mg','%',true],['Cintura','cintura',' cm',true],['Aptidão (0–5)',y=>y.testes&&y.testes.avg,'',false]];
 let svgN=0;
 function svgLinha(pts,inv){const W=300,H=90,p=12;const vs=pts.map(q=>q.v),mn=Math.min(...vs),mx=Math.max(...vs),rg=mx-mn||1,id='eg'+(++svgN);
@@ -1409,8 +1424,35 @@ function evo(){const S=serie(R);const ok=S.length>=2;$('evoWrap').hidden=!ok;if(
   $('evo').innerHTML=EVO.map(([l,k,u,inv])=>{const pts=S.map(y=>({d:y.data,v:typeof k==='function'?k(y):y[k]})).filter(q=>q.v!=null&&isFinite(q.v));if(pts.length<2)return '';
     const dv=pts.at(-1).v-pts[0].v;return `<figure><figcaption><span>${l}</span><b>${f1(pts.at(-1).v)}${u} <small style="color:${Math.abs(dv)<1e-9?'#cfc8bb':(inv?dv<0:dv>0)?'#3fa66b':'#d9534f'}">${dv>0?'+':''}${f1(dv)}</small></b></figcaption>${svgLinha(pts,inv)}<figcaption><span>${dPT(pts[0].d)}</span><span>${dPT(pts.at(-1).d)}</span></figcaption></figure>`}).join('')}
 
+/* v38: perfil de adesão (campos) e avaliação à distância (o que foi medido pelo próprio cliente) */
+var AD_IDS=['ad_exp','ad_dias','ad_min','ad_bar1','ad_bar2','ad_conf','ad_cont'];
+var AD_BAR={tempo:'Falta de tempo',cansaco:'Cansaço',motiv:'Perder a motivação',dores:'Dores ou medo de se magoar',saber:'Não saber o que fazer',vergonha:'Sentir-se observado(a)',turnos:'Horários ou turnos',familia:'Família e filhos',dinheiro:'Dinheiro',nada:'Nada em especial'};
+{const o=(id,l,ops)=>`<label class="f">${l}<select id="${id}"><option value="">Por perguntar</option>${ops.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></label>`,B=Object.entries(AD_BAR);
+$('adG').innerHTML=o('ad_exp','Experiência',[['treina','Está a treinar'],['parou','Já treinou, mas parou'],['nunca','Nunca treinou']])+o('ad_dias','Dias realistas por semana',[1,2,3,4,5,6].map(i=>[i,i]))+o('ad_min','Tempo por treino',[[20,'20 min'],[30,'30 min'],[45,'45 min'],[60,'1 h ou mais']])
+ +o('ad_bar1','O que o faz falhar',B)+o('ad_bar2','Segundo motivo (opcional)',B)+o('ad_conf','Confiança em cumprir 8 semanas (0–10)',[0,1,2,3,4,5,6,7,8,9,10].map(i=>[i,i]))+o('ad_cont','Como prefere ser acompanhado',[['msg','Mensagens curtas'],['cham','Uma chamada de vez em quando'],['auto','À vontade']])}
+/* o id foi medido à distância nesta avaliação? */
+function distTem(id,x){const d=x?x.dist:DIST;return !!(d&&(d.ids||[]).includes(id))}
+var DNOME={peso:'peso',cintura:'cintura',t_chair:'levantar e sentar',t_flex:'flexões',t_bal:'equilíbrio'};
+function distNota(x){const L=(x.dist&&x.dist.ids||[]).map(i=>DNOME[i]).filter(Boolean);return L.length?`Avaliação à distância: ${L.join(', ')} registados pelo próprio cliente em casa, com instruções da app e sem supervisão. Não comparar diretamente com medições presenciais.`:'Avaliação à distância: respostas dadas pelo próprio cliente, sem medições presenciais.'}
+/* regras simples e visíveis; não é uma escala validada nem uma probabilidade de desistir */
+var AD_EST={tempo:'Treinos curtos já marcados na agenda. Mais vale 2 de 30 min garantidos do que 4 por fazer.',cansaco:'Começa com pouco volume e treinos fora das horas de maior cansaço. Vê também o sono e o stress.',motiv:'Meta pequena e visível para as primeiras 2 semanas, e resultados mostrados cedo.',dores:'Exercícios sem dor, progressão lenta e explicação do que é normal sentir. Se a dor persistir, encaminha.',saber:'Vídeo e uma instrução simples por exercício. Repete os mesmos exercícios nas primeiras semanas.',vergonha:'Primeiras semanas em casa, a horas calmas ou contigo ao lado.',turnos:'Plano por “treino A, B, C”, sem dias fixos, para encaixar em qualquer turno.',familia:'Opção B de 15–20 min em casa para os dias que correm mal.',dinheiro:'Mostra valor cedo e escolhe o serviço que consegue manter muitos meses.'};
+function adesao(c){const g=k=>c?String(c[k]??''):$(k).value,cf=g('ad_conf'),ex=g('ad_exp'),di=g('ad_dias'),mi=g('ad_min'),B=[g('ad_bar1'),g('ad_bar2')].filter(b=>b&&b!=='nada'),ct=g('ad_cont');
+  if(cf===''&&ex===''&&di==='')return null;const M=[];let p=0;
+  if(cf!==''){if(+cf<=4){p+=2;M.push(`confiança baixa (${cf}/10)`)}else if(+cf<=6){p++;M.push(`confiança média (${cf}/10)`)}}
+  if(ex==='nunca'){p++;M.push('nunca treinou')}else if(ex==='parou'){p++;M.push('já desistiu antes')}
+  if(B.length>=2){p++;M.push('dois obstáculos')}
+  const nv=p>=3?['bad','Reforçado',2]:p>=1?['warn','Próximo',4]:['ok','Normal',7];
+  return{p,cls:nv[0],nivel:nv[1],dias:nv[2],M,B,di,mi,ct,cf,ex}}
+function adUI(){const el=$('adOut'),A=adesao();R.adesao=A?{nivel:A.nivel,M:A.M}:null;if(!A){el.innerHTML='';return}
+  const at=+$('ativ').value,pd=at<=1.375?3:4,C={msg:'por mensagem curta',cham:'com uma chamada',auto:'com uma mensagem, sem insistir'}[A.ct]||'';
+  el.innerHTML=`<div class="adO ${A.cls}"><p><b>Acompanhamento ${A.nivel.toLowerCase()}</b>${A.M.length?': '+esc(A.M.join(', '))+'.':': sem sinais de dificuldade.'}</p><ul>
+   <li>Primeiro contacto ${A.dias} dias depois de começar${C?', '+C:''}.</li>
+   ${A.di?`<li>Começa com ${A.di} ${+A.di===1?'treino':'treinos'} por semana${A.mi?` de ${+A.mi===60?'1 hora':A.mi+' min'}`:''}${+A.di<pd?`. O rascunho do plano parte de ${pd}: ajusta-o antes de enviar`:''}.</li>`:''}
+   ${A.B.map(b=>`<li><b>${esc(AD_BAR[b])}:</b> ${AD_EST[b]}</li>`).join('')}
+   ${A.cf!==''&&+A.cf<=6?'<li>Pergunta: “O que faria essa confiança subir um ponto?” e reduz a meta até chegar pelo menos a 7.</li>':''}</ul>
+   <p class="hint">Regras simples para te orientar. Não é uma escala validada nem prevê quem desiste.</p></div>`}
 /* v21: estilo de vida (IPAQ curto, sono) */
-var VIDA=['v_vd','v_vm','v_md','v_mm','v_wd','v_wm','v_sit','v_sono'];
+var VIDA=['v_vd','v_vm','v_md','v_mm','v_wd','v_wm','v_sit','v_sono','ad_exp','ad_dias','ad_min','ad_bar1','ad_bar2','ad_conf','ad_cont'];
 function ipaq(){const g=id=>n(id),dd=id=>{const v=g(id);return v==null?null:Math.max(0,Math.min(7,Math.round(v)))},mm=id=>{const v=g(id);return v==null?null:(v<10?0:Math.min(180,v))};
   const vd=dd('v_vd'),vm=mm('v_vm'),md=dd('v_md'),m=mm('v_mm'),wd=dd('v_wd'),wm=mm('v_wm');
   if([vd,md,wd].every(v=>v==null))return null;
@@ -1509,9 +1551,9 @@ function compare(){
   $('metas').innerHTML=metas(R).map(t=>`<li>${esc(t)}</li>`).join('');R.metas=metas(R);try{mpUI()}catch(e){}try{extUI()}catch(e){}try{saudeUI()}catch(e){}
   if(R.data){R.reav=addDays(R.data,56);$('reav').innerHTML=`Próxima reavaliação sugerida: <b>${dPT(R.reav)}</b> (8 semanas) · ${(()=>{const sv=LIST.find(y=>docId(y)===docId(R));return sv&&sv.agendada===R.reav?'<span style="color:var(--ok)">Na agenda ✓</span>':`<button type="button" class="lnk" data-cal-nome="${esc(R.nome)}" data-cal-d="${R.reav}" style="background:none;border:0;padding:0;color:#e2c485;text-decoration:underline;cursor:pointer;font:inherit">Adicionar ao Google Calendar</button>`})()}`}
   evo();navUI();fotosUI();
-  const prev=LIST.filter(x=>x.nome.toLowerCase()===R.nome.toLowerCase()&&x.data<R.data).sort((a,b)=>a.data<b.data?1:-1)[0];
+  const prev=anterior(R),pm=mesmoModo(prev,R)?prev:undefined;
   $('cmpWrap').hidden=!prev;
-  R.previsao=null;faUI();vidaUI();radarUI(prev);bodyUI(prev);previsao();coerencia(prev);
+  R.previsao=null;faUI();vidaUI();adUI();radarUI(pm);bodyUI(pm);previsao();coerencia(prev);
   if(!prev)return;
   R.mud=mudancas(prev);
   $('cmp').innerHTML=`<span style="color:#a39d92">vs ${new Date(prev.data+'T12:00').toLocaleDateString('pt-PT')}</span>`+
@@ -1526,10 +1568,12 @@ const MDC={peso:{l:'Peso',v:1,u:' kg',src:'o peso oscila até ~1 kg de um dia pa
  t_sr:{l:'Sentar e alcançar',v:4.5,u:' cm',src:'teste-reteste: MDD95 4,5 cm (PMC9240627)'},
  t_walk:{l:'6 min a andar',v:50,u:' m',src:'MDC ≈45 m e diferença clinicamente importante ≈54 m (PMC/ClinicalTrials, Redelmeier 1997)'}};
 function mudancas(prev){const out=[],pc=prev.campos||{},num=v=>{const x=parseFloat(v);return isFinite(x)?x:null};
-  const add=(l,a,b,u,inv,k)=>{if(a==null||b==null)return;const x=a-b,good=inv?x<0:x>0,z=k&&MDC[k],real=z?Math.abs(x)>=z.v:null,zero=Math.abs(x)<0.05;
+  const add=(l,a,b,u,inv,k,id)=>{if(a==null||b==null)return;
+    if(id&&distTem(id,R)!==distTem(id,prev)){out.push({l,txt:'não comparável',x:0,real:null,good:false,src:'Uma medição foi feita por ti e a outra pelo cliente em casa: métodos diferentes não se comparam.',cls:'neu',metodo:1});return}
+    const x=a-b,good=inv?x<0:x>0,z=k&&MDC[k],real=z?Math.abs(x)>=z.v:null,zero=Math.abs(x)<0.05;
     out.push({l,txt:`${x>0?'+':''}${f1(x)}${u}`,x,real,good,src:z&&z.src,cls:zero||real===false?'neu':good?'up':'down'})};
-  add('Peso',R.peso,prev.peso,' kg',true,'peso');add('%MG',R.mg,prev.mg,' pp',true,'mg');add('Massa magra',R.mm,prev.mm,' kg',false);add('Cintura',R.cintura,prev.cintura,' cm',true,'cintura');
-  [['t_grip','Preensão',' kg'],['t_sr','Sentar e alcançar',' cm'],['t_walk','6 min a andar',' m'],['t_chair','Cadeira 30 s',' rep'],['t_cooper','Cooper',' m']].forEach(([id,l,u])=>{if($(id))add(l,n(id),num(pc[id]),u,false,MDC[id]?id:null)});
+  add('Peso',R.peso,prev.peso,' kg',true,'peso','peso');add('%MG',R.mg,prev.mg,' pp',true,'mg');add('Massa magra',R.mm,prev.mm,' kg',false);add('Cintura',R.cintura,prev.cintura,' cm',true,'cintura','cintura');
+  [['t_grip','Preensão',' kg'],['t_sr','Sentar e alcançar',' cm'],['t_walk','6 min a andar',' m'],['t_chair','Cadeira 30 s',' rep'],['t_flex','Flexões',' rep'],['t_bal','Equilíbrio',' s'],['t_cooper','Cooper',' m']].forEach(([id,l,u])=>{if($(id))add(l,n(id),num(pc[id]),u,false,MDC[id]?id:null,id)});
   return out}
 
 function reavUI(){
@@ -1556,7 +1600,7 @@ function hist(){reavUI();
   const ESTT={atr:'Reavaliação em atraso',sem7:'Reavaliação esta semana',ok:'Em dia',sem:'Sem reavaliação marcada'};
   $('hist').innerHTML=gs.length?gs.map(ix=>{ix.sort((u,v)=>a[u].data<a[v].data?1:-1);const x0=a[ix[0]];
     const es=est(ix);return `<section class="hc st-${es}"><header><b>${esc(x0.nome)}</b><small>${ix.length} avaliação(ões) · última ${esc(dPT(x0.data))}${x0.reav?' · próxima '+esc(dPT(x0.reav)):''}</small><span class="hst ${es}">${ESTT[es]}</span>${spark(ix)}<button type="button" class="rgB" data-rgpd="${esc(x0.nome)}" title="Proteção de dados: exportar ou apagar">RGPD</button><button data-r="${ix[0]}">Reavaliar</button></header>`+
-    ix.map(i=>{const x=a[i];return `<div><p>${esc(dPT(x.data))} · ${x.mg!=null?esc(f1(x.mg))+'% MG':esc(f1(x.peso))+' kg'}${x.testes&&x.testes.avg!=null?' · aptidão '+esc(f1(x.testes.avg)):''}</p>${x.origem==='pc'?'':`<button data-l="${i}">Abrir</button><button data-sh="${i}" title="Link privado com o relatório interativo">Link cliente</button><button data-p="${i}">PDF médico</button><button data-c="${i}">PDF cliente</button>`}${x.origem==='pc'?`<small style="flex:1;color:#a39d92">Importada da Premium Coach</small>`:`<button data-g="${i}">Drive</button>`}<button data-d="${i}" aria-label="Apagar">Apagar</button></div>`}).join('')+'</section>'}).join(''):'<p style="font-size:13px;color:#a39d92;margin:0">Nenhum cliente encontrado.</p>';
+    ix.map(i=>{const x=a[i];return `<div><p>${esc(dPT(x.data))} · ${x.mg!=null?esc(f1(x.mg))+'% MG':esc(f1(x.peso))+' kg'}${x.testes&&x.testes.avg!=null?' · aptidão '+esc(f1(x.testes.avg)):''}${x.dist?' · <span class="dtg">À distância</span>':''}</p>${x.origem==='pc'?'':`<button data-l="${i}">Abrir</button><button data-sh="${i}" title="Link privado com o relatório interativo">Link cliente</button><button data-p="${i}">PDF médico</button><button data-c="${i}">PDF cliente</button>`}${x.origem==='pc'?`<small style="flex:1;color:#a39d92">Importada da Premium Coach</small>`:`<button data-g="${i}">Drive</button>`}<button data-d="${i}" aria-label="Apagar">Apagar</button></div>`}).join('')+'</section>'}).join(''):'<p style="font-size:13px;color:#a39d92;margin:0">Nenhum cliente encontrado.</p>';
 }
 const say=t=>{try{window.__sayHook&&window.__sayHook(t)}catch(e){}$('msg').textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>$('msg').textContent='',4000)};
 
@@ -1590,7 +1634,7 @@ function abrirRegisto(x){
     set('pas',x.pas);set('pad',x.pad);set('fcr',x.fcr);bpWas=bpLvl()===3;
     const c=x.cons||{};$('cs_dados').checked=!!c.dados;$('cs_verdade').checked=!!c.verdade;$('cs_partilha').checked=!!c.partilha;$('cs_fotos').checked=!!c.fotos;$('cs_sup').checked=!!c.sup;sigAntiga=!!x.assin&&!c.sup;supSet(x.sup&&x.sup.i);pintarSig(x.assin);
     const pe=x.per||{};set('per_braco',pe.braco);set('per_torax',pe.torax);set('per_coxa',pe.coxa);set('per_gemeo',pe.gemeo);
-    FOTOS={...(x.fotos||{})};
+    FOTOS={...(x.fotos||{})};DIST=x.dist||null;
     sujo=false;calc();
 }
 function reavaliar(x){
@@ -1742,6 +1786,7 @@ async function gerarPDF(x,ret){
   if(x.externa){const E=x.externa,v=(k,u)=>E[k]!=null?f1(E[k])+u:'–';H('Pesagem externa ('+[E.aparelho,E.origem].filter(Boolean).join(' · ')+(E.data?', '+dPT(E.data):'')+')');
     T(['Peso','% massa gorda','Massa gorda','Massa magra','M. muscular esquelética','Gordura visceral','Água'],[[v('peso',' kg'),v('mg','%'),v('mgKg',' kg'),v('mm',' kg'),v('smm',' kg'),E.visc!=null?String(Math.round(E.visc)):'–',E.agua!=null?f1(E.agua)+'%':E.aguaL!=null?f1(E.aguaL)+' L':'–']]);
     P('Método diferente das pregas cutâneas: comparar só com pesagens do mesmo aparelho e nas mesmas condições (Kyle et al., 2004, ESPEN).',{fs:7.5,c:[120,120,120]});y+=2}
+  if(x.dist)P(distNota(x),{fs:8.5,b:true});
   // 3 antropometria
   H('Antropometria e composição corporal');
   const rows=[
@@ -1896,6 +1941,7 @@ async function gerarPDFCliente(x,ret){
   if(x.rca)lin.push(['Cintura em relação à altura',x.rca.toFixed(2).replace('.',','),cls.rca(x.rca)[0],x.rca<.5?'A cintura está abaixo de metade da altura':'A cintura está acima de metade da altura']);
   if(x.bp)lin.push(['Tensão arterial',`${x.pas??'–'}/${x.pad??'–'} mmHg`,x.bp.dot,x.bp.lab]);
   (x.testes&&x.testes.all||[]).filter(t=>t.score!=null).forEach(t=>lin.push([t.nome,t.val,dotC(t.score),t.lab]));
+  if(x.dist&&(x.dist.ids||[]).length)lin.push(['Como foi medido','Em casa',null,'Medidas e testes feitos por ti. Comparamos só com avaliações feitas da mesma forma']);
   if(lin.length){H('Os teus resultados');
     doc.autoTable({startY:y,head:[['Medida','Hoje','Como está','Detalhe']],body:lin.map(([a,b,k,d])=>[W(a),W(b),k?AMIG[k][0]:'',W(d)]),theme:'plain',margin:{left:M,right:M},
       styles:{font:'helvetica',fontSize:9,cellPadding:2.2,textColor:[40,40,40]},headStyles:{textColor:[154,122,63],fontStyle:'bold',lineWidth:{bottom:.4},lineColor:G},
@@ -2000,7 +2046,7 @@ function limparTudo(){
   $('nome').value='';$('data').value=today();$('sx_m').checked=true;$('m_jp3').checked=true;$('ativ').value='1.375';TIDS.forEach(i=>{if($(i).tagName==='SELECT')$(i).selectedIndex=0});
   PARQ.forEach((_,i)=>$('q'+(i+1)).checked=false);$('pq_auth').checked=false;FUIDS.forEach(k=>$('fu_'+k).checked=false);['fu_ok','fu_doente','fu_grav'].forEach(k=>$(k).checked=false);fuCount();bpWas=false;
   ['cs_dados','cs_verdade','cs_partilha','cs_fotos','cs_sup'].forEach(i=>$(i).checked=false);sigAntiga=false;supSet();limparSig();
-  $('obj').value='';$('obs').value='';FOTOS={};
+  $('obj').value='';$('obs').value='';FOTOS={};DIST=null;AD_IDS.forEach(k=>$(k).value='');
   apagarRascunho();sujo=false;calc();
 }
 $('asum').addEventListener('click',e=>{const t=e.target.closest('[data-ir]');if(t){e.preventDefault();e.stopPropagation();irPara(t.dataset.ir)}},true);
@@ -2661,19 +2707,20 @@ let PRE=null;
 async function preLista(){const V=window.__lpV;if(PRE)return PRE;PRE=V&&V.aberto()?((await V.ler('pre-recebidas'))||[]):[];return PRE}
 async function preGuardar(){await window.__lpV.gravar('pre-recebidas',PRE);preUI()}
 async function preUI(){const w=$('preWrap');if(!w)return;w.hidden=!SB.disponivel();if(w.hidden)return;const L=cofreBloqueado()?[]:await preLista();
-  $('preL').innerHTML=L.length?L.map((x,i)=>{const pq=(x.pq||[]).filter(Boolean).length,fu=(x.pqfu||[]).length;return `<div class="preC"><p><b>${esc(x.nome||'Sem nome')}</b><small>Recebida a ${esc(new Date(x.recebido||Date.now()).toLocaleDateString('pt-PT'))} · ${x.obj?esc(x.obj)+' · ':''}PAR-Q+: ${pq?`<b style="color:var(--warn)">${pq} “Sim”${fu?`, ${fu} no seguimento`:''}</b>`:'tudo “Não”'}${x.pqAdiar&&(x.pqAdiar.doente||x.pqAdiar.grav)?' · <b style="color:var(--warn)">adiar/rever</b>':''}</small></p><button type="button" data-pre="${i}" class="pri">Começar avaliação</button><button type="button" data-prex="${i}">Descartar</button></div>`}).join(''):'<p class="rgN" style="margin:0">Nenhuma por abrir. Envia o link antes da sessão: o cliente responde ao PAR-Q+, estilo de vida e consentimento no telemóvel, e chega tudo aqui encriptado.</p>'}
+  $('preL').innerHTML=L.length?L.map((x,i)=>{const pq=(x.pq||[]).filter(Boolean).length,fu=(x.pqfu||[]).length;return `<div class="preC"><p><b>${esc(x.nome||'Sem nome')}</b>${x.tipo==='dist'?' <span class="dtg">À distância</span>':''}<small>Recebida a ${esc(new Date(x.recebido||Date.now()).toLocaleDateString('pt-PT'))} · ${x.obj?esc(x.obj)+' · ':''}PAR-Q+: ${pq?`<b style="color:var(--warn)">${pq} “Sim”${fu?`, ${fu} no seguimento`:''}</b>`:'tudo “Não”'}${x.pqAdiar&&(x.pqAdiar.doente||x.pqAdiar.grav)?' · <b style="color:var(--warn)">adiar/rever</b>':''}</small></p><button type="button" data-pre="${i}" class="pri">${x.tipo==='dist'?'Ver resultados':'Começar avaliação'}</button><button type="button" data-prex="${i}">Descartar</button></div>`}).join(''):'<p class="rgN" style="margin:0">Nenhuma por abrir. Envia o link antes da sessão: o cliente responde no telemóvel e chega tudo aqui encriptado. Para clientes online, a avaliação à distância junta medidas, testes simples e fotos feitos em casa.</p>'}
 async function criarConvite(){if(precisaNuvem())return;const nome=($('pvNome').value||'').trim(),dias=+$('pvDias').value||7,tel=($('pvTel').value||'').trim();
   const k=await preChave(true),token=rndU(24),exp=new Date(Date.now()+dias*864e5).toISOString();
   const r=await sbReq('/rest/v1/convites',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify([{owner:SB.s.uid,token,pub:k.pub,info:{nome,responsavel:'Luís Pereira',contacto:SB.email,prazo:prazoAnos()},expira:exp}])});
   if(!r.ok){say('Não foi possível criar o link ('+r.status+').');return}
   if(SBD.prechave)sincronizar();acesso('Criou link de pré-avaliação',nome);
   const pn=nome.split(/\s+/)[0];painelLink('Pré-avaliação'+(nome?' · '+nome:''),`Válido ${dias} dias e só pode ser usado uma vez. As respostas são encriptadas no telemóvel do cliente: nem o servidor as consegue ler.`,baseCli()+'#pre='+token,`Olá${pn?' '+pn:''}! Antes da nossa avaliação, responde por favor a este questionário rápido (5 min): saúde, estilo de vida e consentimento. É privado e encriptado. Obrigado! — Luís`,tel)}
-function abrirPreNovo(){if(precisaNuvem())return;$('setBox').innerHTML=`<span class="lvl">PRÉ-AVALIAÇÃO</span><h3 id="setT">Enviar ao cliente</h3><p class="rgN">O cliente preenche no telemóvel o PAR-Q+ (com o seguimento), o estilo de vida (IPAQ curto e sono), os dados pessoais e o consentimento com assinatura. Na sessão só tens de medir e testar.</p>
+function abrirPreNovo(){if(precisaNuvem())return;$('setBox').innerHTML=`<span class="lvl">PRÉ-AVALIAÇÃO</span><h3 id="setT">Enviar ao cliente</h3><p class="rgN">O cliente responde no telemóvel, quase sempre só com toques: dados pessoais, objetivo, PAR-Q+, estilo de vida, perfil de adesão e consentimento com assinatura. Pode parar a meio e continuar depois. Na sessão só tens de medir e testar.</p>
   <div class="rgA"><label class="rgL">Nome do cliente (opcional)<input id="pvNome" autocomplete="off"></label><label class="rgL">Telemóvel (para o WhatsApp, opcional)<input id="pvTel" type="tel" inputmode="tel" autocomplete="off" placeholder="912 345 678"></label>
   <label class="rgL">Validade<select id="pvDias"><option value="3">3 dias</option><option value="7" selected>7 dias</option><option value="14">14 dias</option></select></label><button type="button" id="pvOk" class="pri"><b>Criar link e QR</b></button></div><div class="mbtns"><button data-x>Cancelar</button></div>`;
   $('setModal').classList.add('on');$('pvNome').focus();$('pvOk').onclick=criarConvite}
-$('vCli').addEventListener('click',async e=>{if(e.target.id==='bPre'){abrirPreNovo();return}
+$('vCli').addEventListener('click',async e=>{if(e.target.id==='bPre'){abrirPreNovo();return}if(e.target.id==='bDist'){distNovo();return}
   const a=e.target.dataset.pre,d=e.target.dataset.prex;if(a==null&&d==null)return;const L=await preLista();
+  if(a!=null&&L[+a].tipo==='dist'){await distAbrir(+a);return}
   if(a!=null){const x={...L[+a],data:today()};delete x.recebido;abrirRegisto(x);sujo=true;guardarRascunho();PRE.splice(+a,1);await preGuardar();view('av');scrollTo(0,0);acesso('Abriu pré-avaliação',x.nome);say('Pré-avaliação carregada: confirma o PAR-Q+ com o cliente e segue para as medições.')}
   if(d!=null){if(e.target.dataset.sure){PRE.splice(+d,1);await preGuardar();say('Pré-avaliação descartada.')}else{e.target.dataset.sure=1;e.target.textContent='Confirmar'}}});
 async function preReceber(){const V=window.__lpV;let r=await sbReq('/rest/v1/pre_respostas?select=id,cifra,criado&order=id.asc');if(!r.ok)return 0;const rows=await r.json();if(!rows.length)return 0;
@@ -2687,12 +2734,12 @@ async function preChaveSync(){const V=window.__lpV,uid=SB.s.uid;let k=await preC
 /* relatório partilhado: o link leva a chave depois do “#”, que nunca chega ao servidor */
 const PARTN=()=>window.__lpV.ler('partilhas').then(x=>x||[]);
 async function partilhar(x){if(precisaNuvem())return;if(!x){say('Guarda a avaliação antes de a partilhar.');return}
-  const prev=LIST.filter(y=>String(y.nome).toLowerCase()===String(x.nome).toLowerCase()&&y.data<x.data).sort((a,b)=>a.data<b.data?1:-1)[0];
+  const prev=anterior(x);
   const cats=x.testes&&x.testes.cats||[],C=(f,...a)=>{try{return f(...a)}catch(e){return null}};
   const snap={v:1,nome:x.nome,data:x.data,sexo:x.sexo,idade:x.idade,obj:x.obj,
     comp:[['% massa gorda',x.mg,'%',x.mg!=null&&C(cls.mg,x.mg,x.sexo),1],['Massa magra',x.mm,'kg',null,1],['Peso',x.peso,'kg',null,1],['Cintura',x.cintura,'cm',x.cintura&&C(cls.cin,x.cintura,x.sexo),0],['IMC',x.imc,'',x.imc&&C(cls.imc,x.imc),1]].filter(z=>z[1]!=null),
-    cats:cats.map(c=>({nome:c.nome,avg:c.avg})),radar:cats.length>=3?C(radarSVG,cats,prev&&prev.testes&&prev.testes.cats?Object.assign([...prev.testes.cats],{data:prev.data}):null):'',
-    fitAge:x.fitAge||null,mud:(x.mud||[]).map(m=>({l:m.l,txt:m.txt,cls:m.cls,real:m.real})),prevData:prev&&prev.data,metas:(x.metas||[]).slice(0,6),meta:x.meta||null,previsao:x.previsao||'',reav:x.reav||'',
+    cats:cats.map(c=>({nome:c.nome,avg:c.avg})),radar:cats.length>=3?C(radarSVG,cats,mesmoModo(prev,x)&&prev.testes&&prev.testes.cats?Object.assign([...prev.testes.cats],{data:prev.data}):null):'',
+    fitAge:x.fitAge||null,mud:(x.mud||[]).map(m=>({l:m.l,txt:m.txt,cls:m.cls,real:m.real})),prevData:prev&&prev.data,metas:(x.metas||[]).slice(0,6),meta:x.meta||null,previsao:x.previsao||'',reav:x.reav||'',dist:x.dist?1:0,
     pt:{nome:'Luís Pereira',funcao:'Personal Trainer',local:'Fitness Factory Torres Vedras'}};
   const key=crypto.getRandomValues(new Uint8Array(32)),ak=await crypto.subtle.importKey('raw',key,'AES-GCM',false,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12));
   const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},ak,new TextEncoder().encode(JSON.stringify(snap))),cifra=b64u(iv)+'.'+b64u(ct),token=rndU(18),exp=new Date(Date.now()+30*864e5).toISOString();
@@ -3078,14 +3125,14 @@ function pulsoReceber(x,quando){const e=ENT.env.find(z=>z.id===x.tok),k=x.k||(e&
 
 /* ---------- receber tudo o que chega pelos convites ---------- */
 preReceber=async function(){try{await entSync()}catch(e){}let r=await sbReq('/rest/v1/pre_respostas?select=id,cifra,criado&order=id.asc');if(!r.ok)return 0;const rows=await r.json();if(!rows.length)return 0;
-  await preLista();await entLer();let n=0;const np=[],nm=[];
+  await preLista();await entLer();let n=0;const np=[],nm=[],nd=[];
   for(const w of rows){let x;try{x=await abrirPreCifra(w.cifra)}catch(e){continue}const q=Date.parse(w.criado)||Date.now();
     if(x.tipo==='pulso'){const nn=pulsoReceber(x,q);if(nn)np.push(nn);await entGravar()}
     else if(x.tipo==='med'){const nn=cartaReceber(x,q);if(nn)nm.push(nn);await entGravar()}
-    else{x.recebido=q;PRE.push(x);n++;await preGuardar();acesso('Recebeu pré-avaliação',x.nome)}
+    else{x.recebido=q;PRE.push(x);n++;await preGuardar();acesso(x.tipo==='dist'?'Recebeu avaliação à distância':'Recebeu pré-avaliação',x.nome);if(x.tipo==='dist')nd.push(x.nome)}
     await sbReq('/rest/v1/pre_respostas?id=eq.'+w.id,{method:'DELETE'})}
-  const m=[];if(n)m.push(n===1?`Nova pré-avaliação de ${PRE.at(-1).nome||'um cliente'}.`:`${n} novas pré-avaliações.`);if(np.length)m.push(np.length===1?`${np[0]} respondeu ao pulso.`:`${np.length} pulsos respondidos.`);if(nm.length)m.push(`Parecer médico de ${nm.join(', ')} recebido: está na ficha de saúde.`);
-  if(m.length)say(m.join(' '));try{await entSync()}catch(e){}return n+np.length+nm.length};
+  const m=[];if(nd.length){m.push(nd.length===1?`Avaliação à distância de ${nd[0]||'um cliente'} recebida.`:`${nd.length} avaliações à distância recebidas.`);n-=nd.length}if(n)m.push(n===1?`Nova pré-avaliação de ${PRE.at(-1).nome||'um cliente'}.`:`${n} novas pré-avaliações.`);if(np.length)m.push(np.length===1?`${np[0]} respondeu ao pulso.`:`${np.length} pulsos respondidos.`);if(nm.length)m.push(`Parecer médico de ${nm.join(', ')} recebido: está na ficha de saúde.`);
+  if(m.length)say(m.join(' '));try{await entSync()}catch(e){}return n+nd.length+np.length+nm.length};
 
 /* ---------- ponte com o médico ---------- */
 function cartaDados(){const M=[];PARQ.forEach((q,i)=>{if($('q'+(i+1)).checked)M.push('PAR-Q+: “Sim” a “'+q+'”')});
@@ -3185,6 +3232,45 @@ $('setModal').addEventListener('click',async e=>{const b=e.target.closest('[data
   ['env','resp','med'].forEach(t=>ENT[t].forEach(apaga));if(ENT.ok)delete ENT.ok[k];await entGravar(true)},true);
 {const _h=hist;hist=function(){const r=_h.apply(this,arguments);try{entUI()}catch(e){}return r}}
 addEventListener('lp-desbloqueado',()=>{ENT=null;setTimeout(()=>{try{entUI()}catch(e){}},300)});
+/* v38: avaliação à distância. O cliente mede-se e faz testes simples em casa (link de uso único, encriptado de ponta a ponta).
+   Evidência: levantar e sentar 30 s autoaplicado com instruções digitais, ICC 0,87 face ao fisioterapeuta, com cerca de 1,5 repetições a mais
+   (PMC12053707); cintura medida pelo próprio com instruções, quase sempre dentro dos limites de concordância (BMC Med Res Methodol 2016;16:49).
+   Por isso os valores ficam marcados e nunca se comparam com os presenciais. */
+document.querySelector('#sec-cli h2').insertAdjacentHTML('afterend','<div id="distMsg" class="distM" hidden></div>');
+function distUI(){const w=$('distMsg');w.hidden=!DIST;if(!DIST)return;
+  const L=(DIST.ids||[]).map(i=>DNOME[i]).filter(Boolean),S={saude:'Não fez testes físicos: respondeu “Sim” na triagem de saúde. Fala com o cliente antes de avançar.',saltou:'O cliente preferiu não fazer os testes físicos.',parte1:'O cliente enviou só as respostas (parte 1), sem medidas nem testes.'}[DIST.semTestes];
+  w.innerHTML=`<p><b>Avaliação à distância</b> ${L.length?'Medido pelo cliente em casa: '+esc(L.join(', '))+'. Se voltares a medir um destes valores, escreve por cima e ele passa a contar como teu.':''}</p>${S?`<p class="w">${S}</p>`:''}${DIST.dor?`<p class="w">Sentiu dor ou mal-estar nos testes: ${esc(DIST.dor)}. Esclarece antes de prescrever.</p>`:''}${(DIST.ids||[]).includes('t_chair')?'<p class="hint">Em casa contam-se, em média, mais 1 a 2 levantares do que com um profissional.</p>':''}`}
+// um valor reescrito por ti deixa de ser “à distância”
+document.querySelector('main').addEventListener('input',e=>{if(!DIST||!e.isTrusted||!distTem(e.target.id))return;DIST={...DIST,ids:DIST.ids.filter(i=>i!==e.target.id)};calc()},true);
+
+function distNovo(k){if(precisaNuvem())return;const C=clientesAtivos();
+  $('setBox').innerHTML=`<span class="lvl">AVALIAÇÃO À DISTÂNCIA</span><h3 id="setT">Enviar ao cliente</h3><p class="rgN">Para clientes online. No telemóvel, o cliente responde às perguntas, mede peso, altura e cintura, faz 2 ou 3 testes simples com cronómetro e, se quiser, tira fotos com silhueta. Quem responder “Sim” na triagem de saúde não faz testes físicos.</p>
+  <div class="rgA"><label class="rgL">Nome do cliente<input id="dvNome" list="dvL" autocomplete="off"><datalist id="dvL">${C.map(c=>`<option value="${esc(c.nome)}">`).join('')}</datalist></label>
+  <label class="rgL">Tipo<select id="dvModo"><option value="completa">Cliente novo: perguntas + medidas e testes (15 min)</option><option value="curta">Já é cliente: saúde + medidas e testes (10 min)</option></select></label>
+  <label class="rgL">Telemóvel (para o WhatsApp, opcional)<input id="dvTel" type="tel" inputmode="tel" autocomplete="off" placeholder="912 345 678"></label>
+  <label class="rgL">Validade<select id="dvDias"><option value="7">7 dias</option><option value="14" selected>14 dias</option><option value="30">30 dias</option></select></label></div>
+  <div class="mbtns"><button data-x>Cancelar</button><button class="pri" id="dvOk">Criar link e QR</button></div>`;$('setModal').classList.add('on');
+  const cli=()=>C.find(c=>c.k===kNome($('dvNome').value.trim()));
+  $('dvNome').oninput=()=>{const c=cli();$('dvModo').value=c?'curta':'completa';if(c&&c.x.tel)$('dvTel').value=c.x.tel};if(k){$('dvNome').value=k;$('dvNome').oninput()}$('dvNome').focus();
+  $('dvOk').onclick=async()=>{const nome=$('dvNome').value.trim(),c=cli();let modo=$('dvModo').value,dias=+$('dvDias').value||14,tel=$('dvTel').value.trim();
+    if(!nome){say('Escreve o nome do cliente.');return}if(modo==='curta'&&(!c||!c.x.nasc)){say(c?'Falta a data de nascimento deste cliente: usa a versão de cliente novo.':'Não encontro este cliente: usa a versão de cliente novo.');$('dvModo').value='completa';return}
+    $('dvOk').disabled=true;const L=await novoConvite('dist',{modo,nome:c?c.nome:nome,k:c?c.k:'',responsavel:'Luís Pereira',contacto:SB.email,prazo:prazoAnos(),...(modo==='curta'?{nasc:c.x.nasc,sexo:c.x.sexo,altura:c.x.altura}:{})},dias);if(!L){$('dvOk').disabled=false;return}
+    acesso('Criou link de avaliação à distância',nome);const pn=nome.split(/\s+/)[0];
+    painelLink('Avaliação à distância · '+nome,`Válido ${dias} dias, uso único. O cliente pode parar a meio e continuar no mesmo telemóvel. Tudo é encriptado: nem o servidor consegue ler.`,L.link,
+     `Olá ${pn}! ${modo==='curta'?'Está na altura de ver o teu progresso':'Vamos começar pela tua avaliação'}. Faz tudo em casa, no telemóvel, em cerca de ${modo==='curta'?10:15} minutos. Vais precisar de balança, fita métrica e uma cadeira firme. Podes parar a meio e continuar depois. — Luís`,tel)}}
+
+async function distAbrir(i){const L=await preLista(),x=L[i];if(!x)return;const D=x.dist||{},dt=D.data||today();
+  const ant=LIST.filter(y=>kNome(y.nome)===(x.k||kNome(x.nome))&&y.origem!=='pc').sort((a,b)=>a.data<b.data?1:-1)[0];
+  const rec={...x,data:dt};['recebido','fotosB64','tipo','tok','k','modo'].forEach(k=>delete rec[k]);
+  if(x.modo==='curta'&&ant){rec.nome=ant.nome;['email','tel','obj','ativ','sexo','nasc','meta','saude','assin','cons'].forEach(k=>{if(rec[k]==null||rec[k]==='')rec[k]=ant[k]});rec.cons={...(ant.cons||{}),...(rec.cons||{}),...(D.consF?{fotos:true}:{})};delete rec.cons.sup;
+    if(rec.altura==null)rec.altura=ant.altura;const c0=ant.campos||{};rec.campos={...Object.fromEntries(AD_IDS.map(k=>[k,c0[k]||''])),...rec.campos}}
+  else if(D.consF)rec.cons={...(rec.cons||{}),fotos:true};
+  if(sujo&&!distAbrir.ok){distAbrir.ok=setTimeout(()=>distAbrir.ok=null,6000);say('Tens uma avaliação por guardar. Guarda-a, ou toca outra vez em “Ver resultados” para a substituir.');return}
+  const F=x.fotosB64||{},fotos={},ks=Object.keys(F).filter(k=>['frente','lado','costas'].includes(k)&&/^data:image\/jpeg;base64,/.test(F[k]));
+  if(ks.length){const as=await window.claude?.use?.('assets');for(const k of ks)try{const b=Uint8Array.from(atob(F[k].split(',')[1]),c=>c.charCodeAt(0)),u=await as.upload(new Blob([b],{type:'image/jpeg'}),{type:'image/jpeg'});fotos[k]=u.id}catch(e){}
+    if(Object.keys(fotos).length<ks.length){say('Não consegui guardar as fotos neste aparelho. A avaliação continua na lista: tenta outra vez.');return}}
+  rec.fotos=fotos;abrirRegisto(rec);sujo=true;guardarRascunho();PRE.splice(i,1);await preGuardar();view('av');scrollTo(0,0);acesso('Abriu avaliação à distância',rec.nome);
+  const dup=LIST.some(y=>docId(y)===docId(rec));say(dup?`Atenção: já tens uma avaliação de ${rec.nome} nessa data. Muda a data antes de guardar, para não a substituir.`:'Avaliação à distância aberta. Confirma as respostas, revê e guarda.')}
 /* v19: fontes e versões */
 var FONTES_REV='2026-12-22';
 var FONTES=[

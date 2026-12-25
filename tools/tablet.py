@@ -124,6 +124,7 @@ src0=open(SRC).read()
 i=src0.index('const PARQ=[');j=src0.index('];',i)+2;PQ=src0[i:j]
 i=src0.index('const FU=[');j=src0.index("$('fuList')",i);FUs=src0[i:j]
 cs=open(os.path.join(RAIZ,'src','pages','cliente.html')).read()
+cs=cs.replace('/*FLUXO*/',open(os.path.join(RAIZ,'src','pages','cliente-fluxo.js'),encoding='utf-8').read())
 assert '/*PARQ*/' in cs and '/*FU*/' in cs and '/*FONTCSS*/' in cs
 cs=cs.replace('/*PARQ*/',PQ).replace('/*FU*/',FUs).replace('/*FONTCSS*/',css)
 open(OUT+'/cliente.html','w').write(cs)
@@ -145,7 +146,7 @@ open(OUT+'/manifest.webmanifest','w').write('''{
   ]
 }
 ''')
-open(OUT+'/sw.js','w').write('''const C='avaliacao-lp-v22';
+open(OUT+'/sw.js','w').write('''const C='avaliacao-lp-v23';
 const FILES=['./','index.html','manifest.webmanifest','lib/jspdf.umd.min.js','lib/jspdf.plugin.autotable.min.js','lib/xlsx.full.min.js','lib/pdf.min.js','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','''+','.join("'fonts/"+f+"'" for f in sorted(os.listdir(FF)))+'''];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});

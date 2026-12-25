@@ -14,7 +14,7 @@
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gAur" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v37 · ONLINE</span><span id="gClk">--:--:--</span></div>
+<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v38 · ONLINE</span><span id="gClk">--:--:--</span></div>
 <div class="gTel tr"><span id="gDate" aria-hidden="true"></span><span aria-hidden="true">TORRES VEDRAS</span></div>
 <div class="gTel bl" aria-hidden="true"><span>PROTOCOLO</span><b>PAR-Q+ 2025 · ACSM 2026</b></div>
 <div class="gTel br" aria-hidden="true"><span>ENCRIPTAÇÃO</span><b>PBKDF2 · SHA-256</b></div>
@@ -228,6 +228,8 @@ textarea.ta{width:100%;min-height:120px;border:1px solid var(--line);border-radi
 </div>
 <p class="hint" style="margin-top:10px"><b>Vigorosa:</b> respiração muito acelerada (correr, ciclismo rápido, aulas intensas, cargas pesadas). <b>Moderada:</b> respiração um pouco acelerada (bicicleta a ritmo normal, transportar cargas leves; não inclui caminhar).</p>
 <div class="vres" id="vRes"></div>
+<h3 class="adT">Perfil de adesão</h3><p class="hint">Sete perguntas rápidas para acertares na dose de treino e de acompanhamento. Na pré-avaliação, o cliente já responde pelo telemóvel.</p>
+<div class="grid" id="adG"></div><div id="adOut"></div>
 </section>
 <section class="card" id="sec-obs">
 <h2><i>9</i>Observações do avaliador</h2>
@@ -310,7 +312,7 @@ textarea.ta{width:100%;min-height:120px;border:1px solid var(--line);border-radi
 <div class="msg" id="msg" role="status" aria-live="polite"></div>
 <section id="vCli" aria-label="Clientes"><div class="res vcw"><h2>Clientes</h2><p class="who">Reavaliações, histórico, cópias de segurança e exportação.</p><p id="cliEmpty" class="who" hidden>Ainda não há avaliações guardadas. Guarda a primeira em "Avaliação".</p>
 <div id="negWrap" class="negW" hidden></div>
-<div id="preWrap" class="preW" hidden><div class="preH"><h3>Pré-avaliação pelo telemóvel</h3><button type="button" id="bPre" class="pri">Enviar link ao cliente</button></div><div id="preL"></div></div>
+<div id="preWrap" class="preW" hidden><div class="preH"><h3>Pré-avaliação e avaliação à distância</h3><span class="preB"><button type="button" id="bPre" class="pri">Pré-avaliação</button><button type="button" id="bDist">Avaliação à distância</button></span></div><div id="preL"></div></div>
 <div id="reavWrap" hidden><h3>Reavaliações</h3><div class="rv-sum" id="rvSum"></div><div class="rv" id="rv"></div></div>
 <div id="histWrap" hidden><h3>Histórico</h3><div class="hfil" id="hfil" role="tablist"></div><p class="sync" id="sync">A ligar à nuvem…</p><div class="hbar"><button type="button" id="bBak">Cópia de segurança</button><label>Repor cópia<input type="file" id="fBak" accept="application/json,.json" hidden></label><button type="button" id="bXls">Exportar Excel</button></div><input id="hq" type="search" placeholder="Procurar cliente…" aria-label="Procurar cliente" style="width:100%;height:44px;border-radius:10px;border:1px solid #3a3a3a;background:#1b1b1b;color:#f3f0ea;padding:0 12px;margin-bottom:8px;font-size:16px"><div class="hist" id="hist"></div></div>
 </div></section>
