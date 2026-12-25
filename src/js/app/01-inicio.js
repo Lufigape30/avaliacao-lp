@@ -17,7 +17,12 @@ const PARQ=[
 "Tomas medicação prescrita para uma doença crónica?",
 "Tens (ou tiveste nos últimos 12 meses) um problema ósseo, articular ou muscular que possa piorar com a atividade física?",
 "O médico já disse que só deves fazer atividade física com supervisão médica?"];
-$('parq').innerHTML=PARQ.map((q,i)=>`<label for="q${i+1}"><span>${i+1}. ${q}</span><input type="checkbox" id="q${i+1}" aria-label="Sim"></label>`).join('');
+/* v40: cada pergunta tem de ter resposta. PQR = null (por perguntar), false ou true; a caixa q1–q7 continua a guardar o "Sim" */
+var PQR=PARQ.map(()=>null);
+$('parq').innerHTML=PARQ.map((q,i)=>`<div class="pqi" id="pqi${i+1}"><p id="pqt${i+1}">${i+1}. ${q}</p><div role="radiogroup" aria-labelledby="pqt${i+1}"><button type="button" role="radio" data-pqr="${i}" data-v="0">Não</button><button type="button" role="radio" data-pqr="${i}" data-v="1">Sim</button></div><input type="checkbox" id="q${i+1}" tabindex="-1" aria-hidden="true"></div>`).join('');
+const pqVal=i=>$('q'+(i+1)).checked?true:PQR[i];
+const pqFalta=()=>PARQ.filter((_,i)=>pqVal(i)==null).length;
+$('parq').addEventListener('click',e=>{const b=e.target.closest('[data-pqr]');if(!b)return;const i=+b.dataset.pqr,v=b.dataset.v==='1',q=$('q'+(i+1)),era=q.checked;PQR[i]=v;q.checked=v;sujo=true;if(era!==v)q.dispatchEvent(new Event('change',{bubbles:true}));else{calc();guardarRascunho()}});
 const pqSel=()=>PARQ.map((_,i)=>$('q'+(i+1)).checked);
 const FU=[
  ['1','Artrite, osteoporose ou problemas de costas',[['a','Tem dificuldade em controlar a condição com medicação ou outros tratamentos?'],['b','Tem dor articular, uma fratura recente ou causada por osteoporose ou cancro, uma vértebra deslocada ou espondilólise/espondilolistese?'],['c','Faz injeções ou toma comprimidos de corticosteroides de forma regular há mais de 3 meses?']]],
@@ -88,15 +93,18 @@ addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.remove('
 $('parq').addEventListener('change',e=>{const i=+e.target.id.slice(1)-1;if(e.target.checked&&PQX[i])abrirAlerta(i)});
 function pqUI(){
   const sel=pqSel(),lvl=riskLvl(),auth=$('pq_auth').checked,a=$('pqAlert'),b=bpNow();
+  const fal=pqFalta();PARQ.forEach((_,i)=>{const v=pqVal(i),w=$('pqi'+(i+1));w.classList.toggle('sim',v===true);w.classList.toggle('feita',v!=null);w.querySelectorAll('[data-pqr]').forEach(b=>b.setAttribute('aria-checked',v!=null&&(b.dataset.v==='1')===v))});
+  $('testes').classList.toggle('falta',!!fal);$('lmTxt').textContent=`${fal===7?'O cliente ainda não respondeu ao questionário de prontidão.':fal===1?'Falta 1 resposta.':`Faltam ${fal} respostas.`} Os testes abrem quando a triagem estiver completa.`;
   $('pqfu').hidden=!sel.some(Boolean);
-  if(!lvl&&pqLimpo()){a.classList.add('on');a.classList.remove('red');a.classList.add('ok');$('authWrap').hidden=true;a.innerHTML='<b>PAR-Q+ completo: seguimento sem respostas "Sim".</b> Pode aumentar a atividade física, começando devagar e progredindo de forma gradual.';$('testes').classList.remove('locked');return}
+  if(!lvl&&pqLimpo()){a.classList.add('on');a.classList.remove('red');a.classList.add('ok');$('authWrap').hidden=true;a.innerHTML='<b>PAR-Q+ completo: seguimento sem respostas "Sim".</b> Pode aumentar a atividade física, começando devagar e progredindo de forma gradual.';$('testes').classList.toggle('locked',!!fal);return}
+  if(!lvl&&!fal&&!sel.some(Boolean)){a.className='alert on ok';$('authWrap').hidden=true;a.innerHTML='<b>PAR-Q+ completo, tudo “Não”.</b> Apto para aumentar a atividade física, de forma gradual.';$('testes').classList.remove('locked');return}
   a.classList.remove('ok');
   $('authWrap').hidden=!lvl;
   a.classList.toggle('on',!!lvl);a.classList.toggle('red',lvl===3);
   const qs=sel.map((v,i)=>v?i:-1).filter(i=>i>=0);
   a.innerHTML=!lvl?'':auth?'<b>Autorização médica registada.</b> Respeita as indicações e limites que o médico tiver escrito.':
    `<b>${lvl===3?'PARAR: encaminhar para o médico antes de qualquer teste de esforço.':!qs.length&&($('fu_doente').checked||$('fu_grav').checked)?'Atenção: adiar o aumento de atividade (PAR-Q+, pág. 4).':'Atenção: pedir autorização médica antes de testes máximos ou de treino intenso.'}</b><ul>${qs.map(i=>`<li>P${i+1}: ${PQX[i].porque}</li>`).join('')}${b&&b.stop?`<li>Tensão arterial: ${BPX().porque}</li>`:''}${fuSel().map(k=>`<li>Seguimento ${k}: ${fuTxt(k)[1]}</li>`).join('')}${fuSel().length?'<li>Com um "Sim" no seguimento, o PAR-Q+ indica completar o <a href="https://eparmedx.com" target="_blank" rel="noopener">ePARmed-X+</a> e obter mais informação antes de aumentar a atividade.</li>':''}${pqAdiar()?'<li>Doença temporária ou gravidez: adiar o aumento de atividade até recuperar ou até falar com o médico/obstetra (PAR-Q+, pág. 4).</li>':''}</ul><button type="button" id="pqVer" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid currentColor;background:transparent;font-weight:600;cursor:pointer">Ver o que fazer e o que dizer</button>`;
-  $('testes').classList.toggle('locked',lvl===3&&!auth);
+  $('testes').classList.toggle('locked',!!fal||lvl===3&&!auth);
 }
 $('pqAlert').addEventListener('click',e=>{if(e.target.id==='pqVer'){if(bpLvl()===3)return abrirAlerta('bp');const i=pqSel().map((v,k)=>v?k:-1).filter(k=>k>=0).sort((x,y)=>PQX[y].lvl-PQX[x].lvl)[0];abrirAlerta(i)}});
 let bpWas=false;
@@ -207,7 +215,7 @@ const SMSG='Antes de tomares qualquer suplemento, fala com o teu médico, nutric
 function supUI(fa){
   const i={};SIN.forEach(k=>i[k]=$(k).value);SCHK.forEach(([k])=>i[k]=$(k).checked);i.s_conf=$('s_conf').checked;i.s_inc=$('s_inc').checked;
   const O=$('supOut'),aut=$('cs_sup').checked;
-  if(!aut){R.sup=null;O.innerHTML='<div class="sbox"><b>Falta a autorização do cliente.</b><p>Assinala "Autorizo o uso das minhas respostas de saúde e alimentação para orientação de suplementação" na secção 2.</p></div>';return}
+  if(!aut){R.sup=null;O.innerHTML='<div class="sbox"><b>Falta a autorização do cliente.</b><p>Assinala "Autorizo o uso das minhas respostas de saúde e alimentação para orientação de suplementação" no consentimento.</p></div>';return}
   const r=supRegras({a:R.idade,s:R.sexo,p:R.peso,h:R.altura,imc:R.imc,fa,obj:R.obj,pq:pqSel(),bp:R.bp,pas:R.pas,pad:R.pad,fcr:R.fcr,i});
   R.sup={i,...r};
   if(r.estado==='bloq'){O.innerHTML=`<div class="sbox bad"><b>Sem sugestões: encaminhar para médico ou nutricionista.</b><ul>${r.mot.map(m=>`<li>${esc(m)}</li>`).join('')}</ul><p>A autorização médica para treinar não cobre suplementos. Se um profissional os indicar, segue a dose dele e regista-a nas observações.</p><p>"${SMSG}"</p><button type="button" id="supMsg">Copiar mensagem para o cliente</button></div>`;return}
@@ -215,7 +223,7 @@ function supUI(fa){
   if(r.estado==='conf'){O.innerHTML='<div class="sbox">Faz as perguntas da triagem e confirma acima para veres as sugestões.</div>';return}
   const card=x=>`<div class="sit"><header><b>${x.nome}</b><span class="stg ${x.st}">${STAG[x.st]}</span></header><p class="dz">${esc(x.dose)}</p>${x.quando?`<p><b>Quando:</b> ${esc(x.quando)}</p>`:''}<p>${esc(x.porque)}</p>${x.cuidado?`<p><b>Atenção:</b> ${esc(x.cuidado)}</p>`:''}<p><small>${x.ev?x.ev+' · ':''}${x.refs.map(k=>`<a href="${SREF[k][1]}" target="_blank" rel="noopener">${SREF[k][0].split(':')[0]}</a>`).join(' · ')}</small></p></div>`;
   const sim=r.itens.filter(x=>x.st!=='no'),nao=r.itens.filter(x=>x.st==='no');
-  O.innerHTML=(R.obj?'':'<div class="sbox">Escolhe o objetivo na secção 1: muda as sugestões.</div>')+
+  O.innerHTML=(R.obj?'':'<div class="sbox">Escolhe o objetivo do cliente: muda as sugestões.</div>')+
    `<h3>Horário do dia</h3>${r.slots.map(([t,l])=>`<div class="slot"><b>${t}</b><span>${l.map(esc).join('<br>')}</span></div>`).join('')}
    <h3>Sugestões para este cliente</h3>${sim.map(card).join('')||'<p>Nenhum suplemento faz falta agora. Alimentação, sono e treino chegam.</p>'}
    ${i.s_comp?'<div class="sbox"><b>Compete:</b> usar só produtos testados por lote por uma entidade independente (ex.: Informed Sport) e confirmar os ingredientes na lista da Agência Mundial Antidopagem. O atleta é sempre responsável pelo que toma.</div>':''}
@@ -341,7 +349,6 @@ $('tests').innerHTML=CATS.map(c=>`<div class="cat" id="cat-${c.id}"><h3>${c.nome
 `<label class="f">${l}<span class="u"><input id="${id}" type="number" inputmode="decimal" min="0" step="${st}"><span>${u}</span></span></label>`).join('')}</div>
 <div class="out" id="o_${t.id}"><span class="exp">Preenche para classificar.</span></div></details>`).join('')}</div>`).join('');
 $('chips').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth',block:'start'})});
-[['t_cooper',2200],['t_flex',20],['t_sr',27]].forEach(([i,v])=>$(i).value=v);
 function recomendar(c){
   const a=c.a,sed=c.sed,ob=c.imc!=null&&c.imc>=30,pq=c.parq,sen=a>=60,R={};
   const set=(id,ok,why)=>R[id]={ok,why};
@@ -396,7 +403,7 @@ function calcTests(c){
   const S=out.cats.map(x=>x.avg);
   out.avg=S.length?S.reduce((a,b)=>a+b,0)/S.length:null;
   out.lab=out.avg==null?null:LBL[Math.min(5,Math.max(1,Math.round(out.avg)))];
-  $('apt').innerHTML=out.avg==null?'<p>Sem testes registados. Faz pelo menos um teste na secção 7.</p>':
+  $('apt').innerHTML=out.avg==null?'<p>Sem testes registados. Faz pelo menos um na etapa Testar.</p>':
     `<div class="avg"><b>${f1(out.avg)}</b><span>de 5 · ${out.lab}</span></div><ul>${out.cats.map(x=>`<li class="${dotC(Math.round(x.avg))}"><i></i>${x.nome}<em>${LBL[Math.round(x.avg)]}</em></li>`).join('')}</ul><p>Média por área (1 = fraco, 3 = bom/normal, 5 = excelente). "Bom" é o mínimo esperado para a idade e sexo.</p>`;
   return out;
 }
@@ -466,9 +473,9 @@ function calc(){
   const get=tmb?tmb*fa:null;
   const pqL=riskLvl(),pqAuth=$('pq_auth').checked,parq=pqL>0&&!pqAuth;pqUI();consUI();
   const pas=n('pas'),pad=n('pad'),fcr=n('fcr'),bp=bpCls(pas,pad);
-  R={dist:DIST,nome:$('nome').value.trim()||'Sem nome',data:$('data').value,nasc:$('nasc').value,pqL,pqAuth,sexo:s,idade:a,peso:p,altura:h,cintura:c,anca:an,imc,mg,mgKg,mm,rca,rcq,tmb,get,eq,parq,met:met(),pas,pad,fcr,bp,obj:$('obj').value,obs:$('obs').value.trim(),per:{braco:n('per_braco'),torax:n('per_torax'),coxa:n('per_coxa'),gemeo:n('per_gemeo')},fotos:{...FOTOS},cons:{dados:$('cs_dados').checked,verdade:$('cs_verdade').checked,partilha:$('cs_partilha').checked,fotos:$('cs_fotos').checked,sup:$('cs_sup').checked}};
+  R={dist:DIST,pqInc:pqFalta(),nome:$('nome').value.trim()||'Sem nome',data:$('data').value,nasc:$('nasc').value,pqL,pqAuth,sexo:s,idade:a,peso:p,altura:h,cintura:c,anca:an,imc,mg,mgKg,mm,rca,rcq,tmb,get,eq,parq,met:met(),pas,pad,fcr,bp,obj:$('obj').value,obs:$('obs').value.trim(),per:{braco:n('per_braco'),torax:n('per_torax'),coxa:n('per_coxa'),gemeo:n('per_gemeo')},fotos:{...FOTOS},cons:{dados:$('cs_dados').checked,verdade:$('cs_verdade').checked,partilha:$('cs_partilha').checked,fotos:$('cs_fotos').checked,sup:$('cs_sup').checked}};
 
-  $('who').textContent=`${R.nome} · ${s==='m'?'Masculino':'Feminino'}${a?`, ${a} anos`:''} · ${R.data?new Date(R.data+'T12:00').toLocaleDateString('pt-PT'):''}${DIST?' · à distância':''}`;
+  $('who').textContent=`${R.nome} · ${!$('sx_m').checked&&!$('sx_f').checked?'sexo por indicar':s==='m'?'Masculino':'Feminino'}${a?`, ${a} anos`:''} · ${R.data?new Date(R.data+'T12:00').toLocaleDateString('pt-PT'):''}${DIST?' · à distância':''}`;
   $('hMg').textContent=mg!=null?f1(mg)+'%':'–';
   $('hMgC').textContent=mg!=null?cls.mg(mg,s)[1]:'preenche as pregas';
   $('hMm').textContent=f1(mm);
@@ -492,6 +499,7 @@ function calc(){
 
   if($('distMsg'))distUI();const T=calcTests({s,a,p,imc,parq,sed:fa<=1.2});R.testes=T;
   const P=[];
+  if(R.pqInc)P.push('Completar o PAR-Q+ antes de qualquer teste ou treino.');
   if(parq)P.push(pqL===3?'PARAR: encaminhar para o médico antes de qualquer teste de esforço ou treino (PAR-Q+).':'Pedir autorização médica antes de testes máximos ou treino intenso (PAR-Q+).');
   else if(pqL&&pqAuth)P.push('Autorização médica apresentada: respeitar as indicações escritas pelo médico.');
   if(bp&&bp.g>=2&&!bp.stop)P.push('Tensão arterial acima do ótimo: medir no início das sessões e privilegiar treino aeróbio regular (orientação geral; acompanhamento com o médico de família).');
@@ -565,7 +573,10 @@ const gcal=(nome,d)=>{const a=d.replace(/-/g,''),b=addDays(d,1).replace(/-/g,'')
 const mesmoModo=(a,b)=>!!(a&&b&&!!a.dist===!!b.dist);
 function anterior(x){const L=LIST.filter(y=>String(y.nome).toLowerCase()===String(x.nome).toLowerCase()&&y.data<x.data).sort((a,b)=>a.data<b.data?1:-1);return L.find(y=>mesmoModo(y,x))||L[0]}
 function serie(x){const k=String(x.nome).toLowerCase(),m=new Map();LIST.filter(y=>String(y.nome).toLowerCase()===k&&!!y.dist===!!x.dist).forEach(y=>m.set(y.data,y));m.set(x.data,x);return [...m.values()].sort((a,b)=>a.data<b.data?-1:1).slice(-8)}
-const EVO=[['Peso','peso',' kg',true],['% massa gorda','mg','%',true],['Cintura','cintura',' cm',true],['Aptidão (0–5)',y=>y.testes&&y.testes.avg,'',false]];
+/* v40: só se comparam medições de gordura feitas com o mesmo método; soma de pregas em mm; margem na previsão */
+const mesmoMet=(a,b)=>!a.met||!b.met||a.met===b.met;
+function somaPregas(y){if(!y||y.met==='bio'||!y.met)return null;const L=y.met==='jp7'?JP7:SITES[y.sexo==='f'?'f':'m'].jp3,v=L.map(k=>y===R?n('p_'+k):parseFloat((y.campos||{})['p_'+k]));return v.every(q=>q!=null&&isFinite(q)&&q>0)?Math.round(v.reduce((a,b)=>a+b,0)*10)/10:null}
+const EVO=[['Peso','peso',' kg',true],['% massa gorda','mg','%',true],['Soma das pregas',somaPregas,' mm',true],['Cintura','cintura',' cm',true],['Aptidão (0–5)',y=>y.testes&&y.testes.avg,'',false]];
 let svgN=0;
 function svgLinha(pts,inv){const W=300,H=90,p=12;const vs=pts.map(q=>q.v),mn=Math.min(...vs),mx=Math.max(...vs),rg=mx-mn||1,id='eg'+(++svgN);
   const X=i=>p+(W-2*p)*(pts.length===1?.5:i/(pts.length-1)),Y=v=>H-p-(H-2*p)*(v-mn)/rg;
@@ -574,6 +585,6 @@ function svgLinha(pts,inv){const W=300,H=90,p=12;const vs=pts.map(q=>q.v),mn=Mat
   const up=pts.at(-1).v-pts[0].v,good=inv?up<0:up>0,col=Math.abs(up)<1e-9?'#cfc8bb':good?'#3fa66b':'#d9534f',L=P.at(-1);
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolução"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdb07a" stop-opacity=".28"/><stop offset="1" stop-color="#cdb07a" stop-opacity="0"/></linearGradient></defs><line x1="${p}" y1="${H-p}" x2="${W-p}" y2="${H-p}" stroke="rgba(255,255,255,.12)" stroke-dasharray="2 4"/><path d="${d}L${L[0].toFixed(1)},${H-p}L${P[0][0].toFixed(1)},${H-p}Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="#d9bf86" stroke-width="1.8" stroke-linecap="round"/>${P.slice(0,-1).map(q=>`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="2.4" fill="#0e0e10" stroke="#cdb07a" stroke-width="1.2"/>`).join('')}<circle cx="${L[0].toFixed(1)}" cy="${L[1].toFixed(1)}" r="9" fill="${col}" opacity=".18"/><circle cx="${L[0].toFixed(1)}" cy="${L[1].toFixed(1)}" r="4.2" fill="${col}"/></svg>`}
 function evo(){const S=serie(R);const ok=S.length>=2;$('evoWrap').hidden=!ok;if(!ok)return;
-  $('evo').innerHTML=EVO.map(([l,k,u,inv])=>{const pts=S.map(y=>({d:y.data,v:typeof k==='function'?k(y):y[k]})).filter(q=>q.v!=null&&isFinite(q.v));if(pts.length<2)return '';
+  $('evo').innerHTML=EVO.map(([l,k,u,inv])=>{const pts=S.filter(y=>(k!=='mg'&&k!==somaPregas)||mesmoMet(y,R)).map(y=>({d:y.data,v:typeof k==='function'?k(y):y[k]})).filter(q=>q.v!=null&&isFinite(q.v));if(pts.length<2)return '';
     const dv=pts.at(-1).v-pts[0].v;return `<figure><figcaption><span>${l}</span><b>${f1(pts.at(-1).v)}${u} <small style="color:${Math.abs(dv)<1e-9?'#cfc8bb':(inv?dv<0:dv>0)?'#3fa66b':'#d9534f'}">${dv>0?'+':''}${f1(dv)}</small></b></figcaption>${svgLinha(pts,inv)}<figcaption><span>${dPT(pts[0].d)}</span><span>${dPT(pts.at(-1).d)}</span></figcaption></figure>`}).join('')}
 

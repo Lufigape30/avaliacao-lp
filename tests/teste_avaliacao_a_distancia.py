@@ -56,7 +56,7 @@ def parte1(C,nome,ano,sexo,pq5='0',a=False):
 try:
  with sync_playwright() as p:
   b=p.chromium.launch(args=["--use-fake-device-for-media-stream","--use-fake-ui-for-media-stream"]);errs=[]
-  cA=b.new_context(viewport={"width":1280,"height":860});cA.add_init_script("try{localStorage.setItem('lp-intro-modo','nunca');localStorage.setItem('lp-cockpit','0')}catch(e){}");cA.route(SBU,sb)
+  cA=b.new_context(viewport={"width":1280,"height":860});cA.add_init_script("try{localStorage.setItem('lp-intro-modo','nunca');localStorage.setItem('lp-modo','full');localStorage.setItem('lp-cockpit','0')}catch(e){}");cA.route(SBU,sb)
   A=cA.new_page();A.on("pageerror",lambda e:errs.append("A:"+str(e)));A.goto(BASE+"index.html#access_token=AT&refresh_token=RT&expires_in=3600");A.wait_for_timeout(1500)
   for _ in range(2):
     for k in "2580":A.keyboard.press(k)

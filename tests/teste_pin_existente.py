@@ -9,7 +9,7 @@ pinrec={'v':1,'len':4,'salt':base64.b64encode(salt).decode(),'hash':h('2580',sal
 try:
  with sync_playwright() as p:
   b=p.chromium.launch();c=b.new_context(viewport={"width":1400,"height":900});errs=[]
-  c.add_init_script("try{if(!localStorage.getItem('lp-pin-v1')){localStorage.setItem('lp-pin-v1',%s);localStorage.setItem('lp-avaliacoes-v1',JSON.stringify([{nome:'Ana Silva',data:'2026-11-01',mg:28,peso:60,guardado:1}]));localStorage.setItem('lp-rascunho-v1',JSON.stringify({ts:Date.now(),x:{nome:'Rascunho Teste',data:'2026-12-23'}}))}localStorage.setItem('lp-intro-modo','nunca');localStorage.setItem('lp-cockpit','0')}catch(e){}"%json.dumps(json.dumps(pinrec)))
+  c.add_init_script("try{if(!localStorage.getItem('lp-pin-v1')){localStorage.setItem('lp-pin-v1',%s);localStorage.setItem('lp-avaliacoes-v1',JSON.stringify([{nome:'Ana Silva',data:'2026-11-01',mg:28,peso:60,guardado:1}]));localStorage.setItem('lp-rascunho-v1',JSON.stringify({ts:Date.now(),x:{nome:'Rascunho Teste',data:'2026-12-23'}}))}localStorage.setItem('lp-intro-modo','nunca');localStorage.setItem('lp-modo','full');localStorage.setItem('lp-cockpit','0')}catch(e){}"%json.dumps(json.dumps(pinrec)))
   pg=c.new_page();pg.on("pageerror",lambda e:errs.append(str(e)))
   pg.goto("http://localhost:8790/index.html");pg.wait_for_timeout(1500)
   print("brief antes (texto simples ainda):",pg.inner_text("#gBrief")[:90])

@@ -8,7 +8,7 @@ MOCK="""window.claude={use:async n=>n==='sample'?Object.assign(async()=>({text:'
 try:
  with sync_playwright() as p:
   b=p.chromium.launch();pg=b.new_page(viewport={"width":1440,"height":900});errs=[];pg.on("pageerror",lambda e:errs.append(str(e)))
-  pg.add_init_script("sessionStorage.setItem('lp-unlocked','1');localStorage.setItem('lp-cockpit','0');localStorage.setItem('lp-intro-modo','nunca');"+(MOCK if IA else ""))
+  pg.add_init_script("sessionStorage.setItem('lp-unlocked','1');localStorage.setItem('lp-cockpit','0');localStorage.setItem('lp-intro-modo','nunca');localStorage.setItem('lp-modo','full');"+(MOCK if IA else ""))
   pg.goto("http://localhost:8796/index.html");pg.wait_for_timeout(2500)
   pg.fill("#nome","Ana Silva");pg.check("#sx_f",force=True);pg.fill("#altura","165");pg.fill("#peso","70")
   pg.set_input_files("#fMed",FICH+"/medico.jpg" if IA else FICH+"/medico.pdf");pg.wait_for_timeout(4000)
@@ -21,6 +21,7 @@ try:
   print("ficha:",pg.inner_text("#saudeRes").replace("\n"," | ")[:900])
   pg.locator("#saudeRes").screenshot(path="/tmp/sdres.png");print("aside:",pg.inner_text("#saudeAside").replace("\n"," | "))
   # reavaliar mantém ficha
+  for i in range(7):pg.click(f"[data-pqr='{i}'][data-v='0']")
   pg.click("#cs_dados");pg.click("#cs_verdade");pg.locator("#sig").scroll_into_view_if_needed();bx=pg.locator("#sig").bounding_box();pg.mouse.move(bx["x"]+30,bx["y"]+60);pg.mouse.down();pg.mouse.move(bx["x"]+200,bx["y"]+80,steps=6);pg.mouse.up()
   pg.click("#bSave");pg.wait_for_timeout(1200);pg.click("#tCl");pg.wait_for_timeout(300);pg.click("[data-r]");pg.wait_for_timeout(800);print("após reavaliar, ficha visível:",pg.is_visible("#saudeRes"))
   print(errs);assert not errs

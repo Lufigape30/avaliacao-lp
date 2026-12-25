@@ -7,7 +7,7 @@ URL="http://localhost:8791/index.html"
 PNG=base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==")
 def ctx(b):
     c=b.new_context(viewport={"width":1280,"height":800},accept_downloads=True)
-    c.add_init_script("try{localStorage.setItem('lp-intro-modo','nunca');localStorage.setItem('lp-cockpit','0')}catch(e){}")
+    c.add_init_script("try{localStorage.setItem('lp-intro-modo','nunca');localStorage.setItem('lp-modo','full');localStorage.setItem('lp-cockpit','0')}catch(e){}")
     return c
 def novo(pg,code):
     for _ in range(2):
@@ -19,7 +19,7 @@ try:
   b=p.chromium.launch();errs=[]
   A=ctx(b).new_page();A.on("pageerror",lambda e:errs.append("A:"+str(e)))
   A.goto(URL);A.wait_for_timeout(1500);rc=novo(A,"2580")
-  A.fill("#nome","Teste Cópia");A.wait_for_timeout(200)
+  A.fill("#nome","Teste Cópia");A.click("label:has(#sx_m)");[A.click(f"[data-pqr='{i}'][data-v='0']") for i in range(7)];A.wait_for_timeout(200)
   A.click("#cs_dados");A.click("#cs_verdade");A.click("#cs_fotos")
   A.locator("#sig").scroll_into_view_if_needed();bx=A.locator("#sig").bounding_box();A.mouse.move(bx["x"]+30,bx["y"]+60);A.mouse.down();A.mouse.move(bx["x"]+250,bx["y"]+80,steps=6);A.mouse.up()
   # foto

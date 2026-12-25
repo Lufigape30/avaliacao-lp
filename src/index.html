@@ -14,7 +14,7 @@
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gAur" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v39 · ONLINE</span><span id="gClk">--:--:--</span></div>
+<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v41 · ONLINE</span><span id="gClk">--:--:--</span></div>
 <div class="gTel tr"><span id="gDate" aria-hidden="true"></span><span aria-hidden="true">TORRES VEDRAS</span></div>
 <div class="gTel bl" aria-hidden="true"><span>PROTOCOLO</span><b>PAR-Q+ 2025 · ACSM 2026</b></div>
 <div class="gTel br" aria-hidden="true"><span>ENCRIPTAÇÃO</span><b>PBKDF2 · SHA-256</b></div>
@@ -70,20 +70,22 @@
 <style><!--@inclui css/05.css--></style>
 <main>
 <div>
+<div id="etB"><div class="etT"><p id="etT"></p><div class="etM" role="radiogroup" aria-label="Quantidade de campos"><button type="button" data-modo="ess" role="radio">Essencial</button><button type="button" data-modo="full" role="radio">Completo</button></div></div><nav id="etS" aria-label="Passos desta etapa"></nav><details id="etH"><summary>Como fazer esta etapa</summary><ul id="etL"></ul></details></div>
+<div class="demoB" id="demoB" hidden><b>Exemplo</b><span>Dados inventados para experimentares. Nada é guardado.</span><button type="button" id="demoX">Sair do exemplo</button></div>
 <div class="draft" id="draft" role="status"><span id="draftTxt"></span><button class="pri" id="dRec">Recuperar</button><button id="dDel">Descartar</button></div>
 <section class="card" id="sec-cli">
 <h2><i>1</i>Cliente</h2>
-<p class="sample">Valores de exemplo preenchidos. Carrega em "Nova avaliação" para começar do zero.</p>
+<p class="sample" id="demoP">Primeira vez na app? <button type="button" id="bDemo">Ver com um exemplo</button></p>
 <div class="grid">
-<label class="f" style="grid-column:1/-1">Nome<input id="nome" value="Cliente exemplo" autocomplete="off"></label>
+<label class="f" style="grid-column:1/-1">Nome<input id="nome" autocomplete="off"></label>
 <label class="f" style="grid-column:1/-1">Email do cliente <span style="font-weight:400;color:#8a857c">(opcional, para enviar o relatório)</span><input id="email" type="email" autocomplete="off" inputmode="email" placeholder="nome@exemplo.pt"></label>
 <label class="f" style="grid-column:1/-1">Telemóvel do cliente <span style="font-weight:400;color:#8a857c">(opcional, para lembretes por WhatsApp)</span><input id="tel" type="tel" autocomplete="off" inputmode="tel" placeholder="912 345 678"></label>
 <div style="grid-column:1/-1;margin-top:-4px"><button type="button" id="bImpPC" class="lnk" style="background:none;border:0;padding:0;color:#9a7b45;font-weight:600;font-size:13px;cursor:pointer;text-decoration:underline">Importar histórico deste cliente da Premium Coach</button></div>
 <label class="f">Data<input id="data" type="date"></label>
-<label class="f">Data de nascimento<input id="nasc" type="date" value="1988-03-15"></label>
-<label class="f">Idade (automática)<span class="u"><input id="idade" type="number" readonly tabindex="-1" value="38" style="opacity:.75"><span>anos</span></span></label>
+<label class="f">Data de nascimento<input id="nasc" type="date"></label>
+<label class="f">Idade (automática)<span class="u"><input id="idade" type="number" readonly tabindex="-1" style="opacity:.75"><span>anos</span></span></label>
 <div class="f" style="display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);font-weight:500">Sexo
-<div class="seg" role="radiogroup" aria-label="Sexo"><label><input type="radio" name="sexo" id="sx_m" value="m" checked>Masculino</label><label><input type="radio" name="sexo" id="sx_f" value="f">Feminino</label></div></div>
+<div class="seg" role="radiogroup" aria-label="Sexo"><label><input type="radio" name="sexo" id="sx_m" value="m">Masculino</label><label><input type="radio" name="sexo" id="sx_f" value="f">Feminino</label></div></div>
 <label class="f">Nível de atividade<select id="ativ">
 <option value="1.2">Sedentário</option>
 <option value="1.375" selected>Ligeiro (1–3x/sem)</option>
@@ -132,9 +134,31 @@
 <div class="sigbar"><span class="csok" id="csState"></span><button type="button" id="sigClr">Limpar assinatura</button></div>
 </section>
 
+<section class="card" id="sec-vida">
+<h2><i>3</i>Rotina e treino</h2>
+<p class="hint">O que o cliente consegue mesmo cumprir. O plano parte daqui. Se respondeu à pré-avaliação, já vem preenchido.</p>
+<div class="grid" id="adG"></div>
+<div class="grid" style="margin-top:12px"><label class="f">Tempo sentado por dia<span class="u"><input id="v_sit" type="number" inputmode="decimal" min="0" step="0.5"><span>h</span></span></label>
+<label class="f">Sono habitual por noite<span class="u"><input id="v_sono" type="number" inputmode="decimal" min="0" step="0.5"><span>h</span></span></label>
+</div>
+<div class="vres" id="vRes"></div>
+<div id="adOut"></div>
+<div class="ipaq"><h3 class="segH">Atividade da última semana</h3><p class="hint">Atividade física dos últimos 7 dias pelo <b>IPAQ versão curta</b> (contam só períodos de pelo menos 10 minutos seguidos) e sono habitual. Pergunta ao cliente; não precisa de material.</p>
+<div class="grid">
+<label class="f">Atividade vigorosa<span class="u"><input id="v_vd" type="number" inputmode="numeric" min="0" max="7" step="1"><span>dias</span></span></label>
+<label class="f">Minutos por dia (vigorosa)<span class="u"><input id="v_vm" type="number" inputmode="numeric" min="0" step="5"><span>min</span></span></label>
+<label class="f">Atividade moderada<span class="u"><input id="v_md" type="number" inputmode="numeric" min="0" max="7" step="1"><span>dias</span></span></label>
+<label class="f">Minutos por dia (moderada)<span class="u"><input id="v_mm" type="number" inputmode="numeric" min="0" step="5"><span>min</span></span></label>
+<label class="f">Caminhada<span class="u"><input id="v_wd" type="number" inputmode="numeric" min="0" max="7" step="1"><span>dias</span></span></label>
+<label class="f">Minutos por dia (caminhada)<span class="u"><input id="v_wm" type="number" inputmode="numeric" min="0" step="5"><span>min</span></span></label>
+</div>
+<p class="hint" style="margin-top:10px"><b>Vigorosa:</b> respiração muito acelerada (correr, ciclismo rápido, aulas intensas, cargas pesadas). <b>Moderada:</b> respiração um pouco acelerada (bicicleta a ritmo normal, transportar cargas leves; não inclui caminhar).</p>
+</div>
+</section>
+
 <section class="card" id="sec-pq">
-<h2><i>3</i>Triagem PAR-Q+</h2>
-<p class="hint">Ativa só as respostas "Sim". Todas desligadas = apto para atividade física sem restrições adicionais.</p>
+<h2><i>4</i>Segurança</h2>
+<p class="hint">Lê cada pergunta ao cliente e toca na resposta. As sete são obrigatórias. A declaração vale no máximo 12 meses e perde a validade se a saúde mudar.</p>
 <div class="pq" id="parq"></div>
 <div id="pqfu" hidden>
 <h3 class="fuh">Perguntas de seguimento <small>PAR-Q+ 2025 · páginas 2–3</small></h3>
@@ -147,21 +171,24 @@
 <label><input type="checkbox" id="fu_grav"><span>Grávida</span></label></div>
 <div class="alert" id="pqAlert"></div>
 <label class="auth" id="authWrap" hidden><input type="checkbox" id="pq_auth">Autorização médica escrita apresentada</label>
+<h3 class="segH">Dores</h3><p class="hint">Só o que dói agora ou volta com o movimento. Muda os testes e os exercícios do plano.</p><div class="grid" id="dorG"></div>
+<h3 class="segH">Tensão arterial e pulso</h3><p class="hint">Sentado e em silêncio há 5 minutos, braço apoiado à altura do coração. Duas medições com 1 a 2 minutos de intervalo; escreve a média.</p><div class="grid">
+<label class="f">Tensão sistólica<span class="u"><input id="pas" type="number" inputmode="numeric" step="1"><span>mmHg</span></span></label>
+<label class="f">Tensão diastólica<span class="u"><input id="pad" type="number" inputmode="numeric" step="1"><span>mmHg</span></span></label>
+<label class="f">FC de repouso<span class="u"><input id="fcr" type="number" inputmode="numeric" step="1"><span>bpm</span></span></label>
+</div>
 <div class="medBar"><button type="button" id="bMed">⇪ Importar documento médico</button><button type="button" id="bCarta">✉ Pedir parecer ao médico</button><small>Relatório, análises ou declaração de aptidão (PDF ou foto). A informação vai para a ficha de saúde do cliente, com alertas e considerações para o treino.</small><input type="file" id="fMed" accept=".pdf,image/*,.txt" hidden></div>
 <div id="saudeRes" class="extRes sdRes" hidden></div>
 </section>
 
 <section class="card" id="sec-ant">
-<h2><i>4</i>Antropometria e sinais vitais</h2>
-<p class="hint">Cintura no ponto médio entre a última costela e a crista ilíaca (OMS). Anca na maior circunferência dos glúteos. Tensão e FC: cliente sentado 5 min em repouso, braço apoiado à altura do coração; faz 2 medições com 1–2 min de intervalo e mete a média.</p>
+<h2><i>5</i>Medidas</h2>
+<p class="hint">Cintura no ponto médio entre a última costela e a crista ilíaca (OMS). Anca na maior circunferência dos glúteos.</p>
 <div class="grid">
-<label class="f">Peso<span class="u"><input id="peso" type="number" inputmode="decimal" step="0.1" value="84"><span>kg</span></span></label>
-<label class="f">Altura<span class="u"><input id="altura" type="number" inputmode="decimal" step="0.5" value="178"><span>cm</span></span></label>
-<label class="f">Cintura<span class="u"><input id="cintura" type="number" inputmode="decimal" step="0.5" value="92"><span>cm</span></span></label>
-<label class="f">Anca<span class="u"><input id="anca" type="number" inputmode="decimal" step="0.5" value="100"><span>cm</span></span></label>
-<label class="f">Tensão sistólica<span class="u"><input id="pas" type="number" inputmode="numeric" step="1" value="124"><span>mmHg</span></span></label>
-<label class="f">Tensão diastólica<span class="u"><input id="pad" type="number" inputmode="numeric" step="1" value="78"><span>mmHg</span></span></label>
-<label class="f">FC de repouso<span class="u"><input id="fcr" type="number" inputmode="numeric" step="1" value="66"><span>bpm</span></span></label>
+<label class="f">Peso<span class="u"><input id="peso" type="number" inputmode="decimal" step="0.1"><span>kg</span></span></label>
+<label class="f">Altura<span class="u"><input id="altura" type="number" inputmode="decimal" step="0.5"><span>cm</span></span></label>
+<label class="f">Cintura<span class="u"><input id="cintura" type="number" inputmode="decimal" step="0.5"><span>cm</span></span></label>
+<label class="f">Anca<span class="u"><input id="anca" type="number" inputmode="decimal" step="0.5"><span>cm</span></span></label>
 </div>
 <p class="hint" style="margin:16px 0 10px"><b>Perímetros (lado direito, fita sem comprimir a pele):</b> braço relaxado no ponto médio acromio-olecraniano; tórax ao nível dos mamilos no fim de uma expiração normal; coxa média entre a prega inguinal e a rótula; gémeo na maior circunferência.</p>
 <div class="grid">
@@ -173,7 +200,7 @@
 </section>
 
 <section class="card" id="sec-comp">
-<h2><i>5</i>Composição corporal</h2>
+<h2><i>6</i>Composição corporal</h2>
 <p class="hint" id="metHint"></p>
 <div class="seg" role="radiogroup" aria-label="Método" style="margin-bottom:14px">
 <label><input type="radio" name="met" id="m_jp3" value="jp3" checked>3 pregas</label>
@@ -184,27 +211,28 @@
 <div id="extRes" class="extRes" hidden></div>
 <div class="isakBar"><label class="isakT"><input type="checkbox" id="isakOn"><span><b>Medição repetida (ISAK)</b> · 2 medições por local, a 3.ª só se diferirem mais de 5%. A app usa a média ou a mediana.</span></label><p id="isakSum" hidden></p></div>
 <div class="grid" id="pregas">
-<label class="f" data-p="peito">Peitoral<span class="u"><input id="p_peito" type="number" inputmode="decimal" step="0.5" value="14"><span>mm</span></span></label>
+<label class="f" data-p="peito">Peitoral<span class="u"><input id="p_peito" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
 <label class="f" data-p="axilar">Axilar média<span class="u"><input id="p_axilar" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
 <label class="f" data-p="tricipite">Tricipital<span class="u"><input id="p_tricipite" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
 <label class="f" data-p="subescapular">Subescapular<span class="u"><input id="p_subescapular" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
-<label class="f" data-p="abdominal">Abdominal<span class="u"><input id="p_abdominal" type="number" inputmode="decimal" step="0.5" value="24"><span>mm</span></span></label>
+<label class="f" data-p="abdominal">Abdominal<span class="u"><input id="p_abdominal" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
 <label class="f" data-p="suprailiaca">Suprailíaca<span class="u"><input id="p_suprailiaca" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
-<label class="f" data-p="coxa">Coxa<span class="u"><input id="p_coxa" type="number" inputmode="decimal" step="0.5" value="18"><span>mm</span></span></label>
+<label class="f" data-p="coxa">Coxa<span class="u"><input id="p_coxa" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
 <label class="f" data-p="bio">% massa gorda<span class="u"><input id="bio" type="number" inputmode="decimal" step="0.1"><span>%</span></span></label>
 </div>
 </section>
 <style><!--@inclui css/08.css--></style>
 <section class="card" id="sec-fotos">
-<h2><i>6</i>Fotos de progresso</h2>
-<p class="hint" id="fotoHint">Mesma luz, distância e roupa em todas as avaliações; câmara à altura da anca, a 2–3 m. Exige a autorização de fotografias no consentimento (secção 2).</p>
+<h2><i>7</i>Fotos de progresso</h2>
+<p class="hint" id="fotoHint">Mesma luz, distância e roupa em todas as avaliações; câmara à altura da anca, a 2–3 m. Exige a autorização de fotografias no consentimento.</p>
 <div class="fotos" id="fotos"></div>
 </section>
 
 <style><!--@inclui css/09.css--></style>
 <section class="card" id="testes">
-<div class="lockmsg"><h3>Testes de esforço bloqueados</h3><p>O PAR-Q+ indica que o cliente deve ir ao médico antes de fazer testes de aptidão física.</p><p>Continua só com as medições (antropometria e composição corporal). Os testes desbloqueiam quando assinalares "Autorização médica escrita apresentada" na secção 3.</p></div>
-<h2><i>7</i>Testes de aptidão física</h2>
+<div class="lockmsg lmFalta"><h3>Primeiro, o PAR-Q+</h3><p id="lmTxt"></p><button type="button" data-irs="sec-pq">Responder agora</button></div>
+<div class="lockmsg lmMed"><h3>Testes de esforço bloqueados</h3><p>O PAR-Q+ indica que o cliente deve ir ao médico antes de fazer testes de aptidão física.</p><p>Continua só com as medições. Os testes desbloqueiam quando assinalares “Autorização médica escrita apresentada” na etapa Segurança.</p></div>
+<h2><i>8</i>Testes de aptidão física</h2>
 <p class="hint">Faz só os testes que fazem sentido para o cliente. Cada um classifica-se sozinho pela idade e sexo; a média aparece nos resultados. Aquece 5–10 min antes dos testes de esforço.</p>
 <div class="recbox" id="recbox"></div>
 <nav class="chips" id="chips" aria-label="Categorias de testes"></nav>
@@ -213,33 +241,15 @@
 <style>
 textarea.ta{width:100%;min-height:120px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px;color:var(--ink);font:inherit;font-size:16px;resize:vertical}
 </style>
-<section class="card" id="sec-vida">
-<h2><i>8</i>Estilo de vida</h2>
-<p class="hint">Atividade física dos últimos 7 dias pelo <b>IPAQ versão curta</b> (contam só períodos de pelo menos 10 minutos seguidos) e sono habitual. Pergunta ao cliente; não precisa de material.</p>
-<div class="grid">
-<label class="f">Atividade vigorosa<span class="u"><input id="v_vd" type="number" inputmode="numeric" min="0" max="7" step="1"><span>dias</span></span></label>
-<label class="f">Minutos por dia (vigorosa)<span class="u"><input id="v_vm" type="number" inputmode="numeric" min="0" step="5"><span>min</span></span></label>
-<label class="f">Atividade moderada<span class="u"><input id="v_md" type="number" inputmode="numeric" min="0" max="7" step="1"><span>dias</span></span></label>
-<label class="f">Minutos por dia (moderada)<span class="u"><input id="v_mm" type="number" inputmode="numeric" min="0" step="5"><span>min</span></span></label>
-<label class="f">Caminhada<span class="u"><input id="v_wd" type="number" inputmode="numeric" min="0" max="7" step="1"><span>dias</span></span></label>
-<label class="f">Minutos por dia (caminhada)<span class="u"><input id="v_wm" type="number" inputmode="numeric" min="0" step="5"><span>min</span></span></label>
-<label class="f">Tempo sentado por dia<span class="u"><input id="v_sit" type="number" inputmode="decimal" min="0" step="0.5"><span>h</span></span></label>
-<label class="f">Sono habitual por noite<span class="u"><input id="v_sono" type="number" inputmode="decimal" min="0" step="0.5"><span>h</span></span></label>
-</div>
-<p class="hint" style="margin-top:10px"><b>Vigorosa:</b> respiração muito acelerada (correr, ciclismo rápido, aulas intensas, cargas pesadas). <b>Moderada:</b> respiração um pouco acelerada (bicicleta a ritmo normal, transportar cargas leves; não inclui caminhar).</p>
-<div class="vres" id="vRes"></div>
-<h3 class="adT">Perfil de adesão</h3><p class="hint">Sete perguntas rápidas para acertares na dose de treino e de acompanhamento. Na pré-avaliação, o cliente já responde pelo telemóvel.</p>
-<div class="grid" id="adG"></div><div id="adOut"></div>
-</section>
 <section class="card" id="sec-obs">
-<h2><i>9</i>Observações do avaliador</h2>
+<h2><i>9</i>Notas</h2>
 <p class="hint">Postura, dores referidas, medicação, comportamento nos testes, preferências e o que combinaste com o cliente. Entra no PDF médico.</p>
 <textarea class="ta" id="obs" aria-label="Observações do avaliador" placeholder="Ex.: ombro direito com desconforto na flexão completa; prefere treinar de manhã; toma anti-hipertensor (confirmar qual)."></textarea>
 </section>
 <style><!--@inclui css/10.css--></style>
 <section class="card" id="sec-sup">
 <h2><i>10</i>Suplementação</h2>
-<p class="hint">Orientação geral para adultos saudáveis, por regras fixas com fonte em cada item. Não é prescrição nutricional nem médica. Exige a autorização opcional na secção 2.</p>
+<p class="hint">Orientação geral para adultos saudáveis, por regras fixas com fonte em cada item. Não é prescrição nutricional nem médica. Exige a autorização opcional no consentimento.</p>
 <div class="grid">
 <label class="f">Tipo de dieta<select id="s_dieta"><option value="omni">Omnívora</option><option value="veg">Vegetariana (ovos/laticínios)</option><option value="vegan">Vegana</option></select></label>
 <label class="f">Peixe<select id="s_peixe"><option value="sim">1–2x/semana</option><option value="nao">Raramente</option><option value="alerg">Alergia a peixe ou marisco</option></select></label>
@@ -257,6 +267,17 @@ textarea.ta{width:100%;min-height:120px;border:1px solid var(--line);border-radi
 <label class="sconf"><input type="checkbox" id="s_conf">Fiz todas estas perguntas ao cliente e o que não está assinalado é "Não"</label>
 <div id="supOut" aria-live="polite"></div>
 <label class="sconf" style="margin-top:14px;font-weight:500;border-color:var(--line)"><input type="checkbox" id="s_inc" checked>Incluir a suplementação nos relatórios PDF</label>
+</section>
+<section class="card" id="sec-fim">
+<h2><i>11</i>Entregar</h2>
+<p class="hint">Confirma, guarda e decide o próximo passo com o cliente.</p>
+<div id="fimF"></div>
+<div class="fimG">
+<button type="button" class="plBtn pri" id="bFimG"><span>1. Guardar a avaliação</span><small>Encriptada neste aparelho e na nuvem, se estiver ligada</small></button>
+<button type="button" class="plBtn" id="bApr" title="Apresentar ao cliente (P)"><span>2. Mostrar ao cliente</span><small>Ecrã inteiro, um resultado de cada vez, em linguagem simples</small></button>
+<button type="button" class="plBtn" id="bPlano"><span>3. Rascunho do plano inicial</span><small>Baseado nesta avaliação · ACSM 2026 · pronto a copiar para a Premium Coach</small></button>
+<div class="fimR"><b>4. Relatórios</b><div><button type="button" id="bPdfC">PDF cliente</button><button type="button" id="bPdf">PDF médico</button></div></div>
+</div><p class="hint" id="fimD"></p>
 </section>
 </div>
 
@@ -283,7 +304,6 @@ textarea.ta{width:100%;min-height:120px;border:1px solid var(--line);border-radi
 <ol class="prio" id="prio"></ol>
 <div id="cmpWrap" hidden><h3>Desde a última avaliação</h3><div class="delta" id="cmp"></div></div>
 <div id="evoWrap" hidden><h3>Evolução</h3><div class="evo" id="evo"></div></div>
-<button type="button" class="plBtn" id="bPlano"><span>Rascunho do plano inicial</span><small>Baseado nesta avaliação · ACSM 2026 · pronto a copiar para a Premium Coach</small></button>
 <div id="saudeAside" class="sdAside" hidden></div>
 <div id="mpRes" class="mpRes" hidden></div>
 <h3>Metas até à próxima avaliação</h3>
@@ -300,14 +320,13 @@ textarea.ta{width:100%;min-height:120px;border:1px solid var(--line);border-radi
 </main>
 <div id="apr" hidden role="dialog" aria-modal="true" aria-label="Apresentação ao cliente"><div class="aprBg"></div><div class="aprTop"><span class="aprL">LP · AVALIAÇÃO FÍSICA</span><span id="aprC"></span><button type="button" class="aprX" id="aprX" aria-label="Fechar apresentação">✕</button></div><div class="aprS" id="aprS"></div><div class="aprN"><button type="button" id="aprP" aria-label="Anterior">‹</button><div class="aprD" id="aprD"></div><button type="button" id="aprF" aria-label="Seguinte">›</button></div></div>
 <div class="abar" id="abar"><div class="abw">
-<button type="button" class="asum" id="asum" aria-label="Ver resultados"></button>
+<button type="button" class="bAnt" id="bAnt" aria-label="Passo anterior">‹</button>
+<button type="button" class="asum" id="asum" aria-label="Ver o que falta"></button>
 <span class="saveSt" id="saveSt" aria-live="polite"></span>
 <div class="abtns">
-<button class="pri" id="bSave">Guardar</button>
-<button id="bPdf">PDF médico</button>
-<button id="bPdfC">PDF cliente</button>
-<button id="bApr" class="aprB" title="Apresentar ao cliente (P)">▶ Apresentar</button>
-<details class="more"><summary aria-label="Mais ações">⋯</summary><div><button id="bCopy">Copiar resumo</button><button id="bNew">Nova avaliação</button><button id="bVista">Ver tudo seguido</button></div></details>
+<button id="bSave">Guardar</button>
+<details class="more"><summary aria-label="Mais ações">⋯</summary><div><button id="bSave2">Guardar</button><button id="bCopy">Copiar resumo</button><button id="bNew">Nova avaliação</button><button id="bVista">Ver tudo seguido</button></div></details>
+<button type="button" class="pri" id="bSeg">Seguinte ›</button>
 </div></div></div>
 <div class="msg" id="msg" role="status" aria-live="polite"></div>
 <section id="vCli" aria-label="Clientes"><div class="res vcw"><h2>Clientes</h2><p class="who">Reavaliações, histórico, cópias de segurança e exportação.</p><p id="cliEmpty" class="who" hidden>Ainda não há avaliações guardadas. Guarda a primeira em "Avaliação".</p>
@@ -323,6 +342,7 @@ textarea.ta{width:100%;min-height:120px;border:1px solid var(--line);border-radi
 <div class="pista" id="pista" role="dialog" aria-modal="true" aria-label="Modo pista"></div>
 <div class="modal" id="pcModal" role="dialog" aria-modal="true" aria-labelledby="pcT"><div class="pcm" id="pcBox"></div></div>
 
+<style><!--@inclui css/12.css--></style>
 <script><!--@inclui js/erros.js--></script>
 <script><!--@inclui js/qrcode.min.js--></script>
 <script><!--@inclui js/cofre.js--></script>

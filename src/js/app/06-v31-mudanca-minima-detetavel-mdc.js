@@ -10,8 +10,12 @@ function mudancas(prev){const out=[],pc=prev.campos||{},num=v=>{const x=parseFlo
     if(id&&distTem(id,R)!==distTem(id,prev)){out.push({l,txt:'não comparável',x:0,real:null,good:false,src:'Uma medição foi feita por ti e a outra pelo cliente em casa: métodos diferentes não se comparam.',cls:'neu',metodo:1});return}
     const x=a-b,good=inv?x<0:x>0,z=k&&MDC[k],real=z?Math.abs(x)>=z.v:null,zero=Math.abs(x)<0.05;
     out.push({l,txt:`${x>0?'+':''}${f1(x)}${u}`,x,real,good,src:z&&z.src,cls:zero||real===false?'neu':good?'up':'down'})};
-  add('Peso',R.peso,prev.peso,' kg',true,'peso','peso');add('%MG',R.mg,prev.mg,' pp',true,'mg');add('Massa magra',R.mm,prev.mm,' kg',false);add('Cintura',R.cintura,prev.cintura,' cm',true,'cintura','cintura');
+  add('Peso',R.peso,prev.peso,' kg',true,'peso','peso');if(mesmoMet(R,prev)){add('%MG',R.mg,prev.mg,' pp',true,'mg');add('Soma das pregas',somaPregas(R),somaPregas(prev),' mm',true);add('Massa magra',R.mm,prev.mm,' kg',false)}
+  else if(R.mg!=null&&prev.mg!=null)['%MG','Massa magra'].forEach(l=>out.push({l,txt:'não comparável',x:0,real:null,good:false,src:`Métodos diferentes: ${METN[prev.met]||prev.met} antes, ${METN[R.met]||R.met} hoje.`,cls:'neu',metodo:1}));
+  add('Cintura',R.cintura,prev.cintura,' cm',true,'cintura','cintura');
   [['t_grip','Preensão',' kg'],['t_sr','Sentar e alcançar',' cm'],['t_walk','6 min a andar',' m'],['t_chair','Cadeira 30 s',' rep'],['t_flex','Flexões',' rep'],['t_bal','Equilíbrio',' s'],['t_cooper','Cooper',' m']].forEach(([id,l,u])=>{if($(id))add(l,n(id),num(pc[id]),u,false,MDC[id]?id:null,id)});
+  /* 1RM: só com o mesmo exercício e até 10 repetições (Brzycki) */
+  const rm=(k,r)=>k>0&&r>0&&r<=10?k*36/(37-r):null;if($('t_rm_ex').value&&$('t_rm_ex').value===pc.t_rm_ex)add('1RM estimado ('+$('t_rm_ex').value+')',rm(n('t_rm_kg'),n('t_rm_reps')),rm(num(pc.t_rm_kg),num(pc.t_rm_reps)),' kg',false);
   return out}
 
 function reavUI(){
@@ -67,6 +71,7 @@ function abrirRegisto(x){
     TIDS.forEach(i=>$(i).tagName==='SELECT'?$(i).selectedIndex=0:set(i,''));VIDA.forEach(i=>set(i,''));
     if(x.campos)Object.entries(x.campos).forEach(([k,v])=>{if($(k))set(k,v)});
     $('ativ').value=x.ativ||'1.375';$('obj').value=x.obj||'';$('obs').value=x.obs||'';
+    DEMO=false;PQR=Array.isArray(x.pqR)?PARQ.map((_,i)=>typeof x.pqR[i]==='boolean'?x.pqR[i]:null):PARQ.map((_,i)=>x.pq&&x.pq.length&&x.pq[i]!=null?!!x.pq[i]:null);
     PARQ.forEach((_,i)=>$('q'+(i+1)).checked=!!(x.pq&&x.pq[i]));$('pq_auth').checked=!!x.pqAuth;
     FUIDS.forEach(k=>$('fu_'+k).checked=!!(x.pqfu||[]).includes(k));$('fu_ok').checked=!!x.pqfuOk;$('fu_doente').checked=!!(x.pqAdiar&&x.pqAdiar.doente);$('fu_grav').checked=!!(x.pqAdiar&&x.pqAdiar.grav);fuCount();
     set('pas',x.pas);set('pad',x.pad);set('fcr',x.fcr);bpWas=bpLvl()===3;
@@ -90,7 +95,7 @@ const POSES=[['frente','Frente'],['lado','Lado'],['costas','Costas']];
 const blobURL=id=>'/_blob/'+id;
 function fotosUI(){
   const ok=$('cs_fotos').checked,box=$('fotos');box.classList.toggle('off',!ok);
-  $('fotoHint').textContent=ok?'Mesma luz, distância e roupa em todas as avaliações; câmara à altura da anca, a 2–3 m.':'Para tirar fotos, assinala primeiro a autorização de fotografias no consentimento (secção 2).';
+  $('fotoHint').textContent=ok?'Mesma luz, distância e roupa em todas as avaliações; câmara à altura da anca, a 2–3 m.':'Para tirar fotos, assinala primeiro a autorização de fotografias no consentimento.';
   const ant=LIST.filter(z=>String(z.nome).toLowerCase()===String(R.nome).toLowerCase()&&z.data<R.data&&z.fotos&&Object.keys(z.fotos).length).sort((u,v)=>u.data<v.data?1:-1)[0];
   const key=JSON.stringify([FOTOS,ant&&ant.data,ok]);if(fotosUI.k===key)return;fotosUI.k=key;
   box.innerHTML=POSES.map(([k,l])=>{const id=FOTOS[k],a=ant&&ant.fotos[k];
@@ -119,7 +124,7 @@ function payloadPC(x,alunoId){
   else if(x.campos){const ss=x.met==='jp7'?JP7:SITES[x.sexo||'m'].jp3;med.protocolo_dobras=x.met==='jp7'?'jackson_pollock_7':'jackson_pollock_3';med.dobras=cl(Object.fromEntries(ss.map(k=>[DOBRA[k],num(x.campos['p_'+k])])))}
   const tests=(x.testes&&x.testes.all||[]).map(t=>`- ${t.nome}: ${t.val} (${t.lab})`).join('\n');
   const obsTxt=[`Avaliação feita na app Avaliação física LP em ${dPT(x.data)}.`,x.obj&&`Objetivo: ${x.obj}.`,(x.pas||x.pad)&&`Tensão arterial: ${x.pas??'–'}/${x.pad??'–'} mmHg${x.bp?' ('+x.bp.lab+')':''}. FC de repouso: ${x.fcr??'–'} bpm.`,
-    `PAR-Q+: ${!x.pqL?'sem restrições':x.pqAuth?'respostas Sim, com autorização médica':'respostas Sim, requer autorização médica'}.`,tests&&`Testes de aptidão:\n${tests}`,x.testes&&x.testes.avg!=null&&`Índice de aptidão: ${f1(x.testes.avg)}/5 (${x.testes.lab}).`,
+    `PAR-Q+: ${x.pqInc?'incompleto, por confirmar':!x.pqL?'sem restrições':x.pqAuth?'respostas Sim, com autorização médica':'respostas Sim, requer autorização médica'}.`,tests&&`Testes de aptidão:\n${tests}`,x.testes&&x.testes.avg!=null&&`Índice de aptidão: ${f1(x.testes.avg)}/5 (${x.testes.lab}).`,
     x.prio&&x.prio.length&&`Prioridades:\n${x.prio.map((t,i)=>`${i+1}. ${t}`).join('\n')}`,x.obs&&`Observações: ${x.obs}`].filter(Boolean).join('\n\n');
   const cooper=(x.campos&&num(x.campos.t_cooper));
   return cl({alunoId,calculos:cl({peso:num(x.peso),altura:num(x.altura),fator_atividade:num(x.ativ),formula_tmb:x.mm!=null?'katch_mcardle':'mifflin_st_jeor'}),medidas:med,
@@ -145,11 +150,15 @@ async function paraPC(x){
 }
 function registo(){
   const campos={};[...JP7,'bio'].forEach(p=>{const id=p==='bio'?'bio':'p_'+p;campos[id]=$(id).value});TIDS.forEach(i=>campos[i]=$(i).value);VIDA.forEach(i=>campos[i]=$(i).value);
-  return JSON.parse(JSON.stringify({...R,campos,ativ:$('ativ').value,pq:PARQ.map((_,i)=>$('q'+(i+1)).checked),pqfu:fuSel(),pqfuOk:$('fu_ok').checked,pqAdiar:{doente:$('fu_doente').checked,grav:$('fu_grav').checked},assin:sigURL(),email:$('email').value.trim(),tel:$('tel').value.trim(),agendada:(LIST.find(y=>docId(y)===docId(R))||{}).agendada,guardado:Date.now()}));
+  return JSON.parse(JSON.stringify({...R,campos,tem:TEMS||(LIST.find(y=>docId(y)===docId(R))||{}).tem,ativ:$('ativ').value,pq:PARQ.map((_,i)=>$('q'+(i+1)).checked),pqR:PARQ.map((_,i)=>pqVal(i)??null),pqfu:fuSel(),pqfuOk:$('fu_ok').checked,pqAdiar:{doente:$('fu_doente').checked,grav:$('fu_grav').checked},assin:sigURL(),email:$('email').value.trim(),tel:$('tel').value.trim(),agendada:(LIST.find(y=>docId(y)===docId(R))||{}).agendada,guardado:Date.now()}));
 }
+let salvarInc=0;
 $('bSave').addEventListener('click',async()=>{
+  if(DEMO){say('Isto é um exemplo: não é guardado. Sai do exemplo para começar uma avaliação.');return}
+  const basico=[...faltaEm('sec-cli')].filter(f=>f[0]==='nome'||f[0]==='sx_m');if(basico.length){say('Falta '+basico.map(f=>f[1]).join(' e ')+' para guardar.');irPara(basico[0][0]);return}
   if(!consOK()){say('Falta o consentimento: assinala as duas autorizações obrigatórias e recolhe a assinatura.');$('consent').scrollIntoView({behavior:'smooth',block:'start'});return}
-  const x=registo(),id=docId(x);
+  if(pqFalta()&&Date.now()-salvarInc>8000){salvarInc=Date.now();say(`PAR-Q+ incompleto (${pqFalta()} por responder). Completa-o, ou toca outra vez em Guardar para guardar assim.`);return}
+  salvarInc=0;const x=registo(),id=docId(x);
   LIST=LIST.filter(y=>docId(y)!==id);LIST.unshift(x);putLocal();hist();compare();apagarRascunho();sujo=false;
   try{window.dispatchEvent(new CustomEvent('lp-saved',{detail:x}))}catch(e){}
   if(!COL){say('Guardada neste aparelho.');return}
@@ -197,9 +206,10 @@ async function gerarPDF(x,ret){
   T(['Nome','Sexo','Data de nascimento','Idade','Nível de atividade','Objetivo'],[[x.nome,sx,dPT(x.nasc),x.idade!=null&&x.idade!==''?x.idade+' anos':'–',ATIV[x.ativ]||'–',x.obj||'–']]);
   // 2 PAR-Q+
   H('Triagem de prontidão para a atividade física (PAR-Q+ 2025)');
-  T(['#','Pergunta','Resposta'],PARQ.map((q,i)=>[String(i+1),q,x.pq&&x.pq[i]?'Sim':'Não']),{0:{cellWidth:8,halign:'center'},2:{cellWidth:20,halign:'center'}});
+  T(['#','Pergunta','Resposta'],PARQ.map((q,i)=>[String(i+1),q,x.pq&&x.pq[i]?'Sim':x.pqR&&x.pqR[i]==null?'Por responder':'Não']),{0:{cellWidth:8,halign:'center'},2:{cellWidth:20,halign:'center'}});
   const lv=x.pqL||Math.max(0,...(x.pq||[]).map((v,i)=>v?PQX[i].lvl:0));
-  P(!lv?''+((x.pq||[]).some(Boolean)?'Resultado: respostas Sim na página 1, mas seguimento completo sem Sim. Apto para aumentar a atividade de forma progressiva, de acordo com o PAR-Q+.':'Resultado: sem respostas positivas. Apto para atividade física sem restrições adicionais, de acordo com o PAR-Q+.'):
+  if(x.pqInc)P('Resultado: triagem INCOMPLETA. Não concluir que está apto até todas as perguntas terem resposta.',{b:true,c:[176,48,44]});
+  if(!x.pqInc||lv)P(!lv?''+((x.pq||[]).some(Boolean)?'Resultado: respostas Sim na página 1, mas seguimento completo sem Sim. Apto para aumentar a atividade de forma progressiva, de acordo com o PAR-Q+.':'Resultado: sem respostas positivas. Apto para atividade física sem restrições adicionais, de acordo com o PAR-Q+.'):
     x.pqAuth?'Resultado: respostas positivas, com autorização médica escrita apresentada. Respeitar as indicações e limites definidos pelo médico.':
     lv===3?'Resultado: PARAR. Respostas positivas que exigem avaliação médica antes de qualquer teste de esforço ou treino. Testes de aptidão física não realizados por esse motivo.':
     'Resultado: respostas positivas. Recomenda-se autorização médica antes de testes máximos ou de treino de intensidade elevada.',{b:true,c:lv&&!x.pqAuth?[176,48,44]:[35,35,35]});
@@ -245,7 +255,7 @@ async function gerarPDF(x,ret){
   // 4 testes
   H('Testes de aptidão física');
   const tt=x.testes&&x.testes.all||[];
-  if(!tt.length)P(lv===3&&!x.pqAuth?'Não realizados: aguarda avaliação médica (ver secção 2).':'Não foram realizados testes de aptidão física nesta avaliação.');
+  if(!tt.length)P(lv===3&&!x.pqAuth?'Não realizados: aguarda avaliação médica (ver triagem PAR-Q+).':'Não foram realizados testes de aptidão física nesta avaliação.');
   else{
     T(['Área','Teste','Resultado','Classificação','Valor de referência'],tt.map(t=>[t.cat||'',t.nome,t.val,t.lab,t.exp||'']),{0:{cellWidth:30},1:{cellWidth:42},2:{cellWidth:26},3:{cellWidth:28}});
     if(x.testes.avg!=null)P(`Índice global de aptidão física: ${f1(x.testes.avg)} em 5 (${x.testes.lab}). Por área: ${x.testes.cats.map(c=>`${c.nome} ${f1(c.avg)}`).join('; ')}. Escala: 1 fraco, 2 razoável, 3 bom/normal, 4 muito bom, 5 excelente.`,{fs:8.5});
@@ -474,23 +484,22 @@ $('bCopy').addEventListener('click',async()=>{
     ...(R.zonas?[`Zonas FC (máx. ${R.fcmax} bpm): `+R.zonas.map(z=>`${z.id} ${z.lo}–${z.hi}`).join(' · ')]:[]),
     ...(R.testes&&R.testes.all.length?[`Aptidão física: ${R.testes.avg!=null?f1(R.testes.avg)+'/5 ('+R.testes.lab+')':'–'}`,...R.testes.all.map(x=>`- ${x.nome}: ${x.val} · ${x.lab}`)]:[]),
     ...(R.obj?[`Objetivo: ${R.obj}`]:[]),...(R.obs?[`Observações: ${R.obs}`]:[]),...(R.sup&&R.sup.estado==='ok'?['Suplementação (orientação geral):',...R.sup.itens.filter(q=>q.st!=='no').map(q=>`- ${q.nome} (${STAG[q.st].toLowerCase()}): ${q.dose}${q.quando?'. '+q.quando:''}`)]:R.sup&&R.sup.estado==='bloq'?['Suplementação: falar primeiro com médico ou nutricionista.']:[]),
-    `PAR-Q+: ${!R.pqL?'sem restrições':R.pqAuth?'respostas Sim, com autorização médica apresentada':R.pqL===3?'PARAR, encaminhar para o médico antes de testes de esforço':'pedir autorização médica antes de esforço intenso'}`,'Prioridades:',
+    `PAR-Q+: ${R.pqInc?'incompleto, por confirmar':!R.pqL?'sem restrições':R.pqAuth?'respostas Sim, com autorização médica apresentada':R.pqL===3?'PARAR, encaminhar para o médico antes de testes de esforço':'pedir autorização médica antes de esforço intenso'}`,'Prioridades:',
     ...[...$('prio').children].map((li,i)=>`${i+1}. ${li.textContent}`)].join('\n');
   try{await navigator.clipboard.writeText(t);say('Resumo copiado. Cola na Premium Coach ou no WhatsApp.')}catch(e){say('Não foi possível copiar neste navegador.')}
 });
 function limparTudo(){
   document.querySelectorAll('main input[type=number],#nome,#email,#bio,#nasc').forEach(i=>i.value='');
-  $('nome').value='';$('data').value=today();$('sx_m').checked=true;$('m_jp3').checked=true;$('ativ').value='1.375';TIDS.forEach(i=>{if($(i).tagName==='SELECT')$(i).selectedIndex=0});
+  $('nome').value='';$('data').value=today();$('sx_m').checked=$('sx_f').checked=false;DEMO=false;PQR=PARQ.map(()=>null);$('m_jp3').checked=true;$('ativ').value='1.375';TIDS.forEach(i=>{if($(i).tagName==='SELECT')$(i).selectedIndex=0});
   PARQ.forEach((_,i)=>$('q'+(i+1)).checked=false);$('pq_auth').checked=false;FUIDS.forEach(k=>$('fu_'+k).checked=false);['fu_ok','fu_doente','fu_grav'].forEach(k=>$(k).checked=false);fuCount();bpWas=false;
   ['cs_dados','cs_verdade','cs_partilha','cs_fotos','cs_sup'].forEach(i=>$(i).checked=false);sigAntiga=false;supSet();limparSig();
   $('obj').value='';$('obs').value='';FOTOS={};DIST=null;AD_IDS.forEach(k=>$(k).value='');
   apagarRascunho();sujo=false;calc();
 }
-$('asum').addEventListener('click',e=>{const t=e.target.closest('[data-ir]');if(t){e.preventDefault();e.stopPropagation();irPara(t.dataset.ir)}},true);
 $('bNew').addEventListener('click',()=>{limparTudo();$('nome').focus();say('Nova avaliação pronta.')});
 let sujo=false;
 const DKEY='lp-rascunho-v1';
-const dSet=o=>{const V=window.__lpV;if(V&&V.temCofre()){V.gravar('rascunho',o);try{localStorage.removeItem(DKEY)}catch(e){}}else try{o==null?localStorage.removeItem(DKEY):localStorage.setItem(DKEY,JSON.stringify(o))}catch(e){}};
+const dSet=o=>{if(DEMO&&o)return;const V=window.__lpV;if(V&&V.temCofre()){V.gravar('rascunho',o);try{localStorage.removeItem(DKEY)}catch(e){}}else try{o==null?localStorage.removeItem(DKEY):localStorage.setItem(DKEY,JSON.stringify(o))}catch(e){}};
 const apagarRascunho=()=>{dSet(null);$('draft').classList.remove('on')};
 const guardarRascunho=()=>{clearTimeout(guardarRascunho.t);guardarRascunho.t=setTimeout(()=>{if(!sujo)return;dSet({ts:Date.now(),x:registo()})},800)};
 const onEdit=e=>{if(e.isTrusted||e.target.id==='sig')sujo=true;calc();guardarRascunho()};

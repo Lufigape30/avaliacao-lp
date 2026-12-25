@@ -28,7 +28,7 @@ def sb(route):
 NO=("agent-proxy","jsdelivr")
 def ctx(b,extra=""):
     c=b.new_context(viewport={"width":1400,"height":900})
-    c.add_init_script("try{window.__lpSBForcar=true;localStorage.setItem('lp-cockpit','0');localStorage.setItem('lp-intro-modo','nunca');"+extra+"}catch(e){}")
+    c.add_init_script("try{window.__lpSBForcar=true;localStorage.setItem('lp-cockpit','0');localStorage.setItem('lp-intro-modo','nunca');localStorage.setItem('lp-modo','full');"+extra+"}catch(e){}")
     c.route("https://muhrztjesbjvwcnhidcy.supabase.co/**",sb)
     return c
 def pin(pg,code,enter=True):

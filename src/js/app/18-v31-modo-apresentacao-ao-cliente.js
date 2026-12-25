@@ -54,7 +54,7 @@ let ACESSOS=null;
 async function acesso(a,cli){const V=window.__lpV;if(!V||!V.aberto())return;try{if(!ACESSOS)ACESSOS=(await V.ler('acessos'))||[];ACESSOS.push({t:Date.now(),a,c:cli||''});if(ACESSOS.length>2000)ACESSOS=ACESSOS.slice(-2000);V.gravar('acessos',ACESSOS);SBD.acessos=1}catch(e){}}
 {const _ar=abrirRegisto;abrirRegisto=function(x){acesso('Abriu avaliação',x&&x.nome);return _ar.apply(this,arguments)}}
 ['bPdf','bPdfC','bApr'].forEach(id=>$(id)&&$(id).addEventListener('click',()=>acesso({bPdf:'PDF médico',bPdfC:'PDF do cliente',bApr:'Apresentação ao cliente'}[id],R&&R.nome)));
-$('bSave').addEventListener('click',()=>setTimeout(()=>acesso('Guardou avaliação',R&&R.nome),300));
+addEventListener('lp-saved',e=>acesso('Guardou avaliação',e.detail&&e.detail.nome));
 
 async function baixar(nome,conteudo,tipo){const dl=await window.claude?.use?.('downloads');const blob=new Blob([conteudo],{type:tipo});
   if(dl){try{await dl.save({filename:nome,data:blob});return true}catch(e){return false}}

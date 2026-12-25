@@ -48,7 +48,7 @@ try:
  with sync_playwright() as p:
   b=p.chromium.launch();errs=[]
   cA=b.new_context(viewport={"width":1280,"height":860},accept_downloads=True)
-  cA.add_init_script("try{localStorage.setItem('lp-intro-modo','nunca');localStorage.setItem('lp-cockpit','0')}catch(e){}")
+  cA.add_init_script("try{localStorage.setItem('lp-intro-modo','nunca');localStorage.setItem('lp-modo','full');localStorage.setItem('lp-cockpit','0')}catch(e){}")
   cA.route("https://muhrztjesbjvwcnhidcy.supabase.co/**",sb)
   A=cA.new_page();A.on("pageerror",lambda e:errs.append("A:"+str(e)))
   A.goto(BASE+"index.html#access_token=AT&refresh_token=RT&expires_in=3600");A.wait_for_timeout(1500)

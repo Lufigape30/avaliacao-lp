@@ -1,50 +1,65 @@
 /* v27: avaliação guiada — próximo passo em falta */
-const PASSOS=[['nome','Nome do cliente',()=>$('nome').value.trim()],['nasc','Data de nascimento',()=>$('nasc').value||$('idade').value],
- ['q1','PAR-Q+',()=>true],['cs_dados','Consentimento',()=>consOK()],['peso','Peso',()=>n('peso')!=null],['altura','Altura',()=>n('altura')!=null],
- ['cintura','Perímetro da cintura',()=>n('cintura')!=null],['anca','Perímetro da anca',()=>n('anca')!=null],
- ['m_jp3','Composição corporal',()=>R.mg!=null],['t_cooper','Pelo menos um teste',()=>R.testes&&R.testes.cats&&R.testes.cats.length>0]];
-function proximo(){return PASSOS.find(([id,_,ok])=>{try{return !ok()}catch(e){return false}})}
-function irPara(id){const el=$(id);if(!el)return;const sec=el.closest('section.card');if(sec&&sec.classList.contains('fold'))sec.classList.remove('fold');
+function irPara(id){const el=$(id);if(!el)return;const sec=el.closest('section.card');if(sec&&sec.classList.contains('fold'))sec.classList.remove('fold');const op=el.closest('.op');if(op&&sec&&!op.classList.contains('tem'))maisSec(sec,true);
   el.scrollIntoView({behavior:'smooth',block:'center'});const box=el.closest('label,.f,.seg,.consent,div')||el;box.classList.remove('pulse');void box.offsetWidth;box.classList.add('pulse');setTimeout(()=>{try{el.focus({preventScroll:true})}catch(e){}},450)}
 
-/* v29: modo cockpit — tudo no ecrã, sem andar para cima e para baixo */
-let ATIVA=SECS[0];
+/* v40: um passo de cada vez em todos os aparelhos ("passo"); no computador, com os resultados ao lado e sem deslizar a página ("cockpit") */
 const cockPref=()=>{try{return localStorage.getItem('lp-cockpit')!=='0'}catch(e){return true}};
 const cockOK=()=>cockPref()&&innerWidth>=1100&&innerHeight>=620&&!document.body.classList.contains('cli');
-function secAtiva(id,foco){if(!SECS.includes(id))return;ATIVA=id;const B=document.body.classList.contains('cockpit');
-  SECS.forEach(x=>{const e=$(x);e.classList.toggle('cpOn',x===id);if(B&&x===id)e.classList.remove('fold')});
-  [...$('secnav').querySelectorAll('a')].forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+id));
-  const a=$('secnav').querySelector(`a[href="#${id}"]`);a&&a.scrollIntoView({block:'nearest',inline:'nearest'});
-  if(B){const col=$(id).parentElement;col.scrollTop=0;$(id).classList.remove('cpIn');void $(id).offsetWidth;$(id).classList.add('cpIn');cpNav()}}
-function cpNav(){const k=SECS.indexOf(ATIVA);const n=$('cpNav');if(!n)return;
-  n.innerHTML=`<button type="button" data-cp="-1" ${k<=0?'disabled':''}>‹ ${k>0?$(SECS[k-1]).querySelector('h2').childNodes[1]?.textContent||'Anterior':'Anterior'}</button><span>${k+1} / ${SECS.length}</span><button type="button" data-cp="1" ${k>=SECS.length-1?'disabled':''}>${k<SECS.length-1?$(SECS[k+1]).querySelector('h2').childNodes[1]?.textContent||'Seguinte':'Seguinte'} ›</button>`}
-function cockpit(){const on=cockOK();document.body.classList.toggle('cockpit',on);
+const essen=()=>document.body.classList.contains('ess');
+const caminho=()=>SECS.filter(id=>!essen()||!OPCS.includes(id)||id===ATIVA);
+function pintaPasso(){const P=document.body.classList.contains('passo');SECS.forEach(x=>{const e=$(x);e.classList.toggle('cpOn',P&&x===ATIVA);if(P&&x===ATIVA)e.classList.remove('fold')});
+  document.body.classList.toggle('noFim',P&&ATIVA!=='sec-fim');const C=caminho(),k=C.indexOf(ATIVA),nx=C[k+1];
+  $('bAnt').hidden=!P;$('bAnt').disabled=k<=0;$('bSeg').hidden=!P||!nx;$('bSeg').innerHTML=nx?`<span>Seguinte<em>: ${SECN[nx]}</em></span> ›`:'';$('bSave').classList.toggle('pri',!P||!nx);if(ATIVA==='sec-fim')fimUI();barraUI()}
+function secAtiva(id){if(!SECS.includes(id))return;ATIVA=id;avisado='';navUI();pintaPasso();const w=$('etS').querySelector('.on');if(w)$('etS').scrollLeft=w.offsetLeft-$('etS').offsetLeft-20;
+  if(document.body.classList.contains('passo')){const col=$(id).parentElement;col.scrollTop=0;if(!document.body.classList.contains('cockpit'))scrollTo(0,0);$(id).classList.remove('cpIn');void $(id).offsetWidth;$(id).classList.add('cpIn')}}
+/* um único "seguinte": avisa uma vez do que falta e deixa avançar ao segundo toque */
+let avisado='';
+function anda(d){const C=caminho(),k=C.indexOf(ATIVA),nx=C[k+d];if(!nx)return;
+  if(d>0&&!DEMO){const F=faltaEm(ATIVA);if(F.length&&avisado!==ATIVA){irPara(F[0][0]);avisado=ATIVA;say(`Falta: ${F.map(f=>f[1]).join(', ')}. Toca outra vez em Seguinte para avançar mesmo assim.`);return}}
+  secAtiva(nx)}
+$('bSeg').onclick=()=>anda(1);$('bAnt').onclick=()=>anda(-1);
+function cockpit(){const cli=document.body.classList.contains('cli'),on=cockOK(),P=cockPref()&&!cli;document.body.classList.toggle('cockpit',on);document.body.classList.toggle('passo',P);
   if(on){const m=document.querySelector('main'),top=m.getBoundingClientRect().top+scrollY,ab=document.querySelector('.abar'),h=ab?ab.offsetHeight:0;
-    document.documentElement.style.setProperty('--cpH',Math.max(360,innerHeight-top-h-14)+'px');secAtiva(ATIVA)}
-  else SECS.forEach(x=>$(x).classList.remove('cpOn'));const b=$('bVista');if(b){b.textContent=cockPref()?'Ver tudo seguido':'Ver um passo de cada vez';b.hidden=innerWidth<1100}}
-$('bVista').addEventListener('click',()=>{try{localStorage.setItem('lp-cockpit',cockPref()?'0':'1')}catch(e){}cockpit();scrollTo(0,0);$('bVista').closest('details').open=false});
-{const col=$(SECS[0]).parentElement,n=document.createElement('div');n.id='cpNav';n.className='cpNav';col.appendChild(n);
- n.addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(!b)return;const k=SECS.indexOf(ATIVA)+(+b.dataset.cp);if(SECS[k])secAtiva(SECS[k])})}
+    document.documentElement.style.setProperty('--cpH',Math.max(360,innerHeight-top-h-14)+'px')}
+  pintaPasso();$('bVista').textContent=cockPref()?'Ver tudo seguido':'Ver um passo de cada vez'}
+$('bVista').addEventListener('click',()=>{try{localStorage.setItem('lp-cockpit',cockPref()?'0':'1')}catch(e){}cockpit();scrollTo(0,0)});
 addEventListener('resize',()=>{clearTimeout(cockpit.t);cockpit.t=setTimeout(cockpit,120)});
 document.addEventListener('fullscreenchange',()=>setTimeout(cockpit,200));
-addEventListener('keydown',e=>{if(!document.body.classList.contains('cockpit')||!e.altKey)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const k=SECS.indexOf(ATIVA)+(e.key==='ArrowRight'?1:-1);if(SECS[k])secAtiva(SECS[k])}});
+addEventListener('keydown',e=>{if(!document.body.classList.contains('passo')||!e.altKey)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();anda(e.key==='ArrowRight'?1:-1)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-irs]');if(b){irSec(b.dataset.irs);if(b.dataset.irc)setTimeout(()=>irPara(b.dataset.irc),80)}});
 {const _v=view;view=function(v){_v(v);setTimeout(cockpit,0)}}
-{const _ir=irPara;irPara=function(id){const el=$(id),sec=el&&el.closest('section.card');if(sec&&document.body.classList.contains('cockpit'))secAtiva(sec.id);setTimeout(()=>_ir(id),60)}}
+{const _ir=irPara;irPara=function(id){const el=$(id),sec=el&&el.closest('section.card');if(sec&&document.body.classList.contains('passo')&&sec.id!==ATIVA)secAtiva(sec.id);setTimeout(()=>_ir(id),60)}}
 {const _ab=abrirRegisto;abrirRegisto=function(x){const r=_ab(x);setTimeout(()=>{cockpit();secAtiva(SECS[0])},0);return r}}
 {const _lt=limparTudo;limparTudo=function(){const r=_lt();setTimeout(()=>{cockpit();secAtiva(SECS[0])},0);return r}}
 setTimeout(cockpit,0);setTimeout(cockpit,800);
-function barraUI(){
-  const st={};[...$('secnav').querySelectorAll('a')].forEach(a=>st[a.getAttribute('href').slice(1)]=a.className);
-  const fs={'ok':'✓ completo','warn':'atenção','bad':'por resolver','':'por preencher'};
+/* essencial / completo */
+{const L=[$('email').closest('.f'),$('bImpPC').parentElement,document.querySelector('.mpBox'),document.querySelector('.ipaq'),document.querySelector('.medBar'),$('anca').closest('.f'),$('per_braco').closest('.grid').previousElementSibling,$('per_braco').closest('.grid'),document.querySelector('.impBar'),document.querySelector('.isakBar'),$('chips')];L.forEach(e=>e.classList.add('op'));
+ const N={'sec-cli':'e-mail, meta pessoal, importar histórico','sec-vida':'obstáculos, atividade da semana','sec-pq':'documentos e parecer do médico','sec-ant':'anca e outros perímetros','sec-comp':'importar pesagem, medição repetida','testes':'todos os outros testes'};
+ Object.entries(N).forEach(([id,t])=>{const b=document.createElement('button');b.type='button';b.className='maisB';b.dataset.t=t;b.innerHTML=`+ Mais opções <small>${t}</small>`;b.onclick=()=>maisSec($(id),!$(id).classList.contains('mais'));const nx=$(id).querySelector('.nxt');$(id).insertBefore(b,nx)})}
+function maisSec(sec,on){sec.classList.toggle('mais',on);const b=sec.querySelector('.maisB');if(b)b.innerHTML=on?'− Mostrar só o essencial':`+ Mais opções <small>${b.dataset.t}</small>`}
+function aplicaModo(){let m='ess',a='1';try{m=localStorage.getItem('lp-modo')||'ess';a=localStorage.getItem('lp-ajuda')||'1'}catch(e){}document.body.classList.toggle('ess',m!=='full');$('etH').hidden=a==='0';document.querySelectorAll('[data-modo]').forEach(b=>b.setAttribute('aria-checked',(b.dataset.modo==='full')===(m==='full')));pintaPasso()}
+document.querySelector('.etM').addEventListener('click',e=>{const b=e.target.closest('[data-modo]');if(!b)return;try{localStorage.setItem('lp-modo',b.dataset.modo)}catch(x){}SECS.forEach(id=>maisSec($(id),false));aplicaModo();say(b.dataset.modo==='full'?'Completo: todos os campos e passos à vista.':'Essencial: só o indispensável. O resto fica em “Mais opções”.')});
+/* última etapa: o que falta e a ordem de entrega */
+const faltas=()=>SECS.flatMap(id=>faltaEm(id).map(f=>[id,...f]));
+function fimUI(){const F=faltas(),G=F.some(f=>f[0]==='consent'||f[1]==='nome'||f[1]==='sx_m');
+  const h=F.length?`<div class="fimL ${G?'bad':''}"><b>${F.length===1?'Falta 1 ponto essencial':`Faltam ${F.length} pontos essenciais`}</b><div>${F.map(([s,c,t])=>`<button type="button" data-irs="${s}" data-irc="${c}">${t}</button>`).join('')}</div></div>`:'<div class="fimL ok"><b>✓ Tudo o que é essencial está preenchido.</b></div>';
+  if(fimUI.h!==h){fimUI.h=h;$('fimF').innerHTML=h}$('fimD').innerHTML=`Próxima avaliação sugerida: <b>${dPT(R.reav||addDays(R.data||today(),56))}</b>. Depois de guardares, marcas em Clientes.`}
+$('bFimG').onclick=$('bSave2').onclick=()=>$('bSave').click();
+/* exemplo: à parte, nunca guardado */
+$('bDemo').onclick=()=>{limparTudo();DEMO=true;const V={nome:'Cliente exemplo',nasc:'1988-03-15',peso:84,altura:178,cintura:92,anca:100,pas:124,pad:78,fcr:66,p_peito:14,p_abdominal:24,p_coxa:18,t_cooper:2200,t_flex:20,t_sr:27,obj:'Perda de gordura',ad_exp:'parou',ad_dias:'3',ad_min:'45',ad_loc:'gin',ad_dor:'joe',ad_dorN:'lig',ad_conf:'7'};
+  Object.entries(V).forEach(([k,v])=>$(k).value=v);$('sx_m').checked=true;PQR=PARQ.map(()=>false);calc();demoUI();scrollTo(0,0)};
+$('demoX').onclick=()=>{limparTudo();demoUI();$('nome').focus()};
+function demoUI(){$('demoB').hidden=!DEMO;$('demoP').hidden=DEMO||!!$('nome').value.trim()}
+function barraUI(){const st=secEst(),fs={'ok':'✓ completo','warn':'atenção','bad':'por resolver','':'por preencher'};
   SECS.forEach(id=>{const f=$(id).querySelector('.fs');if(f){const c=st[id]||'';f.className='fs '+c;f.textContent='· '+fs[c]}});
-  const feitas=Object.values(st).filter(c=>c==='ok').length,falta=consOK()?'':'<em class="bad">Falta consentimento</em>';
-  $('asum').innerHTML=`<span><small>% MG</small><b>${R.mg!=null?f1(R.mg)+'%':'–'}</b></span><span class="opt"><small>IMC</small><b>${R.imc?f1(R.imc):'–'}</b></span><span><small>Aptidão</small><b>${R.testes&&R.testes.avg!=null?f1(R.testes.avg):'–'}</b></span><span><small>Secções</small><b>${feitas}/9</b></span>${(()=>{const p=proximo();return p?`<em class="nxt2" data-ir="${p[0]}" role="button" tabindex="0">Seguinte: ${p[1]} →</em>`:`<em class="ok opt">✓ Pronta a guardar</em>`})()}`;
+  const F=faltas(),e=etapaDe(ATIVA),P=document.body.classList.contains('passo');
+  $('asum').innerHTML=`<span><small>${P?`Etapa ${e+1} de 5`:'Avaliação'}</small><b>${F.length?`${F.length} em falta`:'✓ Completa'}</b></span>`;demoUI();if(ATIVA==='sec-fim'||!P)fimUI();
   const L=new Map();LIST.forEach(x=>{const k=String(x.nome).toLowerCase(),c=L.get(k);if(!c||x.data>c.data)L.set(k,x)});
   const hoje=today(),atr=[...L.values()].filter(x=>(x.reav||addDays(x.data,56))<hoje).length;$('tClN').textContent=atr;$('tClN').classList.toggle('on',atr>0);$('tClN').title=atr+' reavaliação(ões) em atraso';
 }
 const _nav=navUI;navUI=function(){_nav();barraUI()};
 const _hist=hist;hist=function(){_hist();barraUI();if(document.body.classList.contains('cli'))$('cliEmpty').hidden=LIST.length>0};
-navUI();
+navUI();aplicaModo();
 
 /* ---------- v18: anel de composição e números animados ---------- */
 (function(){

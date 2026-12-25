@@ -39,7 +39,7 @@ input,select,button{font:inherit;font-size:16px;color:inherit}
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gAur" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v39 · ONLINE</span><span id="gClk">--:--:--</span></div>
+<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v41 · ONLINE</span><span id="gClk">--:--:--</span></div>
 <div class="gTel tr"><span id="gDate" aria-hidden="true"></span><span aria-hidden="true">TORRES VEDRAS</span></div>
 <div class="gTel bl" aria-hidden="true"><span>PROTOCOLO</span><b>PAR-Q+ 2025 · ACSM 2026</b></div>
 <div class="gTel br" aria-hidden="true"><span>ENCRIPTAÇÃO</span><b>PBKDF2 · SHA-256</b></div>
@@ -298,20 +298,22 @@ label.f .u span{position:absolute;right:12px;top:50%;transform:translateY(-50%);
 </style>
 <main>
 <div>
+<div id="etB"><div class="etT"><p id="etT"></p><div class="etM" role="radiogroup" aria-label="Quantidade de campos"><button type="button" data-modo="ess" role="radio">Essencial</button><button type="button" data-modo="full" role="radio">Completo</button></div></div><nav id="etS" aria-label="Passos desta etapa"></nav><details id="etH"><summary>Como fazer esta etapa</summary><ul id="etL"></ul></details></div>
+<div class="demoB" id="demoB" hidden><b>Exemplo</b><span>Dados inventados para experimentares. Nada é guardado.</span><button type="button" id="demoX">Sair do exemplo</button></div>
 <div class="draft" id="draft" role="status"><span id="draftTxt"></span><button class="pri" id="dRec">Recuperar</button><button id="dDel">Descartar</button></div>
 <section class="card" id="sec-cli">
 <h2><i>1</i>Cliente</h2>
-<p class="sample">Valores de exemplo preenchidos. Carrega em "Nova avaliação" para começar do zero.</p>
+<p class="sample" id="demoP">Primeira vez na app? <button type="button" id="bDemo">Ver com um exemplo</button></p>
 <div class="grid">
-<label class="f" style="grid-column:1/-1">Nome<input id="nome" value="Cliente exemplo" autocomplete="off"></label>
+<label class="f" style="grid-column:1/-1">Nome<input id="nome" autocomplete="off"></label>
 <label class="f" style="grid-column:1/-1">Email do cliente <span style="font-weight:400;color:#8a857c">(opcional, para enviar o relatório)</span><input id="email" type="email" autocomplete="off" inputmode="email" placeholder="nome@exemplo.pt"></label>
 <label class="f" style="grid-column:1/-1">Telemóvel do cliente <span style="font-weight:400;color:#8a857c">(opcional, para lembretes por WhatsApp)</span><input id="tel" type="tel" autocomplete="off" inputmode="tel" placeholder="912 345 678"></label>
 <div hidden style="grid-column:1/-1;margin-top:-4px"><button type="button" id="bImpPC" class="lnk" style="background:none;border:0;padding:0;color:#9a7b45;font-weight:600;font-size:13px;cursor:pointer;text-decoration:underline">Importar histórico deste cliente da Premium Coach</button></div>
 <label class="f">Data<input id="data" type="date"></label>
-<label class="f">Data de nascimento<input id="nasc" type="date" value="1988-03-15"></label>
-<label class="f">Idade (automática)<span class="u"><input id="idade" type="number" readonly tabindex="-1" value="38" style="opacity:.75"><span>anos</span></span></label>
+<label class="f">Data de nascimento<input id="nasc" type="date"></label>
+<label class="f">Idade (automática)<span class="u"><input id="idade" type="number" readonly tabindex="-1" style="opacity:.75"><span>anos</span></span></label>
 <div class="f" style="display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);font-weight:500">Sexo
-<div class="seg" role="radiogroup" aria-label="Sexo"><label><input type="radio" name="sexo" id="sx_m" value="m" checked>Masculino</label><label><input type="radio" name="sexo" id="sx_f" value="f">Feminino</label></div></div>
+<div class="seg" role="radiogroup" aria-label="Sexo"><label><input type="radio" name="sexo" id="sx_m" value="m">Masculino</label><label><input type="radio" name="sexo" id="sx_f" value="f">Feminino</label></div></div>
 <label class="f">Nível de atividade<select id="ativ">
 <option value="1.2">Sedentário</option>
 <option value="1.375" selected>Ligeiro (1–3x/sem)</option>
@@ -409,9 +411,31 @@ details.txt p{margin:6px 0}
 <div class="sigbar"><span class="csok" id="csState"></span><button type="button" id="sigClr">Limpar assinatura</button></div>
 </section>
 
+<section class="card" id="sec-vida">
+<h2><i>3</i>Rotina e treino</h2>
+<p class="hint">O que o cliente consegue mesmo cumprir. O plano parte daqui. Se respondeu à pré-avaliação, já vem preenchido.</p>
+<div class="grid" id="adG"></div>
+<div class="grid" style="margin-top:12px"><label class="f">Tempo sentado por dia<span class="u"><input id="v_sit" type="number" inputmode="decimal" min="0" step="0.5"><span>h</span></span></label>
+<label class="f">Sono habitual por noite<span class="u"><input id="v_sono" type="number" inputmode="decimal" min="0" step="0.5"><span>h</span></span></label>
+</div>
+<div class="vres" id="vRes"></div>
+<div id="adOut"></div>
+<div class="ipaq"><h3 class="segH">Atividade da última semana</h3><p class="hint">Atividade física dos últimos 7 dias pelo <b>IPAQ versão curta</b> (contam só períodos de pelo menos 10 minutos seguidos) e sono habitual. Pergunta ao cliente; não precisa de material.</p>
+<div class="grid">
+<label class="f">Atividade vigorosa<span class="u"><input id="v_vd" type="number" inputmode="numeric" min="0" max="7" step="1"><span>dias</span></span></label>
+<label class="f">Minutos por dia (vigorosa)<span class="u"><input id="v_vm" type="number" inputmode="numeric" min="0" step="5"><span>min</span></span></label>
+<label class="f">Atividade moderada<span class="u"><input id="v_md" type="number" inputmode="numeric" min="0" max="7" step="1"><span>dias</span></span></label>
+<label class="f">Minutos por dia (moderada)<span class="u"><input id="v_mm" type="number" inputmode="numeric" min="0" step="5"><span>min</span></span></label>
+<label class="f">Caminhada<span class="u"><input id="v_wd" type="number" inputmode="numeric" min="0" max="7" step="1"><span>dias</span></span></label>
+<label class="f">Minutos por dia (caminhada)<span class="u"><input id="v_wm" type="number" inputmode="numeric" min="0" step="5"><span>min</span></span></label>
+</div>
+<p class="hint" style="margin-top:10px"><b>Vigorosa:</b> respiração muito acelerada (correr, ciclismo rápido, aulas intensas, cargas pesadas). <b>Moderada:</b> respiração um pouco acelerada (bicicleta a ritmo normal, transportar cargas leves; não inclui caminhar).</p>
+</div>
+</section>
+
 <section class="card" id="sec-pq">
-<h2><i>3</i>Triagem PAR-Q+</h2>
-<p class="hint">Ativa só as respostas "Sim". Todas desligadas = apto para atividade física sem restrições adicionais.</p>
+<h2><i>4</i>Segurança</h2>
+<p class="hint">Lê cada pergunta ao cliente e toca na resposta. As sete são obrigatórias. A declaração vale no máximo 12 meses e perde a validade se a saúde mudar.</p>
 <div class="pq" id="parq"></div>
 <div id="pqfu" hidden>
 <h3 class="fuh">Perguntas de seguimento <small>PAR-Q+ 2025 · páginas 2–3</small></h3>
@@ -424,21 +448,24 @@ details.txt p{margin:6px 0}
 <label><input type="checkbox" id="fu_grav"><span>Grávida</span></label></div>
 <div class="alert" id="pqAlert"></div>
 <label class="auth" id="authWrap" hidden><input type="checkbox" id="pq_auth">Autorização médica escrita apresentada</label>
+<h3 class="segH">Dores</h3><p class="hint">Só o que dói agora ou volta com o movimento. Muda os testes e os exercícios do plano.</p><div class="grid" id="dorG"></div>
+<h3 class="segH">Tensão arterial e pulso</h3><p class="hint">Sentado e em silêncio há 5 minutos, braço apoiado à altura do coração. Duas medições com 1 a 2 minutos de intervalo; escreve a média.</p><div class="grid">
+<label class="f">Tensão sistólica<span class="u"><input id="pas" type="number" inputmode="numeric" step="1"><span>mmHg</span></span></label>
+<label class="f">Tensão diastólica<span class="u"><input id="pad" type="number" inputmode="numeric" step="1"><span>mmHg</span></span></label>
+<label class="f">FC de repouso<span class="u"><input id="fcr" type="number" inputmode="numeric" step="1"><span>bpm</span></span></label>
+</div>
 <div class="medBar"><button type="button" id="bMed">⇪ Importar documento médico</button><button type="button" id="bCarta">✉ Pedir parecer ao médico</button><small>Relatório, análises ou declaração de aptidão (PDF ou foto). A informação vai para a ficha de saúde do cliente, com alertas e considerações para o treino.</small><input type="file" id="fMed" accept=".pdf,image/*,.txt" hidden></div>
 <div id="saudeRes" class="extRes sdRes" hidden></div>
 </section>
 
 <section class="card" id="sec-ant">
-<h2><i>4</i>Antropometria e sinais vitais</h2>
-<p class="hint">Cintura no ponto médio entre a última costela e a crista ilíaca (OMS). Anca na maior circunferência dos glúteos. Tensão e FC: cliente sentado 5 min em repouso, braço apoiado à altura do coração; faz 2 medições com 1–2 min de intervalo e mete a média.</p>
+<h2><i>5</i>Medidas</h2>
+<p class="hint">Cintura no ponto médio entre a última costela e a crista ilíaca (OMS). Anca na maior circunferência dos glúteos.</p>
 <div class="grid">
-<label class="f">Peso<span class="u"><input id="peso" type="number" inputmode="decimal" step="0.1" value="84"><span>kg</span></span></label>
-<label class="f">Altura<span class="u"><input id="altura" type="number" inputmode="decimal" step="0.5" value="178"><span>cm</span></span></label>
-<label class="f">Cintura<span class="u"><input id="cintura" type="number" inputmode="decimal" step="0.5" value="92"><span>cm</span></span></label>
-<label class="f">Anca<span class="u"><input id="anca" type="number" inputmode="decimal" step="0.5" value="100"><span>cm</span></span></label>
-<label class="f">Tensão sistólica<span class="u"><input id="pas" type="number" inputmode="numeric" step="1" value="124"><span>mmHg</span></span></label>
-<label class="f">Tensão diastólica<span class="u"><input id="pad" type="number" inputmode="numeric" step="1" value="78"><span>mmHg</span></span></label>
-<label class="f">FC de repouso<span class="u"><input id="fcr" type="number" inputmode="numeric" step="1" value="66"><span>bpm</span></span></label>
+<label class="f">Peso<span class="u"><input id="peso" type="number" inputmode="decimal" step="0.1"><span>kg</span></span></label>
+<label class="f">Altura<span class="u"><input id="altura" type="number" inputmode="decimal" step="0.5"><span>cm</span></span></label>
+<label class="f">Cintura<span class="u"><input id="cintura" type="number" inputmode="decimal" step="0.5"><span>cm</span></span></label>
+<label class="f">Anca<span class="u"><input id="anca" type="number" inputmode="decimal" step="0.5"><span>cm</span></span></label>
 </div>
 <p class="hint" style="margin:16px 0 10px"><b>Perímetros (lado direito, fita sem comprimir a pele):</b> braço relaxado no ponto médio acromio-olecraniano; tórax ao nível dos mamilos no fim de uma expiração normal; coxa média entre a prega inguinal e a rótula; gémeo na maior circunferência.</p>
 <div class="grid">
@@ -450,7 +477,7 @@ details.txt p{margin:6px 0}
 </section>
 
 <section class="card" id="sec-comp">
-<h2><i>5</i>Composição corporal</h2>
+<h2><i>6</i>Composição corporal</h2>
 <p class="hint" id="metHint"></p>
 <div class="seg" role="radiogroup" aria-label="Método" style="margin-bottom:14px">
 <label><input type="radio" name="met" id="m_jp3" value="jp3" checked>3 pregas</label>
@@ -461,13 +488,13 @@ details.txt p{margin:6px 0}
 <div id="extRes" class="extRes" hidden></div>
 <div class="isakBar"><label class="isakT"><input type="checkbox" id="isakOn"><span><b>Medição repetida (ISAK)</b> · 2 medições por local, a 3.ª só se diferirem mais de 5%. A app usa a média ou a mediana.</span></label><p id="isakSum" hidden></p></div>
 <div class="grid" id="pregas">
-<label class="f" data-p="peito">Peitoral<span class="u"><input id="p_peito" type="number" inputmode="decimal" step="0.5" value="14"><span>mm</span></span></label>
+<label class="f" data-p="peito">Peitoral<span class="u"><input id="p_peito" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
 <label class="f" data-p="axilar">Axilar média<span class="u"><input id="p_axilar" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
 <label class="f" data-p="tricipite">Tricipital<span class="u"><input id="p_tricipite" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
 <label class="f" data-p="subescapular">Subescapular<span class="u"><input id="p_subescapular" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
-<label class="f" data-p="abdominal">Abdominal<span class="u"><input id="p_abdominal" type="number" inputmode="decimal" step="0.5" value="24"><span>mm</span></span></label>
+<label class="f" data-p="abdominal">Abdominal<span class="u"><input id="p_abdominal" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
 <label class="f" data-p="suprailiaca">Suprailíaca<span class="u"><input id="p_suprailiaca" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
-<label class="f" data-p="coxa">Coxa<span class="u"><input id="p_coxa" type="number" inputmode="decimal" step="0.5" value="18"><span>mm</span></span></label>
+<label class="f" data-p="coxa">Coxa<span class="u"><input id="p_coxa" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
 <label class="f" data-p="bio">% massa gorda<span class="u"><input id="bio" type="number" inputmode="decimal" step="0.1"><span>%</span></span></label>
 </div>
 </section>
@@ -486,8 +513,8 @@ details.txt p{margin:6px 0}
 .fotos.off{opacity:.45;pointer-events:none}
 </style>
 <section class="card" id="sec-fotos">
-<h2><i>6</i>Fotos de progresso</h2>
-<p class="hint" id="fotoHint">Mesma luz, distância e roupa em todas as avaliações; câmara à altura da anca, a 2–3 m. Exige a autorização de fotografias no consentimento (secção 2).</p>
+<h2><i>7</i>Fotos de progresso</h2>
+<p class="hint" id="fotoHint">Mesma luz, distância e roupa em todas as avaliações; câmara à altura da anca, a 2–3 m. Exige a autorização de fotografias no consentimento.</p>
 <div class="fotos" id="fotos"></div>
 </section>
 
@@ -528,8 +555,9 @@ details.txt p{margin:6px 0}
 .exp{color:var(--mute);font-size:13px}
 </style>
 <section class="card" id="testes">
-<div class="lockmsg"><h3>Testes de esforço bloqueados</h3><p>O PAR-Q+ indica que o cliente deve ir ao médico antes de fazer testes de aptidão física.</p><p>Continua só com as medições (antropometria e composição corporal). Os testes desbloqueiam quando assinalares "Autorização médica escrita apresentada" na secção 3.</p></div>
-<h2><i>7</i>Testes de aptidão física</h2>
+<div class="lockmsg lmFalta"><h3>Primeiro, o PAR-Q+</h3><p id="lmTxt"></p><button type="button" data-irs="sec-pq">Responder agora</button></div>
+<div class="lockmsg lmMed"><h3>Testes de esforço bloqueados</h3><p>O PAR-Q+ indica que o cliente deve ir ao médico antes de fazer testes de aptidão física.</p><p>Continua só com as medições. Os testes desbloqueiam quando assinalares “Autorização médica escrita apresentada” na etapa Segurança.</p></div>
+<h2><i>8</i>Testes de aptidão física</h2>
 <p class="hint">Faz só os testes que fazem sentido para o cliente. Cada um classifica-se sozinho pela idade e sexo; a média aparece nos resultados. Aquece 5–10 min antes dos testes de esforço.</p>
 <div class="recbox" id="recbox"></div>
 <nav class="chips" id="chips" aria-label="Categorias de testes"></nav>
@@ -538,26 +566,8 @@ details.txt p{margin:6px 0}
 <style>
 textarea.ta{width:100%;min-height:120px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px;color:var(--ink);font:inherit;font-size:16px;resize:vertical}
 </style>
-<section class="card" id="sec-vida">
-<h2><i>8</i>Estilo de vida</h2>
-<p class="hint">Atividade física dos últimos 7 dias pelo <b>IPAQ versão curta</b> (contam só períodos de pelo menos 10 minutos seguidos) e sono habitual. Pergunta ao cliente; não precisa de material.</p>
-<div class="grid">
-<label class="f">Atividade vigorosa<span class="u"><input id="v_vd" type="number" inputmode="numeric" min="0" max="7" step="1"><span>dias</span></span></label>
-<label class="f">Minutos por dia (vigorosa)<span class="u"><input id="v_vm" type="number" inputmode="numeric" min="0" step="5"><span>min</span></span></label>
-<label class="f">Atividade moderada<span class="u"><input id="v_md" type="number" inputmode="numeric" min="0" max="7" step="1"><span>dias</span></span></label>
-<label class="f">Minutos por dia (moderada)<span class="u"><input id="v_mm" type="number" inputmode="numeric" min="0" step="5"><span>min</span></span></label>
-<label class="f">Caminhada<span class="u"><input id="v_wd" type="number" inputmode="numeric" min="0" max="7" step="1"><span>dias</span></span></label>
-<label class="f">Minutos por dia (caminhada)<span class="u"><input id="v_wm" type="number" inputmode="numeric" min="0" step="5"><span>min</span></span></label>
-<label class="f">Tempo sentado por dia<span class="u"><input id="v_sit" type="number" inputmode="decimal" min="0" step="0.5"><span>h</span></span></label>
-<label class="f">Sono habitual por noite<span class="u"><input id="v_sono" type="number" inputmode="decimal" min="0" step="0.5"><span>h</span></span></label>
-</div>
-<p class="hint" style="margin-top:10px"><b>Vigorosa:</b> respiração muito acelerada (correr, ciclismo rápido, aulas intensas, cargas pesadas). <b>Moderada:</b> respiração um pouco acelerada (bicicleta a ritmo normal, transportar cargas leves; não inclui caminhar).</p>
-<div class="vres" id="vRes"></div>
-<h3 class="adT">Perfil de adesão</h3><p class="hint">Sete perguntas rápidas para acertares na dose de treino e de acompanhamento. Na pré-avaliação, o cliente já responde pelo telemóvel.</p>
-<div class="grid" id="adG"></div><div id="adOut"></div>
-</section>
 <section class="card" id="sec-obs">
-<h2><i>9</i>Observações do avaliador</h2>
+<h2><i>9</i>Notas</h2>
 <p class="hint">Postura, dores referidas, medicação, comportamento nos testes, preferências e o que combinaste com o cliente. Entra no PDF médico.</p>
 <textarea class="ta" id="obs" aria-label="Observações do avaliador" placeholder="Ex.: ombro direito com desconforto na flexão completa; prefere treinar de manhã; toma anti-hipertensor (confirmar qual)."></textarea>
 </section>
@@ -584,7 +594,7 @@ textarea.ta{width:100%;min-height:120px;border:1px solid var(--line);border-radi
 </style>
 <section class="card" id="sec-sup">
 <h2><i>10</i>Suplementação</h2>
-<p class="hint">Orientação geral para adultos saudáveis, por regras fixas com fonte em cada item. Não é prescrição nutricional nem médica. Exige a autorização opcional na secção 2.</p>
+<p class="hint">Orientação geral para adultos saudáveis, por regras fixas com fonte em cada item. Não é prescrição nutricional nem médica. Exige a autorização opcional no consentimento.</p>
 <div class="grid">
 <label class="f">Tipo de dieta<select id="s_dieta"><option value="omni">Omnívora</option><option value="veg">Vegetariana (ovos/laticínios)</option><option value="vegan">Vegana</option></select></label>
 <label class="f">Peixe<select id="s_peixe"><option value="sim">1–2x/semana</option><option value="nao">Raramente</option><option value="alerg">Alergia a peixe ou marisco</option></select></label>
@@ -602,6 +612,17 @@ textarea.ta{width:100%;min-height:120px;border:1px solid var(--line);border-radi
 <label class="sconf"><input type="checkbox" id="s_conf">Fiz todas estas perguntas ao cliente e o que não está assinalado é "Não"</label>
 <div id="supOut" aria-live="polite"></div>
 <label class="sconf" style="margin-top:14px;font-weight:500;border-color:var(--line)"><input type="checkbox" id="s_inc" checked>Incluir a suplementação nos relatórios PDF</label>
+</section>
+<section class="card" id="sec-fim">
+<h2><i>11</i>Entregar</h2>
+<p class="hint">Confirma, guarda e decide o próximo passo com o cliente.</p>
+<div id="fimF"></div>
+<div class="fimG">
+<button type="button" class="plBtn pri" id="bFimG"><span>1. Guardar a avaliação</span><small>Encriptada neste aparelho e na nuvem, se estiver ligada</small></button>
+<button type="button" class="plBtn" id="bApr" title="Apresentar ao cliente (P)"><span>2. Mostrar ao cliente</span><small>Ecrã inteiro, um resultado de cada vez, em linguagem simples</small></button>
+<button type="button" class="plBtn" id="bPlano"><span>3. Rascunho do plano inicial</span><small>Baseado nesta avaliação · ACSM 2026 · pronto a copiar</small></button>
+<div class="fimR"><b>4. Relatórios</b><div><button type="button" id="bPdfC">PDF cliente</button><button type="button" id="bPdf">PDF médico</button></div></div>
+</div><p class="hint" id="fimD"></p>
 </section>
 </div>
 
@@ -758,7 +779,6 @@ body{padding-bottom:84px}
 <ol class="prio" id="prio"></ol>
 <div id="cmpWrap" hidden><h3>Desde a última avaliação</h3><div class="delta" id="cmp"></div></div>
 <div id="evoWrap" hidden><h3>Evolução</h3><div class="evo" id="evo"></div></div>
-<button type="button" class="plBtn" id="bPlano"><span>Rascunho do plano inicial</span><small>Baseado nesta avaliação · ACSM 2026 · pronto a copiar</small></button>
 <div id="saudeAside" class="sdAside" hidden></div>
 <div id="mpRes" class="mpRes" hidden></div>
 <h3>Metas até à próxima avaliação</h3>
@@ -775,14 +795,13 @@ body{padding-bottom:84px}
 </main>
 <div id="apr" hidden role="dialog" aria-modal="true" aria-label="Apresentação ao cliente"><div class="aprBg"></div><div class="aprTop"><span class="aprL">LP · AVALIAÇÃO FÍSICA</span><span id="aprC"></span><button type="button" class="aprX" id="aprX" aria-label="Fechar apresentação">✕</button></div><div class="aprS" id="aprS"></div><div class="aprN"><button type="button" id="aprP" aria-label="Anterior">‹</button><div class="aprD" id="aprD"></div><button type="button" id="aprF" aria-label="Seguinte">›</button></div></div>
 <div class="abar" id="abar"><div class="abw">
-<button type="button" class="asum" id="asum" aria-label="Ver resultados"></button>
+<button type="button" class="bAnt" id="bAnt" aria-label="Passo anterior">‹</button>
+<button type="button" class="asum" id="asum" aria-label="Ver o que falta"></button>
 <span class="saveSt" id="saveSt" aria-live="polite"></span>
 <div class="abtns">
-<button class="pri" id="bSave">Guardar</button>
-<button id="bPdf">PDF médico</button>
-<button id="bPdfC">PDF cliente</button>
-<button id="bApr" class="aprB" title="Apresentar ao cliente (P)">▶ Apresentar</button>
-<details class="more"><summary aria-label="Mais ações">⋯</summary><div><button id="bCopy">Copiar resumo</button><button id="bNew">Nova avaliação</button><button id="bVista">Ver tudo seguido</button></div></details>
+<button id="bSave">Guardar</button>
+<details class="more"><summary aria-label="Mais ações">⋯</summary><div><button id="bSave2">Guardar</button><button id="bCopy">Copiar resumo</button><button id="bNew">Nova avaliação</button><button id="bVista">Ver tudo seguido</button></div></details>
+<button type="button" class="pri" id="bSeg">Seguinte ›</button>
 </div></div></div>
 <div class="msg" id="msg" role="status" aria-live="polite"></div>
 <section id="vCli" aria-label="Clientes"><div class="res vcw"><h2>Clientes</h2><p class="who">Reavaliações, histórico, cópias de segurança e exportação.</p><p id="cliEmpty" class="who" hidden>Ainda não há avaliações guardadas. Guarda a primeira em "Avaliação".</p>
@@ -798,8 +817,58 @@ body{padding-bottom:84px}
 <div class="pista" id="pista" role="dialog" aria-modal="true" aria-label="Modo pista"></div>
 <div class="modal" id="pcModal" role="dialog" aria-modal="true" aria-labelledby="pcT"><div class="pcm" id="pcBox"></div></div>
 
+<style>/* v40: cinco etapas */
+.sample button{background:none;border:0;padding:0;color:#8a6a34;font:600 13px Montserrat,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
+.segH{font:600 16px Montserrat,sans-serif;margin:24px 0 4px}.card .hint{color:#6b665c}
+.pq .pqi{display:flex;align-items:center;gap:14px;justify-content:space-between;border:1px solid var(--line);border-radius:14px;padding:10px 12px 10px 14px;font-size:14.5px;line-height:1.4}.pq .pqi p{margin:0;flex:1}
+.pq .pqi>div{display:flex;gap:6px;flex:none}.pq .pqi button{min-width:58px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px Montserrat,sans-serif;cursor:pointer}
+.pq .pqi button[aria-checked=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}.pq .pqi.sim{border-color:var(--bad)}.pq .pqi.sim button[data-v="1"]{background:var(--bad);border-color:var(--bad);color:#fff}
+.pq .pqi input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+@media(max-width:560px){.pq .pqi{flex-direction:column;align-items:stretch}.pq .pqi>div button{flex:1}}
+#testes.locked .lmFalta,#testes.falta.locked .lmMed{display:none}#testes.falta.locked .lmFalta{display:block;border-color:var(--gold)}#testes.falta .lmFalta h3{color:var(--ink)}
+.lockmsg button{min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--goldg);color:#0b0b0c;font:600 14px Montserrat,sans-serif;cursor:pointer}#testes.locked{min-height:320px}
+/* navegação das etapas */
+.secnav #secnav{gap:6px}.secnav #secnav a{min-height:42px;padding:0 14px 0 8px;gap:9px;font-size:13.5px}
+.secnav #secnav a i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 12.5px Montserrat,sans-serif;background:rgba(255,255,255,.1);color:#f2eee6;box-shadow:none}
+.secnav #secnav a.ok i{background:var(--ok);color:#fff;box-shadow:none}.secnav #secnav a.warn i{background:var(--warn);color:#111;box-shadow:none}.secnav #secnav a.bad i{background:var(--bad);color:#fff;box-shadow:none}
+.secnav #secnav a.act i{background:#0b0b0c;color:#e3cb93}
+#etB{margin-bottom:14px}body:not(.passo) #etB{display:none}.etT{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#etT{margin:0;font:600 20px Montserrat,sans-serif;color:var(--ink)}#etT small{display:block;font-size:12.5px;font-weight:500;color:#6b665c;margin-bottom:2px}
+.etM{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}.etM button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;color:#6b665c;font:600 13px Montserrat,sans-serif;cursor:pointer}.etM button[aria-checked=true]{background:var(--ink);color:var(--card)}
+#etS{display:flex;gap:8px;overflow-x:auto;margin-top:12px;scrollbar-width:none}#etS[hidden]{display:none}#etS button{flex:none;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Montserrat,sans-serif;cursor:pointer}
+#etS button.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);font-weight:600}#etS button.bad{color:var(--bad)}#etS small{color:#6b665c;font-weight:400;font-size:12px}
+#etH{margin-top:10px;font-size:14px}#etH summary{cursor:pointer;color:#8a6a34;font-weight:600;min-height:40px;display:flex;align-items:center;list-style:none}#etH summary::before{content:"?";width:22px;height:22px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:12px;margin-right:8px}#etH summary::-webkit-details-marker{display:none}
+#etH ul{margin:2px 0 6px;padding:12px 16px 12px 34px;background:var(--card);border:1px solid var(--line);border-radius:14px}#etH li{margin:5px 0;line-height:1.5}
+/* passo a passo em ecrãs pequenos */
+body.passo main>div:first-child>section.card:not(.cpOn){display:none!important}body.passo .nxt,body.passo .card[data-fold] h2::after{display:none}body.passo .card[data-fold] h2{cursor:default}
+body.passo.noFim:not(.cockpit) main>aside{display:none}body.passo:not(.cockpit) main{grid-template-columns:minmax(0,1fr);max-width:860px}body.passo:not(.cockpit)>header:not(:has(#bInst:not([hidden]))){display:none}
+body.cockpit #etB{position:relative}body.cockpit main>div:first-child{gap:12px!important}body.cockpit main>div:first-child>#etB{margin-bottom:0}
+@media(max-width:1099px){.secnav .snw{flex-wrap:wrap;padding:8px 14px!important;gap:8px}.secnav #secnav{order:3;flex:1 0 100%;justify-content:space-between}.secnav #secnav a{flex:1 1 auto;justify-content:center}}
+@media(max-width:620px){#bFS{display:none}.secnav #secnav a{padding:0 8px;flex:0 0 auto}.secnav #secnav a:not(.act) span{display:none}.secnav #secnav a.act{padding-right:14px;flex:1 1 auto}body.passo main{padding:16px 12px!important}.card{padding:18px 16px 20px}.etT{flex-wrap:nowrap}.etM button{padding:0 11px}#etT{font-size:18px}}
+/* essencial */
+body.ess section.card:not(.mais) .op:not(.tem){display:none!important}body.ess #testes:not(.mais) .test:not(.rec):not(.tem),body.ess #testes:not(.mais) .cat:not(:has(.test.rec)):not(:has(.test.tem)){display:none}
+.maisB{display:none}body.ess .maisB{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;width:100%;margin-top:18px;min-height:48px;padding:12px 16px;border:1px dashed #b9ad97;border-radius:14px;background:none;color:var(--ink);font:600 14px Montserrat,sans-serif;text-align:left;cursor:pointer}.maisB small{font-weight:400;font-size:13px;color:#6b665c}
+/* barra inferior */
+.abw{gap:10px}.bAnt{width:48px;height:48px;border-radius:50%;border:1px solid #3a3a3a;background:#1e1e1e;color:#f3f0ea;font-size:24px;line-height:1;cursor:pointer;flex:none}.bAnt:disabled{opacity:.3}.bAnt[hidden],.abtns>button[hidden]{display:none!important}
+.asum{flex:0 1 auto;overflow:visible}.asum small{font-size:12px;letter-spacing:0;text-transform:none;color:#b8b1a3}.asum b{font-size:16px;font-weight:500}.abtns{margin-left:auto}.saveSt{margin-right:0}
+#bSeg{min-height:50px;padding:0 24px!important;border-radius:999px;display:flex;gap:8px;align-items:center;justify-content:center}#bSeg em{font-style:normal;font-weight:500}#bSave2{display:none}
+@media(max-width:980px){.asum b{white-space:nowrap}}@media(max-width:760px){#bSeg em{display:none}body.passo.noFim #bSave{display:none}#bSave2{display:block}.abtns>#bSave{display:grid!important}body.passo.noFim .abtns>#bSave{display:none!important}}
+/* entregar */
+.fimG{display:grid;gap:10px;margin-top:14px}#sec-fim .plBtn{margin:0;min-height:72px;border:1px solid var(--line);background:var(--card);color:var(--ink)}#sec-fim .plBtn small{font-size:13px;color:#6b665c}#sec-fim .plBtn span::after{color:#8a6a34}#sec-fim .plBtn.pri{background:var(--goldg);border-color:transparent;color:#0b0b0c}#sec-fim .plBtn.pri small{color:#2b241a}#sec-fim .plBtn.pri span::after{color:#0b0b0c}
+.fimR{border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.fimR b{font:600 15px Montserrat,sans-serif}.fimR div{display:flex;gap:8px;flex-wrap:wrap}.fimR button{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--ink);font:600 14px Montserrat,sans-serif;cursor:pointer}
+.fimL{border:1px solid var(--gold);border-radius:16px;padding:14px 16px}.fimL.bad{border-color:var(--bad)}.fimL.ok{border-color:var(--ok);color:var(--ok)}.fimL div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.fimL button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:500 14px Montserrat,sans-serif;cursor:pointer}.fimL button::after{content:" ›"}
+.demoB{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:2px dashed var(--gold);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:14px}.demoB[hidden]{display:none}.demoB span{flex:1;min-width:180px}.demoB button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--ink);font:600 13.5px Montserrat,sans-serif;cursor:pointer}
+
+body.passo .card>h2>i{display:none}#sec-cli .grid>.f:has(.seg),#sec-cli .grid>.f:has(#ativ),#sec-cli .grid>.f:has(#obj){grid-column:span 2}
+#sec-cli .grid{grid-template-columns:repeat(6,minmax(0,1fr))}#sec-cli .mpG{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}#sec-cli .grid>.f:has(#data),#sec-cli .grid>.f:has(#nasc),#sec-cli .grid>.f:has(#idade){grid-column:span 2}
+@media(max-width:620px){#sec-cli .grid>.f:has(#data),#sec-cli .grid>.f:has(#nasc),#sec-cli .grid>.f:has(.seg),#sec-cli .grid>.f:has(#ativ),#sec-cli .grid>.f:has(#obj){grid-column:1/-1}#sec-cli .grid>.f:has(#idade){display:none}}
+body.passo #etB{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.etT{flex:1 0 100%}body.passo #etS{margin:0;flex:0 1 auto;min-width:0}body.passo #etH{margin:0}body.passo #etH[open]{flex:1 0 100%}
+main [hidden]{display:none!important}
+#testes.falta.locked>*:not(.lockmsg){display:none}#testes.falta.locked .lmFalta{position:static;box-shadow:none}#testes.falta.locked{min-height:0}
+@media(max-width:480px){.seg[aria-label="Método"] label{font-size:12.5px;letter-spacing:0;padding:0 2px}}
+</style>
 <script>/* v39: registo de erros técnicos. Nunca guarda textos entre aspas, números longos, e-mails nem endereços completos. */
-window.__lpErr=(()=>{const K='lp-erros',V='v39',ler=()=>{try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return []}};
+window.__lpErr=(()=>{const K='lp-erros',V='v41',ler=()=>{try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return []}};
   const limpa=m=>String(m||'erro').replace(/(["'`“‘«]).*(["'`”’»])/gs,'…').replace(/\S+@\S+/g,'…').replace(/https?:\S+/g,'…').replace(/\d{3,}/g,'#').replace(/\s+/g,' ').slice(0,120);
   const junta=x=>{try{const L=ler(),a=L.find(y=>y.m===x.m&&y.l===x.l&&y.o===x.o);if(a){a.n+=x.n||1;a.t=x.t}else L.push({n:1,...x});localStorage.setItem(K,JSON.stringify(L.slice(-40)))}catch(e){}};
   const loc=(f,l,c)=>`${String(f||'').split(/[?#]/)[0].split('/').pop().slice(0,30)||'app'}:${l||0}:${c||0}`;
@@ -885,7 +954,12 @@ const PARQ=[
 "Tomas medicação prescrita para uma doença crónica?",
 "Tens (ou tiveste nos últimos 12 meses) um problema ósseo, articular ou muscular que possa piorar com a atividade física?",
 "O médico já disse que só deves fazer atividade física com supervisão médica?"];
-$('parq').innerHTML=PARQ.map((q,i)=>`<label for="q${i+1}"><span>${i+1}. ${q}</span><input type="checkbox" id="q${i+1}" aria-label="Sim"></label>`).join('');
+/* v40: cada pergunta tem de ter resposta. PQR = null (por perguntar), false ou true; a caixa q1–q7 continua a guardar o "Sim" */
+var PQR=PARQ.map(()=>null);
+$('parq').innerHTML=PARQ.map((q,i)=>`<div class="pqi" id="pqi${i+1}"><p id="pqt${i+1}">${i+1}. ${q}</p><div role="radiogroup" aria-labelledby="pqt${i+1}"><button type="button" role="radio" data-pqr="${i}" data-v="0">Não</button><button type="button" role="radio" data-pqr="${i}" data-v="1">Sim</button></div><input type="checkbox" id="q${i+1}" tabindex="-1" aria-hidden="true"></div>`).join('');
+const pqVal=i=>$('q'+(i+1)).checked?true:PQR[i];
+const pqFalta=()=>PARQ.filter((_,i)=>pqVal(i)==null).length;
+$('parq').addEventListener('click',e=>{const b=e.target.closest('[data-pqr]');if(!b)return;const i=+b.dataset.pqr,v=b.dataset.v==='1',q=$('q'+(i+1)),era=q.checked;PQR[i]=v;q.checked=v;sujo=true;if(era!==v)q.dispatchEvent(new Event('change',{bubbles:true}));else{calc();guardarRascunho()}});
 const pqSel=()=>PARQ.map((_,i)=>$('q'+(i+1)).checked);
 const FU=[
  ['1','Artrite, osteoporose ou problemas de costas',[['a','Tem dificuldade em controlar a condição com medicação ou outros tratamentos?'],['b','Tem dor articular, uma fratura recente ou causada por osteoporose ou cancro, uma vértebra deslocada ou espondilólise/espondilolistese?'],['c','Faz injeções ou toma comprimidos de corticosteroides de forma regular há mais de 3 meses?']]],
@@ -956,15 +1030,18 @@ addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.remove('
 $('parq').addEventListener('change',e=>{const i=+e.target.id.slice(1)-1;if(e.target.checked&&PQX[i])abrirAlerta(i)});
 function pqUI(){
   const sel=pqSel(),lvl=riskLvl(),auth=$('pq_auth').checked,a=$('pqAlert'),b=bpNow();
+  const fal=pqFalta();PARQ.forEach((_,i)=>{const v=pqVal(i),w=$('pqi'+(i+1));w.classList.toggle('sim',v===true);w.classList.toggle('feita',v!=null);w.querySelectorAll('[data-pqr]').forEach(b=>b.setAttribute('aria-checked',v!=null&&(b.dataset.v==='1')===v))});
+  $('testes').classList.toggle('falta',!!fal);$('lmTxt').textContent=`${fal===7?'O cliente ainda não respondeu ao questionário de prontidão.':fal===1?'Falta 1 resposta.':`Faltam ${fal} respostas.`} Os testes abrem quando a triagem estiver completa.`;
   $('pqfu').hidden=!sel.some(Boolean);
-  if(!lvl&&pqLimpo()){a.classList.add('on');a.classList.remove('red');a.classList.add('ok');$('authWrap').hidden=true;a.innerHTML='<b>PAR-Q+ completo: seguimento sem respostas "Sim".</b> Pode aumentar a atividade física, começando devagar e progredindo de forma gradual.';$('testes').classList.remove('locked');return}
+  if(!lvl&&pqLimpo()){a.classList.add('on');a.classList.remove('red');a.classList.add('ok');$('authWrap').hidden=true;a.innerHTML='<b>PAR-Q+ completo: seguimento sem respostas "Sim".</b> Pode aumentar a atividade física, começando devagar e progredindo de forma gradual.';$('testes').classList.toggle('locked',!!fal);return}
+  if(!lvl&&!fal&&!sel.some(Boolean)){a.className='alert on ok';$('authWrap').hidden=true;a.innerHTML='<b>PAR-Q+ completo, tudo “Não”.</b> Apto para aumentar a atividade física, de forma gradual.';$('testes').classList.remove('locked');return}
   a.classList.remove('ok');
   $('authWrap').hidden=!lvl;
   a.classList.toggle('on',!!lvl);a.classList.toggle('red',lvl===3);
   const qs=sel.map((v,i)=>v?i:-1).filter(i=>i>=0);
   a.innerHTML=!lvl?'':auth?'<b>Autorização médica registada.</b> Respeita as indicações e limites que o médico tiver escrito.':
    `<b>${lvl===3?'PARAR: encaminhar para o médico antes de qualquer teste de esforço.':!qs.length&&($('fu_doente').checked||$('fu_grav').checked)?'Atenção: adiar o aumento de atividade (PAR-Q+, pág. 4).':'Atenção: pedir autorização médica antes de testes máximos ou de treino intenso.'}</b><ul>${qs.map(i=>`<li>P${i+1}: ${PQX[i].porque}</li>`).join('')}${b&&b.stop?`<li>Tensão arterial: ${BPX().porque}</li>`:''}${fuSel().map(k=>`<li>Seguimento ${k}: ${fuTxt(k)[1]}</li>`).join('')}${fuSel().length?'<li>Com um "Sim" no seguimento, o PAR-Q+ indica completar o <a href="https://eparmedx.com" target="_blank" rel="noopener">ePARmed-X+</a> e obter mais informação antes de aumentar a atividade.</li>':''}${pqAdiar()?'<li>Doença temporária ou gravidez: adiar o aumento de atividade até recuperar ou até falar com o médico/obstetra (PAR-Q+, pág. 4).</li>':''}</ul><button type="button" id="pqVer" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid currentColor;background:transparent;font-weight:600;cursor:pointer">Ver o que fazer e o que dizer</button>`;
-  $('testes').classList.toggle('locked',lvl===3&&!auth);
+  $('testes').classList.toggle('locked',!!fal||lvl===3&&!auth);
 }
 $('pqAlert').addEventListener('click',e=>{if(e.target.id==='pqVer'){if(bpLvl()===3)return abrirAlerta('bp');const i=pqSel().map((v,k)=>v?k:-1).filter(k=>k>=0).sort((x,y)=>PQX[y].lvl-PQX[x].lvl)[0];abrirAlerta(i)}});
 let bpWas=false;
@@ -1075,7 +1152,7 @@ const SMSG='Antes de tomares qualquer suplemento, fala com o teu médico, nutric
 function supUI(fa){
   const i={};SIN.forEach(k=>i[k]=$(k).value);SCHK.forEach(([k])=>i[k]=$(k).checked);i.s_conf=$('s_conf').checked;i.s_inc=$('s_inc').checked;
   const O=$('supOut'),aut=$('cs_sup').checked;
-  if(!aut){R.sup=null;O.innerHTML='<div class="sbox"><b>Falta a autorização do cliente.</b><p>Assinala "Autorizo o uso das minhas respostas de saúde e alimentação para orientação de suplementação" na secção 2.</p></div>';return}
+  if(!aut){R.sup=null;O.innerHTML='<div class="sbox"><b>Falta a autorização do cliente.</b><p>Assinala "Autorizo o uso das minhas respostas de saúde e alimentação para orientação de suplementação" no consentimento.</p></div>';return}
   const r=supRegras({a:R.idade,s:R.sexo,p:R.peso,h:R.altura,imc:R.imc,fa,obj:R.obj,pq:pqSel(),bp:R.bp,pas:R.pas,pad:R.pad,fcr:R.fcr,i});
   R.sup={i,...r};
   if(r.estado==='bloq'){O.innerHTML=`<div class="sbox bad"><b>Sem sugestões: encaminhar para médico ou nutricionista.</b><ul>${r.mot.map(m=>`<li>${esc(m)}</li>`).join('')}</ul><p>A autorização médica para treinar não cobre suplementos. Se um profissional os indicar, segue a dose dele e regista-a nas observações.</p><p>"${SMSG}"</p><button type="button" id="supMsg">Copiar mensagem para o cliente</button></div>`;return}
@@ -1083,7 +1160,7 @@ function supUI(fa){
   if(r.estado==='conf'){O.innerHTML='<div class="sbox">Faz as perguntas da triagem e confirma acima para veres as sugestões.</div>';return}
   const card=x=>`<div class="sit"><header><b>${x.nome}</b><span class="stg ${x.st}">${STAG[x.st]}</span></header><p class="dz">${esc(x.dose)}</p>${x.quando?`<p><b>Quando:</b> ${esc(x.quando)}</p>`:''}<p>${esc(x.porque)}</p>${x.cuidado?`<p><b>Atenção:</b> ${esc(x.cuidado)}</p>`:''}<p><small>${x.ev?x.ev+' · ':''}${x.refs.map(k=>`<a href="${SREF[k][1]}" target="_blank" rel="noopener">${SREF[k][0].split(':')[0]}</a>`).join(' · ')}</small></p></div>`;
   const sim=r.itens.filter(x=>x.st!=='no'),nao=r.itens.filter(x=>x.st==='no');
-  O.innerHTML=(R.obj?'':'<div class="sbox">Escolhe o objetivo na secção 1: muda as sugestões.</div>')+
+  O.innerHTML=(R.obj?'':'<div class="sbox">Escolhe o objetivo do cliente: muda as sugestões.</div>')+
    `<h3>Horário do dia</h3>${r.slots.map(([t,l])=>`<div class="slot"><b>${t}</b><span>${l.map(esc).join('<br>')}</span></div>`).join('')}
    <h3>Sugestões para este cliente</h3>${sim.map(card).join('')||'<p>Nenhum suplemento faz falta agora. Alimentação, sono e treino chegam.</p>'}
    ${i.s_comp?'<div class="sbox"><b>Compete:</b> usar só produtos testados por lote por uma entidade independente (ex.: Informed Sport) e confirmar os ingredientes na lista da Agência Mundial Antidopagem. O atleta é sempre responsável pelo que toma.</div>':''}
@@ -1209,7 +1286,6 @@ $('tests').innerHTML=CATS.map(c=>`<div class="cat" id="cat-${c.id}"><h3>${c.nome
 `<label class="f">${l}<span class="u"><input id="${id}" type="number" inputmode="decimal" min="0" step="${st}"><span>${u}</span></span></label>`).join('')}</div>
 <div class="out" id="o_${t.id}"><span class="exp">Preenche para classificar.</span></div></details>`).join('')}</div>`).join('');
 $('chips').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth',block:'start'})});
-[['t_cooper',2200],['t_flex',20],['t_sr',27]].forEach(([i,v])=>$(i).value=v);
 function recomendar(c){
   const a=c.a,sed=c.sed,ob=c.imc!=null&&c.imc>=30,pq=c.parq,sen=a>=60,R={};
   const set=(id,ok,why)=>R[id]={ok,why};
@@ -1264,7 +1340,7 @@ function calcTests(c){
   const S=out.cats.map(x=>x.avg);
   out.avg=S.length?S.reduce((a,b)=>a+b,0)/S.length:null;
   out.lab=out.avg==null?null:LBL[Math.min(5,Math.max(1,Math.round(out.avg)))];
-  $('apt').innerHTML=out.avg==null?'<p>Sem testes registados. Faz pelo menos um teste na secção 7.</p>':
+  $('apt').innerHTML=out.avg==null?'<p>Sem testes registados. Faz pelo menos um na etapa Testar.</p>':
     `<div class="avg"><b>${f1(out.avg)}</b><span>de 5 · ${out.lab}</span></div><ul>${out.cats.map(x=>`<li class="${dotC(Math.round(x.avg))}"><i></i>${x.nome}<em>${LBL[Math.round(x.avg)]}</em></li>`).join('')}</ul><p>Média por área (1 = fraco, 3 = bom/normal, 5 = excelente). "Bom" é o mínimo esperado para a idade e sexo.</p>`;
   return out;
 }
@@ -1334,9 +1410,9 @@ function calc(){
   const get=tmb?tmb*fa:null;
   const pqL=riskLvl(),pqAuth=$('pq_auth').checked,parq=pqL>0&&!pqAuth;pqUI();consUI();
   const pas=n('pas'),pad=n('pad'),fcr=n('fcr'),bp=bpCls(pas,pad);
-  R={dist:DIST,nome:$('nome').value.trim()||'Sem nome',data:$('data').value,nasc:$('nasc').value,pqL,pqAuth,sexo:s,idade:a,peso:p,altura:h,cintura:c,anca:an,imc,mg,mgKg,mm,rca,rcq,tmb,get,eq,parq,met:met(),pas,pad,fcr,bp,obj:$('obj').value,obs:$('obs').value.trim(),per:{braco:n('per_braco'),torax:n('per_torax'),coxa:n('per_coxa'),gemeo:n('per_gemeo')},fotos:{...FOTOS},cons:{dados:$('cs_dados').checked,verdade:$('cs_verdade').checked,partilha:$('cs_partilha').checked,fotos:$('cs_fotos').checked,sup:$('cs_sup').checked}};
+  R={dist:DIST,pqInc:pqFalta(),nome:$('nome').value.trim()||'Sem nome',data:$('data').value,nasc:$('nasc').value,pqL,pqAuth,sexo:s,idade:a,peso:p,altura:h,cintura:c,anca:an,imc,mg,mgKg,mm,rca,rcq,tmb,get,eq,parq,met:met(),pas,pad,fcr,bp,obj:$('obj').value,obs:$('obs').value.trim(),per:{braco:n('per_braco'),torax:n('per_torax'),coxa:n('per_coxa'),gemeo:n('per_gemeo')},fotos:{...FOTOS},cons:{dados:$('cs_dados').checked,verdade:$('cs_verdade').checked,partilha:$('cs_partilha').checked,fotos:$('cs_fotos').checked,sup:$('cs_sup').checked}};
 
-  $('who').textContent=`${R.nome} · ${s==='m'?'Masculino':'Feminino'}${a?`, ${a} anos`:''} · ${R.data?new Date(R.data+'T12:00').toLocaleDateString('pt-PT'):''}${DIST?' · à distância':''}`;
+  $('who').textContent=`${R.nome} · ${!$('sx_m').checked&&!$('sx_f').checked?'sexo por indicar':s==='m'?'Masculino':'Feminino'}${a?`, ${a} anos`:''} · ${R.data?new Date(R.data+'T12:00').toLocaleDateString('pt-PT'):''}${DIST?' · à distância':''}`;
   $('hMg').textContent=mg!=null?f1(mg)+'%':'–';
   $('hMgC').textContent=mg!=null?cls.mg(mg,s)[1]:'preenche as pregas';
   $('hMm').textContent=f1(mm);
@@ -1360,6 +1436,7 @@ function calc(){
 
   if($('distMsg'))distUI();const T=calcTests({s,a,p,imc,parq,sed:fa<=1.2});R.testes=T;
   const P=[];
+  if(R.pqInc)P.push('Completar o PAR-Q+ antes de qualquer teste ou treino.');
   if(parq)P.push(pqL===3?'PARAR: encaminhar para o médico antes de qualquer teste de esforço ou treino (PAR-Q+).':'Pedir autorização médica antes de testes máximos ou treino intenso (PAR-Q+).');
   else if(pqL&&pqAuth)P.push('Autorização médica apresentada: respeitar as indicações escritas pelo médico.');
   if(bp&&bp.g>=2&&!bp.stop)P.push('Tensão arterial acima do ótimo: medir no início das sessões e privilegiar treino aeróbio regular (orientação geral; acompanhamento com o médico de família).');
@@ -1433,7 +1510,10 @@ const gcal=(nome,d)=>{const a=d.replace(/-/g,''),b=addDays(d,1).replace(/-/g,'')
 const mesmoModo=(a,b)=>!!(a&&b&&!!a.dist===!!b.dist);
 function anterior(x){const L=LIST.filter(y=>String(y.nome).toLowerCase()===String(x.nome).toLowerCase()&&y.data<x.data).sort((a,b)=>a.data<b.data?1:-1);return L.find(y=>mesmoModo(y,x))||L[0]}
 function serie(x){const k=String(x.nome).toLowerCase(),m=new Map();LIST.filter(y=>String(y.nome).toLowerCase()===k&&!!y.dist===!!x.dist).forEach(y=>m.set(y.data,y));m.set(x.data,x);return [...m.values()].sort((a,b)=>a.data<b.data?-1:1).slice(-8)}
-const EVO=[['Peso','peso',' kg',true],['% massa gorda','mg','%',true],['Cintura','cintura',' cm',true],['Aptidão (0–5)',y=>y.testes&&y.testes.avg,'',false]];
+/* v40: só se comparam medições de gordura feitas com o mesmo método; soma de pregas em mm; margem na previsão */
+const mesmoMet=(a,b)=>!a.met||!b.met||a.met===b.met;
+function somaPregas(y){if(!y||y.met==='bio'||!y.met)return null;const L=y.met==='jp7'?JP7:SITES[y.sexo==='f'?'f':'m'].jp3,v=L.map(k=>y===R?n('p_'+k):parseFloat((y.campos||{})['p_'+k]));return v.every(q=>q!=null&&isFinite(q)&&q>0)?Math.round(v.reduce((a,b)=>a+b,0)*10)/10:null}
+const EVO=[['Peso','peso',' kg',true],['% massa gorda','mg','%',true],['Soma das pregas',somaPregas,' mm',true],['Cintura','cintura',' cm',true],['Aptidão (0–5)',y=>y.testes&&y.testes.avg,'',false]];
 let svgN=0;
 function svgLinha(pts,inv){const W=300,H=90,p=12;const vs=pts.map(q=>q.v),mn=Math.min(...vs),mx=Math.max(...vs),rg=mx-mn||1,id='eg'+(++svgN);
   const X=i=>p+(W-2*p)*(pts.length===1?.5:i/(pts.length-1)),Y=v=>H-p-(H-2*p)*(v-mn)/rg;
@@ -1442,7 +1522,7 @@ function svgLinha(pts,inv){const W=300,H=90,p=12;const vs=pts.map(q=>q.v),mn=Mat
   const up=pts.at(-1).v-pts[0].v,good=inv?up<0:up>0,col=Math.abs(up)<1e-9?'#cfc8bb':good?'#3fa66b':'#d9534f',L=P.at(-1);
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolução"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdb07a" stop-opacity=".28"/><stop offset="1" stop-color="#cdb07a" stop-opacity="0"/></linearGradient></defs><line x1="${p}" y1="${H-p}" x2="${W-p}" y2="${H-p}" stroke="rgba(255,255,255,.12)" stroke-dasharray="2 4"/><path d="${d}L${L[0].toFixed(1)},${H-p}L${P[0][0].toFixed(1)},${H-p}Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="#d9bf86" stroke-width="1.8" stroke-linecap="round"/>${P.slice(0,-1).map(q=>`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="2.4" fill="#0e0e10" stroke="#cdb07a" stroke-width="1.2"/>`).join('')}<circle cx="${L[0].toFixed(1)}" cy="${L[1].toFixed(1)}" r="9" fill="${col}" opacity=".18"/><circle cx="${L[0].toFixed(1)}" cy="${L[1].toFixed(1)}" r="4.2" fill="${col}"/></svg>`}
 function evo(){const S=serie(R);const ok=S.length>=2;$('evoWrap').hidden=!ok;if(!ok)return;
-  $('evo').innerHTML=EVO.map(([l,k,u,inv])=>{const pts=S.map(y=>({d:y.data,v:typeof k==='function'?k(y):y[k]})).filter(q=>q.v!=null&&isFinite(q.v));if(pts.length<2)return '';
+  $('evo').innerHTML=EVO.map(([l,k,u,inv])=>{const pts=S.filter(y=>(k!=='mg'&&k!==somaPregas)||mesmoMet(y,R)).map(y=>({d:y.data,v:typeof k==='function'?k(y):y[k]})).filter(q=>q.v!=null&&isFinite(q.v));if(pts.length<2)return '';
     const dv=pts.at(-1).v-pts[0].v;return `<figure><figcaption><span>${l}</span><b>${f1(pts.at(-1).v)}${u} <small style="color:${Math.abs(dv)<1e-9?'#cfc8bb':(inv?dv<0:dv>0)?'#3fa66b':'#d9534f'}">${dv>0?'+':''}${f1(dv)}</small></b></figcaption>${svgLinha(pts,inv)}<figcaption><span>${dPT(pts[0].d)}</span><span>${dPT(pts.at(-1).d)}</span></figcaption></figure>`}).join('')}
 
 /* v38: perfil de adesão (campos) e avaliação à distância (o que foi medido pelo próprio cliente) */
@@ -1450,15 +1530,16 @@ var AD_IDS=['ad_exp','ad_dias','ad_min','ad_bar1','ad_bar2','ad_conf','ad_cont',
 var AD_ZON={cer:'Pescoço',omb:'Ombro',cot:'Cotovelo',pun:'Punho ou mão',lom:'Fundo das costas',anc:'Anca',joe:'Joelho',tor:'Tornozelo ou pé'};
 var AD_MAT={halt:'Halteres ou kettlebell',elas:'Elásticos',banco:'Banco de treino',nada:'Nada'};
 var AD_BAR={tempo:'Falta de tempo',cansaco:'Cansaço',motiv:'Perder a motivação',dores:'Dores ou medo de se magoar',saber:'Não saber o que fazer',vergonha:'Sentir-se observado(a)',turnos:'Horários ou turnos',familia:'Família e filhos',dinheiro:'Dinheiro',nada:'Nada em especial'};
-{const o=(id,l,ops)=>`<label class="f">${l}<select id="${id}"><option value="">Por perguntar</option>${ops.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></label>`,B=Object.entries(AD_BAR);
+{const o=(id,l,ops,op)=>`<label class="f${op?' op':''}">${l}<select id="${id}"><option value="">Escolher</option>${ops.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></label>`,B=Object.entries(AD_BAR);
 $('adG').innerHTML=o('ad_exp','Experiência',[['treina','Está a treinar'],['parou','Já treinou, mas parou'],['nunca','Nunca treinou']])+o('ad_dias','Dias realistas por semana',[1,2,3,4,5,6].map(i=>[i,i]))+o('ad_min','Tempo por treino',[[20,'20 min'],[30,'30 min'],[45,'45 min'],[60,'1 h ou mais']])
  +o('ad_loc','Onde vai treinar',[['gin','No ginásio'],['casa','Em casa'],['amb','Nos dois']])
- +o('ad_bar1','O que o faz falhar',B)+o('ad_bar2','Segundo motivo (opcional)',B)+o('ad_conf','Confiança em cumprir 8 semanas (0–10)',[0,1,2,3,4,5,6,7,8,9,10].map(i=>[i,i]))+o('ad_cont','Como prefere ser acompanhado',[['msg','Mensagens curtas'],['cham','Uma chamada de vez em quando'],['auto','À vontade']])
- +`<div class="f adC" id="adMatW" hidden><span>Material em casa</span><div class="adCh" data-ch="ad_mat">${Object.entries(AD_MAT).map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="false">${t}</button>`).join('')}</div><input type="hidden" id="ad_mat"></div><div class="f adC"><span>Dores neste momento</span><div class="adCh" data-ch="ad_dor">${Object.entries(AD_ZON).concat([['nada','Sem dores']]).map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="false">${t}</button>`).join('')}</div><input type="hidden" id="ad_dor"></div>`
+ +o('ad_bar1','O que o faz falhar',B)+o('ad_bar2','Segundo motivo',B,1)+o('ad_conf','Confiança em cumprir 8 semanas (0–10)',[0,1,2,3,4,5,6,7,8,9,10].map(i=>[i,i]))+o('ad_cont','Como prefere ser acompanhado',[['msg','Mensagens curtas'],['cham','Uma chamada de vez em quando'],['auto','À vontade']],1)
+ +`<div class="f adC" id="adMatW" hidden><span>Material em casa</span><div class="adCh" data-ch="ad_mat">${Object.entries(AD_MAT).map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="false">${t}</button>`).join('')}</div><input type="hidden" id="ad_mat"></div>`;
+$('dorG').innerHTML=`<div class="f adC"><span>Dores neste momento</span><div class="adCh" data-ch="ad_dor">${Object.entries(AD_ZON).concat([['nada','Sem dores']]).map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="false">${t}</button>`).join('')}</div><input type="hidden" id="ad_dor"></div>`
  +`<div id="adDorW" hidden>`+o('ad_dorN','Intensidade da dor mais forte',[['lig','Ligeira (1–3)'],['mod','Moderada (4–6)'],['for','Forte (7–10)']])+'</div>'}
-$('adG').addEventListener('click',e=>{const b=e.target.closest('[data-ch] button');if(!b)return;const w=b.parentNode,h=$(w.dataset.ch),v=b.dataset.v;let L=h.value.split(',').filter(Boolean);
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('[data-ch] button');if(!b)return;const w=b.parentNode,h=$(w.dataset.ch),v=b.dataset.v;let L=h.value.split(',').filter(Boolean);
   L=L.includes(v)?L.filter(k=>k!==v):v==='nada'?['nada']:[...L.filter(k=>k!=='nada'),v];h.value=L.join(',');if(h.id==='ad_dor'&&(!L.length||L[0]==='nada'))$('ad_dorN').value='';sujo=true;h.dispatchEvent(new Event('input',{bubbles:true}))});
-function adCh(){document.querySelectorAll('#adG [data-ch]').forEach(w=>{const L=$(w.dataset.ch).value.split(',');w.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',L.includes(b.dataset.v)))});
+function adCh(){document.querySelectorAll('main [data-ch]').forEach(w=>{const L=$(w.dataset.ch).value.split(',');w.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',L.includes(b.dataset.v)))});
   $('adMatW').hidden=!['casa','amb'].includes($('ad_loc').value);$('adDorW').hidden=!$('ad_dor').value||$('ad_dor').value==='nada'}
 /* o id foi medido à distância nesta avaliação? */
 function distTem(id,x){const d=x?x.dist:DIST;return !!(d&&(d.ids||[]).includes(id))}
@@ -1481,6 +1562,18 @@ function adUI(){adCh();const el=$('adOut'),A=adesao();R.adesao=A?{nivel:A.nivel,
    ${A.B.map(b=>`<li><b>${esc(AD_BAR[b])}:</b> ${AD_EST[b]}</li>`).join('')}
    ${A.cf!==''&&+A.cf<=6?'<li>Pergunta: “O que faria essa confiança subir um ponto?” e reduz a meta até chegar pelo menos a 7.</li>':''}</ul>
    <p class="hint">Regras simples para te orientar. Não é uma escala validada nem prevê quem desiste.</p></div>`}
+
+/* v40: as cinco etapas da avaliação. Ordem: repouso antes de esforço, segurança antes dos testes (ACSM) */
+var ATIVA='sec-cli',DEMO=false;
+var ETAPAS=[
+ ['Conhecer',['sec-cli','consent','sec-vida'],['Conversa curta: quem é, o que quer e o que consegue cumprir.','O cliente lê e assina o consentimento antes de falares de saúde.','Se enviaste a pré-avaliação, abre-a em Clientes: isto já vem preenchido, só confirmas.']],
+ ['Segurança',['sec-pq'],['Lê as sete perguntas em voz alta e toca na resposta. Não respondas pelo cliente.','Um “Sim” não reprova ninguém: a app diz o que fazer e o que lhe dizer.','Mede a tensão depois de 5 minutos sentado e em silêncio. Com tensão muito alta ou dor no peito, não há testes.']],
+ ['Medir',['sec-ant','sec-comp','sec-fotos'],['Mede antes de qualquer esforço: o exercício altera os valores.','Usa sempre o mesmo lado, a mesma fita e a mesma ordem.','Sem prática com pregas? Usa bioimpedância e repete sempre nas mesmas condições.']],
+ ['Testar',['testes'],['Aquecimento de 5 a 10 minutos. Faz só os testes recomendados para esta pessoa.','Ordem: cárdio, força, e no fim mobilidade e flexibilidade.','Para logo com dor, tonturas ou falta de ar fora do normal. Dor no peito ou desmaio: 112.']],
+ ['Entregar',['sec-obs','sec-sup','sec-fim'],['Guarda primeiro. Depois mostra os resultados e combina o plano com o cliente.','Fala de uma ou duas prioridades, não de todos os números.','Sai daqui com a próxima avaliação combinada.']]];
+var SECN={'sec-cli':'Cliente','consent':'Consentimento','sec-vida':'Rotina','sec-pq':'Segurança','sec-ant':'Medidas','sec-comp':'Composição','sec-fotos':'Fotos','testes':'Testes','sec-obs':'Notas','sec-sup':'Suplementos','sec-fim':'Entregar'};
+var OPCS=['sec-fotos','sec-obs','sec-sup'];
+function etapaDe(id){return ETAPAS.findIndex(e=>e[1].includes(id))}
 /* v21: estilo de vida (IPAQ curto, sono) */
 var VIDA=['v_vd','v_vm','v_md','v_mm','v_wd','v_wm','v_sit','v_sono','ad_exp','ad_dias','ad_min','ad_bar1','ad_bar2','ad_conf','ad_cont','ad_loc','ad_mat','ad_dor','ad_dorN'];
 function ipaq(){const g=id=>n(id),dd=id=>{const v=g(id);return v==null?null:Math.max(0,Math.min(7,Math.round(v)))},mm=id=>{const v=g(id);return v==null?null:(v<10?0:Math.min(180,v))};
@@ -1569,14 +1662,20 @@ function bodyUI(prev){const f=R.sexo==='f';
     <g class="fig"><path d="${d}" class="glow" filter="url(#bgl)"/><ellipse cx="130" cy="28" rx="13.5" ry="19" class="glow" filter="url(#bgl)"/>
     <path d="${d}" fill="url(#bdg)"/><path d="${d}" fill="url(#bdv)" class="edge"/><path d="M130,9 C140,9 144,17 143.5,27 C143,37 138,46 130,47.5 C122,46 117,37 116.5,27 C116,17 120,9 130,9Z" fill="url(#bdg)" class="edge"/><path d="M116.8,28 q-2.5,1 -1.6,6 q0.6,2 2.4,1.6 M143.2,28 q2.5,1 1.6,6 q-0.6,2 -2.4,1.6" class="edge" fill="none"/>${det}</g>${L}</svg>
     <p class="rdL">${prev?`Diferença face a ${dPT(prev.data)} · cintura e anca: descer é bom; membros: depende do objetivo`:'Perímetros de hoje'}</p>`}
-function previsao(){const S=serie(R).filter(y=>y.mg!=null);const el=$('prev');el.hidden=true;if(S.length<2)return;
+function previsao(){const S=serie(R).filter(y=>y.mg!=null&&mesmoMet(y,R));const el=$('prev');el.hidden=true;if(R.mg==null||S.length<2)return;
   const fem=R.sexo==='f',t=fem?[21,25,32]:[14,18,25],mg=S.at(-1).mg,alvo=mg>=t[2]?t[2]:mg>=t[1]?t[1]:null;if(alvo==null)return;
+  const put=h=>{el.hidden=false;el.innerHTML=`<b>Previsão</b><span>${h}</span>`};
+  if(S.length<3){put('Aparece a partir da 3.ª avaliação com o mesmo método. Com duas, a tendência ainda não é fiável.');return}
   const t0=new Date(S[0].data+'T12:00'),X=S.map(y=>(new Date(y.data+'T12:00')-t0)/6048e5),Y=S.map(y=>y.mg),mx=X.reduce((a,b)=>a+b)/X.length,my=Y.reduce((a,b)=>a+b)/Y.length;
-  const den=X.reduce((a,x)=>a+(x-mx)**2,0);if(!den)return;const sl=X.reduce((a,x,i)=>a+(x-mx)*(Y[i]-my),0)/den;
-  el.hidden=false;
-  if(sl>=-0.02){el.innerHTML=`<b>Previsão</b><span>Ao ritmo das últimas avaliações a %MG não está a descer (${sl>0?'+':''}${f1(sl)} pp/semana). Rever treino e alimentação para chegar aos ${alvo}%.</span>`;return}
-  const sem=Math.ceil((mg-alvo)/-sl);if(sem>78){el.innerHTML=`<b>Previsão</b><span>Ao ritmo atual (${f1(sl)} pp/semana), chegar aos ${alvo}% leva mais de ano e meio. Vale a pena acelerar.</span>`;return}
-  el.innerHTML=`<b>Previsão</b><span>Ao ritmo atual (${f1(sl)} pp/semana), os <em>${alvo}%</em> de massa gorda chegam por volta de <em>${dPT(addDays(S.at(-1).data,sem*7))}</em> (≈${sem} semanas). Estimativa pela tendência das avaliações, não é uma garantia.</span>`;R.previsao=el.textContent.replace(/^Previsão/,'').trim()}
+  const den=X.reduce((a,x)=>a+(x-mx)**2,0);if(!den){el.hidden=true;return}const sl=X.reduce((a,x,i)=>a+(x-mx)*(Y[i]-my),0)/den;
+  if(sl>=-0.02){put(`Ao ritmo das últimas avaliações a %MG não está a descer (${sl>0?'+':''}${f1(sl)} pp/semana). Rever treino e alimentação para chegar aos ${alvo}%.`);return}
+  /* erro de uma medição = MDC95 / (1,96·√2); margem de 80% no declive */
+  const m=1.28*(MDC.mg.v/(1.96*Math.SQRT2))/Math.sqrt(den),lento=sl+m,sem=v=>Math.ceil((mg-alvo)/-v),dt=w=>new Date(addDays(S.at(-1).data,w*7)+'T12:00').toLocaleDateString('pt-PT',{month:'long',year:'numeric'});
+  if(lento>=-0.02){put('A %MG está a descer, mas a tendência ainda cabe no erro de medição. É cedo para dar uma data.');return}
+  const w1=sem(sl-m),w2=sem(lento);
+  if(w1>52){put(`Ao ritmo atual, chegar aos ${alvo}% leva mais de um ano. Vale a pena rever o plano.`);return}
+  const d1=dt(w1),d2=dt(w2);
+  put(`Se o ritmo se mantiver, os <em>${alvo}%</em> de massa gorda chegam ${w2>52?`a partir de <em>${d1}</em>, podendo levar mais de um ano`:d1===d2?`por volta de <em>${d1}</em>`:`entre <em>${d1}</em> e <em>${d2}</em>`}. A margem vem do erro de medição; não é uma garantia.`);R.previsao=el.textContent.replace(/^Previsão/,'').trim()}
 function compare(){
   $('metas').innerHTML=metas(R).map(t=>`<li>${esc(t)}</li>`).join('');R.metas=metas(R);try{mpUI()}catch(e){}try{extUI()}catch(e){}try{saudeUI()}catch(e){}
   if(R.data){R.reav=addDays(R.data,56);$('reav').innerHTML=`Próxima reavaliação sugerida: <b>${dPT(R.reav)}</b> (8 semanas) · ${(()=>{const sv=LIST.find(y=>docId(y)===docId(R));return sv&&sv.agendada===R.reav?'<span style="color:var(--ok)">Na agenda ✓</span>':`<button type="button" class="lnk" data-cal-nome="${esc(R.nome)}" data-cal-d="${R.reav}" style="background:none;border:0;padding:0;color:#e2c485;text-decoration:underline;cursor:pointer;font:inherit">Adicionar ao Google Calendar</button>`})()}`}
@@ -1602,8 +1701,12 @@ function mudancas(prev){const out=[],pc=prev.campos||{},num=v=>{const x=parseFlo
     if(id&&distTem(id,R)!==distTem(id,prev)){out.push({l,txt:'não comparável',x:0,real:null,good:false,src:'Uma medição foi feita por ti e a outra pelo cliente em casa: métodos diferentes não se comparam.',cls:'neu',metodo:1});return}
     const x=a-b,good=inv?x<0:x>0,z=k&&MDC[k],real=z?Math.abs(x)>=z.v:null,zero=Math.abs(x)<0.05;
     out.push({l,txt:`${x>0?'+':''}${f1(x)}${u}`,x,real,good,src:z&&z.src,cls:zero||real===false?'neu':good?'up':'down'})};
-  add('Peso',R.peso,prev.peso,' kg',true,'peso','peso');add('%MG',R.mg,prev.mg,' pp',true,'mg');add('Massa magra',R.mm,prev.mm,' kg',false);add('Cintura',R.cintura,prev.cintura,' cm',true,'cintura','cintura');
+  add('Peso',R.peso,prev.peso,' kg',true,'peso','peso');if(mesmoMet(R,prev)){add('%MG',R.mg,prev.mg,' pp',true,'mg');add('Soma das pregas',somaPregas(R),somaPregas(prev),' mm',true);add('Massa magra',R.mm,prev.mm,' kg',false)}
+  else if(R.mg!=null&&prev.mg!=null)['%MG','Massa magra'].forEach(l=>out.push({l,txt:'não comparável',x:0,real:null,good:false,src:`Métodos diferentes: ${METN[prev.met]||prev.met} antes, ${METN[R.met]||R.met} hoje.`,cls:'neu',metodo:1}));
+  add('Cintura',R.cintura,prev.cintura,' cm',true,'cintura','cintura');
   [['t_grip','Preensão',' kg'],['t_sr','Sentar e alcançar',' cm'],['t_walk','6 min a andar',' m'],['t_chair','Cadeira 30 s',' rep'],['t_flex','Flexões',' rep'],['t_bal','Equilíbrio',' s'],['t_cooper','Cooper',' m']].forEach(([id,l,u])=>{if($(id))add(l,n(id),num(pc[id]),u,false,MDC[id]?id:null,id)});
+  /* 1RM: só com o mesmo exercício e até 10 repetições (Brzycki) */
+  const rm=(k,r)=>k>0&&r>0&&r<=10?k*36/(37-r):null;if($('t_rm_ex').value&&$('t_rm_ex').value===pc.t_rm_ex)add('1RM estimado ('+$('t_rm_ex').value+')',rm(n('t_rm_kg'),n('t_rm_reps')),rm(num(pc.t_rm_kg),num(pc.t_rm_reps)),' kg',false);
   return out}
 
 function reavUI(){
@@ -1659,6 +1762,7 @@ function abrirRegisto(x){
     TIDS.forEach(i=>$(i).tagName==='SELECT'?$(i).selectedIndex=0:set(i,''));VIDA.forEach(i=>set(i,''));
     if(x.campos)Object.entries(x.campos).forEach(([k,v])=>{if($(k))set(k,v)});
     $('ativ').value=x.ativ||'1.375';$('obj').value=x.obj||'';$('obs').value=x.obs||'';
+    DEMO=false;PQR=Array.isArray(x.pqR)?PARQ.map((_,i)=>typeof x.pqR[i]==='boolean'?x.pqR[i]:null):PARQ.map((_,i)=>x.pq&&x.pq.length&&x.pq[i]!=null?!!x.pq[i]:null);
     PARQ.forEach((_,i)=>$('q'+(i+1)).checked=!!(x.pq&&x.pq[i]));$('pq_auth').checked=!!x.pqAuth;
     FUIDS.forEach(k=>$('fu_'+k).checked=!!(x.pqfu||[]).includes(k));$('fu_ok').checked=!!x.pqfuOk;$('fu_doente').checked=!!(x.pqAdiar&&x.pqAdiar.doente);$('fu_grav').checked=!!(x.pqAdiar&&x.pqAdiar.grav);fuCount();
     set('pas',x.pas);set('pad',x.pad);set('fcr',x.fcr);bpWas=bpLvl()===3;
@@ -1689,7 +1793,7 @@ window.__lpFotoStore={ids:async()=>Object.keys(await IDB.all()),
  recifrar:async old=>{const V=window.__lpV,o=await IDB.all();for(const k in o){const v=o[k];if(v&&v.e){try{const raw=await V.decB(v.e,old);await IDB.put(k,{e:await V.encB(raw),t:v.t})}catch(e){}}}}};
 function fotosUI(){
   const ok=$('cs_fotos').checked,box=$('fotos');box.classList.toggle('off',!ok);
-  $('fotoHint').textContent=ok?'Mesma luz, distância e roupa em todas as avaliações; câmara à altura da anca, a 2–3 m.':'Para tirar fotos, assinala primeiro a autorização de fotografias no consentimento (secção 2).';
+  $('fotoHint').textContent=ok?'Mesma luz, distância e roupa em todas as avaliações; câmara à altura da anca, a 2–3 m.':'Para tirar fotos, assinala primeiro a autorização de fotografias no consentimento.';
   const ant=LIST.filter(z=>String(z.nome).toLowerCase()===String(R.nome).toLowerCase()&&z.data<R.data&&z.fotos&&Object.keys(z.fotos).length).sort((u,v)=>u.data<v.data?1:-1)[0];
   const key=JSON.stringify([FOTOS,ant&&ant.data,ok]);if(fotosUI.k===key)return;fotosUI.k=key;
   box.innerHTML=POSES.map(([k,l])=>{const id=FOTOS[k],a=ant&&ant.fotos[k];
@@ -1718,7 +1822,7 @@ function payloadPC(x,alunoId){
   else if(x.campos){const ss=x.met==='jp7'?JP7:SITES[x.sexo||'m'].jp3;med.protocolo_dobras=x.met==='jp7'?'jackson_pollock_7':'jackson_pollock_3';med.dobras=cl(Object.fromEntries(ss.map(k=>[DOBRA[k],num(x.campos['p_'+k])])))}
   const tests=(x.testes&&x.testes.all||[]).map(t=>`- ${t.nome}: ${t.val} (${t.lab})`).join('\n');
   const obsTxt=[`Avaliação feita na app Avaliação física LP em ${dPT(x.data)}.`,x.obj&&`Objetivo: ${x.obj}.`,(x.pas||x.pad)&&`Tensão arterial: ${x.pas??'–'}/${x.pad??'–'} mmHg${x.bp?' ('+x.bp.lab+')':''}. FC de repouso: ${x.fcr??'–'} bpm.`,
-    `PAR-Q+: ${!x.pqL?'sem restrições':x.pqAuth?'respostas Sim, com autorização médica':'respostas Sim, requer autorização médica'}.`,tests&&`Testes de aptidão:\n${tests}`,x.testes&&x.testes.avg!=null&&`Índice de aptidão: ${f1(x.testes.avg)}/5 (${x.testes.lab}).`,
+    `PAR-Q+: ${x.pqInc?'incompleto, por confirmar':!x.pqL?'sem restrições':x.pqAuth?'respostas Sim, com autorização médica':'respostas Sim, requer autorização médica'}.`,tests&&`Testes de aptidão:\n${tests}`,x.testes&&x.testes.avg!=null&&`Índice de aptidão: ${f1(x.testes.avg)}/5 (${x.testes.lab}).`,
     x.prio&&x.prio.length&&`Prioridades:\n${x.prio.map((t,i)=>`${i+1}. ${t}`).join('\n')}`,x.obs&&`Observações: ${x.obs}`].filter(Boolean).join('\n\n');
   const cooper=(x.campos&&num(x.campos.t_cooper));
   return cl({alunoId,calculos:cl({peso:num(x.peso),altura:num(x.altura),fator_atividade:num(x.ativ),formula_tmb:x.mm!=null?'katch_mcardle':'mifflin_st_jeor'}),medidas:med,
@@ -1744,11 +1848,15 @@ async function paraPC(x){
 }
 function registo(){
   const campos={};[...JP7,'bio'].forEach(p=>{const id=p==='bio'?'bio':'p_'+p;campos[id]=$(id).value});TIDS.forEach(i=>campos[i]=$(i).value);VIDA.forEach(i=>campos[i]=$(i).value);
-  return JSON.parse(JSON.stringify({...R,campos,ativ:$('ativ').value,pq:PARQ.map((_,i)=>$('q'+(i+1)).checked),pqfu:fuSel(),pqfuOk:$('fu_ok').checked,pqAdiar:{doente:$('fu_doente').checked,grav:$('fu_grav').checked},assin:sigURL(),email:$('email').value.trim(),tel:$('tel').value.trim(),agendada:(LIST.find(y=>docId(y)===docId(R))||{}).agendada,guardado:Date.now()}));
+  return JSON.parse(JSON.stringify({...R,campos,tem:TEMS||(LIST.find(y=>docId(y)===docId(R))||{}).tem,ativ:$('ativ').value,pq:PARQ.map((_,i)=>$('q'+(i+1)).checked),pqR:PARQ.map((_,i)=>pqVal(i)??null),pqfu:fuSel(),pqfuOk:$('fu_ok').checked,pqAdiar:{doente:$('fu_doente').checked,grav:$('fu_grav').checked},assin:sigURL(),email:$('email').value.trim(),tel:$('tel').value.trim(),agendada:(LIST.find(y=>docId(y)===docId(R))||{}).agendada,guardado:Date.now()}));
 }
+let salvarInc=0;
 $('bSave').addEventListener('click',async()=>{
+  if(DEMO){say('Isto é um exemplo: não é guardado. Sai do exemplo para começar uma avaliação.');return}
+  const basico=[...faltaEm('sec-cli')].filter(f=>f[0]==='nome'||f[0]==='sx_m');if(basico.length){say('Falta '+basico.map(f=>f[1]).join(' e ')+' para guardar.');irPara(basico[0][0]);return}
   if(!consOK()){say('Falta o consentimento: assinala as duas autorizações obrigatórias e recolhe a assinatura.');$('consent').scrollIntoView({behavior:'smooth',block:'start'});return}
-  const x=registo(),id=docId(x);
+  if(pqFalta()&&Date.now()-salvarInc>8000){salvarInc=Date.now();say(`PAR-Q+ incompleto (${pqFalta()} por responder). Completa-o, ou toca outra vez em Guardar para guardar assim.`);return}
+  salvarInc=0;const x=registo(),id=docId(x);
   LIST=LIST.filter(y=>docId(y)!==id);LIST.unshift(x);putLocal();hist();compare();apagarRascunho();sujo=false;
   try{window.dispatchEvent(new CustomEvent('lp-saved',{detail:x}))}catch(e){}
   if(!COL){say('Guardada neste aparelho.');return}
@@ -1796,9 +1904,10 @@ async function gerarPDF(x,ret){
   T(['Nome','Sexo','Data de nascimento','Idade','Nível de atividade','Objetivo'],[[x.nome,sx,dPT(x.nasc),x.idade!=null&&x.idade!==''?x.idade+' anos':'–',ATIV[x.ativ]||'–',x.obj||'–']]);
   // 2 PAR-Q+
   H('Triagem de prontidão para a atividade física (PAR-Q+ 2025)');
-  T(['#','Pergunta','Resposta'],PARQ.map((q,i)=>[String(i+1),q,x.pq&&x.pq[i]?'Sim':'Não']),{0:{cellWidth:8,halign:'center'},2:{cellWidth:20,halign:'center'}});
+  T(['#','Pergunta','Resposta'],PARQ.map((q,i)=>[String(i+1),q,x.pq&&x.pq[i]?'Sim':x.pqR&&x.pqR[i]==null?'Por responder':'Não']),{0:{cellWidth:8,halign:'center'},2:{cellWidth:20,halign:'center'}});
   const lv=x.pqL||Math.max(0,...(x.pq||[]).map((v,i)=>v?PQX[i].lvl:0));
-  P(!lv?''+((x.pq||[]).some(Boolean)?'Resultado: respostas Sim na página 1, mas seguimento completo sem Sim. Apto para aumentar a atividade de forma progressiva, de acordo com o PAR-Q+.':'Resultado: sem respostas positivas. Apto para atividade física sem restrições adicionais, de acordo com o PAR-Q+.'):
+  if(x.pqInc)P('Resultado: triagem INCOMPLETA. Não concluir que está apto até todas as perguntas terem resposta.',{b:true,c:[176,48,44]});
+  if(!x.pqInc||lv)P(!lv?''+((x.pq||[]).some(Boolean)?'Resultado: respostas Sim na página 1, mas seguimento completo sem Sim. Apto para aumentar a atividade de forma progressiva, de acordo com o PAR-Q+.':'Resultado: sem respostas positivas. Apto para atividade física sem restrições adicionais, de acordo com o PAR-Q+.'):
     x.pqAuth?'Resultado: respostas positivas, com autorização médica escrita apresentada. Respeitar as indicações e limites definidos pelo médico.':
     lv===3?'Resultado: PARAR. Respostas positivas que exigem avaliação médica antes de qualquer teste de esforço ou treino. Testes de aptidão física não realizados por esse motivo.':
     'Resultado: respostas positivas. Recomenda-se autorização médica antes de testes máximos ou de treino de intensidade elevada.',{b:true,c:lv&&!x.pqAuth?[176,48,44]:[35,35,35]});
@@ -1844,7 +1953,7 @@ async function gerarPDF(x,ret){
   // 4 testes
   H('Testes de aptidão física');
   const tt=x.testes&&x.testes.all||[];
-  if(!tt.length)P(lv===3&&!x.pqAuth?'Não realizados: aguarda avaliação médica (ver secção 2).':'Não foram realizados testes de aptidão física nesta avaliação.');
+  if(!tt.length)P(lv===3&&!x.pqAuth?'Não realizados: aguarda avaliação médica (ver triagem PAR-Q+).':'Não foram realizados testes de aptidão física nesta avaliação.');
   else{
     T(['Área','Teste','Resultado','Classificação','Valor de referência'],tt.map(t=>[t.cat||'',t.nome,t.val,t.lab,t.exp||'']),{0:{cellWidth:30},1:{cellWidth:42},2:{cellWidth:26},3:{cellWidth:28}});
     if(x.testes.avg!=null)P(`Índice global de aptidão física: ${f1(x.testes.avg)} em 5 (${x.testes.lab}). Por área: ${x.testes.cats.map(c=>`${c.nome} ${f1(c.avg)}`).join('; ')}. Escala: 1 fraco, 2 razoável, 3 bom/normal, 4 muito bom, 5 excelente.`,{fs:8.5});
@@ -2067,23 +2176,22 @@ $('bCopy').addEventListener('click',async()=>{
     ...(R.zonas?[`Zonas FC (máx. ${R.fcmax} bpm): `+R.zonas.map(z=>`${z.id} ${z.lo}–${z.hi}`).join(' · ')]:[]),
     ...(R.testes&&R.testes.all.length?[`Aptidão física: ${R.testes.avg!=null?f1(R.testes.avg)+'/5 ('+R.testes.lab+')':'–'}`,...R.testes.all.map(x=>`- ${x.nome}: ${x.val} · ${x.lab}`)]:[]),
     ...(R.obj?[`Objetivo: ${R.obj}`]:[]),...(R.obs?[`Observações: ${R.obs}`]:[]),...(R.sup&&R.sup.estado==='ok'?['Suplementação (orientação geral):',...R.sup.itens.filter(q=>q.st!=='no').map(q=>`- ${q.nome} (${STAG[q.st].toLowerCase()}): ${q.dose}${q.quando?'. '+q.quando:''}`)]:R.sup&&R.sup.estado==='bloq'?['Suplementação: falar primeiro com médico ou nutricionista.']:[]),
-    `PAR-Q+: ${!R.pqL?'sem restrições':R.pqAuth?'respostas Sim, com autorização médica apresentada':R.pqL===3?'PARAR, encaminhar para o médico antes de testes de esforço':'pedir autorização médica antes de esforço intenso'}`,'Prioridades:',
+    `PAR-Q+: ${R.pqInc?'incompleto, por confirmar':!R.pqL?'sem restrições':R.pqAuth?'respostas Sim, com autorização médica apresentada':R.pqL===3?'PARAR, encaminhar para o médico antes de testes de esforço':'pedir autorização médica antes de esforço intenso'}`,'Prioridades:',
     ...[...$('prio').children].map((li,i)=>`${i+1}. ${li.textContent}`)].join('\n');
   try{await navigator.clipboard.writeText(t);say('Resumo copiado. Cola na Premium Coach ou no WhatsApp.')}catch(e){say('Não foi possível copiar neste navegador.')}
 });
 function limparTudo(){
   document.querySelectorAll('main input[type=number],#nome,#email,#bio,#nasc').forEach(i=>i.value='');
-  $('nome').value='';$('data').value=today();$('sx_m').checked=true;$('m_jp3').checked=true;$('ativ').value='1.375';TIDS.forEach(i=>{if($(i).tagName==='SELECT')$(i).selectedIndex=0});
+  $('nome').value='';$('data').value=today();$('sx_m').checked=$('sx_f').checked=false;DEMO=false;PQR=PARQ.map(()=>null);$('m_jp3').checked=true;$('ativ').value='1.375';TIDS.forEach(i=>{if($(i).tagName==='SELECT')$(i).selectedIndex=0});
   PARQ.forEach((_,i)=>$('q'+(i+1)).checked=false);$('pq_auth').checked=false;FUIDS.forEach(k=>$('fu_'+k).checked=false);['fu_ok','fu_doente','fu_grav'].forEach(k=>$(k).checked=false);fuCount();bpWas=false;
   ['cs_dados','cs_verdade','cs_partilha','cs_fotos','cs_sup'].forEach(i=>$(i).checked=false);sigAntiga=false;supSet();limparSig();
   $('obj').value='';$('obs').value='';FOTOS={};DIST=null;AD_IDS.forEach(k=>$(k).value='');
   apagarRascunho();sujo=false;calc();
 }
-$('asum').addEventListener('click',e=>{const t=e.target.closest('[data-ir]');if(t){e.preventDefault();e.stopPropagation();irPara(t.dataset.ir)}},true);
 $('bNew').addEventListener('click',()=>{limparTudo();$('nome').focus();say('Nova avaliação pronta.')});
 let sujo=false;
 const DKEY='lp-rascunho-v1';
-const dSet=o=>{const V=window.__lpV;if(V&&V.temCofre()){V.gravar('rascunho',o);try{localStorage.removeItem(DKEY)}catch(e){}}else try{o==null?localStorage.removeItem(DKEY):localStorage.setItem(DKEY,JSON.stringify(o))}catch(e){}};
+const dSet=o=>{if(DEMO&&o)return;const V=window.__lpV;if(V&&V.temCofre()){V.gravar('rascunho',o);try{localStorage.removeItem(DKEY)}catch(e){}}else try{o==null?localStorage.removeItem(DKEY):localStorage.setItem(DKEY,JSON.stringify(o))}catch(e){}};
 const apagarRascunho=()=>{dSet(null);$('draft').classList.remove('on')};
 const guardarRascunho=()=>{clearTimeout(guardarRascunho.t);guardarRascunho.t=setTimeout(()=>{if(!sujo)return;dSet({ts:Date.now(),x:registo()})},800)};
 const onEdit=e=>{if(e.isTrusted||e.target.id==='sig')sujo=true;calc();guardarRascunho()};
@@ -2107,12 +2215,30 @@ const RNOME={per_braco:'braço',per_torax:'tórax',per_coxa:'coxa',per_gemeo:'g�
 function validar(){const bad=[];Object.entries(RNG).forEach(([id,[lo,hi]])=>{const el=$(id);if(!el)return;const v=parseFloat(el.value),w=el.value!==''&&isFinite(v)&&(v<lo||v>hi);
   el.classList.toggle('warnv',w);el.title=w?`Valor fora do habitual (${lo}–${hi}). Confirma a medição.`:'';if(w)bad.push(RNOME[id]||(id.startsWith('p_')?'prega '+PNOME[id.slice(2)].toLowerCase():'teste'))});
   if(n('pas')&&n('pad')&&n('pad')>=n('pas')){$('pad').classList.add('warnv');bad.push('diastólica ≥ sistólica')}
-  const m=$('valMsg');m.style.display=bad.length?'block':'none';m.textContent=bad.length?`Valores a confirmar: ${[...new Set(bad)].join(', ')}.`:'';return bad.length}
+  const m=$('valMsg');if(!$('sx_m').checked&&!$('sx_f').checked&&(n('peso')||n('altura')))bad.push('falta indicar o sexo');m.style.display=bad.length?'block':'none';m.textContent=bad.length?`Valores a confirmar: ${[...new Set(bad)].join(', ')}.`:'';return bad.length}
 /* navegação por secções */
-function navUI(){const lv=riskLvl(),au=$('pq_auth').checked,nt=R.testes?R.testes.all.length:0;
-  const it=[['sec-cli','Cliente',$('nome').value.trim()&&$('nasc').value?'ok':''],['consent','RGPD',consOK()?'ok':'bad'],['sec-pq','PAR-Q+',lv===3&&!au?'bad':lv&&!au?'warn':'ok'],
-    ['sec-ant','Medidas',R.peso&&R.altura&&R.cintura?(R.bp&&R.bp.stop?'bad':'ok'):''],['sec-comp','Composição',R.mg!=null?'ok':''],['sec-fotos','Fotos',Object.keys(FOTOS).length?'ok':''],['testes','Testes',nt?'ok':'',nt?` <b>${nt}</b>`:''],['sec-vida','Estilo de vida',n('v_sono')!=null||n('v_wd')!=null||n('v_md')!=null||n('v_vd')!=null?'ok':''],['sec-obs','Notas',$('obs').value.trim()?'ok':''],['sec-sup','Suplementos',!R.sup?'':R.sup.estado==='ok'?'ok':R.sup.estado==='bloq'?'warn':'']];
-  $('secnav').innerHTML=it.map(([id,l,c,ex])=>`<a href="#${id}" class="${c}"><i></i>${l}${ex||''}</a>`).join('')}
+/* o essencial que falta em cada passo: [campo a mostrar, nome] */
+function faltaEm(id){const F=[],f=(ok,c,t)=>{if(!ok)F.push([c,t])},sx=$('sx_m').checked||$('sx_f').checked;
+  if(id==='sec-cli'){f($('nome').value.trim(),'nome','nome');f($('nasc').value||$('idade').value,'nasc','data de nascimento');f(sx,'sx_m','sexo');f($('obj').value,'obj','objetivo')}
+  if(id==='consent')f(consOK(),'cs_dados','consentimento assinado');
+  if(id==='sec-vida'){f($('ad_exp').value,'ad_exp','experiência');f($('ad_dias').value,'ad_dias','dias por semana');f($('ad_min').value,'ad_min','tempo por treino');f($('ad_loc').value,'ad_loc','local')}
+  if(id==='sec-pq'){const k=pqFalta();f(!k,'pqi'+(PARQ.findIndex((_,i)=>pqVal(i)==null)+1),k===7?'PAR-Q+':k===1?'1 resposta do PAR-Q+':k+' respostas do PAR-Q+');f($('ad_dor').value,'dorG','dores');f(n('pas')!=null&&n('pad')!=null,'pas','tensão arterial')}
+  if(id==='sec-ant'){f(n('peso')!=null,'peso','peso');f(n('altura')!=null,'altura','altura');f(n('cintura')!=null,'cintura','cintura')}
+  if(id==='sec-comp')f(R.mg!=null||$('fu_grav').checked,met()==='bio'?'bio':'m_jp3','composição corporal');
+  if(id==='testes')f($('testes').classList.contains('locked')||(R.testes&&R.testes.all.length),'recbox','pelo menos um teste');
+  return F}
+function secEst(){const lv=riskLvl(),au=$('pq_auth').checked,E={};Object.keys(SECN).forEach(id=>E[id]=faltaEm(id).length?'':'ok');
+  if(pqFalta()||$('testes').classList.contains('locked'))E['testes']='';if(lv&&!au)E['sec-pq']=lv===3?'bad':E['sec-pq']&&'warn';E['sec-fotos']=Object.keys(FOTOS).length?'ok':'';E['sec-obs']=$('obs').value.trim()?'ok':'';E['sec-sup']=!R.sup?'':R.sup.estado==='ok'?'ok':R.sup.estado==='bloq'?'warn':'';E['sec-fim']='';return E}
+function navUI(){const st=secEst(),at=etapaDe(ATIVA);
+  const h=ETAPAS.map(([nm,ids],i)=>{const e=ids.filter(x=>!OPCS.includes(x)&&x!=='sec-fim'),c=ids.some(x=>st[x]==='bad')?'bad':ids.some(x=>st[x]==='warn')?'warn':e.length&&e.every(x=>st[x]==='ok')?'ok':'';
+    return `<a href="#${ids[0]}" class="${c}${i===at?' act':''}"${i===at?' aria-current="step"':''}><i>${c==='ok'&&i!==at?'✓':c==='bad'?'!':i+1}</i><span>${nm}</span></a>`}).join('');
+  if(navUI.h!==h){navUI.h=h;$('secnav').innerHTML=h}
+  const [nm,ids]=ETAPAS[at],q=ids.length>1?ids.map(x=>`<button type="button" data-irs="${x}" class="${st[x]}${x===ATIVA?' on':''}">${st[x]==='ok'?'✓ ':''}${SECN[x]}${OPCS.includes(x)?' <small>opcional</small>':''}</button>`).join(''):'';
+  if(navUI.q!==q){navUI.q=q;$('etS').innerHTML=q;$('etS').hidden=!q}
+  if(navUI.e!==at){navUI.e=at;$('etT').innerHTML=`<small>Etapa ${at+1} de 5</small>${nm}`;$('etL').innerHTML=ETAPAS[at][2].map(t=>`<li>${t}</li>`).join('')}
+  // campos opcionais que já têm valor ficam sempre à vista
+  document.querySelectorAll('main .op').forEach(o=>o.classList.toggle('tem',o.classList.contains('medBar')?!!riskLvl():[...o.querySelectorAll('input:not([type=file]):not([type=checkbox]):not([type=radio]),textarea,select')].some(x=>x.id!=='mp_met'&&!x.closest('[hidden]')&&x.value!=='')||[...o.querySelectorAll('input[type=checkbox]')].some(x=>x.checked)));
+  document.querySelectorAll('#tests .test').forEach(t=>t.classList.toggle('tem',[...t.querySelectorAll('input,select')].some(x=>x.id!=='t_rm_ex'&&x.value!=='')))}
 $('secnav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth',block:'start'})});
 consUI();calc();hist();
 
@@ -2204,7 +2330,7 @@ $('bXls').addEventListener('click',async()=>{
   const rows=L.map(x=>({'Cliente':x.nome,'Data':x.data?new Date(x.data+'T12:00'):null,'Origem':x.origem==='pc'?'Premium Coach':'App','Sexo':x.sexo==='f'?'F':'M','Idade':x.idade??null,'Objetivo':x.obj||'',
     'Peso (kg)':r1(x.peso),'Altura (cm)':r1(x.altura),'IMC':r1(x.imc),'% MG':r1(x.mg),'Massa gorda (kg)':r1(x.mgKg),'Massa magra (kg)':r1(x.mm),'Cintura (cm)':r1(x.cintura),'Anca (cm)':r1(x.anca),'Cintura/altura':r2(x.rca),'Cintura/anca':r2(x.rcq),
     'Braço (cm)':r1(x.per&&x.per.braco),'Tórax (cm)':r1(x.per&&x.per.torax),'Coxa (cm)':r1(x.per&&x.per.coxa),'Gémeo (cm)':r1(x.per&&x.per.gemeo),'TA sistólica':x.pas??null,'TA diastólica':x.pad??null,'FC repouso':x.fcr??null,
-    'TMB (kcal)':x.tmb?Math.round(x.tmb):null,'Gasto diário (kcal)':x.get?Math.round(x.get):null,'Índice aptidão (0-5)':r1(x.testes&&x.testes.avg),'PAR-Q+':x.origem==='pc'?'':x.pqL?(x.pqAuth?'Sim, com autorização médica':'Sim, requer autorização'):'Sem restrições','Próxima reavaliação':x.reav?new Date(x.reav+'T12:00'):null}));
+    'TMB (kcal)':x.tmb?Math.round(x.tmb):null,'Gasto diário (kcal)':x.get?Math.round(x.get):null,'Índice aptidão (0-5)':r1(x.testes&&x.testes.avg),'PAR-Q+':x.origem==='pc'?'':x.pqInc?'Incompleto':x.pqL?(x.pqAuth?'Sim, com autorização médica':'Sim, requer autorização'):'Sem restrições','Próxima reavaliação':x.reav?new Date(x.reav+'T12:00'):null}));
   const ev=[];const G=new Map();L.forEach(x=>{const k=String(x.nome).toLowerCase();if(!G.has(k))G.set(k,[]);G.get(k).push(x)});
   G.forEach(a=>{const p=a[0],u=a[a.length-1],d=(k)=>p[k]!=null&&u[k]!=null&&a.length>1?r1(u[k]-p[k]):null;
     ev.push({'Cliente':u.nome,'Avaliações':a.length,'Primeira':new Date(p.data+'T12:00'),'Última':new Date(u.data+'T12:00'),'Peso inicial':r1(p.peso),'Peso atual':r1(u.peso),'Δ peso (kg)':d('peso'),'% MG inicial':r1(p.mg),'% MG atual':r1(u.mg),'Δ % MG':d('mg'),'Δ massa magra (kg)':d('mm'),'Cintura inicial':r1(p.cintura),'Cintura atual':r1(u.cintura),'Δ cintura (cm)':d('cintura')})});
@@ -2216,72 +2342,87 @@ $('bXls').addEventListener('click',async()=>{
   catch(e){say(e&&e.code==='declined'?'Descarga cancelada.':'Não foi possível guardar o Excel.')}});
 
 /* ---------- v17: separadores, barra de ações, modo sessão ---------- */
-const SECS=['sec-cli','consent','sec-pq','sec-ant','sec-comp','sec-fotos','testes','sec-vida','sec-obs','sec-sup'];
+const SECS=ETAPAS.flatMap(e=>e[1]);
 function view(v){const c=v==='cli';document.body.classList.toggle('cli',c);$('tAv').classList.toggle('on',!c);$('tCl').classList.toggle('on',c);$('tAv').setAttribute('aria-selected',!c);$('tCl').setAttribute('aria-selected',c);
   if(c){$('cliEmpty').hidden=LIST.length>0;hist()}scrollTo({top:0})}
 $('tAv').onclick=()=>view('av');$('tCl').onclick=()=>view('cli');
 const abrirTudo=()=>SECS.forEach(id=>$(id).classList.remove('fold'));
 SECS.forEach((id,k)=>{const sec=$(id),h=sec.querySelector('h2');sec.dataset.fold='';h.insertAdjacentHTML('beforeend','<span class="fs"></span>');
-  h.addEventListener('click',()=>sec.classList.toggle('fold'));
+  h.addEventListener('click',()=>{if(!document.body.classList.contains('passo'))sec.classList.toggle('fold')});
   if(k<SECS.length-1){const d=document.createElement('div');d.className='nxt';d.innerHTML=`<button type="button">Concluído · seguinte ›</button>`;sec.appendChild(d);
-    d.firstChild.onclick=()=>{if(document.body.classList.contains('cockpit')){secAtiva(SECS[k+1]);return}sec.classList.add('fold');const nx=$(SECS[k+1]);nx.classList.remove('fold');requestAnimationFrame(()=>nx.scrollIntoView({behavior:'smooth',block:'start'}))}}});
-$('secnav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const id=a.getAttribute('href').slice(1);$(id)?.classList.remove('fold');if(document.body.classList.contains('cockpit')&&SECS.includes(id)){e.preventDefault();e.stopImmediatePropagation();secAtiva(id)}},true);
+    d.firstChild.onclick=()=>{if(document.body.classList.contains('passo')){secAtiva(SECS[k+1]);return}sec.classList.add('fold');const nx=$(SECS[k+1]);nx.classList.remove('fold');requestAnimationFrame(()=>nx.scrollIntoView({behavior:'smooth',block:'start'}))}}});
+$('secnav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const id=a.getAttribute('href').slice(1);$(id)?.classList.remove('fold');if(document.body.classList.contains('passo')&&SECS.includes(id)){e.preventDefault();e.stopImmediatePropagation();secAtiva(id)}},true);
 const _abrir=abrirRegisto;abrirRegisto=function(x){view('av');abrirTudo();return _abrir(x)};
 const _reav=reavaliar;reavaliar=function(x){view('av');abrirTudo();return _reav(x)};
 const _limpar=limparTudo;limparTudo=function(){abrirTudo();return _limpar()};
 window.__lpGo=d=>{try{if(d==='nova'){limparTudo();view('av');scrollTo(0,0);setTimeout(()=>$('nome').focus(),950)}
   else if(d==='reav'){view('cli');setTimeout(()=>{const w=$('reavWrap');w&&w.scrollIntoView({behavior:'smooth',block:'start'})},950)}
   else if(d==='ult'){const x=LIST.slice().sort((a,b)=>a.data<b.data?1:-1)[0];if(x){abrirRegisto(x);scrollTo(0,0)}}}catch(e){}};
-$('asum').onclick=()=>{const a=document.querySelector('aside');if(innerWidth<=900)a.scrollIntoView({behavior:'smooth'});else{a.scrollTo({top:0,behavior:'smooth'});a.animate([{boxShadow:'0 0 0 3px #b8955e'},{boxShadow:'0 0 0 0 transparent'}],{duration:900})}};
+$('asum').onclick=()=>irSec('sec-fim');
 document.addEventListener('click',e=>{const m=document.querySelector('.more');if(m.open&&!m.contains(e.target))m.open=false;if(e.target.closest('.more>div button'))m.open=false});
 
 /* v27: avaliação guiada — próximo passo em falta */
-const PASSOS=[['nome','Nome do cliente',()=>$('nome').value.trim()],['nasc','Data de nascimento',()=>$('nasc').value||$('idade').value],
- ['q1','PAR-Q+',()=>true],['cs_dados','Consentimento',()=>consOK()],['peso','Peso',()=>n('peso')!=null],['altura','Altura',()=>n('altura')!=null],
- ['cintura','Perímetro da cintura',()=>n('cintura')!=null],['anca','Perímetro da anca',()=>n('anca')!=null],
- ['m_jp3','Composição corporal',()=>R.mg!=null],['t_cooper','Pelo menos um teste',()=>R.testes&&R.testes.cats&&R.testes.cats.length>0]];
-function proximo(){return PASSOS.find(([id,_,ok])=>{try{return !ok()}catch(e){return false}})}
-function irPara(id){const el=$(id);if(!el)return;const sec=el.closest('section.card');if(sec&&sec.classList.contains('fold'))sec.classList.remove('fold');
+function irPara(id){const el=$(id);if(!el)return;const sec=el.closest('section.card');if(sec&&sec.classList.contains('fold'))sec.classList.remove('fold');const op=el.closest('.op');if(op&&sec&&!op.classList.contains('tem'))maisSec(sec,true);
   el.scrollIntoView({behavior:'smooth',block:'center'});const box=el.closest('label,.f,.seg,.consent,div')||el;box.classList.remove('pulse');void box.offsetWidth;box.classList.add('pulse');setTimeout(()=>{try{el.focus({preventScroll:true})}catch(e){}},450)}
 
-/* v29: modo cockpit — tudo no ecrã, sem andar para cima e para baixo */
-let ATIVA=SECS[0];
+/* v40: um passo de cada vez em todos os aparelhos ("passo"); no computador, com os resultados ao lado e sem deslizar a página ("cockpit") */
 const cockPref=()=>{try{return localStorage.getItem('lp-cockpit')!=='0'}catch(e){return true}};
 const cockOK=()=>cockPref()&&innerWidth>=1100&&innerHeight>=620&&!document.body.classList.contains('cli');
-function secAtiva(id,foco){if(!SECS.includes(id))return;ATIVA=id;const B=document.body.classList.contains('cockpit');
-  SECS.forEach(x=>{const e=$(x);e.classList.toggle('cpOn',x===id);if(B&&x===id)e.classList.remove('fold')});
-  [...$('secnav').querySelectorAll('a')].forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+id));
-  const a=$('secnav').querySelector(`a[href="#${id}"]`);a&&a.scrollIntoView({block:'nearest',inline:'nearest'});
-  if(B){const col=$(id).parentElement;col.scrollTop=0;$(id).classList.remove('cpIn');void $(id).offsetWidth;$(id).classList.add('cpIn');cpNav()}}
-function cpNav(){const k=SECS.indexOf(ATIVA);const n=$('cpNav');if(!n)return;
-  n.innerHTML=`<button type="button" data-cp="-1" ${k<=0?'disabled':''}>‹ ${k>0?$(SECS[k-1]).querySelector('h2').childNodes[1]?.textContent||'Anterior':'Anterior'}</button><span>${k+1} / ${SECS.length}</span><button type="button" data-cp="1" ${k>=SECS.length-1?'disabled':''}>${k<SECS.length-1?$(SECS[k+1]).querySelector('h2').childNodes[1]?.textContent||'Seguinte':'Seguinte'} ›</button>`}
-function cockpit(){const on=cockOK();document.body.classList.toggle('cockpit',on);
+const essen=()=>document.body.classList.contains('ess');
+const caminho=()=>SECS.filter(id=>!essen()||!OPCS.includes(id)||id===ATIVA);
+function pintaPasso(){const P=document.body.classList.contains('passo');SECS.forEach(x=>{const e=$(x);e.classList.toggle('cpOn',P&&x===ATIVA);if(P&&x===ATIVA)e.classList.remove('fold')});
+  document.body.classList.toggle('noFim',P&&ATIVA!=='sec-fim');const C=caminho(),k=C.indexOf(ATIVA),nx=C[k+1];
+  $('bAnt').hidden=!P;$('bAnt').disabled=k<=0;$('bSeg').hidden=!P||!nx;$('bSeg').innerHTML=nx?`<span>Seguinte<em>: ${SECN[nx]}</em></span> ›`:'';$('bSave').classList.toggle('pri',!P||!nx);if(ATIVA==='sec-fim')fimUI();barraUI()}
+function secAtiva(id){if(!SECS.includes(id))return;ATIVA=id;avisado='';navUI();pintaPasso();const w=$('etS').querySelector('.on');if(w)$('etS').scrollLeft=w.offsetLeft-$('etS').offsetLeft-20;
+  if(document.body.classList.contains('passo')){const col=$(id).parentElement;col.scrollTop=0;if(!document.body.classList.contains('cockpit'))scrollTo(0,0);$(id).classList.remove('cpIn');void $(id).offsetWidth;$(id).classList.add('cpIn')}}
+/* um único "seguinte": avisa uma vez do que falta e deixa avançar ao segundo toque */
+let avisado='';
+function anda(d){const C=caminho(),k=C.indexOf(ATIVA),nx=C[k+d];if(!nx)return;
+  if(d>0&&!DEMO){const F=faltaEm(ATIVA);if(F.length&&avisado!==ATIVA){irPara(F[0][0]);avisado=ATIVA;say(`Falta: ${F.map(f=>f[1]).join(', ')}. Toca outra vez em Seguinte para avançar mesmo assim.`);return}}
+  secAtiva(nx)}
+$('bSeg').onclick=()=>anda(1);$('bAnt').onclick=()=>anda(-1);
+function cockpit(){const cli=document.body.classList.contains('cli'),on=cockOK(),P=cockPref()&&!cli;document.body.classList.toggle('cockpit',on);document.body.classList.toggle('passo',P);
   if(on){const m=document.querySelector('main'),top=m.getBoundingClientRect().top+scrollY,ab=document.querySelector('.abar'),h=ab?ab.offsetHeight:0;
-    document.documentElement.style.setProperty('--cpH',Math.max(360,innerHeight-top-h-14)+'px');secAtiva(ATIVA)}
-  else SECS.forEach(x=>$(x).classList.remove('cpOn'));const b=$('bVista');if(b){b.textContent=cockPref()?'Ver tudo seguido':'Ver um passo de cada vez';b.hidden=innerWidth<1100}}
-$('bVista').addEventListener('click',()=>{try{localStorage.setItem('lp-cockpit',cockPref()?'0':'1')}catch(e){}cockpit();scrollTo(0,0);$('bVista').closest('details').open=false});
-{const col=$(SECS[0]).parentElement,n=document.createElement('div');n.id='cpNav';n.className='cpNav';col.appendChild(n);
- n.addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(!b)return;const k=SECS.indexOf(ATIVA)+(+b.dataset.cp);if(SECS[k])secAtiva(SECS[k])})}
+    document.documentElement.style.setProperty('--cpH',Math.max(360,innerHeight-top-h-14)+'px')}
+  pintaPasso();$('bVista').textContent=cockPref()?'Ver tudo seguido':'Ver um passo de cada vez'}
+$('bVista').addEventListener('click',()=>{try{localStorage.setItem('lp-cockpit',cockPref()?'0':'1')}catch(e){}cockpit();scrollTo(0,0)});
 addEventListener('resize',()=>{clearTimeout(cockpit.t);cockpit.t=setTimeout(cockpit,120)});
 document.addEventListener('fullscreenchange',()=>setTimeout(cockpit,200));
-addEventListener('keydown',e=>{if(!document.body.classList.contains('cockpit')||!e.altKey)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const k=SECS.indexOf(ATIVA)+(e.key==='ArrowRight'?1:-1);if(SECS[k])secAtiva(SECS[k])}});
+addEventListener('keydown',e=>{if(!document.body.classList.contains('passo')||!e.altKey)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();anda(e.key==='ArrowRight'?1:-1)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-irs]');if(b){irSec(b.dataset.irs);if(b.dataset.irc)setTimeout(()=>irPara(b.dataset.irc),80)}});
 {const _v=view;view=function(v){_v(v);setTimeout(cockpit,0)}}
-{const _ir=irPara;irPara=function(id){const el=$(id),sec=el&&el.closest('section.card');if(sec&&document.body.classList.contains('cockpit'))secAtiva(sec.id);setTimeout(()=>_ir(id),60)}}
+{const _ir=irPara;irPara=function(id){const el=$(id),sec=el&&el.closest('section.card');if(sec&&document.body.classList.contains('passo')&&sec.id!==ATIVA)secAtiva(sec.id);setTimeout(()=>_ir(id),60)}}
 {const _ab=abrirRegisto;abrirRegisto=function(x){const r=_ab(x);setTimeout(()=>{cockpit();secAtiva(SECS[0])},0);return r}}
 {const _lt=limparTudo;limparTudo=function(){const r=_lt();setTimeout(()=>{cockpit();secAtiva(SECS[0])},0);return r}}
 setTimeout(cockpit,0);setTimeout(cockpit,800);
-function barraUI(){
-  const st={};[...$('secnav').querySelectorAll('a')].forEach(a=>st[a.getAttribute('href').slice(1)]=a.className);
-  const fs={'ok':'✓ completo','warn':'atenção','bad':'por resolver','':'por preencher'};
+/* essencial / completo */
+{const L=[$('email').closest('.f'),$('bImpPC').parentElement,document.querySelector('.mpBox'),document.querySelector('.ipaq'),document.querySelector('.medBar'),$('anca').closest('.f'),$('per_braco').closest('.grid').previousElementSibling,$('per_braco').closest('.grid'),document.querySelector('.impBar'),document.querySelector('.isakBar'),$('chips')];L.forEach(e=>e.classList.add('op'));
+ const N={'sec-cli':'e-mail, meta pessoal, importar histórico','sec-vida':'obstáculos, atividade da semana','sec-pq':'documentos e parecer do médico','sec-ant':'anca e outros perímetros','sec-comp':'importar pesagem, medição repetida','testes':'todos os outros testes'};
+ Object.entries(N).forEach(([id,t])=>{const b=document.createElement('button');b.type='button';b.className='maisB';b.dataset.t=t;b.innerHTML=`+ Mais opções <small>${t}</small>`;b.onclick=()=>maisSec($(id),!$(id).classList.contains('mais'));const nx=$(id).querySelector('.nxt');$(id).insertBefore(b,nx)})}
+function maisSec(sec,on){sec.classList.toggle('mais',on);const b=sec.querySelector('.maisB');if(b)b.innerHTML=on?'− Mostrar só o essencial':`+ Mais opções <small>${b.dataset.t}</small>`}
+function aplicaModo(){let m='ess',a='1';try{m=localStorage.getItem('lp-modo')||'ess';a=localStorage.getItem('lp-ajuda')||'1'}catch(e){}document.body.classList.toggle('ess',m!=='full');$('etH').hidden=a==='0';document.querySelectorAll('[data-modo]').forEach(b=>b.setAttribute('aria-checked',(b.dataset.modo==='full')===(m==='full')));pintaPasso()}
+document.querySelector('.etM').addEventListener('click',e=>{const b=e.target.closest('[data-modo]');if(!b)return;try{localStorage.setItem('lp-modo',b.dataset.modo)}catch(x){}SECS.forEach(id=>maisSec($(id),false));aplicaModo();say(b.dataset.modo==='full'?'Completo: todos os campos e passos à vista.':'Essencial: só o indispensável. O resto fica em “Mais opções”.')});
+/* última etapa: o que falta e a ordem de entrega */
+const faltas=()=>SECS.flatMap(id=>faltaEm(id).map(f=>[id,...f]));
+function fimUI(){const F=faltas(),G=F.some(f=>f[0]==='consent'||f[1]==='nome'||f[1]==='sx_m');
+  const h=F.length?`<div class="fimL ${G?'bad':''}"><b>${F.length===1?'Falta 1 ponto essencial':`Faltam ${F.length} pontos essenciais`}</b><div>${F.map(([s,c,t])=>`<button type="button" data-irs="${s}" data-irc="${c}">${t}</button>`).join('')}</div></div>`:'<div class="fimL ok"><b>✓ Tudo o que é essencial está preenchido.</b></div>';
+  if(fimUI.h!==h){fimUI.h=h;$('fimF').innerHTML=h}$('fimD').innerHTML=`Próxima avaliação sugerida: <b>${dPT(R.reav||addDays(R.data||today(),56))}</b>. Depois de guardares, marcas em Clientes.`}
+$('bFimG').onclick=$('bSave2').onclick=()=>$('bSave').click();
+/* exemplo: à parte, nunca guardado */
+$('bDemo').onclick=()=>{limparTudo();DEMO=true;const V={nome:'Cliente exemplo',nasc:'1988-03-15',peso:84,altura:178,cintura:92,anca:100,pas:124,pad:78,fcr:66,p_peito:14,p_abdominal:24,p_coxa:18,t_cooper:2200,t_flex:20,t_sr:27,obj:'Perda de gordura',ad_exp:'parou',ad_dias:'3',ad_min:'45',ad_loc:'gin',ad_dor:'joe',ad_dorN:'lig',ad_conf:'7'};
+  Object.entries(V).forEach(([k,v])=>$(k).value=v);$('sx_m').checked=true;PQR=PARQ.map(()=>false);calc();demoUI();scrollTo(0,0)};
+$('demoX').onclick=()=>{limparTudo();demoUI();$('nome').focus()};
+function demoUI(){$('demoB').hidden=!DEMO;$('demoP').hidden=DEMO||!!$('nome').value.trim()}
+function barraUI(){const st=secEst(),fs={'ok':'✓ completo','warn':'atenção','bad':'por resolver','':'por preencher'};
   SECS.forEach(id=>{const f=$(id).querySelector('.fs');if(f){const c=st[id]||'';f.className='fs '+c;f.textContent='· '+fs[c]}});
-  const feitas=Object.values(st).filter(c=>c==='ok').length,falta=consOK()?'':'<em class="bad">Falta consentimento</em>';
-  $('asum').innerHTML=`<span><small>% MG</small><b>${R.mg!=null?f1(R.mg)+'%':'–'}</b></span><span class="opt"><small>IMC</small><b>${R.imc?f1(R.imc):'–'}</b></span><span><small>Aptidão</small><b>${R.testes&&R.testes.avg!=null?f1(R.testes.avg):'–'}</b></span><span><small>Secções</small><b>${feitas}/9</b></span>${(()=>{const p=proximo();return p?`<em class="nxt2" data-ir="${p[0]}" role="button" tabindex="0">Seguinte: ${p[1]} →</em>`:`<em class="ok opt">✓ Pronta a guardar</em>`})()}`;
+  const F=faltas(),e=etapaDe(ATIVA),P=document.body.classList.contains('passo');
+  $('asum').innerHTML=`<span><small>${P?`Etapa ${e+1} de 5`:'Avaliação'}</small><b>${F.length?`${F.length} em falta`:'✓ Completa'}</b></span>`;demoUI();if(ATIVA==='sec-fim'||!P)fimUI();
   const L=new Map();LIST.forEach(x=>{const k=String(x.nome).toLowerCase(),c=L.get(k);if(!c||x.data>c.data)L.set(k,x)});
   const hoje=today(),atr=[...L.values()].filter(x=>(x.reav||addDays(x.data,56))<hoje).length;$('tClN').textContent=atr;$('tClN').classList.toggle('on',atr>0);$('tClN').title=atr+' reavaliação(ões) em atraso';
 }
 const _nav=navUI;navUI=function(){_nav();barraUI()};
 const _hist=hist;hist=function(){_hist();barraUI();if(document.body.classList.contains('cli'))$('cliEmpty').hidden=LIST.length>0};
-navUI();
+navUI();aplicaModo();
 
 /* ---------- v18: anel de composição e números animados ---------- */
 (function(){
@@ -2461,6 +2602,7 @@ function planoGerar(ov){ov=ov||{};const x=R,obj=x.obj||'Saúde e bem-estar',at=+
   porque(casa?`Treino em casa (${matT})`:L==='amb'?'Ginásio, com opção para casa':'Ginásio',ov.loc&&ov.loc!==lResp?'escolhido por ti agora':lResp?'foi o local que escolheu':'sem resposta: assumi o ginásio');
   if(casa&&!mat.includes('elas')&&!mat.includes('halt'))cuid.push('Sem material, os exercícios de puxar para as costas ficam fracos. Um elástico com fixador de porta resolve quase tudo: vale a pena sugerir.');
   /* 3. saúde, dores e movimento */
+  if(x.pqInc)cuid.push(`NÃO iniciar o plano: ${x.pqInc===7?'o PAR-Q+ ainda não foi respondido':'o PAR-Q+ está incompleto'}. Completa a etapa Segurança.`);
   if(lv===3&&!auth)cuid.unshift('NÃO iniciar o plano: o PAR-Q+ indica avaliação médica antes de qualquer treino. Este rascunho fica pendente.');
   else if(lim)cuid.unshift('Até haver autorização médica: só intensidade moderada (esforço percebido ≤ 5–6 em 10), sem testes máximos nem treino intenso (PAR-Q+).');
   else if(lv&&auth)cuid.unshift('Respeitar os limites escritos na autorização médica.');
@@ -2556,8 +2698,8 @@ function planoPayload(p,alunoId){const nums=t=>t.split('–').map(Number),rir=Ma
        series:Array.from({length:it.ns},()=>it.e.dur?{reps:1,duracao:it.e.dur,pausa:it.pausa}:{reps:it.rep.replace('–','-'),rir:it.e.iso?Math.min(rir,3):rir,pausa:it.pausa}),...(sub?{substitutos:[{exercicioId:sub}]}:{})}})}));
   return{alunoId,destino:'aluno',nome:`Plano inicial — ${p.obj}`,divisao:p.split.replace(/ \(.*/,''),nivel:p.ini?'Iniciante':'Intermediário',duracaoValor:8,duracaoUnidade:'semanas',
     descricao:`Criado a partir da avaliação física de ${dPT(p.data)}. Aquecimento de ${p.aq} minutos antes de cada treino. Progressão: no topo das repetições com a reserva pretendida, +2,5–5% de carga. Semana 6 mais leve; reavaliação em ${dPT(p.reav)}. Cárdio: ${p.cTxt}.`,sessoes}}
-async function planoPC(){const box=$('plPCbox'),p=planoGerar(PLOV),mao=[...new Set(p.S.flatMap(s=>s.E.filter(i=>!i.id).map(i=>i.nome)))];
-  if(p.cuid.some(t=>t.startsWith('NÃO iniciar'))){box.innerHTML='<p class="plm">O PAR-Q+ exige avaliação médica antes de treinar: o plano não é criado.</p>';return}
+async function planoPC(){const box=$('plPCbox');if(DEMO){box.innerHTML='<p class="plm">Isto é um exemplo: não é enviado.</p>';return}const p=planoGerar(PLOV),mao=[...new Set(p.S.flatMap(s=>s.E.filter(i=>!i.id).map(i=>i.nome)))];
+  if(p.cuid.some(t=>t.startsWith('NÃO iniciar'))){box.innerHTML='<p class="plm">Falta completar o PAR-Q+ ou a avaliação médica: o plano não é criado.</p>';return}
   const mcp=await window.claude?.use?.('mcp');if(!mcp){box.innerHTML='<p class="plm">Ligação à Premium Coach indisponível aqui. Abre a app no claude.ai.</p>';return}
   box.innerHTML='<p class="plm">A procurar o aluno…</p>';let al=[],aviso='';
   try{const r=pl(await mcp.callTool(PC,'listarAlunos',{termoBusca:p.nome}));al=r.alunos||[];aviso=r.aviso||''}catch(e){box.innerHTML='<p class="plm">A Premium Coach não respondeu.</p>';return}
@@ -2589,7 +2731,7 @@ $('fotos').addEventListener('click',e=>{const b=e.target.closest('[data-grd]');i
 /* v30: paleta de comandos, atalhos, definições, estado de gravação */
 const PREF=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},SETP=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-function irSec(id){view('av');if(document.body.classList.contains('cockpit'))secAtiva(id);else{$(id).classList.remove('fold');$(id).scrollIntoView({behavior:'smooth',block:'start'})}}
+function irSec(id){view('av');if(cockPref()){cockpit();secAtiva(id)}else{ATIVA=id;navUI();$(id).classList.remove('fold');$(id).scrollIntoView({behavior:'smooth',block:'start'})}}
 function cmdItens(){const I=[];
   const A=[['Nova avaliação','Limpa o formulário e começa do zero','N',()=>{limparTudo();view('av');setTimeout(()=>$('nome').focus(),80)}],
    ['Guardar avaliação','Ctrl+S','S',()=>$('bSave').click()],['PDF médico','Relatório técnico','',()=>$('bPdf').click()],['PDF do cliente','Relatório com capa','',()=>$('bPdfC').click()],
@@ -2616,10 +2758,12 @@ $('bCmd').onclick=abrirCmd;$('cmdQ').addEventListener('input',()=>{CS=0;cmdRende
 $('cmdQ').addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();CS=Math.min(CI.length-1,CS+1);cmdRender()}else if(e.key==='ArrowUp'){e.preventDefault();CS=Math.max(0,CS-1);cmdRender()}else if(e.key==='Enter'){e.preventDefault();cmdRun(CS)}else if(e.key==='Escape'){fecharCmd()}});
 $('cmdL').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)cmdRun(+b.dataset.i)});
 $('cmdk').addEventListener('click',e=>{if(e.target.id==='cmdk')fecharCmd()});
-function abrirAtalhos(){$('setBox').innerHTML=`<span class="lvl">ATALHOS</span><h3 id="setT">Teclado</h3><table class="kbt">${[['Ctrl + K','Procurar cliente, secção ou ação'],['Ctrl + S','Guardar a avaliação'],['Alt + → / ←','Secção seguinte / anterior'],['P','Apresentar resultados ao cliente'],['?','Esta lista'],['Esc','Fechar janelas · sair do ecrã inteiro']].map(([k,t])=>`<tr><td><kbd>${k}</kbd></td><td>${t}</td></tr>`).join('')}</table><div class="mbtns"><button class="pri" data-x>Fechar</button></div>`;$('setModal').classList.add('on')}
+function abrirAtalhos(){$('setBox').innerHTML=`<span class="lvl">ATALHOS</span><h3 id="setT">Teclado</h3><table class="kbt">${[['Ctrl + K','Procurar cliente, secção ou ação'],['Ctrl + S','Guardar a avaliação'],['Alt + → / ←','Passo seguinte / anterior'],['P','Apresentar resultados ao cliente'],['?','Esta lista'],['Esc','Fechar janelas · sair do ecrã inteiro']].map(([k,t])=>`<tr><td><kbd>${k}</kbd></td><td>${t}</td></tr>`).join('')}</table><div class="mbtns"><button class="pri" data-x>Fechar</button></div>`;$('setModal').classList.add('on')}
 function abrirDef(){const op=(k,v,t)=>`<option value="${v}"${PREF(k,'')===String(v)?' selected':''}>${t}</option>`;
   $('setBox').innerHTML=`<span class="lvl">DEFINIÇÕES</span><h3 id="setT">A tua app</h3>
-  <div class="setG"><label><span>Vista no computador<small>Um passo de cada vez cabe todo no ecrã</small></span><select data-k="lp-cockpit"><option value="1"${PREF('lp-cockpit','1')!=='0'?' selected':''}>Um passo de cada vez</option><option value="0"${PREF('lp-cockpit','1')==='0'?' selected':''}>Tudo seguido</option></select></label>
+  <div class="setG"><label><span>Campos<small>Essencial: só o indispensável; o resto fica em “Mais opções”</small></span><select data-k="lp-modo">${op('lp-modo','ess','Essencial')}${op('lp-modo','full','Completo')}</select></label>
+  <label><span>Ajuda em cada etapa<small>“Como fazer esta etapa”</small></span><select data-k="lp-ajuda">${op('lp-ajuda','1','Mostrar')}${op('lp-ajuda','0','Esconder')}</select></label>
+  <label><span>Vista<small>Um passo de cada vez, em qualquer aparelho</small></span><select data-k="lp-cockpit"><option value="1"${PREF('lp-cockpit','1')!=='0'?' selected':''}>Um passo de cada vez</option><option value="0"${PREF('lp-cockpit','1')==='0'?' selected':''}>Tudo seguido</option></select></label>
   <label><span>Ecrã inteiro ao entrar<small>Precisa de um toque teu (o PIN serve)</small></span><select data-k="lp-fs"><option value="1"${PREF('lp-fs','1')!=='0'?' selected':''}>Sim</option><option value="0"${PREF('lp-fs','1')==='0'?' selected':''}>Não</option></select></label>
   <label><span>Apresentação de entrada<small>A versão completa com a mensagem animada</small></span><select data-k="lp-intro-modo">${op('lp-intro-modo','dia','Uma vez por dia').replace('value="dia"','value="dia"'+(PREF('lp-intro-modo','dia')==='dia'?' selected':''))}${op('lp-intro-modo','sempre','Sempre')}${op('lp-intro-modo','nunca','Sempre rápida')}</select></label>
   <label><span>Bloqueio automático<small>Volta ao PIN sem atividade</small></span><select data-k="lp-idle">${[5,15,30,60,0].map(m=>`<option value="${m}"${String(PREF('lp-idle','15'))===String(m)?' selected':''}>${m?m+' minutos':'Nunca'}</option>`).join('')}</select></label>
@@ -2627,7 +2771,7 @@ function abrirDef(){const op=(k,v,t)=>`<option value="${v}"${PREF(k,'')===String
   <label><span>Sinais sonoros nos cronómetros<small>Bipes do modo pista</small></span><select data-k="lp-voz"><option value="1"${PREF('lp-voz','1')!=='0'?' selected':''}>Ligados</option><option value="0"${PREF('lp-voz','1')==='0'?' selected':''}>Desligados</option></select></label></div>
   <div class="mbtns"><button data-nuvem>Nuvem LP</button><button data-acessos>Registo de acessos</button><button data-diag>Diagnóstico</button><button data-pin>Alterar PIN</button><button class="pri" data-x>Fechar</button></div>`;$('setModal').classList.add('on')}
 $('bSet').onclick=abrirDef;
-$('setModal').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;SETP(k,e.target.value);if(k==='lp-cockpit'){cockpit();scrollTo(0,0)}say('Definição guardada.')});
+$('setModal').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;SETP(k,e.target.value);if(k==='lp-modo'||k==='lp-ajuda')aplicaModo();if(k==='lp-cockpit'){cockpit();scrollTo(0,0)}say('Definição guardada.')});
 $('setModal').addEventListener('click',e=>{if(e.target.id==='setModal'||e.target.hasAttribute('data-x'))$('setModal').classList.remove('on');if(e.target.hasAttribute('data-pin')){$('setModal').classList.remove('on');window.lpChangePin&&lpChangePin()}});
 addEventListener('keydown',e=>{const g=document.getElementById('lpGate');if(g&&!g.hidden)return;const tag=(document.activeElement||{}).tagName,typing=tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT';
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('cmdk').hidden?abrirCmd():fecharCmd();return}
@@ -2656,9 +2800,12 @@ function isakCalc(l,silent){const ins=[...l.querySelectorAll('.rep input')],[a,b
   em.textContent=t;em.className=st;
   if(v!=null&&!silent){m.value=Math.round(v*10)/10;m.dispatchEvent(new Event('input',{bubbles:true}))}
   isakSum()}
-function isakSum(){const el=$('isakSum'),L=isakLs().filter(l=>!l.hidden&&l.dataset.d!=null);if(!$('isakOn').checked||!L.length){el.hidden=true;return}
+/* v40: o TEM de cada sessão fica guardado com a avaliação */
+let TEMS=null;
+function temHist(){const L=LIST.filter(y=>y.tem&&y.tem.pc!=null).map(y=>y.tem.pc).sort((a,b)=>a-b);return L.length>=3?` O teu valor típico: <b>${f1(L[L.length>>1])}%</b> em ${L.length} sessões.`:''}
+function isakSum(){TEMS=null;const el=$('isakSum'),L=isakLs().filter(l=>!l.hidden&&l.dataset.d!=null);if(!$('isakOn').checked||!L.length){el.hidden=true;return}
   const d2=L.reduce((s,l)=>s+(+l.dataset.d)**2,0),mean=L.reduce((s,l)=>s+(+l.dataset.mean),0)/L.length,tem=Math.sqrt(d2/(2*L.length)),pc=mean?tem/mean*100:0,ok=pc<=5;
-  el.hidden=false;el.className=ok?'ok':'warn';el.innerHTML=`Erro técnico de medição (TEM) desta sessão: <b>${f1(tem)} mm · ${f1(pc)}%</b> em ${L.length} local(is). ${ok?'✓ Dentro do alvo ISAK (≤5% nas pregas).':'⚠ Acima de 5%: repete os locais com maior diferença.'}`}
+  TEMS={mm:Math.round(tem*100)/100,pc:Math.round(pc*10)/10,n:L.length};el.hidden=false;el.className=ok?'ok':'warn';el.innerHTML=`Erro técnico de medição (TEM) desta sessão: <b>${f1(tem)} mm · ${f1(pc)}%</b> em ${L.length} local(is). ${ok?'✓ Dentro do alvo ISAK (≤5% nas pregas).':'⚠ Acima de 5%: repete os locais com maior diferença.'}${temHist()}`}
 function isakOff(){document.querySelectorAll('#pregas .rep').forEach(d=>d.remove());isakLs().forEach(l=>{const m=$('p_'+l.dataset.p);m.readOnly=false;m.classList.remove('isakV');delete l.dataset.d});$('isakSum').hidden=true}
 function isakReset(){if(!$('isakOn').checked)return;isakOff();isakBuild()}
 $('isakOn').checked=PREF('lp-isak','0')==='1';if($('isakOn').checked)isakBuild();
@@ -2722,7 +2869,7 @@ let ACESSOS=null;
 async function acesso(a,cli){const V=window.__lpV;if(!V||!V.aberto())return;try{if(!ACESSOS)ACESSOS=(await V.ler('acessos'))||[];ACESSOS.push({t:Date.now(),a,c:cli||''});if(ACESSOS.length>2000)ACESSOS=ACESSOS.slice(-2000);V.gravar('acessos',ACESSOS);SBD.acessos=1}catch(e){}}
 {const _ar=abrirRegisto;abrirRegisto=function(x){acesso('Abriu avaliação',x&&x.nome);return _ar.apply(this,arguments)}}
 ['bPdf','bPdfC','bApr'].forEach(id=>$(id)&&$(id).addEventListener('click',()=>acesso({bPdf:'PDF médico',bPdfC:'PDF do cliente',bApr:'Apresentação ao cliente'}[id],R&&R.nome)));
-$('bSave').addEventListener('click',()=>setTimeout(()=>acesso('Guardou avaliação',R&&R.nome),300));
+addEventListener('lp-saved',e=>acesso('Guardou avaliação',e.detail&&e.detail.nome));
 
 async function baixar(nome,conteudo,tipo){const dl=await window.claude?.use?.('downloads');const blob=new Blob([conteudo],{type:tipo});
   if(dl){try{await dl.save({filename:nome,data:blob});return true}catch(e){return false}}
@@ -3331,7 +3478,7 @@ const PERG_BASE='Existe alguma contraindicação ou restrição ao exercício qu
 function abrirCarta(){if(!R.nome||R.nome==='Sem nome'){say('Escreve primeiro o nome do cliente.');return}const X=cartaDados(),temNuvem=SB.disponivel()&&SB.ativo(),cons=$('cs_partilha').checked;
   $('setBox').innerHTML=`<span class="lvl">PONTE COM O MÉDICO</span><h3 id="setT">Pedido de parecer · ${esc(R.nome)}</h3>
   <p class="rgN">Gera uma carta profissional para o médico do cliente${temNuvem?', com um código QR: o médico responde em cerca de 1 minuto e o parecer chega aqui encriptado, direto para a ficha de saúde':'. Na versão instalada com a Nuvem LP, a carta leva também um código QR para o médico responder online'}. Segue a triagem PAR-Q+ 2025 e as recomendações de pré-participação do ACSM.</p>
-  ${cons?'':`<p class="mpA">O cliente ainda não autorizou a partilha com o médico. Assinala essa autorização com ele na secção 2 (Consentimento) antes de enviar dados de saúde.</p>`}
+  ${cons?'':`<p class="mpA">O cliente ainda não autorizou a partilha com o médico. Assinala essa autorização com ele no Consentimento antes de enviar dados de saúde.</p>`}
   <div class="rgA"><label class="rgL">Motivos do pedido (um por linha)<textarea id="ctM" rows="${Math.min(7,Math.max(3,X.M.length+1))}" placeholder="Ex.: dor no joelho direito ao subir escadas">${esc(X.M.join('\n'))}</textarea></label>
   <label class="rgL">Plano de exercício proposto<textarea id="ctP" rows="4">${esc(PLANO_BASE)}</textarea></label>
   <label class="rgL">Pergunta ao médico<textarea id="ctQ" rows="3">${esc(PERG_BASE)}</textarea></label>
@@ -3480,11 +3627,12 @@ $('setModal').addEventListener('click',async e=>{const h=k=>e.target.hasAttribut
 var FONTES_REV='2026-12-25';
 var FONTES=[
  ['Triagem','PAR-Q+ 2025 com perguntas de seguimento; ePARmed-X+','PAR-Q+ Collaboration','2025','https://eparmedx.com'],
+ ['Ordem da avaliação','Guidelines for Exercise Testing and Prescription, 12.ª edição: triagem e repouso antes do esforço','American College of Sports Medicine','2025','https://acsm.org'],
  ['Treino de força','ACSM Position Stand: Resistance Training Prescription… Healthy Adults','Med Sci Sports Exerc 58(4):851–872','2026','https://doi.org/10.1249/MSS.0000000000003897'],
  ['Treino com pouco tempo','No Time to Lift? Time-efficient training programs','Iversen et al., Sports Med 51(10):2079–2095','2021','https://doi.org/10.1007/s40279-021-01490-1'],
  ['Dor e exercício','Should exercises be painful in chronic musculoskeletal pain?','Smith et al., Br J Sports Med 51(23):1679–1687','2017','https://doi.org/10.1136/bjsports-2016-097383'],
  ['Atividade física','Diretrizes da OMS para atividade física e comportamento sedentário','Bull et al., Br J Sports Med','2020','https://doi.org/10.1136/bjsports-2020-102955'],
- ['Tensão arterial','Diretrizes ESH para a hipertensão arterial (a ESC 2024 usa a categoria "tensão elevada" 120–139/70–89; a app segue a ESH)','Mancia et al., J Hypertens','2023','https://doi.org/10.1097/HJH.0000000000003480'],
+ ['Tensão arterial','Diretrizes ESH para a hipertensão arterial (a app segue a ESH; a ESC 2024 chama "elevada" a 120–139/70–89 e a ISH 2026 a 130–139/80–89; todas definem hipertensão a partir de 140/90)','Mancia et al., J Hypertens','2023','https://doi.org/10.1097/HJH.0000000000003480'],
  ['IMC, cintura, RCQ','Pontos de corte OMS; cintura OMS/IDF para europeus','OMS','2008–2011','https://www.who.int/publications/i/item/9789241501491'],
  ['Cintura/altura','Relação cintura/altura ≥0,5','Ashwell et al., Obes Rev','2012','https://doi.org/10.1111/j.1467-789X.2011.00952.x'],
  ['Composição corporal','Pregas: Jackson & Pollock (3 e 7 pregas) com Siri','Br J Nutr; Phys Sportsmed','1978–1980',''],

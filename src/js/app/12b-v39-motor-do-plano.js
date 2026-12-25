@@ -103,6 +103,7 @@ function planoGerar(ov){ov=ov||{};const x=R,obj=x.obj||'Saúde e bem-estar',at=+
   porque(casa?`Treino em casa (${matT})`:L==='amb'?'Ginásio, com opção para casa':'Ginásio',ov.loc&&ov.loc!==lResp?'escolhido por ti agora':lResp?'foi o local que escolheu':'sem resposta: assumi o ginásio');
   if(casa&&!mat.includes('elas')&&!mat.includes('halt'))cuid.push('Sem material, os exercícios de puxar para as costas ficam fracos. Um elástico com fixador de porta resolve quase tudo: vale a pena sugerir.');
   /* 3. saúde, dores e movimento */
+  if(x.pqInc)cuid.push(`NÃO iniciar o plano: ${x.pqInc===7?'o PAR-Q+ ainda não foi respondido':'o PAR-Q+ está incompleto'}. Completa a etapa Segurança.`);
   if(lv===3&&!auth)cuid.unshift('NÃO iniciar o plano: o PAR-Q+ indica avaliação médica antes de qualquer treino. Este rascunho fica pendente.');
   else if(lim)cuid.unshift('Até haver autorização médica: só intensidade moderada (esforço percebido ≤ 5–6 em 10), sem testes máximos nem treino intenso (PAR-Q+).');
   else if(lv&&auth)cuid.unshift('Respeitar os limites escritos na autorização médica.');

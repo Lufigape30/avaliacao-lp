@@ -7,7 +7,7 @@ SET="(o)=>{for(const k in o){const e=document.getElementById(k);if(e.type==='che
 BASE={"nome":"Teste Plano","nasc":"1985-05-05","peso":"70","altura":"170","ativ":"1.375","obj":"Saúde e bem-estar","ad_exp":"","ad_dias":"","ad_min":"","ad_loc":"","ad_mat":"","ad_dor":"","ad_dorN":"","ad_bar1":"","ad_conf":"","t_dsq":"","t_shm":"","t_flex":"","t_bal":"","t_chair":"","q1":False,"q6":False}
 try:
  with sync_playwright() as p:
-  b=p.chromium.launch();errs=[];c=b.new_context(viewport={"width":1280,"height":860});c.add_init_script("try{localStorage.setItem('lp-intro-modo','nunca');localStorage.setItem('lp-cockpit','0');localStorage.setItem('lp-fs','0')}catch(e){}")
+  b=p.chromium.launch();errs=[];c=b.new_context(viewport={"width":1280,"height":860});c.add_init_script("try{localStorage.setItem('lp-intro-modo','nunca');localStorage.setItem('lp-modo','full');localStorage.setItem('lp-cockpit','0');localStorage.setItem('lp-fs','0')}catch(e){}")
   A=c.new_page();A.on("pageerror",lambda e:errs.append(str(e)));A.goto("http://localhost:8804/index.html");A.wait_for_timeout(1500)
   for _ in range(2):
     for k in "2580":A.keyboard.press(k)

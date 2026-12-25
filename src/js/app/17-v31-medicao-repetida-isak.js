@@ -14,9 +14,12 @@ function isakCalc(l,silent){const ins=[...l.querySelectorAll('.rep input')],[a,b
   em.textContent=t;em.className=st;
   if(v!=null&&!silent){m.value=Math.round(v*10)/10;m.dispatchEvent(new Event('input',{bubbles:true}))}
   isakSum()}
-function isakSum(){const el=$('isakSum'),L=isakLs().filter(l=>!l.hidden&&l.dataset.d!=null);if(!$('isakOn').checked||!L.length){el.hidden=true;return}
+/* v40: o TEM de cada sessão fica guardado com a avaliação */
+let TEMS=null;
+function temHist(){const L=LIST.filter(y=>y.tem&&y.tem.pc!=null).map(y=>y.tem.pc).sort((a,b)=>a-b);return L.length>=3?` O teu valor típico: <b>${f1(L[L.length>>1])}%</b> em ${L.length} sessões.`:''}
+function isakSum(){TEMS=null;const el=$('isakSum'),L=isakLs().filter(l=>!l.hidden&&l.dataset.d!=null);if(!$('isakOn').checked||!L.length){el.hidden=true;return}
   const d2=L.reduce((s,l)=>s+(+l.dataset.d)**2,0),mean=L.reduce((s,l)=>s+(+l.dataset.mean),0)/L.length,tem=Math.sqrt(d2/(2*L.length)),pc=mean?tem/mean*100:0,ok=pc<=5;
-  el.hidden=false;el.className=ok?'ok':'warn';el.innerHTML=`Erro técnico de medição (TEM) desta sessão: <b>${f1(tem)} mm · ${f1(pc)}%</b> em ${L.length} local(is). ${ok?'✓ Dentro do alvo ISAK (≤5% nas pregas).':'⚠ Acima de 5%: repete os locais com maior diferença.'}`}
+  TEMS={mm:Math.round(tem*100)/100,pc:Math.round(pc*10)/10,n:L.length};el.hidden=false;el.className=ok?'ok':'warn';el.innerHTML=`Erro técnico de medição (TEM) desta sessão: <b>${f1(tem)} mm · ${f1(pc)}%</b> em ${L.length} local(is). ${ok?'✓ Dentro do alvo ISAK (≤5% nas pregas).':'⚠ Acima de 5%: repete os locais com maior diferença.'}${temHist()}`}
 function isakOff(){document.querySelectorAll('#pregas .rep').forEach(d=>d.remove());isakLs().forEach(l=>{const m=$('p_'+l.dataset.p);m.readOnly=false;m.classList.remove('isakV');delete l.dataset.d});$('isakSum').hidden=true}
 function isakReset(){if(!$('isakOn').checked)return;isakOff();isakBuild()}
 $('isakOn').checked=PREF('lp-isak','0')==='1';if($('isakOn').checked)isakBuild();

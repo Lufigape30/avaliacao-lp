@@ -114,7 +114,7 @@ const PERG_BASE='Existe alguma contraindicação ou restrição ao exercício qu
 function abrirCarta(){if(!R.nome||R.nome==='Sem nome'){say('Escreve primeiro o nome do cliente.');return}const X=cartaDados(),temNuvem=SB.disponivel()&&SB.ativo(),cons=$('cs_partilha').checked;
   $('setBox').innerHTML=`<span class="lvl">PONTE COM O MÉDICO</span><h3 id="setT">Pedido de parecer · ${esc(R.nome)}</h3>
   <p class="rgN">Gera uma carta profissional para o médico do cliente${temNuvem?', com um código QR: o médico responde em cerca de 1 minuto e o parecer chega aqui encriptado, direto para a ficha de saúde':'. Na versão instalada com a Nuvem LP, a carta leva também um código QR para o médico responder online'}. Segue a triagem PAR-Q+ 2025 e as recomendações de pré-participação do ACSM.</p>
-  ${cons?'':`<p class="mpA">O cliente ainda não autorizou a partilha com o médico. Assinala essa autorização com ele na secção 2 (Consentimento) antes de enviar dados de saúde.</p>`}
+  ${cons?'':`<p class="mpA">O cliente ainda não autorizou a partilha com o médico. Assinala essa autorização com ele no Consentimento antes de enviar dados de saúde.</p>`}
   <div class="rgA"><label class="rgL">Motivos do pedido (um por linha)<textarea id="ctM" rows="${Math.min(7,Math.max(3,X.M.length+1))}" placeholder="Ex.: dor no joelho direito ao subir escadas">${esc(X.M.join('\n'))}</textarea></label>
   <label class="rgL">Plano de exercício proposto<textarea id="ctP" rows="4">${esc(PLANO_BASE)}</textarea></label>
   <label class="rgL">Pergunta ao médico<textarea id="ctQ" rows="3">${esc(PERG_BASE)}</textarea></label>

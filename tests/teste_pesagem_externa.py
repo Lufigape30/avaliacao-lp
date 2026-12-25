@@ -5,7 +5,7 @@ srv=subprocess.Popen(["python3","-m","http.server","8795"],cwd=DOCS,stdout=subpr
 try:
  with sync_playwright() as p:
   b=p.chromium.launch();pg=b.new_page(viewport={"width":1440,"height":900});errs=[];pg.on("pageerror",lambda e:errs.append(str(e)))
-  pg.add_init_script("sessionStorage.setItem('lp-unlocked','1');localStorage.setItem('lp-cockpit','0');localStorage.setItem('lp-intro-modo','nunca')")
+  pg.add_init_script("sessionStorage.setItem('lp-unlocked','1');localStorage.setItem('lp-cockpit','0');localStorage.setItem('lp-intro-modo','nunca');localStorage.setItem('lp-modo','full')")
   pg.goto("http://localhost:8795/index.html");pg.wait_for_timeout(2000)
   pg.fill("#nome","Ana Silva");pg.check("#sx_f",force=True);pg.fill("#altura","165");pg.fill("#peso","70");pg.wait_for_timeout(300)
   # PDF

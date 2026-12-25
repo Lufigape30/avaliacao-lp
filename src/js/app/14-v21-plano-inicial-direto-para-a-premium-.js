@@ -6,8 +6,8 @@ function planoPayload(p,alunoId){const nums=t=>t.split('–').map(Number),rir=Ma
        series:Array.from({length:it.ns},()=>it.e.dur?{reps:1,duracao:it.e.dur,pausa:it.pausa}:{reps:it.rep.replace('–','-'),rir:it.e.iso?Math.min(rir,3):rir,pausa:it.pausa}),...(sub?{substitutos:[{exercicioId:sub}]}:{})}})}));
   return{alunoId,destino:'aluno',nome:`Plano inicial — ${p.obj}`,divisao:p.split.replace(/ \(.*/,''),nivel:p.ini?'Iniciante':'Intermediário',duracaoValor:8,duracaoUnidade:'semanas',
     descricao:`Criado a partir da avaliação física de ${dPT(p.data)}. Aquecimento de ${p.aq} minutos antes de cada treino. Progressão: no topo das repetições com a reserva pretendida, +2,5–5% de carga. Semana 6 mais leve; reavaliação em ${dPT(p.reav)}. Cárdio: ${p.cTxt}.`,sessoes}}
-async function planoPC(){const box=$('plPCbox'),p=planoGerar(PLOV),mao=[...new Set(p.S.flatMap(s=>s.E.filter(i=>!i.id).map(i=>i.nome)))];
-  if(p.cuid.some(t=>t.startsWith('NÃO iniciar'))){box.innerHTML='<p class="plm">O PAR-Q+ exige avaliação médica antes de treinar: o plano não é criado.</p>';return}
+async function planoPC(){const box=$('plPCbox');if(DEMO){box.innerHTML='<p class="plm">Isto é um exemplo: não é enviado.</p>';return}const p=planoGerar(PLOV),mao=[...new Set(p.S.flatMap(s=>s.E.filter(i=>!i.id).map(i=>i.nome)))];
+  if(p.cuid.some(t=>t.startsWith('NÃO iniciar'))){box.innerHTML='<p class="plm">Falta completar o PAR-Q+ ou a avaliação médica: o plano não é criado.</p>';return}
   const mcp=await window.claude?.use?.('mcp');if(!mcp){box.innerHTML='<p class="plm">Ligação à Premium Coach indisponível aqui. Abre a app no claude.ai.</p>';return}
   box.innerHTML='<p class="plm">A procurar o aluno…</p>';let al=[],aviso='';
   try{const r=pl(await mcp.callTool(PC,'listarAlunos',{termoBusca:p.nome}));al=r.alunos||[];aviso=r.aviso||''}catch(e){box.innerHTML='<p class="plm">A Premium Coach não respondeu.</p>';return}

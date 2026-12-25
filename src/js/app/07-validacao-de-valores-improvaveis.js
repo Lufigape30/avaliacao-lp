@@ -6,12 +6,30 @@ const RNOME={per_braco:'braço',per_torax:'tórax',per_coxa:'coxa',per_gemeo:'g�
 function validar(){const bad=[];Object.entries(RNG).forEach(([id,[lo,hi]])=>{const el=$(id);if(!el)return;const v=parseFloat(el.value),w=el.value!==''&&isFinite(v)&&(v<lo||v>hi);
   el.classList.toggle('warnv',w);el.title=w?`Valor fora do habitual (${lo}–${hi}). Confirma a medição.`:'';if(w)bad.push(RNOME[id]||(id.startsWith('p_')?'prega '+PNOME[id.slice(2)].toLowerCase():'teste'))});
   if(n('pas')&&n('pad')&&n('pad')>=n('pas')){$('pad').classList.add('warnv');bad.push('diastólica ≥ sistólica')}
-  const m=$('valMsg');m.style.display=bad.length?'block':'none';m.textContent=bad.length?`Valores a confirmar: ${[...new Set(bad)].join(', ')}.`:'';return bad.length}
+  const m=$('valMsg');if(!$('sx_m').checked&&!$('sx_f').checked&&(n('peso')||n('altura')))bad.push('falta indicar o sexo');m.style.display=bad.length?'block':'none';m.textContent=bad.length?`Valores a confirmar: ${[...new Set(bad)].join(', ')}.`:'';return bad.length}
 /* navegação por secções */
-function navUI(){const lv=riskLvl(),au=$('pq_auth').checked,nt=R.testes?R.testes.all.length:0;
-  const it=[['sec-cli','Cliente',$('nome').value.trim()&&$('nasc').value?'ok':''],['consent','RGPD',consOK()?'ok':'bad'],['sec-pq','PAR-Q+',lv===3&&!au?'bad':lv&&!au?'warn':'ok'],
-    ['sec-ant','Medidas',R.peso&&R.altura&&R.cintura?(R.bp&&R.bp.stop?'bad':'ok'):''],['sec-comp','Composição',R.mg!=null?'ok':''],['sec-fotos','Fotos',Object.keys(FOTOS).length?'ok':''],['testes','Testes',nt?'ok':'',nt?` <b>${nt}</b>`:''],['sec-vida','Estilo de vida',n('v_sono')!=null||n('v_wd')!=null||n('v_md')!=null||n('v_vd')!=null?'ok':''],['sec-obs','Notas',$('obs').value.trim()?'ok':''],['sec-sup','Suplementos',!R.sup?'':R.sup.estado==='ok'?'ok':R.sup.estado==='bloq'?'warn':'']];
-  $('secnav').innerHTML=it.map(([id,l,c,ex])=>`<a href="#${id}" class="${c}"><i></i>${l}${ex||''}</a>`).join('')}
+/* o essencial que falta em cada passo: [campo a mostrar, nome] */
+function faltaEm(id){const F=[],f=(ok,c,t)=>{if(!ok)F.push([c,t])},sx=$('sx_m').checked||$('sx_f').checked;
+  if(id==='sec-cli'){f($('nome').value.trim(),'nome','nome');f($('nasc').value||$('idade').value,'nasc','data de nascimento');f(sx,'sx_m','sexo');f($('obj').value,'obj','objetivo')}
+  if(id==='consent')f(consOK(),'cs_dados','consentimento assinado');
+  if(id==='sec-vida'){f($('ad_exp').value,'ad_exp','experiência');f($('ad_dias').value,'ad_dias','dias por semana');f($('ad_min').value,'ad_min','tempo por treino');f($('ad_loc').value,'ad_loc','local')}
+  if(id==='sec-pq'){const k=pqFalta();f(!k,'pqi'+(PARQ.findIndex((_,i)=>pqVal(i)==null)+1),k===7?'PAR-Q+':k===1?'1 resposta do PAR-Q+':k+' respostas do PAR-Q+');f($('ad_dor').value,'dorG','dores');f(n('pas')!=null&&n('pad')!=null,'pas','tensão arterial')}
+  if(id==='sec-ant'){f(n('peso')!=null,'peso','peso');f(n('altura')!=null,'altura','altura');f(n('cintura')!=null,'cintura','cintura')}
+  if(id==='sec-comp')f(R.mg!=null||$('fu_grav').checked,met()==='bio'?'bio':'m_jp3','composição corporal');
+  if(id==='testes')f($('testes').classList.contains('locked')||(R.testes&&R.testes.all.length),'recbox','pelo menos um teste');
+  return F}
+function secEst(){const lv=riskLvl(),au=$('pq_auth').checked,E={};Object.keys(SECN).forEach(id=>E[id]=faltaEm(id).length?'':'ok');
+  if(pqFalta()||$('testes').classList.contains('locked'))E['testes']='';if(lv&&!au)E['sec-pq']=lv===3?'bad':E['sec-pq']&&'warn';E['sec-fotos']=Object.keys(FOTOS).length?'ok':'';E['sec-obs']=$('obs').value.trim()?'ok':'';E['sec-sup']=!R.sup?'':R.sup.estado==='ok'?'ok':R.sup.estado==='bloq'?'warn':'';E['sec-fim']='';return E}
+function navUI(){const st=secEst(),at=etapaDe(ATIVA);
+  const h=ETAPAS.map(([nm,ids],i)=>{const e=ids.filter(x=>!OPCS.includes(x)&&x!=='sec-fim'),c=ids.some(x=>st[x]==='bad')?'bad':ids.some(x=>st[x]==='warn')?'warn':e.length&&e.every(x=>st[x]==='ok')?'ok':'';
+    return `<a href="#${ids[0]}" class="${c}${i===at?' act':''}"${i===at?' aria-current="step"':''}><i>${c==='ok'&&i!==at?'✓':c==='bad'?'!':i+1}</i><span>${nm}</span></a>`}).join('');
+  if(navUI.h!==h){navUI.h=h;$('secnav').innerHTML=h}
+  const [nm,ids]=ETAPAS[at],q=ids.length>1?ids.map(x=>`<button type="button" data-irs="${x}" class="${st[x]}${x===ATIVA?' on':''}">${st[x]==='ok'?'✓ ':''}${SECN[x]}${OPCS.includes(x)?' <small>opcional</small>':''}</button>`).join(''):'';
+  if(navUI.q!==q){navUI.q=q;$('etS').innerHTML=q;$('etS').hidden=!q}
+  if(navUI.e!==at){navUI.e=at;$('etT').innerHTML=`<small>Etapa ${at+1} de 5</small>${nm}`;$('etL').innerHTML=ETAPAS[at][2].map(t=>`<li>${t}</li>`).join('')}
+  // campos opcionais que já têm valor ficam sempre à vista
+  document.querySelectorAll('main .op').forEach(o=>o.classList.toggle('tem',o.classList.contains('medBar')?!!riskLvl():[...o.querySelectorAll('input:not([type=file]):not([type=checkbox]):not([type=radio]),textarea,select')].some(x=>x.id!=='mp_met'&&!x.closest('[hidden]')&&x.value!=='')||[...o.querySelectorAll('input[type=checkbox]')].some(x=>x.checked)));
+  document.querySelectorAll('#tests .test').forEach(t=>t.classList.toggle('tem',[...t.querySelectorAll('input,select')].some(x=>x.id!=='t_rm_ex'&&x.value!=='')))}
 $('secnav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth',block:'start'})});
 consUI();calc();hist();
 

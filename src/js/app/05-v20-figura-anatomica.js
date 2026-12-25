@@ -33,14 +33,20 @@ function bodyUI(prev){const f=R.sexo==='f';
     <g class="fig"><path d="${d}" class="glow" filter="url(#bgl)"/><ellipse cx="130" cy="28" rx="13.5" ry="19" class="glow" filter="url(#bgl)"/>
     <path d="${d}" fill="url(#bdg)"/><path d="${d}" fill="url(#bdv)" class="edge"/><path d="M130,9 C140,9 144,17 143.5,27 C143,37 138,46 130,47.5 C122,46 117,37 116.5,27 C116,17 120,9 130,9Z" fill="url(#bdg)" class="edge"/><path d="M116.8,28 q-2.5,1 -1.6,6 q0.6,2 2.4,1.6 M143.2,28 q2.5,1 1.6,6 q-0.6,2 -2.4,1.6" class="edge" fill="none"/>${det}</g>${L}</svg>
     <p class="rdL">${prev?`Diferença face a ${dPT(prev.data)} · cintura e anca: descer é bom; membros: depende do objetivo`:'Perímetros de hoje'}</p>`}
-function previsao(){const S=serie(R).filter(y=>y.mg!=null);const el=$('prev');el.hidden=true;if(S.length<2)return;
+function previsao(){const S=serie(R).filter(y=>y.mg!=null&&mesmoMet(y,R));const el=$('prev');el.hidden=true;if(R.mg==null||S.length<2)return;
   const fem=R.sexo==='f',t=fem?[21,25,32]:[14,18,25],mg=S.at(-1).mg,alvo=mg>=t[2]?t[2]:mg>=t[1]?t[1]:null;if(alvo==null)return;
+  const put=h=>{el.hidden=false;el.innerHTML=`<b>Previsão</b><span>${h}</span>`};
+  if(S.length<3){put('Aparece a partir da 3.ª avaliação com o mesmo método. Com duas, a tendência ainda não é fiável.');return}
   const t0=new Date(S[0].data+'T12:00'),X=S.map(y=>(new Date(y.data+'T12:00')-t0)/6048e5),Y=S.map(y=>y.mg),mx=X.reduce((a,b)=>a+b)/X.length,my=Y.reduce((a,b)=>a+b)/Y.length;
-  const den=X.reduce((a,x)=>a+(x-mx)**2,0);if(!den)return;const sl=X.reduce((a,x,i)=>a+(x-mx)*(Y[i]-my),0)/den;
-  el.hidden=false;
-  if(sl>=-0.02){el.innerHTML=`<b>Previsão</b><span>Ao ritmo das últimas avaliações a %MG não está a descer (${sl>0?'+':''}${f1(sl)} pp/semana). Rever treino e alimentação para chegar aos ${alvo}%.</span>`;return}
-  const sem=Math.ceil((mg-alvo)/-sl);if(sem>78){el.innerHTML=`<b>Previsão</b><span>Ao ritmo atual (${f1(sl)} pp/semana), chegar aos ${alvo}% leva mais de ano e meio. Vale a pena acelerar.</span>`;return}
-  el.innerHTML=`<b>Previsão</b><span>Ao ritmo atual (${f1(sl)} pp/semana), os <em>${alvo}%</em> de massa gorda chegam por volta de <em>${dPT(addDays(S.at(-1).data,sem*7))}</em> (≈${sem} semanas). Estimativa pela tendência das avaliações, não é uma garantia.</span>`;R.previsao=el.textContent.replace(/^Previsão/,'').trim()}
+  const den=X.reduce((a,x)=>a+(x-mx)**2,0);if(!den){el.hidden=true;return}const sl=X.reduce((a,x,i)=>a+(x-mx)*(Y[i]-my),0)/den;
+  if(sl>=-0.02){put(`Ao ritmo das últimas avaliações a %MG não está a descer (${sl>0?'+':''}${f1(sl)} pp/semana). Rever treino e alimentação para chegar aos ${alvo}%.`);return}
+  /* erro de uma medição = MDC95 / (1,96·√2); margem de 80% no declive */
+  const m=1.28*(MDC.mg.v/(1.96*Math.SQRT2))/Math.sqrt(den),lento=sl+m,sem=v=>Math.ceil((mg-alvo)/-v),dt=w=>new Date(addDays(S.at(-1).data,w*7)+'T12:00').toLocaleDateString('pt-PT',{month:'long',year:'numeric'});
+  if(lento>=-0.02){put('A %MG está a descer, mas a tendência ainda cabe no erro de medição. É cedo para dar uma data.');return}
+  const w1=sem(sl-m),w2=sem(lento);
+  if(w1>52){put(`Ao ritmo atual, chegar aos ${alvo}% leva mais de um ano. Vale a pena rever o plano.`);return}
+  const d1=dt(w1),d2=dt(w2);
+  put(`Se o ritmo se mantiver, os <em>${alvo}%</em> de massa gorda chegam ${w2>52?`a partir de <em>${d1}</em>, podendo levar mais de um ano`:d1===d2?`por volta de <em>${d1}</em>`:`entre <em>${d1}</em> e <em>${d2}</em>`}. A margem vem do erro de medição; não é uma garantia.`);R.previsao=el.textContent.replace(/^Previsão/,'').trim()}
 function compare(){
   $('metas').innerHTML=metas(R).map(t=>`<li>${esc(t)}</li>`).join('');R.metas=metas(R);try{mpUI()}catch(e){}try{extUI()}catch(e){}try{saudeUI()}catch(e){}
   if(R.data){R.reav=addDays(R.data,56);$('reav').innerHTML=`Próxima reavaliação sugerida: <b>${dPT(R.reav)}</b> (8 semanas) · ${(()=>{const sv=LIST.find(y=>docId(y)===docId(R));return sv&&sv.agendada===R.reav?'<span style="color:var(--ok)">Na agenda ✓</span>':`<button type="button" class="lnk" data-cal-nome="${esc(R.nome)}" data-cal-d="${R.reav}" style="background:none;border:0;padding:0;color:#e2c485;text-decoration:underline;cursor:pointer;font:inherit">Marcar no Google Calendar</button>`})()}`}
