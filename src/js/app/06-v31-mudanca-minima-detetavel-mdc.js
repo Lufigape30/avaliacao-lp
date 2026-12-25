@@ -287,7 +287,7 @@ async function gerarPDF(x,ret){
   H('Metodologia e referências');
   ['Triagem: Physical Activity Readiness Questionnaire for Everyone (PAR-Q+), versão 2025 (PAR-Q+ Collaboration, 01-11-2024), com perguntas de seguimento; com Sim no seguimento, ePARmed-X+.',
    'Treino de força: ACSM Position Stand (2026), Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults, Med Sci Sports Exerc 58(4):851–872, doi:10.1249/MSS.0000000000003897. Atividade física: OMS (2020).',
-   'Atividade física: IPAQ versão curta (Craig et al., 2003; protocolo de pontuação IPAQ, 2005). Sono: National Sleep Foundation (Hirshkowitz et al., 2015). Idade de aptidão: idade em que o VO2máx estimado iguala a mediana do Cooper Institute (conceito de Nes et al., 2014).',
+   'Atividade física: IPAQ versão curta (Craig et al., 2003; protocolo de pontuação IPAQ, 2005). Sono: National Sleep Foundation (Hirshkowitz et al., 2015).',
    'IMC e relação cintura/anca: Organização Mundial da Saúde. Perímetro da cintura: pontos de corte OMS/IDF para populações europeias, medido no ponto médio entre a última costela e a crista ilíaca.',
    'Relação cintura/altura: Ashwell, Gunn & Gibson (2012), Obesity Reviews. Classificação de %MG: American Council on Exercise (ACE).',
    'Composição corporal: Jackson & Pollock (1978, 1980); Siri (1961). Metabolismo basal: Mifflin-St Jeor (1990) ou Katch-McArdle (com massa magra conhecida).',
@@ -368,12 +368,7 @@ async function gerarPDFCliente(x,ret){
     doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(...K);doc.text(W(v),cx0+4,y+15);
     if(k){doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(...AMIG[k][1]);doc.text(W(AMIG[k][0]),cx0+4,y+20.5)}});
   y+=32;
-  if(x.fitAge&&x.idade){const d=x.fitAge-x.idade;room(24);doc.setFillColor(20,20,20);doc.roundedRect(M,y,CW,20,2,2,'F');
-    doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...G);doc.text(W('IDADE DE APTIDÃO FÍSICA'),M+5,y+6.5);
-    doc.setFont('times','normal');doc.setFontSize(22);doc.setTextColor(255,255,255);doc.text(String(x.fitAge),M+5,y+16);const wv=doc.getTextWidth(String(x.fitAge));
-    doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(200,195,185);doc.text(W(' anos'),M+5+wv,y+16);
-    doc.setFontSize(10);doc.setTextColor(...(d<=-2?[120,200,150]:d>=2?[235,140,130]:[226,196,133]));doc.text(W(d<=-2?`O teu corpo tem a aptidão de alguém ${-d} anos mais novo.`:d>=2?`Tens margem para rejuvenescer ${d} anos de aptidão.`:'A tua aptidão está em linha com a tua idade.'),M+42,y+9.5);
-    doc.setFontSize(7.5);doc.setTextColor(160,155,145);doc.text(W('Pelo VO2máx estimado, comparado com a mediana da tua idade e sexo (Cooper Institute).'),M+42,y+15.5);y+=26}
+  
   if(x.vida&&(x.vida.cat||x.vida.sono!=null)){const v=x.vida;P([v.cat&&`Atividade semanal: ${f0(v.oms)} min (meta da OMS: 150–300)`,v.sono!=null&&`sono: ${f1(v.sono)} h (recomendado ${v.sonoRec[0]}–${v.sonoRec[1]} h)`].filter(Boolean).join(' · ')+'.',{fs:9.5,c:[90,90,90]});y+=2}
   // resultados simples
   const lin=[];

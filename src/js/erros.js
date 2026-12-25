@@ -1,5 +1,5 @@
 /* v39: registo de erros técnicos. Nunca guarda textos entre aspas, números longos, e-mails nem endereços completos. */
-window.__lpErr=(()=>{const K='lp-erros',V='v41',ler=()=>{try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return []}};
+window.__lpErr=(()=>{const K='lp-erros',V='v42',ler=()=>{try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return []}};
   const limpa=m=>String(m||'erro').replace(/(["'`“‘«]).*(["'`”’»])/gs,'…').replace(/\S+@\S+/g,'…').replace(/https?:\S+/g,'…').replace(/\d{3,}/g,'#').replace(/\s+/g,' ').slice(0,120);
   const junta=x=>{try{const L=ler(),a=L.find(y=>y.m===x.m&&y.l===x.l&&y.o===x.o);if(a){a.n+=x.n||1;a.t=x.t}else L.push({n:1,...x});localStorage.setItem(K,JSON.stringify(L.slice(-40)))}catch(e){}};
   const loc=(f,l,c)=>`${String(f||'').split(/[?#]/)[0].split('/').pop().slice(0,30)||'app'}:${l||0}:${c||0}`;

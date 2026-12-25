@@ -128,3 +128,13 @@ body{padding-bottom:84px}
 @media(max-width:560px){.plbox .plt th{letter-spacing:.02em;text-transform:none;font-size:12px;padding:6px 5px}.plbox .plt td{padding:8px 5px}.plbox .plt td:not(:first-child){white-space:normal;font-size:13px}.plbox .plt th:not(:first-child),.plbox .plt td:not(:first-child){width:21%}.plbox .plv th:not(:first-child),.plbox .plv td:not(:first-child){width:23%}}
 #setModal .lvl,#plModal .lvl{color:var(--champ);background:none;padding:0}.plbox{--line:rgba(255,255,255,.14)}.plbox .plf,.plbox h4 i{color:#b8b1a3}.usoT td{vertical-align:middle}
 .plbox .plw{padding:0;margin:8px 0}.plbox .plAj select{background:#1d1d1d;color:#f2eee6;border:1px solid rgba(205,176,122,.45)}
+/* v41: ciclo fechado e semáforo da dor */
+.cicIn{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.cicIn[hidden]{display:none}.cicIn>b{display:block;margin-bottom:8px;font-size:14px}
+.cicRes dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:8px 0;font-size:14px}.cicRes dt{color:#a39d92}.cicRes dd{margin:0}
+.cicRes .cicA{font-size:14.5px;margin:8px 0}.cicRes details{font-size:13px;margin-top:8px}.cicRes summary{cursor:pointer;color:#e2c485}.cicRes li{margin:3px 0}
+.dorB{margin-top:10px;min-height:44px;cursor:pointer}
+.dorG{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}.dorF{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:10px 0}.dorF legend{padding:0 6px;font-weight:600;font-size:14px}
+.dorF label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px;cursor:pointer}.dorF input{width:20px;height:20px;flex:none;accent-color:#d9534f}
+.dorO{border-radius:12px;padding:12px 14px;margin:10px 0;border:1px solid var(--line);border-left-width:8px;font-size:14.5px}.dorO b{display:block;font-size:17px;margin-bottom:4px}.dorO ul{margin:6px 0 0;padding-left:18px}
+.dorO.g{border-color:#3fa66b}.dorO.y{border-color:#e0a63e}.dorO.r{border-color:#d9534f}
+.dorG select{font-size:16px!important}.dorG .f{color:#cfc8bb}.dorF label{padding:5px 0}

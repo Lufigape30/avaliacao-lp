@@ -19,7 +19,9 @@ function idadeAptidao(vo2,sx){if(vo2==null||!isFinite(vo2))return null;const v=N
   if(vo2>=v[0])return{a:Math.max(20,Math.round(25-(vo2-v[0])/((v[0]-v[1])/10)))};
   if(vo2<=v[5])return{a:Math.min(85,Math.round(75+(v[5]-vo2)/((v[4]-v[5])/10)))};
   for(let i=0;i<5;i++)if(vo2<=v[i]&&vo2>=v[i+1])return{a:Math.round(HUNTA[i]+10*(v[i]-vo2)/(v[i]-v[i+1]))}}
-function faUI(){const el=$('faWrap'),vo2=R.testes&&R.testes.vo2,fa=R.idade?idadeAptidao(vo2,R.sexo):null;R.fitAge=fa?fa.a:null;el.hidden=!fa;if(!fa)return;
-  const d=fa.a-R.idade,cl=d<=-2?'g':d>=2?'r':'n';
-  el.innerHTML=`<div class="fa ${cl}"><div><small>Idade de aptidão física</small><b>${fa.a}<span> anos</span></b><em>${d<=-2?`${-d} anos mais jovem do que a idade real (${R.idade})`:d>=2?`${d} anos acima da idade real (${R.idade})`:`Em linha com a idade real (${R.idade})`}</em></div>
-   <p>Idade em que o VO₂máx estimado (${f1(vo2)} ml/kg/min) corresponde à mediana (percentil 50) do mesmo sexo nas normas do Cooper Institute, as mesmas que classificam o teu VO₂máx (conceito de idade de aptidão de Nes et al., 2014). Melhorar o VO₂máx baixa esta idade.</p></div>`}
+/* v41: intervalo de idades compatível com o erro do teste de campo (±5 ml/kg/min; Kline et al., 1987, no Rockport) */
+function faFrase(lo,hi,id){return id>hi?'Melhor do que o habitual para a idade':id<lo?'Abaixo do habitual para a idade: há margem para melhorar':'Em linha com a idade'}
+function faUI(){const el=$('faWrap'),vo2=R.testes&&R.testes.vo2,fa=R.idade?idadeAptidao(vo2,R.sexo):null;R.fitAge=fa?fa.a:null;R.fitLo=R.fitHi=null;el.hidden=!fa;if(!fa)return;
+  R.fitLo=idadeAptidao(vo2+5,R.sexo).a;R.fitHi=idadeAptidao(vo2-5,R.sexo).a;const cl=R.idade>R.fitHi?'g':R.idade<R.fitLo?'r':'n';
+  el.innerHTML=`<div class="fa ${cl}"><div><small>Idade cardiorrespiratória</small><b>${R.fitLo}–${R.fitHi}<span> anos</span></b><em>${faFrase(R.fitLo,R.fitHi,R.idade)} (${R.idade})</em></div>
+   <p>Idades em que o VO₂máx estimado (${f1(vo2)} ml/kg/min) é o valor mediano do mesmo sexo, nas normas do Cooper Institute. O intervalo é largo porque um teste de campo erra cerca de ±5 ml/kg/min. Fala só da capacidade aeróbia, não da saúde global. Para ver progresso, usa o VO₂máx.</p></div>`}

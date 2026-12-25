@@ -363,6 +363,12 @@ function recomendar(c){
   set('sr',!sen,sen?'Opcional: obriga a sentar no chão.':'Flexibilidade da cadeia posterior.');
   set('bal',a>=40,a>=40?'O equilíbrio começa a diminuir a partir dos 40.':'Opcional: raramente é uma limitação nesta idade.');
   ['chair','arm','walk','tug'].forEach(id=>set(id,sen,sen?'Bateria de autonomia funcional para 60+.':'Bateria pensada para 60+.'));
+  /* v42: as dores mudam os testes. Regra prudente nossa (não é um protocolo publicado): não testar em esforço a zona que dói */
+  const D=$('ad_dor')?$('ad_dor').value.split(',').filter(z=>AD_ZON[z]):[],forte=D.length&&$('ad_dorN').value==='for',tem=(...z)=>D.filter(q=>z.includes(q)).map(q=>AD_ZON[q].toLowerCase()).join(' e ');
+  const tira=(ids,z,t)=>{if(z)ids.forEach(id=>{if(R[id].ok)R[id]={ok:false,why:`Dor (${z}): ${t}`}})},perna=tem('joe','tor','anc','lom');
+  if(perna&&R.cooper.ok&&!forte)R.rockport={ok:true,why:`Dor (${perna}): a caminhar em vez de correr. Para se a dor aumentar.`};
+  tira(['cooper'],perna,'evita a corrida.');tira(['flex'],tem('omb','pun','cot','cer'),'não testar até ao máximo.');tira(['grip'],tem('pun','cot'),'evita apertar com força máxima.');tira(['rm'],D.length?D.map(q=>AD_ZON[q].toLowerCase()).join(' e '):'','deixa as cargas altas para quando passar.');
+  if(forte){tira(['rockport','walk','chair','tug','dsq','bal'],perna,'é forte, não testar esta zona.');tira(['shm','arm'],tem('omb','cot','cer'),'é forte, não testar esta zona.');tira(['sr'],tem('lom','anc'),'é forte, não testar esta zona.')}
   return R;
 }
 let recKey='';
@@ -377,8 +383,8 @@ function aplicarRec(c){
     const ch=$('chips');[...box.children].forEach(el=>ch.appendChild($('chip-'+el.id.slice(4))));
   }
   CATS.forEach(cat=>{const n=cat.tests.filter(t=>R[t.id].ok).length;$('chip-'+cat.id).lastChild.textContent=cat.nome+(n?` · ${n}`:'')});
-  const n=ALLT.filter(t=>R[t.id].ok).length,perfil=[`${c.a} anos`,c.sed&&'sedentário',c.imc>=30&&'IMC ≥ 30',c.parq&&'PAR-Q+ com "Sim"'].filter(Boolean).join(', ');
-  $('recbox').innerHTML=`<b>${n} testes recomendados</b> para este perfil (${esc(perfil)}). Estão abertos e marcados a dourado; os restantes ficam fechados como opcionais — toca num para o abrir.`;
+  const n=ALLT.filter(t=>R[t.id].ok).length,perfil=[`${c.a} anos`,c.sed&&'sedentário',c.imc>=30&&'IMC ≥ 30',c.parq&&'PAR-Q+ com "Sim"',$('ad_dor')&&$('ad_dor').value&&$('ad_dor').value!=='nada'&&'com dor'].filter(Boolean).join(', ');
+  $('recbox').innerHTML=`<b>${n} testes recomendados</b> para este perfil (${esc(perfil)}). Estão marcados a dourado. Faz só estes, pela ordem em que aparecem.`;
   recKey=key;
 }
 const dotC=s=>s==null?'':s>=3?'ok':s===2?'warn':'bad';

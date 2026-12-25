@@ -34,7 +34,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-irs]');if(
 setTimeout(cockpit,0);setTimeout(cockpit,800);
 /* essencial / completo */
 {const L=[$('email').closest('.f'),$('bImpPC').parentElement,document.querySelector('.mpBox'),document.querySelector('.ipaq'),document.querySelector('.medBar'),$('anca').closest('.f'),$('per_braco').closest('.grid').previousElementSibling,$('per_braco').closest('.grid'),document.querySelector('.impBar'),document.querySelector('.isakBar'),$('chips')];L.forEach(e=>e.classList.add('op'));
- const N={'sec-cli':'e-mail, meta pessoal, importar histórico','sec-vida':'obstáculos, atividade da semana','sec-pq':'documentos e parecer do médico','sec-ant':'anca e outros perímetros','sec-comp':'importar pesagem, medição repetida','testes':'todos os outros testes'};
+ const N={'sec-cli':'meta pessoal e ciclo, e-mail, importar histórico','sec-vida':'obstáculos, atividade da semana','sec-pq':'documentos e parecer do médico','sec-ant':'anca e outros perímetros','sec-comp':'importar pesagem, medição repetida','testes':'todos os outros testes'};
  Object.entries(N).forEach(([id,t])=>{const b=document.createElement('button');b.type='button';b.className='maisB';b.dataset.t=t;b.innerHTML=`+ Mais opções <small>${t}</small>`;b.onclick=()=>maisSec($(id),!$(id).classList.contains('mais'));const nx=$(id).querySelector('.nxt');$(id).insertBefore(b,nx)})}
 function maisSec(sec,on){sec.classList.toggle('mais',on);const b=sec.querySelector('.maisB');if(b)b.innerHTML=on?'− Mostrar só o essencial':`+ Mais opções <small>${b.dataset.t}</small>`}
 function aplicaModo(){let m='ess',a='1';try{m=localStorage.getItem('lp-modo')||'ess';a=localStorage.getItem('lp-ajuda')||'1'}catch(e){}document.body.classList.toggle('ess',m!=='full');$('etH').hidden=a==='0';document.querySelectorAll('[data-modo]').forEach(b=>b.setAttribute('aria-checked',(b.dataset.modo==='full')===(m==='full')));pintaPasso()}
@@ -46,7 +46,7 @@ function fimUI(){const F=faltas(),G=F.some(f=>f[0]==='consent'||f[1]==='nome'||f
   if(fimUI.h!==h){fimUI.h=h;$('fimF').innerHTML=h}$('fimD').innerHTML=`Próxima avaliação sugerida: <b>${dPT(R.reav||addDays(R.data||today(),56))}</b>. Depois de guardares, marcas em Clientes.`}
 $('bFimG').onclick=$('bSave2').onclick=()=>$('bSave').click();
 /* exemplo: à parte, nunca guardado */
-$('bDemo').onclick=()=>{limparTudo();DEMO=true;const V={nome:'Cliente exemplo',nasc:'1988-03-15',peso:84,altura:178,cintura:92,anca:100,pas:124,pad:78,fcr:66,p_peito:14,p_abdominal:24,p_coxa:18,t_cooper:2200,t_flex:20,t_sr:27,obj:'Perda de gordura',ad_exp:'parou',ad_dias:'3',ad_min:'45',ad_loc:'gin',ad_dor:'joe',ad_dorN:'lig',ad_conf:'7'};
+$('bDemo').onclick=()=>{limparTudo();DEMO=true;const V={nome:'Cliente exemplo',nasc:'1988-03-15',peso:84,altura:178,cintura:92,anca:100,pas:124,pad:78,fcr:66,p_peito:14,p_abdominal:24,p_coxa:18,t_cooper:2200,t_flex:20,t_sr:27,obj:'Perda de gordura',ad_exp:'parou',ad_dias:'3',ad_min:'45',ad_loc:'gin',ad_dor:'nada',ad_conf:'7'};
   Object.entries(V).forEach(([k,v])=>$(k).value=v);$('sx_m').checked=true;PQR=PARQ.map(()=>false);calc();demoUI();scrollTo(0,0)};
 $('demoX').onclick=()=>{limparTudo();demoUI();$('nome').focus()};
 function demoUI(){$('demoB').hidden=!DEMO;$('demoP').hidden=DEMO||!!$('nome').value.trim()}

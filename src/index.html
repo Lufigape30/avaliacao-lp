@@ -14,7 +14,7 @@
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gAur" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v41 · ONLINE</span><span id="gClk">--:--:--</span></div>
+<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v42 · ONLINE</span><span id="gClk">--:--:--</span></div>
 <div class="gTel tr"><span id="gDate" aria-hidden="true"></span><span aria-hidden="true">TORRES VEDRAS</span></div>
 <div class="gTel bl" aria-hidden="true"><span>PROTOCOLO</span><b>PAR-Q+ 2025 · ACSM 2026</b></div>
 <div class="gTel br" aria-hidden="true"><span>ENCRIPTAÇÃO</span><b>PBKDF2 · SHA-256</b></div>
@@ -107,8 +107,13 @@
 <div class="mpBox"><div class="mpH"><b>Meta pessoal do cliente</b><small>Nas palavras do cliente, com um número e uma data. Fica guardada e é avaliada a cada reavaliação.</small></div>
 <div class="mpG"><label class="f mpW">O que quer conseguir<input id="mp_txt" autocomplete="off" placeholder="Ex.: voltar a correr 5 km sem parar / entrar nas calças de 2023"></label>
 <label class="f">Como medimos<select id="mp_met"></select></label><label class="f">Valor alvo<input id="mp_alvo" type="number" step="0.1" inputmode="decimal"></label><label class="f">Até<input id="mp_data" type="date"></label>
+<label class="f">Treinos por semana combinados<select id="mp_freq"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
 <label class="f mpW">Hábito combinado <span style="font-weight:400;color:#8a857c">(opcional)</span><input id="mp_hab" autocomplete="off" placeholder="Ex.: treinar 3x por semana e 8 000 passos por dia"></label>
 <label class="f">Cumpriu o hábito desde a última avaliação?<select id="mp_ades"><option value="">—</option><option value="0">Quase nunca</option><option value="1">Às vezes</option><option value="2">Na maioria das semanas</option><option value="3">Sempre</option></select></label></div>
+<div id="cicIn" class="cicIn" hidden><b id="cicT">O que aconteceu desde a última avaliação</b>
+<div class="mpG"><label class="f">Treinos feitos por semana, em média<input id="mp_feitos" type="number" min="0" max="14" step="0.5" inputmode="decimal"></label>
+<label class="f">Alimentação<select id="mp_alim"><option value="">—</option><option value="2">Como combinado</option><option value="1">Em parte</option><option value="0">Longe do combinado</option></select></label>
+<label class="f">Decisão para o próximo ciclo<select id="mp_dec"><option value="">Por decidir</option><option value="manter">Manter o plano</option><option value="simplificar">Simplificar para cumprir</option><option value="fora">Trabalhar alimentação, sono ou stress</option><option value="ajustar">Ajustar o treino</option><option value="meta">Mudar a meta</option></select></label></div></div>
 <div id="mpEst" class="mpEst"></div></div>
 </div>
 </section>
@@ -172,6 +177,7 @@
 <div class="alert" id="pqAlert"></div>
 <label class="auth" id="authWrap" hidden><input type="checkbox" id="pq_auth">Autorização médica escrita apresentada</label>
 <h3 class="segH">Dores</h3><p class="hint">Só o que dói agora ou volta com o movimento. Muda os testes e os exercícios do plano.</p><div class="grid" id="dorG"></div>
+<button type="button" class="btnL dorB" data-dor="">Semáforo da dor: posso treinar esta zona?</button>
 <h3 class="segH">Tensão arterial e pulso</h3><p class="hint">Sentado e em silêncio há 5 minutos, braço apoiado à altura do coração. Duas medições com 1 a 2 minutos de intervalo; escreve a média.</p><div class="grid">
 <label class="f">Tensão sistólica<span class="u"><input id="pas" type="number" inputmode="numeric" step="1"><span>mmHg</span></span></label>
 <label class="f">Tensão diastólica<span class="u"><input id="pad" type="number" inputmode="numeric" step="1"><span>mmHg</span></span></label>
@@ -306,6 +312,7 @@ textarea.ta{width:100%;min-height:120px;border:1px solid var(--line);border-radi
 <div id="evoWrap" hidden><h3>Evolução</h3><div class="evo" id="evo"></div></div>
 <div id="saudeAside" class="sdAside" hidden></div>
 <div id="mpRes" class="mpRes" hidden></div>
+<div id="cicRes" class="mpRes cicRes" hidden></div>
 <h3>Metas até à próxima avaliação</h3>
 <ul class="metas" id="metas"></ul>
 <div id="prev" hidden></div>

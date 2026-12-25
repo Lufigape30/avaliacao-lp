@@ -76,7 +76,7 @@ async function partilhar(x){if(precisaNuvem())return;if(!x){say('Guarda a avalia
   const snap={v:1,nome:x.nome,data:x.data,sexo:x.sexo,idade:x.idade,obj:x.obj,
     comp:[['% massa gorda',x.mg,'%',x.mg!=null&&C(cls.mg,x.mg,x.sexo),1],['Massa magra',x.mm,'kg',null,1],['Peso',x.peso,'kg',null,1],['Cintura',x.cintura,'cm',x.cintura&&C(cls.cin,x.cintura,x.sexo),0],['IMC',x.imc,'',x.imc&&C(cls.imc,x.imc),1]].filter(z=>z[1]!=null),
     cats:cats.map(c=>({nome:c.nome,avg:c.avg})),radar:cats.length>=3?C(radarSVG,cats,mesmoModo(prev,x)&&prev.testes&&prev.testes.cats?Object.assign([...prev.testes.cats],{data:prev.data}):null):'',
-    fitAge:x.fitAge||null,mud:(x.mud||[]).map(m=>({l:m.l,txt:m.txt,cls:m.cls,real:m.real})),prevData:prev&&prev.data,metas:(x.metas||[]).slice(0,6),meta:x.meta||null,previsao:x.previsao||'',reav:x.reav||'',dist:x.dist?1:0,
+    mud:(x.mud||[]).map(m=>({l:m.l,txt:m.txt,cls:m.cls,real:m.real})),prevData:prev&&prev.data,metas:(x.metas||[]).slice(0,6),meta:x.meta||null,previsao:x.previsao||'',reav:x.reav||'',dist:x.dist?1:0,
     pt:{nome:'Luís Pereira',funcao:'Personal Trainer',local:'Fitness Factory Torres Vedras'}};
   const key=crypto.getRandomValues(new Uint8Array(32)),ak=await crypto.subtle.importKey('raw',key,'AES-GCM',false,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12));
   const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},ak,new TextEncoder().encode(JSON.stringify(snap))),cifra=b64u(iv)+'.'+b64u(ct),token=rndU(18),exp=new Date(Date.now()+30*864e5).toISOString();

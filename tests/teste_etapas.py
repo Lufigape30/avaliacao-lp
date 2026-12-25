@@ -29,6 +29,9 @@ try:
     for i in range(6):A.click(f"[data-pqr='{i}'][data-v='0']")
     ok();assert "1 resposta" in A.evaluate("faltaEm('sec-pq')[0][1]") and A.evaluate("document.querySelector('#testes').classList.contains('locked')")
     A.click("[data-pqr='6'][data-v='1']");A.wait_for_timeout(300);assert A.is_visible("#modal");A.click("#mOk");assert A.is_checked("#q7");A.click("[data-pqr='6'][data-v='0']");A.wait_for_timeout(200);assert not A.is_checked("#q7") and "tudo “Não”" in A.inner_text("#pqAlert")
+    rec=lambda:A.evaluate("[...document.querySelectorAll('.test.rec')].map(e=>e.id)");assert 'd_flex' in rec() and 'd_cooper' in rec()
+    A.click("[data-ch=ad_dor] [data-v=joe]");A.wait_for_timeout(150);r=rec();assert 'd_cooper' not in r and 'd_rockport' in r and 'd_flex' in r,r
+    A.select_option("#ad_dorN","for");A.wait_for_timeout(150);r=rec();assert 'd_rockport' not in r and 'd_dsq' not in r and 'd_flex' in r,r
     A.click("[data-ch=ad_dor] [data-v=nada]");A.fill("#pas","118");A.fill("#pad","74");assert A.evaluate("faltaEm('sec-pq').length")==0
     seg();assert at()=="sec-ant";ok();A.fill("#peso","60");A.fill("#altura","165");A.fill("#cintura","70");seg();assert at()=="sec-comp";ok()
     v=A.evaluate("[...document.querySelectorAll('#pregas [data-p]')].filter(e=>e.offsetParent).map(e=>e.dataset.p)");assert v==['tricipite','suprailiaca','coxa'],v     # só as pregas do protocolo

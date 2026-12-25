@@ -19,8 +19,11 @@ var FONTES=[
  ['Equilíbrio','Apoio unipodal, normas por idade','Springer et al., J Geriatr Phys Ther','2007',''],
  ['Força de preensão','Centis por idade e sexo; força baixa EWGSOP2','Dodds et al., PLoS ONE · Cruz-Jentoft et al., Age Ageing','2014 · 2019','https://doi.org/10.1093/ageing/afy169'],
  ['1RM estimado','Equação de Brzycki','J Phys Educ Recreat Dance','1993',''],
+ ['Erro do VO₂máx','Teste de Rockport: r = 0,88 e erro-padrão de 5,0 ml/kg/min (usado como aproximação também no Cooper)','Kline et al., Med Sci Sports Exerc 19(3):253–259','1987','https://pubmed.ncbi.nlm.nih.gov/3600239/'],
+ ['Semáforo da dor','Modelo de monitorização da dor (limite 5/10), testado em tendinopatia de Aquiles','Silbernagel et al., Am J Sports Med 35(6):897–906','2007','https://doi.org/10.1177/0363546506298279'],
+ ['Sinais de alerta','International Framework for Red Flags for Potential Serious Spinal Pathologies','Finucane et al., J Orthop Sports Phys Ther 50(7):350–372','2020','https://doi.org/10.2519/jospt.2020.9971'],
  ['Movimento','Functional Movement Screen','Cook et al.','2014',''],
- ['Idade de aptidão','Idade em que o VO₂máx iguala a mediana do Cooper Institute; conceito de idade de aptidão','Nes et al., Med Sci Sports Exerc','2014','https://doi.org/10.1249/MSS.0000000000000219'],
+ ['Idade cardiorrespiratória','Intervalo de idades em que o VO₂máx (±5 ml/kg/min) iguala a mediana do Cooper Institute; conceito de idade de aptidão','Nes et al., Med Sci Sports Exerc','2014','https://doi.org/10.1249/MSS.0000000000000219'],
  ['Atividade física','IPAQ versão curta e protocolo de pontuação','Craig et al., Med Sci Sports Exerc','2003','https://doi.org/10.1249/01.MSS.0000078924.61453.FB'],
  ['Sono','Duração recomendada por idade','Hirshkowitz et al., Sleep Health (NSF)','2015','https://doi.org/10.1016/j.sleh.2014.12.010']];
 function fontesUI(){const el=document.getElementById('srcT');if(!el)return;

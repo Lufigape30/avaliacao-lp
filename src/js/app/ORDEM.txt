@@ -22,5 +22,6 @@
 22-v37-ponte-medico-e-pulso.js
 23-v38-avaliacao-a-distancia.js
 24-v39-erros-armazenamento-tempo.js
+25-v41-ciclo-e-semaforo-da-dor.js
 20-v19-fontes-e-versoes.js
 21-v28-ecra-inteiro-ajustado.js

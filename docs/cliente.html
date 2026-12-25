@@ -114,7 +114,7 @@ body.flx:has(#errB:not([hidden])) .w{padding-bottom:260px}
 <div class="bar" id="bar" hidden><div><button class="b" id="bPrev" type="button">Voltar</button><button class="b pri" id="bNext" type="button">Continuar</button></div></div>
 <script>
 /* v39: registo de erros técnicos. Nunca guarda textos entre aspas, números longos, e-mails nem endereços completos. */
-window.__lpErr=(()=>{const K='lp-erros',V='v41',ler=()=>{try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return []}};
+window.__lpErr=(()=>{const K='lp-erros',V='v42',ler=()=>{try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return []}};
   const limpa=m=>String(m||'erro').replace(/(["'`“‘«]).*(["'`”’»])/gs,'…').replace(/\S+@\S+/g,'…').replace(/https?:\S+/g,'…').replace(/\d{3,}/g,'#').replace(/\s+/g,' ').slice(0,120);
   const junta=x=>{try{const L=ler(),a=L.find(y=>y.m===x.m&&y.l===x.l&&y.o===x.o);if(a){a.n+=x.n||1;a.t=x.t}else L.push({n:1,...x});localStorage.setItem(K,JSON.stringify(L.slice(-40)))}catch(e){}};
   const loc=(f,l,c)=>`${String(f||'').split(/[?#]/)[0].split('/').pop().slice(0,30)||'app'}:${l||0}:${c||0}`;
@@ -380,7 +380,7 @@ async function rel(v){const [token,key]=v.split('.');let j=null;try{const r=awai
   app.innerHTML=head+`<span class="lvl">Avaliação física · ${dPT(x.data)}${x.dist?' · feita em casa':''}</span><h1>${esc(pn)}, aqui estão os teus resultados.</h1>
   ${x.comp.length?`<div class="card"><h2>Composição corporal</h2><div class="kg">${x.comp.map(([l,v,u,c,d])=>`<div class="k"><small>${esc(l)}</small><b>${Number(v).toLocaleString('pt-PT',{minimumFractionDigits:d,maximumFractionDigits:d})}</b><i>${u}</i>${dc(c)}</div>`).join('')}</div></div>`:''}
   ${x.cats.length?`<div class="card"><h2>Aptidão física</h2>${x.radar?`<div class="rad">${x.radar}</div>`:''}${x.cats.map(c=>`<div class="cat"><span>${esc(c.nome)}</span><div><i class="${ok(Math.round(c.avg))}" style="width:${Math.max(4,Math.min(100,c.avg/5*100)).toFixed(0)}%;background:var(--${ok(Math.round(c.avg))==='ok'?'ok':ok(Math.round(c.avg))})"></i></div><b>${f1(c.avg)}</b></div>`).join('')}
-    ${x.fitAge&&x.idade?`<p style="margin-top:14px">A tua <b>idade de aptidão</b> é <b style="color:var(--g)">${x.fitAge} anos</b>${x.fitAge<x.idade?`, ${x.idade-x.fitAge} anos abaixo da tua idade real. Excelente!`:x.fitAge>x.idade?` (idade real: ${x.idade}). É exatamente aqui que o treino faz diferença.`:', igual à tua idade real.'}</p>`:''}</div>`:''}
+    </div>`:''}
   ${x.mud.length?`<div class="card"><h2>O que mudou</h2><p class="mu">Desde ${dPT(x.prevData)}. Só dizemos “mudança real” quando a diferença ultrapassa o erro de medição publicado.</p><div class="md">${x.mud.map(m=>`<div class="m ${esc(m.cls)}"><span>${esc(m.l)}</span><b>${esc(m.txt)}</b><em>${m.real===true?'✓ mudança real':m.real===false?'≈ dentro do erro':''}</em></div>`).join('')}</div></div>`:''}
   ${mpR(x.meta)}
   ${x.dist?'<p class="mu">Estas medidas e testes foram feitos por ti, em casa. Para ver a tua evolução, comparamos só com avaliações feitas da mesma forma.</p>':''}

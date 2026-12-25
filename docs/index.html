@@ -39,7 +39,7 @@ input,select,button{font:inherit;font-size:16px;color:inherit}
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gAur" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v41 · ONLINE</span><span id="gClk">--:--:--</span></div>
+<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v42 · ONLINE</span><span id="gClk">--:--:--</span></div>
 <div class="gTel tr"><span id="gDate" aria-hidden="true"></span><span aria-hidden="true">TORRES VEDRAS</span></div>
 <div class="gTel bl" aria-hidden="true"><span>PROTOCOLO</span><b>PAR-Q+ 2025 · ACSM 2026</b></div>
 <div class="gTel br" aria-hidden="true"><span>ENCRIPTAÇÃO</span><b>PBKDF2 · SHA-256</b></div>
@@ -335,8 +335,13 @@ label.f .u span{position:absolute;right:12px;top:50%;transform:translateY(-50%);
 <div class="mpBox"><div class="mpH"><b>Meta pessoal do cliente</b><small>Nas palavras do cliente, com um número e uma data. Fica guardada e é avaliada a cada reavaliação.</small></div>
 <div class="mpG"><label class="f mpW">O que quer conseguir<input id="mp_txt" autocomplete="off" placeholder="Ex.: voltar a correr 5 km sem parar / entrar nas calças de 2023"></label>
 <label class="f">Como medimos<select id="mp_met"></select></label><label class="f">Valor alvo<input id="mp_alvo" type="number" step="0.1" inputmode="decimal"></label><label class="f">Até<input id="mp_data" type="date"></label>
+<label class="f">Treinos por semana combinados<select id="mp_freq"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
 <label class="f mpW">Hábito combinado <span style="font-weight:400;color:#8a857c">(opcional)</span><input id="mp_hab" autocomplete="off" placeholder="Ex.: treinar 3x por semana e 8 000 passos por dia"></label>
 <label class="f">Cumpriu o hábito desde a última avaliação?<select id="mp_ades"><option value="">—</option><option value="0">Quase nunca</option><option value="1">Às vezes</option><option value="2">Na maioria das semanas</option><option value="3">Sempre</option></select></label></div>
+<div id="cicIn" class="cicIn" hidden><b id="cicT">O que aconteceu desde a última avaliação</b>
+<div class="mpG"><label class="f">Treinos feitos por semana, em média<input id="mp_feitos" type="number" min="0" max="14" step="0.5" inputmode="decimal"></label>
+<label class="f">Alimentação<select id="mp_alim"><option value="">—</option><option value="2">Como combinado</option><option value="1">Em parte</option><option value="0">Longe do combinado</option></select></label>
+<label class="f">Decisão para o próximo ciclo<select id="mp_dec"><option value="">Por decidir</option><option value="manter">Manter o plano</option><option value="simplificar">Simplificar para cumprir</option><option value="fora">Trabalhar alimentação, sono ou stress</option><option value="ajustar">Ajustar o treino</option><option value="meta">Mudar a meta</option></select></label></div></div>
 <div id="mpEst" class="mpEst"></div></div>
 </div>
 </section>
@@ -449,6 +454,7 @@ details.txt p{margin:6px 0}
 <div class="alert" id="pqAlert"></div>
 <label class="auth" id="authWrap" hidden><input type="checkbox" id="pq_auth">Autorização médica escrita apresentada</label>
 <h3 class="segH">Dores</h3><p class="hint">Só o que dói agora ou volta com o movimento. Muda os testes e os exercícios do plano.</p><div class="grid" id="dorG"></div>
+<button type="button" class="btnL dorB" data-dor="">Semáforo da dor: posso treinar esta zona?</button>
 <h3 class="segH">Tensão arterial e pulso</h3><p class="hint">Sentado e em silêncio há 5 minutos, braço apoiado à altura do coração. Duas medições com 1 a 2 minutos de intervalo; escreve a média.</p><div class="grid">
 <label class="f">Tensão sistólica<span class="u"><input id="pas" type="number" inputmode="numeric" step="1"><span>mmHg</span></span></label>
 <label class="f">Tensão diastólica<span class="u"><input id="pad" type="number" inputmode="numeric" step="1"><span>mmHg</span></span></label>
@@ -756,6 +762,16 @@ body{padding-bottom:84px}
 @media(max-width:560px){.plbox .plt th{letter-spacing:.02em;text-transform:none;font-size:12px;padding:6px 5px}.plbox .plt td{padding:8px 5px}.plbox .plt td:not(:first-child){white-space:normal;font-size:13px}.plbox .plt th:not(:first-child),.plbox .plt td:not(:first-child){width:21%}.plbox .plv th:not(:first-child),.plbox .plv td:not(:first-child){width:23%}}
 #setModal .lvl,#plModal .lvl{color:var(--champ);background:none;padding:0}.plbox{--line:rgba(255,255,255,.14)}.plbox .plf,.plbox h4 i{color:#b8b1a3}.usoT td{vertical-align:middle}
 .plbox .plw{padding:0;margin:8px 0}.plbox .plAj select{background:#1d1d1d;color:#f2eee6;border:1px solid rgba(205,176,122,.45)}
+/* v41: ciclo fechado e semáforo da dor */
+.cicIn{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.cicIn[hidden]{display:none}.cicIn>b{display:block;margin-bottom:8px;font-size:14px}
+.cicRes dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:8px 0;font-size:14px}.cicRes dt{color:#a39d92}.cicRes dd{margin:0}
+.cicRes .cicA{font-size:14.5px;margin:8px 0}.cicRes details{font-size:13px;margin-top:8px}.cicRes summary{cursor:pointer;color:#e2c485}.cicRes li{margin:3px 0}
+.dorB{margin-top:10px;min-height:44px;cursor:pointer}
+.dorG{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}.dorF{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:10px 0}.dorF legend{padding:0 6px;font-weight:600;font-size:14px}
+.dorF label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px;cursor:pointer}.dorF input{width:20px;height:20px;flex:none;accent-color:#d9534f}
+.dorO{border-radius:12px;padding:12px 14px;margin:10px 0;border:1px solid var(--line);border-left-width:8px;font-size:14.5px}.dorO b{display:block;font-size:17px;margin-bottom:4px}.dorO ul{margin:6px 0 0;padding-left:18px}
+.dorO.g{border-color:#3fa66b}.dorO.y{border-color:#e0a63e}.dorO.r{border-color:#d9534f}
+.dorG select{font-size:16px!important}.dorG .f{color:#cfc8bb}.dorF label{padding:5px 0}
 </style>
 <aside>
 <div class="res">
@@ -781,6 +797,7 @@ body{padding-bottom:84px}
 <div id="evoWrap" hidden><h3>Evolução</h3><div class="evo" id="evo"></div></div>
 <div id="saudeAside" class="sdAside" hidden></div>
 <div id="mpRes" class="mpRes" hidden></div>
+<div id="cicRes" class="mpRes cicRes" hidden></div>
 <h3>Metas até à próxima avaliação</h3>
 <ul class="metas" id="metas"></ul>
 <div id="prev" hidden></div>
@@ -866,9 +883,10 @@ body.passo #etB{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.etT
 main [hidden]{display:none!important}
 #testes.falta.locked>*:not(.lockmsg){display:none}#testes.falta.locked .lmFalta{position:static;box-shadow:none}#testes.falta.locked{min-height:0}
 @media(max-width:480px){.seg[aria-label="Método"] label{font-size:12.5px;letter-spacing:0;padding:0 2px}}
+#sec-pq .dorB{display:block;width:100%;min-height:48px;padding:12px 16px;border:1px solid var(--gold);border-radius:14px;background:none;color:var(--ink);font:600 14px Montserrat,sans-serif;text-align:left;margin:12px 0 0}
 </style>
 <script>/* v39: registo de erros técnicos. Nunca guarda textos entre aspas, números longos, e-mails nem endereços completos. */
-window.__lpErr=(()=>{const K='lp-erros',V='v41',ler=()=>{try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return []}};
+window.__lpErr=(()=>{const K='lp-erros',V='v42',ler=()=>{try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return []}};
   const limpa=m=>String(m||'erro').replace(/(["'`“‘«]).*(["'`”’»])/gs,'…').replace(/\S+@\S+/g,'…').replace(/https?:\S+/g,'…').replace(/\d{3,}/g,'#').replace(/\s+/g,' ').slice(0,120);
   const junta=x=>{try{const L=ler(),a=L.find(y=>y.m===x.m&&y.l===x.l&&y.o===x.o);if(a){a.n+=x.n||1;a.t=x.t}else L.push({n:1,...x});localStorage.setItem(K,JSON.stringify(L.slice(-40)))}catch(e){}};
   const loc=(f,l,c)=>`${String(f||'').split(/[?#]/)[0].split('/').pop().slice(0,30)||'app'}:${l||0}:${c||0}`;
@@ -1300,6 +1318,12 @@ function recomendar(c){
   set('sr',!sen,sen?'Opcional: obriga a sentar no chão.':'Flexibilidade da cadeia posterior.');
   set('bal',a>=40,a>=40?'O equilíbrio começa a diminuir a partir dos 40.':'Opcional: raramente é uma limitação nesta idade.');
   ['chair','arm','walk','tug'].forEach(id=>set(id,sen,sen?'Bateria de autonomia funcional para 60+.':'Bateria pensada para 60+.'));
+  /* v42: as dores mudam os testes. Regra prudente nossa (não é um protocolo publicado): não testar em esforço a zona que dói */
+  const D=$('ad_dor')?$('ad_dor').value.split(',').filter(z=>AD_ZON[z]):[],forte=D.length&&$('ad_dorN').value==='for',tem=(...z)=>D.filter(q=>z.includes(q)).map(q=>AD_ZON[q].toLowerCase()).join(' e ');
+  const tira=(ids,z,t)=>{if(z)ids.forEach(id=>{if(R[id].ok)R[id]={ok:false,why:`Dor (${z}): ${t}`}})},perna=tem('joe','tor','anc','lom');
+  if(perna&&R.cooper.ok&&!forte)R.rockport={ok:true,why:`Dor (${perna}): a caminhar em vez de correr. Para se a dor aumentar.`};
+  tira(['cooper'],perna,'evita a corrida.');tira(['flex'],tem('omb','pun','cot','cer'),'não testar até ao máximo.');tira(['grip'],tem('pun','cot'),'evita apertar com força máxima.');tira(['rm'],D.length?D.map(q=>AD_ZON[q].toLowerCase()).join(' e '):'','deixa as cargas altas para quando passar.');
+  if(forte){tira(['rockport','walk','chair','tug','dsq','bal'],perna,'é forte, não testar esta zona.');tira(['shm','arm'],tem('omb','cot','cer'),'é forte, não testar esta zona.');tira(['sr'],tem('lom','anc'),'é forte, não testar esta zona.')}
   return R;
 }
 let recKey='';
@@ -1314,8 +1338,8 @@ function aplicarRec(c){
     const ch=$('chips');[...box.children].forEach(el=>ch.appendChild($('chip-'+el.id.slice(4))));
   }
   CATS.forEach(cat=>{const n=cat.tests.filter(t=>R[t.id].ok).length;$('chip-'+cat.id).lastChild.textContent=cat.nome+(n?` · ${n}`:'')});
-  const n=ALLT.filter(t=>R[t.id].ok).length,perfil=[`${c.a} anos`,c.sed&&'sedentário',c.imc>=30&&'IMC ≥ 30',c.parq&&'PAR-Q+ com "Sim"'].filter(Boolean).join(', ');
-  $('recbox').innerHTML=`<b>${n} testes recomendados</b> para este perfil (${esc(perfil)}). Estão abertos e marcados a dourado; os restantes ficam fechados como opcionais — toca num para o abrir.`;
+  const n=ALLT.filter(t=>R[t.id].ok).length,perfil=[`${c.a} anos`,c.sed&&'sedentário',c.imc>=30&&'IMC ≥ 30',c.parq&&'PAR-Q+ com "Sim"',$('ad_dor')&&$('ad_dor').value&&$('ad_dor').value!=='nada'&&'com dor'].filter(Boolean).join(', ');
+  $('recbox').innerHTML=`<b>${n} testes recomendados</b> para este perfil (${esc(perfil)}). Estão marcados a dourado. Faz só estes, pela ordem em que aparecem.`;
   recKey=key;
 }
 const dotC=s=>s==null?'':s>=3?'ok':s===2?'warn':'bad';
@@ -1595,10 +1619,12 @@ function idadeAptidao(vo2,sx){if(vo2==null||!isFinite(vo2))return null;const v=N
   if(vo2>=v[0])return{a:Math.max(20,Math.round(25-(vo2-v[0])/((v[0]-v[1])/10)))};
   if(vo2<=v[5])return{a:Math.min(85,Math.round(75+(v[5]-vo2)/((v[4]-v[5])/10)))};
   for(let i=0;i<5;i++)if(vo2<=v[i]&&vo2>=v[i+1])return{a:Math.round(HUNTA[i]+10*(v[i]-vo2)/(v[i]-v[i+1]))}}
-function faUI(){const el=$('faWrap'),vo2=R.testes&&R.testes.vo2,fa=R.idade?idadeAptidao(vo2,R.sexo):null;R.fitAge=fa?fa.a:null;el.hidden=!fa;if(!fa)return;
-  const d=fa.a-R.idade,cl=d<=-2?'g':d>=2?'r':'n';
-  el.innerHTML=`<div class="fa ${cl}"><div><small>Idade de aptidão física</small><b>${fa.a}<span> anos</span></b><em>${d<=-2?`${-d} anos mais jovem do que a idade real (${R.idade})`:d>=2?`${d} anos acima da idade real (${R.idade})`:`Em linha com a idade real (${R.idade})`}</em></div>
-   <p>Idade em que o VO₂máx estimado (${f1(vo2)} ml/kg/min) corresponde à mediana (percentil 50) do mesmo sexo nas normas do Cooper Institute, as mesmas que classificam o teu VO₂máx (conceito de idade de aptidão de Nes et al., 2014). Melhorar o VO₂máx baixa esta idade.</p></div>`}
+/* v41: intervalo de idades compatível com o erro do teste de campo (±5 ml/kg/min; Kline et al., 1987, no Rockport) */
+function faFrase(lo,hi,id){return id>hi?'Melhor do que o habitual para a idade':id<lo?'Abaixo do habitual para a idade: há margem para melhorar':'Em linha com a idade'}
+function faUI(){const el=$('faWrap'),vo2=R.testes&&R.testes.vo2,fa=R.idade?idadeAptidao(vo2,R.sexo):null;R.fitAge=fa?fa.a:null;R.fitLo=R.fitHi=null;el.hidden=!fa;if(!fa)return;
+  R.fitLo=idadeAptidao(vo2+5,R.sexo).a;R.fitHi=idadeAptidao(vo2-5,R.sexo).a;const cl=R.idade>R.fitHi?'g':R.idade<R.fitLo?'r':'n';
+  el.innerHTML=`<div class="fa ${cl}"><div><small>Idade cardiorrespiratória</small><b>${R.fitLo}–${R.fitHi}<span> anos</span></b><em>${faFrase(R.fitLo,R.fitHi,R.idade)} (${R.idade})</em></div>
+   <p>Idades em que o VO₂máx estimado (${f1(vo2)} ml/kg/min) é o valor mediano do mesmo sexo, nas normas do Cooper Institute. O intervalo é largo porque um teste de campo erra cerca de ±5 ml/kg/min. Fala só da capacidade aeróbia, não da saúde global. Para ver progresso, usa o VO₂máx.</p></div>`}
 /* v19: coerência com a avaliação anterior */
 var METN={jp3:'pregas (3)',jp7:'pregas (7)',bio:'bioimpedância'};
 function coerencia(prev){const el=$('cohMsg');if(!prev){el.hidden=true;return}
@@ -1985,7 +2011,7 @@ async function gerarPDF(x,ret){
   H('Metodologia e referências');
   ['Triagem: Physical Activity Readiness Questionnaire for Everyone (PAR-Q+), versão 2025 (PAR-Q+ Collaboration, 01-11-2024), com perguntas de seguimento; com Sim no seguimento, ePARmed-X+.',
    'Treino de força: ACSM Position Stand (2026), Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults, Med Sci Sports Exerc 58(4):851–872, doi:10.1249/MSS.0000000000003897. Atividade física: OMS (2020).',
-   'Atividade física: IPAQ versão curta (Craig et al., 2003; protocolo de pontuação IPAQ, 2005). Sono: National Sleep Foundation (Hirshkowitz et al., 2015). Idade de aptidão: idade em que o VO2máx estimado iguala a mediana do Cooper Institute (conceito de Nes et al., 2014).',
+   'Atividade física: IPAQ versão curta (Craig et al., 2003; protocolo de pontuação IPAQ, 2005). Sono: National Sleep Foundation (Hirshkowitz et al., 2015).',
    'IMC e relação cintura/anca: Organização Mundial da Saúde. Perímetro da cintura: pontos de corte OMS/IDF para populações europeias, medido no ponto médio entre a última costela e a crista ilíaca.',
    'Relação cintura/altura: Ashwell, Gunn & Gibson (2012), Obesity Reviews. Classificação de %MG: American Council on Exercise (ACE).',
    'Composição corporal: Jackson & Pollock (1978, 1980); Siri (1961). Metabolismo basal: Mifflin-St Jeor (1990) ou Katch-McArdle (com massa magra conhecida).',
@@ -2066,12 +2092,7 @@ async function gerarPDFCliente(x,ret){
     doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(...K);doc.text(W(v),cx0+4,y+15);
     if(k){doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(...AMIG[k][1]);doc.text(W(AMIG[k][0]),cx0+4,y+20.5)}});
   y+=32;
-  if(x.fitAge&&x.idade){const d=x.fitAge-x.idade;room(24);doc.setFillColor(20,20,20);doc.roundedRect(M,y,CW,20,2,2,'F');
-    doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...G);doc.text(W('IDADE DE APTIDÃO FÍSICA'),M+5,y+6.5);
-    doc.setFont('times','normal');doc.setFontSize(22);doc.setTextColor(255,255,255);doc.text(String(x.fitAge),M+5,y+16);const wv=doc.getTextWidth(String(x.fitAge));
-    doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(200,195,185);doc.text(W(' anos'),M+5+wv,y+16);
-    doc.setFontSize(10);doc.setTextColor(...(d<=-2?[120,200,150]:d>=2?[235,140,130]:[226,196,133]));doc.text(W(d<=-2?`O teu corpo tem a aptidão de alguém ${-d} anos mais novo.`:d>=2?`Tens margem para rejuvenescer ${d} anos de aptidão.`:'A tua aptidão está em linha com a tua idade.'),M+42,y+9.5);
-    doc.setFontSize(7.5);doc.setTextColor(160,155,145);doc.text(W('Pelo VO2máx estimado, comparado com a mediana da tua idade e sexo (Cooper Institute).'),M+42,y+15.5);y+=26}
+  
   if(x.vida&&(x.vida.cat||x.vida.sono!=null)){const v=x.vida;P([v.cat&&`Atividade semanal: ${f0(v.oms)} min (meta da OMS: 150–300)`,v.sono!=null&&`sono: ${f1(v.sono)} h (recomendado ${v.sonoRec[0]}–${v.sonoRec[1]} h)`].filter(Boolean).join(' · ')+'.',{fs:9.5,c:[90,90,90]});y+=2}
   // resultados simples
   const lin=[];
@@ -2397,7 +2418,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-irs]');if(
 setTimeout(cockpit,0);setTimeout(cockpit,800);
 /* essencial / completo */
 {const L=[$('email').closest('.f'),$('bImpPC').parentElement,document.querySelector('.mpBox'),document.querySelector('.ipaq'),document.querySelector('.medBar'),$('anca').closest('.f'),$('per_braco').closest('.grid').previousElementSibling,$('per_braco').closest('.grid'),document.querySelector('.impBar'),document.querySelector('.isakBar'),$('chips')];L.forEach(e=>e.classList.add('op'));
- const N={'sec-cli':'e-mail, meta pessoal, importar histórico','sec-vida':'obstáculos, atividade da semana','sec-pq':'documentos e parecer do médico','sec-ant':'anca e outros perímetros','sec-comp':'importar pesagem, medição repetida','testes':'todos os outros testes'};
+ const N={'sec-cli':'meta pessoal e ciclo, e-mail, importar histórico','sec-vida':'obstáculos, atividade da semana','sec-pq':'documentos e parecer do médico','sec-ant':'anca e outros perímetros','sec-comp':'importar pesagem, medição repetida','testes':'todos os outros testes'};
  Object.entries(N).forEach(([id,t])=>{const b=document.createElement('button');b.type='button';b.className='maisB';b.dataset.t=t;b.innerHTML=`+ Mais opções <small>${t}</small>`;b.onclick=()=>maisSec($(id),!$(id).classList.contains('mais'));const nx=$(id).querySelector('.nxt');$(id).insertBefore(b,nx)})}
 function maisSec(sec,on){sec.classList.toggle('mais',on);const b=sec.querySelector('.maisB');if(b)b.innerHTML=on?'− Mostrar só o essencial':`+ Mais opções <small>${b.dataset.t}</small>`}
 function aplicaModo(){let m='ess',a='1';try{m=localStorage.getItem('lp-modo')||'ess';a=localStorage.getItem('lp-ajuda')||'1'}catch(e){}document.body.classList.toggle('ess',m!=='full');$('etH').hidden=a==='0';document.querySelectorAll('[data-modo]').forEach(b=>b.setAttribute('aria-checked',(b.dataset.modo==='full')===(m==='full')));pintaPasso()}
@@ -2409,7 +2430,7 @@ function fimUI(){const F=faltas(),G=F.some(f=>f[0]==='consent'||f[1]==='nome'||f
   if(fimUI.h!==h){fimUI.h=h;$('fimF').innerHTML=h}$('fimD').innerHTML=`Próxima avaliação sugerida: <b>${dPT(R.reav||addDays(R.data||today(),56))}</b>. Depois de guardares, marcas em Clientes.`}
 $('bFimG').onclick=$('bSave2').onclick=()=>$('bSave').click();
 /* exemplo: à parte, nunca guardado */
-$('bDemo').onclick=()=>{limparTudo();DEMO=true;const V={nome:'Cliente exemplo',nasc:'1988-03-15',peso:84,altura:178,cintura:92,anca:100,pas:124,pad:78,fcr:66,p_peito:14,p_abdominal:24,p_coxa:18,t_cooper:2200,t_flex:20,t_sr:27,obj:'Perda de gordura',ad_exp:'parou',ad_dias:'3',ad_min:'45',ad_loc:'gin',ad_dor:'joe',ad_dorN:'lig',ad_conf:'7'};
+$('bDemo').onclick=()=>{limparTudo();DEMO=true;const V={nome:'Cliente exemplo',nasc:'1988-03-15',peso:84,altura:178,cintura:92,anca:100,pas:124,pad:78,fcr:66,p_peito:14,p_abdominal:24,p_coxa:18,t_cooper:2200,t_flex:20,t_sr:27,obj:'Perda de gordura',ad_exp:'parou',ad_dias:'3',ad_min:'45',ad_loc:'gin',ad_dor:'nada',ad_conf:'7'};
   Object.entries(V).forEach(([k,v])=>$(k).value=v);$('sx_m').checked=true;PQR=PARQ.map(()=>false);calc();demoUI();scrollTo(0,0)};
 $('demoX').onclick=()=>{limparTudo();demoUI();$('nome').focus()};
 function demoUI(){$('demoB').hidden=!DEMO;$('demoP').hidden=DEMO||!!$('nome').value.trim()}
@@ -2820,7 +2841,7 @@ function aprSlides(){calc();const r=R,S=[],nm=esc(String(r.nome||'').trim().spli
   S.push(`<div class="as capa"><span class="lvl">${dPT(r.data)}</span><h1>${nm&&nm!=='Sem'?nm+', ':''}${prev?'vamos ver o teu progresso.':'este é o teu ponto de partida.'}</h1><p>O teu corpo, a tua aptidão${prev?', o que mudou':''} e o caminho até ao teu objetivo.</p><div class="aLogo">LP</div></div>`);
   if(r.mg!=null||r.peso!=null)S.push(`<div class="as"><span class="lvl">COMPOSIÇÃO CORPORAL</span><h2>Do que é feito o teu peso</h2><div class="akg">${k('% massa gorda',r.mg,'%',r.mg!=null&&cls.mg(r.mg,r.sexo))}${k('Massa magra',r.mm,'kg')}${k('Peso',r.peso,'kg')}${k('Cintura',r.cintura,'cm',r.cintura&&cls.cin(r.cintura,r.sexo),0)}${k('IMC',r.imc,'',r.imc&&cls.imc(r.imc))}</div>${r.mm!=null&&r.peso?`<div class="abar2"><span style="--w:${(r.mm/r.peso*100).toFixed(1)}%"><b>Massa magra ${Math.round(r.mm/r.peso*100)}%</b></span><i>Gorda ${Math.round(100-r.mm/r.peso*100)}%</i></div>`:''}</div>`);
   const cats=r.testes&&r.testes.cats||[];
-  if(cats.length)S.push(`<div class="as"><span class="lvl">APTIDÃO FÍSICA</span><h2>Como o teu corpo responde</h2><div class="acol">${cats.length>=3&&$('radar').innerHTML?`<div class="arad">${$('radar').innerHTML}</div>`:''}<div class="acats">${cats.map(c=>`<div class="acat"><span>${esc(c.nome)}</span><div><i style="--w:${Math.max(4,Math.min(100,c.avg/5*100)).toFixed(0)}%" class="${dotC(Math.round(c.avg))}"></i></div><b>${f1(c.avg)}<small>/5</small></b></div>`).join('')}${r.fitAge&&r.idade?`<div class="afa"><small>Idade de aptidão</small><b data-n="${r.fitAge}" data-d="0">0</b><i>anos</i><em>${r.fitAge<r.idade?`${r.idade-r.fitAge} anos mais jovem que a tua idade real`:r.fitAge>r.idade?`a tua idade real é ${r.idade}: há margem para recuperar`:'igual à tua idade real'}</em></div>`:''}</div></div></div>`);
+  if(cats.length)S.push(`<div class="as"><span class="lvl">APTIDÃO FÍSICA</span><h2>Como o teu corpo responde</h2><div class="acol">${cats.length>=3&&$('radar').innerHTML?`<div class="arad">${$('radar').innerHTML}</div>`:''}<div class="acats">${cats.map(c=>`<div class="acat"><span>${esc(c.nome)}</span><div><i style="--w:${Math.max(4,Math.min(100,c.avg/5*100)).toFixed(0)}%" class="${dotC(Math.round(c.avg))}"></i></div><b>${f1(c.avg)}<small>/5</small></b></div>`).join('')}</div></div></div>`);
   if(prev)S.push(`<div class="as"><span class="lvl">EVOLUÇÃO</span><h2>O que mudou mesmo</h2><div class="amud">${r.mud.map(m=>`<div class="am ${m.cls}"><span>${esc(m.l)}</span><b>${m.txt}</b><em>${m.real===true?'✓ mudança real':m.real===false?'≈ dentro do erro de medição':''}</em></div>`).join('')}</div><p class="anote">Só marcamos "real" quando a diferença ultrapassa o erro de medição publicado para cada medida.</p></div>`);
   if(r.meta&&(r.meta.txt||r.meta.pct!=null))S.push(`<div class="as"><span class="lvl">A TUA META</span><h2>${r.meta.pct!=null&&r.meta.ini&&r.meta.ini.d!==r.data?'Como vai a tua meta':'O teu ponto de partida'}</h2><div class="aMeta">${mpHTML(r.meta,true)}</div></div>`);
   const mt=r.metas||[];if(mt.length||r.previsao)S.push(`<div class="as"><span class="lvl">OBJETIVOS</span><h2>Para onde vamos</h2><ol class="amet">${mt.slice(0,5).map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${r.previsao?`<p class="aprev">${esc(r.previsao)}</p>`:''}</div>`);
@@ -3069,7 +3090,7 @@ async function partilhar(x){if(precisaNuvem())return;if(!x){say('Guarda a avalia
   const snap={v:1,nome:x.nome,data:x.data,sexo:x.sexo,idade:x.idade,obj:x.obj,
     comp:[['% massa gorda',x.mg,'%',x.mg!=null&&C(cls.mg,x.mg,x.sexo),1],['Massa magra',x.mm,'kg',null,1],['Peso',x.peso,'kg',null,1],['Cintura',x.cintura,'cm',x.cintura&&C(cls.cin,x.cintura,x.sexo),0],['IMC',x.imc,'',x.imc&&C(cls.imc,x.imc),1]].filter(z=>z[1]!=null),
     cats:cats.map(c=>({nome:c.nome,avg:c.avg})),radar:cats.length>=3?C(radarSVG,cats,mesmoModo(prev,x)&&prev.testes&&prev.testes.cats?Object.assign([...prev.testes.cats],{data:prev.data}):null):'',
-    fitAge:x.fitAge||null,mud:(x.mud||[]).map(m=>({l:m.l,txt:m.txt,cls:m.cls,real:m.real})),prevData:prev&&prev.data,metas:(x.metas||[]).slice(0,6),meta:x.meta||null,previsao:x.previsao||'',reav:x.reav||'',dist:x.dist?1:0,
+    mud:(x.mud||[]).map(m=>({l:m.l,txt:m.txt,cls:m.cls,real:m.real})),prevData:prev&&prev.data,metas:(x.metas||[]).slice(0,6),meta:x.meta||null,previsao:x.previsao||'',reav:x.reav||'',dist:x.dist?1:0,
     pt:{nome:'Luís Pereira',funcao:'Personal Trainer',local:'Fitness Factory Torres Vedras'}};
   const key=crypto.getRandomValues(new Uint8Array(32)),ak=await crypto.subtle.importKey('raw',key,'AES-GCM',false,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12));
   const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},ak,new TextEncoder().encode(JSON.stringify(snap))),cifra=b64u(iv)+'.'+b64u(ct),token=rndU(18),exp=new Date(Date.now()+30*864e5).toISOString();
@@ -3424,7 +3445,7 @@ async function entUI(){let w=$('entWrap');if(!w){const p=$('preWrap');if(!p)retu
   w.innerHTML=`<div class="preH"><h3>Entre avaliações</h3><span class="entCfg">${d?`Pulso a cada ${d} dias`:'Pulso desligado'}${e30?` · ${r30} de ${e30} responderam (30 dias)`:''} <button type="button" data-ent="cfg">Mudar</button></span></div>
   ${!C.length?'<p class="rgN" style="margin:0">Quando tiveres clientes avaliados nos últimos 6 meses, aparecem aqui: o pulso entre avaliações e os sinais de quem precisa de atenção.</p>':''}
   ${aten.length?`<h4 class="entT">Precisam de atenção</h4>${aten.map(z=>{const s=z.S[0],a=ACAO[s.t];return `<div class="entC ${s.lvl}"><div class="entN"><b>${esc(z.c.nome)}</b><div class="entS">${z.S.map(x=>`<span class="${x.lvl}">${esc(x.txt)}</span>`).join('')}</div><p><b>${a[0]}:</b> ${a[1]}</p></div>
-    <div class="entB">${z.c.x.tel?`<a class="btnL" target="_blank" rel="noopener" href="https://wa.me/${String(z.c.x.tel).replace(/\D/g,'').replace(/^(9\d{8})$/,'351$1')}?text=${encodeURIComponent(a[2].replace('{n}',z.c.pn))}">Mensagem</a>`:''}${z.P.length?`<button type="button" data-ent="hist" data-k="${esc(z.c.k)}">Pulsos</button>`:''}<button type="button" data-ent="ok" data-k="${esc(z.c.k)}" title="Já tratei: esconde até haver um sinal novo">Tratado</button></div></div>`}).join('')}`:C.length?'<p class="entOk">Sem sinais de alerta nos clientes acompanhados.</p>':''}
+    <div class="entB">${z.c.x.tel?`<a class="btnL" target="_blank" rel="noopener" href="https://wa.me/${String(z.c.x.tel).replace(/\D/g,'').replace(/^(9\d{8})$/,'351$1')}?text=${encodeURIComponent(a[2].replace('{n}',z.c.pn))}">Mensagem</a>`:''}${z.S.some(x=>x.t==='dor')?`<button type="button" data-dor="${esc(z.c.nome)}">Semáforo da dor</button>`:''}${z.P.length?`<button type="button" data-ent="hist" data-k="${esc(z.c.k)}">Pulsos</button>`:''}<button type="button" data-ent="ok" data-k="${esc(z.c.k)}" title="Já tratei: esconde até haver um sinal novo">Tratado</button></div></div>`}).join('')}`:C.length?'<p class="entOk">Sem sinais de alerta nos clientes acompanhados.</p>':''}
   ${d&&dev.length?`<h4 class="entT">Pulso a enviar <small>(${dev.length})</small></h4><div class="entD">${dev.map(z=>`<span><b>${esc(z.c.nome)}</b><button type="button" data-ent="env" data-k="${esc(z.c.k)}">Enviar pulso</button></span>`).join('')}</div>`:''}
   ${medP.length||medR.length?`<h4 class="entT">Pareceres médicos</h4>${medP.map(m=>`<div class="preC"><p><b>${esc(m.nome)}</b><small>Pedido a ${esc(dPT(new Date(m.enviado).toISOString().slice(0,10)))} · à espera do médico até ${esc(dPT(m.expira.slice(0,10)))}</small></p></div>`).join('')}${medR.map(m=>`<div class="preC"><p><b>${esc(m.nome)}</b><small>Parecer recebido a ${esc(dPT(new Date(m.resp).toISOString().slice(0,10)))}: <b class="${m.parecer==='apto'?'ok':m.parecer==='nao'?'bad':'warn'}">${esc(PAR[m.parecer]||'')}</b>. Está na ficha de saúde.</small></p></div>`).join('')}`:''}`}
 $('vCli').addEventListener('click',async e=>{const b=e.target.closest('[data-ent]');if(!b)return;const a=b.dataset.ent,k=b.dataset.k;await entLer();
@@ -3623,6 +3644,113 @@ async function abrirDiag(){const L=tpLer(),E=window.__lpErr.ler(),ps=await persi
   <div class="mbtns">${E.length?'<button data-dcp>Copiar erros</button><button data-dlp>Limpar erros</button>':''}<button class="pri" data-x>Fechar</button></div>`;$('setModal').classList.add('on')}
 $('setModal').addEventListener('click',async e=>{const h=k=>e.target.hasAttribute(k);if(h('data-diag'))abrirDiag();if(h('data-dlp')){window.__lpErr.limpar();abrirDiag()}
   if(h('data-dcp')){try{await navigator.clipboard.writeText(window.__lpErr.ler().map(x=>[new Date(x.t).toISOString(),x.v,x.o||'app',x.m,x.l,x.n+'x'].join(' | ')).join('\n'));say('Erros copiados.')}catch(x){say('Não foi possível copiar neste navegador.')}}});
+/* v41: ciclo fechado. A meta de uma avaliação é a hipótese; a reavaliação seguinte responde-lhe.
+   Os cortes (70% dos treinos, 70% do ritmo, 4 semanas) são regras práticas, não valores publicados. */
+var CIC_DEC={manter:'Manter o plano',simplificar:'Simplificar para cumprir',fora:'Trabalhar alimentação, sono ou stress',ajustar:'Ajustar o treino',meta:'Mudar a meta'};
+var CIC_AL=['longe do combinado','em parte','como combinado'];
+function cicAnterior(){const k=String(R.nome||'').toLowerCase();if(!k||!R.data)return null;
+  return LIST.filter(y=>String(y.nome||'').toLowerCase()===k&&y.data<R.data&&mesmoModo(y,R)&&y.meta&&(y.meta.alvo!=null||y.meta.hab||y.meta.freq)).sort((a,b)=>a.data<b.data?1:-1)[0]||null}
+function cicFmt(m,v){return v==null?'–':Number(v).toLocaleString('pt-PT',{minimumFractionDigits:0,maximumFractionDigits:1})+' '+m.un}
+function cicHip(m,de){if(!m||(m.alvo==null&&!m.freq))return '';const p=[];if(m.freq)p.push(`com ${m.freq} ${+m.freq===1?'treino':'treinos'} por semana`);
+  if(m.alvo!=null&&m.met!=='livre')p.push(`${String(m.lab).toLowerCase()} ${de!=null?`de ${cicFmt(m,de)} `:''}para ${cicFmt(m,m.alvo)}`+(m.data?` até ${dPT(m.data)}`:''));
+  const t=p.join(', ');return t.charAt(0).toUpperCase()+t.slice(1)}
+/* decisão pura, sem ler o ecrã: é isto que os testes verificam */
+function cicDecide(o){const d=o.dias,cima=o.alvo!=null&&o.a!=null?Math.sign(o.alvo-o.a):0;let res,g=null,esp=null;
+  if(o.alvo==null||o.met==='livre'||!cima)res='habito';
+  else if(o.metodo)res='metodo';
+  else if(o.b==null)res='medir';
+  else{g=(o.b-o.a)*cima;const tot=Math.abs(o.alvo-o.a);esp=o.prazo>0?tot*Math.min(1,d/o.prazo):null;const real=o.mdc!=null?g>=o.mdc:g>0;
+    if(real&&(g>=tot||esp==null||g>=.7*esp))res='sim';
+    else if(o.mdc!=null&&g>-o.mdc&&(g>=tot||(!real&&esp!=null&&esp<o.mdc)))res='curto';
+    else if(d<28&&!(o.mdc!=null&&g<=-o.mdc))res='curto';
+    else res=real?'parcial':'nao'}
+  const rz=o.freq&&o.feitos!=null?o.feitos/o.freq:null,sabe=rz!=null||o.ades!=null,baixa=(rz!=null&&rz<.7)||(o.ades!=null&&o.ades<=1);
+  const fora=[];if(o.alim!=null&&o.alim<2&&o.corpo)fora.push('alimentação');if(o.sono!=null&&o.sono<=2.5||o.horas!=null&&o.horas<7)fora.push('sono');if(o.st!=null&&o.st<=2.5)fora.push('stress');
+  let v;
+  if(res==='metodo'||res==='medir'||res==='curto')v=res;
+  else if(!sabe)v=res==='sim'?'sim':'semades';
+  else if(baixa)v=res==='sim'?'simbaixa':'adesao';
+  else if(res==='sim')v='sim';
+  else if(res==='habito')v='cumpriu';
+  else if(fora.length)v='fora';
+  else if(o.corpo&&o.alim==null)v='semalim';
+  else v='plano';
+  return{res,v,g,esp,fora,baixa}}
+var CIC_V={
+  metodo:['neu','Não dá para comparar','A medição foi feita com métodos diferentes.','Mede hoje também com o método da última avaliação, ou começa um ciclo novo.','','Vamos medir da mesma forma para comparar com rigor.'],
+  medir:['neu','Falta medir','Ainda não há valor de hoje para a meta combinada.','Faz essa medição para fechar o ciclo.','',''],
+  curto:['neu','Cedo para concluir','A mudança esperada até hoje ainda se confunde com o erro da medição, ou passaram menos de 4 semanas.','Mantém o plano e volta a medir daqui a 4 a 8 semanas.','manter','Ainda é cedo para concluir. Seguimos o plano e voltamos a medir.'],
+  sim:['up','Funcionou','O resultado acompanhou o que foi combinado.','Mantém o que está a resultar e combina a próxima meta.','manter','O que combinámos está a resultar. Vamos manter e definir o próximo passo.'],
+  simbaixa:['up','Resultado bom, adesão baixa','A meta avançou, mas os treinos ou o hábito ficaram abaixo do combinado. O plano pode não explicar o resultado.','Pergunta o que mais mudou e combina uma frequência que seja realista.','simplificar','Bom resultado. Vamos acertar a frequência ao teu dia a dia.'],
+  adesao:['warn','Faltou adesão','Os treinos ou o hábito ficaram abaixo do combinado: o plano ainda não foi posto à prova.','Não mudes já o treino. Reduz para o que o cliente consegue cumprir e resolve o obstáculo principal.','simplificar','Vamos simplificar o plano para caber melhor na tua semana.'],
+  semades:['warn','Falta saber a adesão','Sem saber quantos treinos foram feitos, não dá para separar “plano errado” de “plano não cumprido”.','Preenche os treinos feitos por semana, junto à meta pessoal.','',''],
+  semalim:['warn','Falta confirmar a alimentação','Os treinos foram cumpridos, mas esta meta depende muito da alimentação.','Pergunta pela alimentação antes de mexer no treino.','','Treinaste como combinado. Vamos olhar também para a alimentação.'],
+  fora:['warn','Rever fatores fora do treino','Os treinos foram cumpridos. O que ficou aquém foi: {f}.','Trabalha primeiro esse ponto e mantém o treino estável, para saberes o que fez efeito.','fora','Treinaste como combinado. O próximo passo está fora do treino: {f}.'],
+  plano:['down','Ajustar o plano','A adesão foi boa, sem sinais de outro travão, e o resultado ficou aquém.','Muda uma coisa de cada vez (séries por músculo, carga ou frequência) e volta a medir em 4 a 8 semanas.','ajustar','Cumpriste a tua parte. Agora cabe-nos ajustar o treino.'],
+  cumpriu:['up','Combinado cumprido','A meta não tinha número, por isso só dá para avaliar o que foi cumprido.','Junta um número à próxima meta, para veres também o resultado.','manter','Cumpriste o que combinámos. Vamos dar o próximo passo.']};
+function cicloCalc(){const P=cicAnterior();if(!P){R.ciclo=null;return null}
+  const m=P.meta,M=MPM[m.met]||MPM.livre,num=i=>{const v=parseFloat(String($(i).value).replace(',','.'));return isFinite(v)?v:null},dias=Math.round((new Date(R.data)-new Date(P.data))/864e5);
+  const a=M[2](P),b=M[2](R),comp=m.met==='mg'||m.met==='mm',z=M[3]&&MDC[M[3]];
+  const pu=(ENT&&ENT.resp||[]).filter(q=>q.k===kNome(R.nome)&&!q.del&&q.data>=P.data&&q.data<=R.data);
+  const o={dias,met:m.met,alvo:m.alvo,a,b,metodo:comp&&!mesmoMet(P,R),prazo:m.data?(new Date(m.data)-new Date(P.data))/864e5:null,mdc:z?z.v:null,freq:+m.freq||null,feitos:num('mp_feitos'),ades:num('mp_ades'),alim:num('mp_alim'),
+    corpo:['peso','mg','cintura','mm'].includes(m.met),sono:mediaN(pu.map(q=>q.so)),st:mediaN(pu.map(q=>q.st)),horas:n('v_sono')};
+  const D=cicDecide(o),V=CIC_V[D.v],f=D.fora.join(', ').replace(/, ([^,]*)$/,' e $1'),t=s=>s.replace('{f}',f);
+  return R.ciclo={de:P.data,dias,met:m.met,lab:M[0],un:M[1],a,b,alvo:m.alvo,freq:o.freq,feitos:o.feitos,ades:o.ades,alim:o.alim,hip:cicHip(m,a),pulsos:pu.length,sono:o.sono,st:o.st,horas:o.horas,semMdc:!z&&m.met!=='livre'&&m.alvo!=null,v:D.v,cls:V[0],tit:V[1],porque:t(V[2]),fazer:V[3],sug:V[4],cl:t(V[5]),dec:$('mp_dec').value||''}}
+function cicUI(){const c=R.ciclo,w=$('cicRes'),P=cicAnterior();$('cicIn').hidden=!P;w.hidden=!c;if(!c)return;$('cicT').textContent='O que aconteceu desde '+dPT(c.de);
+  const L=[];if(c.hip)L.push(['Combinado',esc(c.hip)]);
+  if(c.a!=null&&c.b!=null&&c.alvo!=null&&c.v!=='metodo')L.push(['Resultado',`${cicFmt(c,c.a)} → ${cicFmt(c,c.b)}, em ${Math.round(c.dias/7)} semanas`]);
+  L.push(['Treinos',c.feitos!=null?`${String(c.feitos).replace('.',',')} por semana${c.freq?`, de ${c.freq} combinados`:''}`:'por preencher']);
+  if(c.ades!=null)L.push(['Hábito',ADES[c.ades].toLowerCase()]);if(c.alim!=null)L.push(['Alimentação',CIC_AL[c.alim]]);
+  if(c.pulsos)L.push(['Pulsos',`${c.pulsos} ${c.pulsos===1?'resposta':'respostas'}; sono ${c.sono==null?'–':f1(c.sono)} e stress ${c.st==null?'–':f1(c.st)} (5 é o melhor)`]);
+  const H=LIST.filter(y=>String(y.nome||'').toLowerCase()===String(R.nome).toLowerCase()&&y.data<R.data&&y.ciclo).sort((a,b)=>a.data<b.data?1:-1).slice(0,5);
+  w.innerHTML=`<h3>Resposta ao último ciclo</h3><span class="mpS ${c.cls}">${esc(c.tit)}</span><dl>${L.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>
+   <p class="cicA">${esc(c.porque)}</p><p class="cicA"><b>${c.dec?'Decidiste: '+esc(CIC_DEC[c.dec]||'')+'.':c.sug?'Sugestão: '+esc(CIC_DEC[c.sug])+'.':'O que fazer:'}</b> ${esc(c.fazer)}</p>
+   ${H.length?`<details><summary>Ciclos anteriores (${H.length})</summary><ul>${H.map(y=>`<li>${dPT(y.data)}: ${esc(y.ciclo.lab)}, ${esc(String(y.ciclo.tit).toLowerCase())}${y.ciclo.dec?'. Decisão: '+esc((CIC_DEC[y.ciclo.dec]||'').toLowerCase()):''}</li>`).join('')}</ul></details>`:''}
+   <p class="hint">Mostra o que aconteceu ao mesmo tempo, não prova a causa. ${c.semMdc?'Esta medida não tem erro de medição publicado na app: lê com cautela. ':''}Os cortes usados são regras práticas; a decisão é tua.</p>`}
+{const _m=mpCalc;mpCalc=function(){const m=_m.apply(this,arguments);let c=null;try{c=cicloCalc()}catch(e){R.ciclo=null}
+  const fq=$('mp_freq').value||'';
+  if(m){m.freq=+(fq||$('ad_dias').value)||null;
+    if((m.met==='mg'||m.met==='mm')&&m.ini&&m.ini.d!==R.data){const q=LIST.find(y=>String(y.nome||'').toLowerCase()===String(R.nome||'').toLowerCase()&&y.data===m.ini.d);
+      if(q&&!mesmoMet(q,R))Object.assign(m,{pct:null,esperado:null,prevista:'',estado:'Método diferente do inicial: não comparável',cls:'neu',msg:'Repete com o mesmo método, ou define um novo ponto de partida.'})}
+    m.hip=cicHip(m,m.ini&&m.ini.v);const z=(MPM[m.met]||[])[3]&&MDC[MPM[m.met][3]];
+    if(!m.aviso&&z&&m.alvo!=null&&m.ini&&m.pct!=null&&m.pct<100&&Math.abs(m.alvo-m.ini.v)<z.v)m.aviso=`Esta meta pede menos do que o erro da medição (${String(z.v).replace('.',',')}${z.u}): mesmo cumprida, não vai dar para a confirmar. Escolhe um alvo maior ou outra medida.`;
+    if(c&&c.cl)m.msg=c.cl}
+  else if(fq){R.meta={txt:'',met:'livre',lab:MPM.livre[0],un:'',dec:0,alvo:null,data:'',hab:'',ades:null,ini:null,cur:null,pct:null,esperado:null,estado:'',cls:'neu',prevista:'',msg:c&&c.cl||'',aviso:'',freq:+fq,hip:''};R.meta.hip=cicHip(R.meta);return R.meta}
+  return m}}
+{const _h=mpHTML;mpHTML=function(m){const t=_h.apply(this,arguments);return m&&m.hip?`<p class="mpP">Combinado: <b>${esc(m.hip)}</b></p>`+t:t}}
+{const _u=mpUI;mpUI=function(){const r=_u.apply(this,arguments);try{cicUI()}catch(e){$('cicRes').hidden=true}return r}}
+{const _c=mpCarregar;mpCarregar=function(x){$('mp_freq').value=x&&x.meta&&x.meta.freq||'';['mp_feitos','mp_alim','mp_dec'].forEach(i=>$(i).value='');return _c.apply(this,arguments)}}
+{const _a=abrirRegisto;abrirRegisto=function(x){const r=_a.apply(this,arguments),c=x&&x.ciclo;if(c){$('mp_feitos').value=c.feitos??'';$('mp_alim').value=c.alim??'';$('mp_dec').value=c.dec||'';calc()}return r}}
+{const _l=limparTudo;limparTudo=function(){['mp_freq','mp_feitos','mp_alim','mp_dec'].forEach(i=>$(i).value='');return _l.apply(this,arguments)}}
+
+/* v41: semáforo da dor. Orienta a carga e o encaminhamento; não diagnostica.
+   Limite de 5/10 e regresso ao normal na manhã seguinte: Silbernagel et al., 2007 (tendinopatia de Aquiles). */
+var DOR_URG=[['u1','Dificuldade nova em urinar ou evacuar, ou dormência entre as pernas'],['u2','Dor no peito, falta de ar fora do normal ou desmaio'],['u3','Trauma recente com deformidade, ou não consegue apoiar ou mexer']];
+var DOR_ENC=[['e1','Fraqueza ou dormência num braço ou perna, sobretudo se estiver a piorar'],['e2','Dor que não alivia em nenhuma posição ou que acorda à noite'],['e3','Febre, perda de peso sem explicação ou história de cancro'],['e4','Queda ou pancada em pessoa idosa, com osteoporose ou a tomar corticoides'],['e5','Articulação quente, vermelha e inchada']];
+function dorDecide(o){if(o.urg)return['r','Parar e pedir ajuda médica já',['Não treina hoje.','Liga 112 ou encaminha para a urgência.']];
+  if(o.enc)return['r','Encaminhar para o médico antes de treinar',['Suspende o treino da zona até haver indicação médica.','Regista o que o cliente disse.']];
+  if(o.d==null||!o.manha||!o.tend)return['','Responde às três perguntas',[]];
+  const x=o.dur==='2'?['Dura há mais de 2 semanas: sugere avaliação por médico ou fisioterapeuta.']:[];
+  if(o.d>5||(o.manha==='nao'&&o.tend==='pior'))return['r','Vermelho: parar o que provoca a dor',['Troca ou retira o exercício que a provoca. Treina o resto sem dor.','Se não melhorar em poucos dias, encaminha.',...x]];
+  if(o.d>=3||o.manha==='nao'||o.tend==='pior')return['y','Amarelo: treinar com ajuste',[o.manha==='nao'||o.tend==='pior'?'Baixa a carga, as séries ou a amplitude até a dor voltar ao normal na manhã seguinte.':'Mantém a carga; não aumentes enquanto a dor não descer.','Volta a perguntar no próximo treino.',...x]];
+  return['g','Verde: treinar e progredir com calma',['Segue o plano, com atenção à técnica.','Volta a perguntar se a dor subir.',...x]]}
+function abrirDor(nome){const no=nome||String($('nome').value||'').trim(),meu=no&&kNome(no)===kNome(String($('nome').value||'').trim()),cx=(L,g)=>L.map(([k,l])=>`<label><input type="checkbox" data-dg="${g}" value="${k}">${l}</label>`).join('');
+  const sel=(id,l,o)=>`<label class="f">${l}<select id="${id}"><option value="">—</option>${o.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></label>`;
+  $('setBox').innerHTML=`<span class="lvl">SEMÁFORO DA DOR</span><h3 id="setT">${esc(no||'Cliente')}</h3>
+  <fieldset class="dorF"><legend>Primeiro, algum destes sinais?</legend>${cx(DOR_URG,'urg')}${cx(DOR_ENC,'enc')}</fieldset>
+  <div class="dorG"><label class="f">Onde dói<input id="dr_l" autocomplete="off" placeholder="Ex.: joelho direito, ao agachar"></label>${sel('dr_d','Pior dor no treino (0 a 10)',[...Array(11)].map((_,i)=>[i,i]))}${sel('dr_m','Na manhã seguinte, voltou ao normal?',[['sim','Sim'],['nao','Não']])}${sel('dr_t','De semana para semana',[['melhor','A melhorar'],['igual','Igual'],['pior','A piorar']])}${sel('dr_s','Há quanto tempo',[['1','Até 2 semanas'],['2','Mais de 2 semanas']])}</div>
+  <div class="dorO" id="dr_o" role="status"></div>
+  <p class="rgN">Orientação para o treino, não é diagnóstico. O limite de 5 em 10 foi testado em tendinopatia de Aquiles; noutras zonas usa-o como referência prudente. Se tiveres dúvidas, encaminha.</p>
+  <div class="mbtns">${meu?'<button type="button" id="dr_j">Juntar às observações</button>':''}<button type="button" id="dr_c">Copiar</button><button class="pri" data-x>Fechar</button></div>`;
+  let txt='';const up=()=>{const v=i=>$(i).value,mk=[...$('setBox').querySelectorAll('[data-dg]:checked')],o={urg:mk.some(c=>c.dataset.dg==='urg'),enc:mk.some(c=>c.dataset.dg==='enc'),d:v('dr_d')===''?null:+v('dr_d'),manha:v('dr_m'),tend:v('dr_t'),dur:v('dr_s')},[c,t,A]=dorDecide(o);
+    $('dr_o').className='dorO '+c;$('dr_o').innerHTML=`<b>${t}</b>${A.length?`<ul>${A.map(a=>`<li>${a}</li>`).join('')}</ul>`:''}`;
+    const s=mk.map(q=>[...DOR_URG,...DOR_ENC].find(z=>z[0]===q.value)[1]);txt=c?`Dor (${dPT(today())})${v('dr_l').trim()?', '+v('dr_l').trim():''}: ${t}.`+(o.d!=null?` Pior dor ${o.d}/10.`:'')+(o.manha?` Manhã seguinte: ${o.manha==='sim'?'normal':'ainda com dor'}.`:'')+(o.tend?` Tendência: ${{melhor:'a melhorar',igual:'igual',pior:'a piorar'}[o.tend]}.`:'')+(s.length?' Sinais: '+s.join('; ')+'.':''):'';
+    ['dr_j','dr_c'].forEach(i=>{if($(i))$(i).disabled=!txt})};
+  $('setBox').querySelectorAll('input,select').forEach(e=>e.addEventListener('input',up));up();
+  $('dr_c').onclick=async()=>{try{await navigator.clipboard.writeText(txt);say('Registo da dor copiado.')}catch(e){say('Não foi possível copiar neste navegador.')}};
+  if($('dr_j'))$('dr_j').onclick=()=>{const b=$('obs');b.value=(b.value.trim()?b.value.trim()+'\n':'')+txt;sujo=true;b.dispatchEvent(new Event('input',{bubbles:true}));guardarRascunho();$('setModal').classList.remove('on');say('Junto às observações. Falta guardar a avaliação.')};
+  $('setModal').classList.add('on')}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dor]');if(b)abrirDor(b.dataset.dor)});
 /* v19: fontes e versões */
 var FONTES_REV='2026-12-25';
 var FONTES=[
@@ -3644,8 +3772,11 @@ var FONTES=[
  ['Equilíbrio','Apoio unipodal, normas por idade','Springer et al., J Geriatr Phys Ther','2007',''],
  ['Força de preensão','Centis por idade e sexo; força baixa EWGSOP2','Dodds et al., PLoS ONE · Cruz-Jentoft et al., Age Ageing','2014 · 2019','https://doi.org/10.1093/ageing/afy169'],
  ['1RM estimado','Equação de Brzycki','J Phys Educ Recreat Dance','1993',''],
+ ['Erro do VO₂máx','Teste de Rockport: r = 0,88 e erro-padrão de 5,0 ml/kg/min (usado como aproximação também no Cooper)','Kline et al., Med Sci Sports Exerc 19(3):253–259','1987','https://pubmed.ncbi.nlm.nih.gov/3600239/'],
+ ['Semáforo da dor','Modelo de monitorização da dor (limite 5/10), testado em tendinopatia de Aquiles','Silbernagel et al., Am J Sports Med 35(6):897–906','2007','https://doi.org/10.1177/0363546506298279'],
+ ['Sinais de alerta','International Framework for Red Flags for Potential Serious Spinal Pathologies','Finucane et al., J Orthop Sports Phys Ther 50(7):350–372','2020','https://doi.org/10.2519/jospt.2020.9971'],
  ['Movimento','Functional Movement Screen','Cook et al.','2014',''],
- ['Idade de aptidão','Idade em que o VO₂máx iguala a mediana do Cooper Institute; conceito de idade de aptidão','Nes et al., Med Sci Sports Exerc','2014','https://doi.org/10.1249/MSS.0000000000000219'],
+ ['Idade cardiorrespiratória','Intervalo de idades em que o VO₂máx (±5 ml/kg/min) iguala a mediana do Cooper Institute; conceito de idade de aptidão','Nes et al., Med Sci Sports Exerc','2014','https://doi.org/10.1249/MSS.0000000000000219'],
  ['Atividade física','IPAQ versão curta e protocolo de pontuação','Craig et al., Med Sci Sports Exerc','2003','https://doi.org/10.1249/01.MSS.0000078924.61453.FB'],
  ['Sono','Duração recomendada por idade','Hirshkowitz et al., Sleep Health (NSF)','2015','https://doi.org/10.1016/j.sleh.2014.12.010']];
 function fontesUI(){const el=document.getElementById('srcT');if(!el)return;
