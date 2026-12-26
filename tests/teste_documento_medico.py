@@ -22,7 +22,7 @@ try:
   pg.locator("#saudeRes").screenshot(path="/tmp/sdres.png");print("aside:",pg.inner_text("#saudeAside").replace("\n"," | "))
   # reavaliar mantém ficha
   for i in range(7):pg.click(f"[data-pqr='{i}'][data-v='0']")
-  pg.click("#cs_dados");pg.click("#cs_verdade");pg.locator("#sig").scroll_into_view_if_needed();bx=pg.locator("#sig").bounding_box();pg.mouse.move(bx["x"]+30,bx["y"]+60);pg.mouse.down();pg.mouse.move(bx["x"]+200,bx["y"]+80,steps=6);pg.mouse.up()
+  pg.click("#cs_dados");pg.click("#cs_verdade");(pg.click("#cpcAlt") if pg.is_visible("#cpcAlt") else None);pg.locator("#sig").scroll_into_view_if_needed();bx=pg.locator("#sig").bounding_box();pg.mouse.move(bx["x"]+30,bx["y"]+60);pg.mouse.down();pg.mouse.move(bx["x"]+200,bx["y"]+80,steps=6);pg.mouse.up()
   pg.click("#bSave");pg.wait_for_timeout(1200);pg.click("#tCl");pg.wait_for_timeout(300);pg.click("[data-r]");pg.wait_for_timeout(800);print("após reavaliar, ficha visível:",pg.is_visible("#saudeRes"))
   print(errs);assert not errs
 finally: srv.kill()

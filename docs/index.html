@@ -39,7 +39,7 @@ input,select,button{font:inherit;font-size:16px;color:inherit}
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gAur" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v44 · ONLINE</span><span id="gClk">--:--:--</span></div>
+<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v44.1 · ONLINE</span><span id="gClk">--:--:--</span></div>
 <div class="gTel tr"><span id="gDate" aria-hidden="true"></span><span aria-hidden="true">TORRES VEDRAS</span></div>
 <div class="gTel bl" aria-hidden="true"><span>PROTOCOLO</span><b>PAR-Q+ 2025 · ACSM 2026</b></div>
 <div class="gTel br" aria-hidden="true"><span>ENCRIPTAÇÃO</span><b>PBKDF2 · SHA-256</b></div>
@@ -1015,6 +1015,13 @@ body.comp #testes .test.compOk .th h4::before{content:'✓';display:inline-grid;
 body.comp .posW{display:none!important}
 .posB{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--gold,#b8925a);background:none;color:var(--ink,#141210);font:600 13.5px Montserrat,sans-serif;cursor:pointer}
 .posB.on{border:0;background:linear-gradient(135deg,#e8d29e,#b48d52);color:#141210}.posB:disabled{opacity:.6;cursor:progress}
+
+/* v44.1: consentimento confirmado pelo avaliador no PC */
+.cpcW{margin:14px 0 6px;padding:16px;border-radius:16px;border:1px dashed var(--gold,#b8925a);background:rgba(184,146,90,.06)}.cpcW[hidden]{display:none}
+.cpcL{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.cpcL input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--gold,#b8925a)}
+.cpcL b{display:block;font-size:14.5px;line-height:1.4}.cpcL small{display:block;margin-top:4px;font-size:12.5px;color:var(--mute,#8a8478);line-height:1.45}
+.cpcAlt{margin:10px 0 0 34px;padding:0;border:0;background:none;color:var(--mute,#8a8478);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer}
+.sigw[hidden]{display:none}
 </style>
 <script>/* v39: registo de erros técnicos. Nunca guarda textos entre aspas, números longos, e-mails nem endereços completos. */
 window.__lpErr=(()=>{const K='lp-erros',V='v42',ler=()=>{try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return []}};
@@ -4126,6 +4133,28 @@ async function posPDFCli(x,o){const P0=x.postura;if(!P0||!P0.A||!P0.A.length)ret
   else P('Sem assimetrias relevantes: vamos manter o equilíbrio com treino dos dois lados por igual.');
   P('Pequenas diferenças entre lados são normais e comuns. Medimos para equilibrar o treino, não para diagnosticar.',{fs:8.5,c:[120,120,120]})}
 function posSnap(x){const A=posAtivos(x);if(!x.postura||!x.postura.A||!x.postura.A.length)return null;return {A:A.map(a=>({nome:a.nome,dir:a.dir,lvl:a.lvl,txt:PNIV[a.lvl]})),foco:posFoco(x).map(f=>({foco:f.foco,ex:f.ex.slice(0,2).map(e=>e[0])})),ok:!A.length}}
+/* v44.1: no PC (sem ecrã tátil) a assinatura com o rato dá lugar à confirmação do avaliador, com nome, data e hora.
+   No tablet e no telemóvel mantém-se a assinatura com o dedo. O RGPD não exige assinatura manuscrita: exige que o
+   responsável consiga demonstrar o consentimento (art. 7.º, n.º 1) e que, para dados de saúde, ele seja explícito (art. 9.º, n.º 2, al. a). */
+const SEMTOQUE=()=>{try{return navigator.maxTouchPoints===0&&!matchMedia('(any-pointer: coarse)').matches}catch(e){return false}};
+let CPC=false;
+(()=>{const w=document.querySelector('#consent .sigw');if(!w)return;
+  w.insertAdjacentHTML('beforebegin',`<div class="cpcW" id="cpcW" hidden><label class="cpcL"><input type="checkbox" id="cpcOk"><span><b>Confirmo que o cliente leu e aceitou estas autorizações à minha frente.</b><small>Fica registado o teu nome, a data e a hora em vez da assinatura (RGPD, art. 7.º, n.º 1). No tablet e no telemóvel, o cliente assina com o dedo.</small></span></label><button type="button" class="cpcAlt" id="cpcAlt">Prefiro recolher a assinatura</button></div>`);
+  const sb=document.querySelector('#consent .sigbar'),mostrar=pc=>{$('cpcW').hidden=!pc;w.hidden=pc;if(sb)sb.querySelector('#sigClr').hidden=pc};
+  const carimbo=()=>{const c=document.createElement('canvas');c.width=600;c.height=170;const g=c.getContext('2d'),d=new Date();g.fillStyle='#1a1a1a';g.font='600 22px Montserrat, Arial, sans-serif';g.fillText('Consentimento confirmado presencialmente',18,62);
+    g.font='18px Montserrat, Arial, sans-serif';g.fillStyle='#555';g.fillText(`pelo avaliador Luís Pereira · ${d.toLocaleDateString('pt-PT')} às ${d.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})}`,18,98);g.strokeStyle='#b8925a';g.lineWidth=2;g.beginPath();g.moveTo(18,120);g.lineTo(300,120);g.stroke();return c.toDataURL('image/png')};
+  $('cpcOk').onchange=()=>{CPC=$('cpcOk').checked;if(CPC)pintarSig(carimbo());else{limparSig();consUI();calc()}sujo=true;try{guardarRascunho()}catch(e){}};
+  $('cpcAlt').onclick=()=>{CPC=false;$('cpcOk').checked=false;mostrar(false);limparSig();consUI();calc()};
+  window.__lpCPC=x=>{const pc=SEMTOQUE()&&!window.__lpComp;CPC=!!(x&&x.consPC);if(!pc){mostrar(false);return}
+    if(x&&x.assin&&!x.consPC){mostrar(false);return}// assinatura real já recolhida: mostra-a
+    mostrar(true);$('cpcOk').checked=CPC};
+  window.__lpCPC(null)})();
+{const _c=calc;calc=function(){const r=_c.apply(this,arguments);R.consPC=CPC||undefined;return r}}
+{const _a=abrirRegisto;abrirRegisto=function(x){const r=_a.apply(this,arguments);try{window.__lpCPC(x)}catch(e){}return r}}
+{const _l=limparTudo;limparTudo=function(){const r=_l.apply(this,arguments);try{window.__lpCPC(null)}catch(e){}return r}}
+{const _rv=reavaliar;reavaliar=function(x){const r=_rv.apply(this,arguments);try{window.__lpCPC(null)}catch(e){}return r}}
+{const _cu=consUI;consUI=function(){const r=_cu.apply(this,arguments);const st=$('csState');if(st&&!$('cpcW').hidden)st.textContent=st.textContent.replace('assinatura','a tua confirmação');return r}}
+consUI();
 /* v19: fontes e versões */
 var FONTES_REV='2026-12-25';
 var FONTES=[

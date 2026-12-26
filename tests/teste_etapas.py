@@ -39,7 +39,7 @@ try:
     seg();assert at()=="testes";ok();assert A.is_visible("#t_flex") and not A.is_visible("#t_tug");A.click("#testes .maisB");assert A.is_visible("#d_tug");A.fill("#t_flex","12");seg();assert at()=="sec-fim",(at(),msg());ok()
     f=A.inner_text("#fimF");assert "consentimento" in f and "PAR-Q" not in f and not A.is_visible("#bSeg")
     A.click("#fimF [data-irs=consent]");A.wait_for_timeout(300);assert at()=="consent"
-    A.click("label:has(#cs_dados)");A.click("label:has(#cs_verdade)");A.locator("#sig").scroll_into_view_if_needed();bx=A.locator("#sig").bounding_box();A.mouse.move(bx["x"]+30,bx["y"]+60);A.mouse.down();A.mouse.move(bx["x"]+200,bx["y"]+80,steps=6);A.mouse.up();seg();assert at()=="sec-vida",msg();ok()
+    A.click("label:has(#cs_dados)");A.click("label:has(#cs_verdade)");(A.click("#cpcAlt") if A.is_visible("#cpcAlt") else None);A.locator("#sig").scroll_into_view_if_needed();bx=A.locator("#sig").bounding_box();A.mouse.move(bx["x"]+30,bx["y"]+60);A.mouse.down();A.mouse.move(bx["x"]+200,bx["y"]+80,steps=6);A.mouse.up();seg();assert at()=="sec-vida",msg();ok()
     A.select_option("#ad_exp","nunca");A.select_option("#ad_dias","2");A.select_option("#ad_min","30");A.select_option("#ad_loc","gin")
     A.click("#secnav a >> nth=4");A.wait_for_timeout(200)
     if at()!="sec-fim":A.click("#etS [data-irs=sec-fim]");A.wait_for_timeout(200)
@@ -52,7 +52,7 @@ try:
     # registo incompleto: segundo toque guarda e fica marcado
     A.evaluate("document.querySelector('#bNew').click()");A.wait_for_timeout(300);A.fill("#nome","Rui Pinto");A.click("label:has(#sx_m)");A.evaluate("secAtiva('sec-pq')");A.click("[data-pqr='0'][data-v='0']")
     A.evaluate("()=>{cs_dados.checked=cs_verdade.checked=true;sigDirty=true}") if False else None
-    A.evaluate("secAtiva('consent')");A.click("label:has(#cs_dados)");A.click("label:has(#cs_verdade)");A.locator("#sig").scroll_into_view_if_needed();bx=A.locator("#sig").bounding_box();A.mouse.move(bx["x"]+30,bx["y"]+60);A.mouse.down();A.mouse.move(bx["x"]+200,bx["y"]+80,steps=6);A.mouse.up()
+    A.evaluate("secAtiva('consent')");A.click("label:has(#cs_dados)");A.click("label:has(#cs_verdade)");(A.click("#cpcAlt") if A.is_visible("#cpcAlt") else None);A.locator("#sig").scroll_into_view_if_needed();bx=A.locator("#sig").bounding_box();A.mouse.move(bx["x"]+30,bx["y"]+60);A.mouse.down();A.mouse.move(bx["x"]+200,bx["y"]+80,steps=6);A.mouse.up()
     A.evaluate("document.querySelector('#bSave').click()");A.wait_for_timeout(200);assert "incompleto" in msg() and A.evaluate("__lpList().length")==1;A.evaluate("document.querySelector('#bSave').click()");A.wait_for_timeout(600);assert A.evaluate("__lpList().length")==2
     r=A.evaluate("__lpList().find(x=>x.nome==='Rui Pinto')");assert r['pqInc']==6 and r['pqR'][0] is False and r['pqR'][1] is None;A.evaluate("document.querySelector('#bPlano').click()");A.wait_for_timeout(200);assert "NÃO iniciar" in A.inner_text("#plBox");A.click("#plX")
     # avaliação antiga (sem pqR): respostas mantêm-se
