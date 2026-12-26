@@ -105,8 +105,11 @@
      if(s&&await H(v,s.rsalt)===s.rhash){r.hidden=true;setMode('new')}else{msg('Código de recuperação errado',1);shake()}}};
 
  // cabe sempre no ecrã: reduz à escala se for preciso, sem rolar
- function fit(){const I=G.querySelector('.gIn');if(!I||G.hidden)return;I.style.transform='';I.style.margin='';const h=I.offsetHeight,w=I.offsetWidth,sc=Math.min(1,(innerHeight-24)/h,(innerWidth-16)/w);if(sc<1){I.style.transform=`scale(${sc.toFixed(3)})`;const dy=h*(1-sc)/2;I.style.margin=`${-dy}px auto`;I.style.alignSelf='center';I.style.justifySelf='center'}}
- addEventListener('resize',fit);new ResizeObserver(fit).observe(G.querySelector('.gIn'));
+ // v43.2: mede o conteúdo real (não a altura mínima) e usa a altura visível do ecrã, que muda com as barras do navegador
+ function fit(){const I=G.querySelector('.gIn');if(!I||G.hidden)return;I.style.transform='';I.style.margin='';I.style.minHeight='';const vh=(window.visualViewport&&visualViewport.height)||innerHeight,vw=(window.visualViewport&&visualViewport.width)||innerWidth,cs=getComputedStyle(I),grid=cs.display==='grid';
+  const need=grid?I.offsetHeight:[...I.children].reduce((a,c)=>a+c.offsetHeight,0)+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+24,w=I.offsetWidth,sc=Math.min(1,(vh-12)/need,(vw-12)/w);
+  if(sc<1){I.style.minHeight='0';const h=I.offsetHeight;I.style.transform=`scale(${sc.toFixed(3)})`;const dy=h*(1-sc)/2;I.style.margin=`${-dy}px auto`;I.style.alignSelf='center';I.style.justifySelf='center'}}
+ addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));if(window.visualViewport)visualViewport.addEventListener('resize',fit);new ResizeObserver(fit).observe(G.querySelector('.gIn'));
  function lock(){DEST='cont';try{window.dispatchEvent(new Event('lp-lock'));document.activeElement&&document.activeElement.blur()}catch(e){};try{window.__lpV&&window.__lpV.fechar()}catch(e){}scrollTo(0,0);setSes(false);pin='';G.hidden=false;document.body.style.overflow='hidden';$g('gPad').style.display='';$g('gRec').hidden=true;hi();stats();setMode(st.get()?'enter':'new');fx()}
  window.lpLock=lock;
  window.lpChangePin=()=>{lock();CHG=true;setTimeout(()=>{skipIntro();msg('Para alterar, introduz o PIN atual')},50)};
