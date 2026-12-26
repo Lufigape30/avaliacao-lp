@@ -1,5 +1,7 @@
 
 (()=>{const G=document.getElementById('lpGate'),$g=id=>document.getElementById(id);
+ // v43: modo companheiro (#ses=): o telemóvel abre só as secções enviadas pelo PC, sem PIN e sem tocar nos dados deste aparelho
+ if(/^#ses=/.test(location.hash)){window.__lpComp=location.hash.slice(5);G.hidden=true;return}
  const K='lp-pin-v1',S='lp-unlocked';const idleMs=()=>{let m=15;try{m=+(localStorage.getItem('lp-idle')??15)}catch(e){}return m>0?m*60e3:Infinity};let CHG=false;
  const st={get:()=>{try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){return null}},set:v=>{try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}}};
  const ses=()=>{try{return +sessionStorage.getItem(S)||0}catch(e){return 0}},setSes=v=>{try{v?sessionStorage.setItem(S,String(Date.now())):sessionStorage.removeItem(S)}catch(e){}};

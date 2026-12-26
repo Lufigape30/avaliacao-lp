@@ -95,6 +95,7 @@ preReceber=async function(){try{await entSync()}catch(e){}let r=await sbReq('/re
   for(const w of rows){let x;try{x=await abrirPreCifra(w.cifra)}catch(e){continue}const q=Date.parse(w.criado)||Date.now();
     if(x.tipo==='pulso'){const nn=pulsoReceber(x,q);if(nn)np.push(nn);await entGravar()}
     else if(x.tipo==='med'){const nn=cartaReceber(x,q);if(nn)nm.push(nn);await entGravar()}
+    else if(x.tipo==='ses'){try{await sesReceber(x,q)}catch(e){say('Não foi possível aplicar os valores do telemóvel.')}}
     else{x.recebido=q;PRE.push(x);n++;await preGuardar();acesso(x.tipo==='dist'?'Recebeu avaliação à distância':'Recebeu pré-avaliação',x.nome);if(x.tipo==='dist')nd.push(x.nome)}
     await sbReq('/rest/v1/pre_respostas?id=eq.'+w.id,{method:'DELETE'})}
   const m=[];if(nd.length){m.push(nd.length===1?`Avaliação à distância de ${nd[0]||'um cliente'} recebida.`:`${nd.length} avaliações à distância recebidas.`);n-=nd.length}if(n)m.push(n===1?`Nova pré-avaliação de ${PRE.at(-1).nome||'um cliente'}.`:`${n} novas pré-avaliações.`);if(np.length)m.push(np.length===1?`${np[0]} respondeu ao pulso.`:`${np.length} pulsos respondidos.`);if(nm.length)m.push(`Parecer médico de ${nm.join(', ')} recebido: está na ficha de saúde.`);
