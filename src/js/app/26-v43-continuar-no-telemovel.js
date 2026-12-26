@@ -63,16 +63,21 @@ addEventListener('lp-desbloqueado',()=>setTimeout(compBotoes,300));
 
 /* ---------- no telemóvel (modo companheiro) ---------- */
 if(window.__lpComp)(async()=>{const B=document.body;B.classList.add('comp');const strip=()=>{if(B.classList.contains('cockpit')||B.classList.contains('passo'))B.classList.remove('cockpit','passo')};strip();new MutationObserver(strip).observe(B,{attributes:true,attributeFilter:['class']});
-  B.insertAdjacentHTML('afterbegin','<div id="compBar" class="compBar"><div class="compT"><span>LP · no telemóvel</span><b>A abrir…</b></div><button type="button" id="compEnv" disabled>Enviar para o PC</button></div>');
-  const fim=(t,p)=>{$('compBar').innerHTML=`<div class="compT"><span>LP · no telemóvel</span><b>${t}</b></div>`;document.querySelectorAll('main section.card').forEach(s=>s.classList.remove('compOn'));
-    if(p)B.insertAdjacentHTML('beforeend',`<div class="compFim"><h2>${t}</h2><p>${p}</p></div>`)};
+  B.insertAdjacentHTML('afterbegin','<div id="compBar" class="compBar"><div class="compT"><span>LP · no telemóvel</span><b>A abrir…</b></div><div class="compPr" id="compPr"><i style="width:0"></i></div><p class="compNum" id="compNum"></p><nav class="compTabs" id="compTabs"></nav></div><div class="compDock"><button type="button" id="compEnv" disabled>Enviar para o PC</button></div>');
+  const fim=(t,p)=>{$('compBar').remove();const dk=document.querySelector('.compDock');if(dk)dk.remove();document.querySelectorAll('main section.card').forEach(s=>s.classList.remove('compOn'));
+    B.insertAdjacentHTML('beforeend',`<div class="compFim"><span>Avaliação · LP</span><h2>${t}</h2>${p?`<p>${p}</p>`:''}</div>`)};
   const [token,key]=String(window.__lpComp).split('.');let c=null,I=null;
   try{const r=await fetch(SB.url+'/rest/v1/rpc/ler_convite',{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify({t:token})});c=r.ok?await r.json():null}catch(e){}
   if(!c){fim('Código indisponível','Este código já foi usado, foi cancelado ou expirou. No PC, toca outra vez em “📱 Fazer no telemóvel” para criar um novo.');return}
   try{const k=await crypto.subtle.importKey('raw',ubU(key),'AES-GCM',false,['decrypt']),[iv,ct]=String(c.info.c).split('.');I=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ubU(iv)},k,ubU(ct))))}
   catch(e){fim('Link incompleto','Abre o código outra vez com a câmara do telemóvel.');return}
-  abrirRegisto(I.snap);DEMO=false;(I.secs||[]).forEach(id=>{const s=$(id);if(s)s.classList.add('compOn')});
-  $('compBar').querySelector('b').textContent=I.nome;$('compBar').querySelector('.compT span').textContent=(I.secs||[]).map(id=>(COMP_SECS.find(z=>z[0]===id)||[,''])[1]).join(' · ');
+  abrirRegisto(I.snap);DEMO=false;const SECS=(I.secs||[]).filter(id=>$(id));SECS.forEach((id,i)=>{const sc=$(id);sc.classList.add('compOn');sc.style.order=i});
+  $('compBar').querySelector('b').textContent=I.nome;$('compBar').querySelector('.compT span').textContent='Avaliação · LP';
+  const CURTO={testes:'Testes','sec-fotos':'Fotos','sec-ant':'Medidas','sec-comp':'Composição'};
+  $('compTabs').innerHTML=SECS.length>1?SECS.map(id=>`<button type="button" data-ir="${id}">${CURTO[id]||id}<small></small></button>`).join(''):'';
+  $('compTabs').onclick=e=>{const b=e.target.closest('[data-ir]');if(!b)return;const sc=$(b.dataset.ir),h=$('compBar').offsetHeight+8;scrollTo({top:sc.getBoundingClientRect().top+scrollY-h,behavior:'smooth'})};
+  const ativo=()=>{const h=$('compBar').offsetHeight+40;let at=SECS[0];SECS.forEach(id=>{if($(id).getBoundingClientRect().top<=h)at=id});if(innerHeight+scrollY>=document.documentElement.scrollHeight-6)at=SECS[SECS.length-1];document.querySelectorAll('#compTabs [data-ir]').forEach(b=>b.classList.toggle('on',b.dataset.ir===at))};addEventListener('scroll',ativo,{passive:true});ativo();
+  const alt=()=>document.documentElement.style.setProperty('--compH',($('compBar').offsetHeight+6)+'px');alt();addEventListener('resize',alt);setTimeout(alt,300);
   const MEM={},SK='lp-comp-'+I.tok;
   const els=()=>(I.secs||[]).flatMap(id=>[...document.querySelectorAll(`#${id} input[id],#${id} select[id],#${id} textarea[id]`)]).filter(e=>e.type!=='file'&&e.type!=='range');
   const ler=e=>['checkbox','radio'].includes(e.type)?e.checked:e.value;
@@ -89,7 +94,14 @@ if(window.__lpComp)(async()=>{const B=document.body;B.classList.add('comp');cons
   const guardar=()=>{clearTimeout(guardar.t);guardar.t=setTimeout(()=>{try{sessionStorage.setItem(SK,JSON.stringify({c:diff(),f:MEM}))}catch(e){try{sessionStorage.setItem(SK,JSON.stringify({c:diff(),f:{}}))}catch(x){}}},400)};
   const mn=document.querySelector('main');['input','change'].forEach(t=>mn.addEventListener(t,()=>{sujo=false;guardar();contar()}));
   try{const S=JSON.parse(sessionStorage.getItem(SK)||'null');if(S){Object.entries(S.c||{}).forEach(([id,v])=>{const e=$(id);if(!e)return;if(['checkbox','radio'].includes(e.type))e.checked=!!v;else e.value=v});Object.assign(MEM,S.f||{});Object.keys(MEM).forEach(k=>FOTOS[k]='mem_'+k);fotosUI.k='';calc();memImgs();sujo=false}}catch(e){}
-  const contar=()=>{const n=Object.keys(diff()).length,f=Object.keys(MEM).length,b=$('compEnv');if(!b)return;b.disabled=!(n||f);b.textContent=n||f?`Enviar para o PC (${n} valor${n===1?'':'es'}${f?`, ${f} foto${f===1?'':'s'}`:''})`:'Enviar para o PC'};contar();
+  const cheio=t=>[...t.querySelectorAll('input[id],select[id]')].some(e=>e.type!=='file'&&e.type!=='range'&&(e.tagName==='SELECT'?e.selectedIndex>0&&e.closest('.grid')&&!/^t_rm_ex$/.test(e.id):String(e.value).trim()!==''));
+  const contar=()=>{const n=Object.keys(diff()).length,f=Object.keys(MEM).length,b=$('compEnv');if(!b)return;b.disabled=!(n||f);
+    b.innerHTML=n||f?`Enviar para o PC <small>${n} valor${n===1?'':'es'}${f?` · ${f} foto${f===1?'':'s'}`:''}</small>`:'Enviar para o PC <small>preenche um teste ou tira uma foto</small>';
+    const P=[],tot=[0,0];
+    if(SECS.includes('testes')){const T=[...document.querySelectorAll('#testes .test')].filter(t=>t.offsetParent),d=T.filter(cheio).length;T.forEach(t=>t.classList.toggle('compOk',cheio(t)));P.push(`${d} de ${T.length} testes`);tot[0]+=d;tot[1]+=T.length;const sm=document.querySelector('#compTabs [data-ir="testes"] small');if(sm)sm.textContent=`${d}/${T.length}`}
+    if(SECS.includes('sec-fotos')){const fo=Object.keys(FOTOS).filter(k=>FOTOS[k]).length;P.push(`${fo} de 3 fotos`);tot[0]+=fo;tot[1]+=3;const sm=document.querySelector('#compTabs [data-ir="sec-fotos"] small');if(sm)sm.textContent=`${fo}/3`}
+    $('compNum').textContent=P.join(' · ');$('compPr').firstElementChild.style.width=(tot[1]?Math.round(tot[0]/tot[1]*100):0)+'%'};
+  contar();setTimeout(contar,600);
   $('compEnv').onclick=async()=>{const b=$('compEnv');b.disabled=true;b.textContent='A encriptar e enviar…';
     try{const rec={tipo:'ses',tok:I.tok,nome:I.nome,campos:diff(),fotos:{...MEM},enviado:new Date().toISOString()};let txt=JSON.stringify(rec);
       if(txt.length>3.6e6){for(const k of Object.keys(rec.fotos)){const im=new Image();im.src=rec.fotos[k];await im.decode();const cv=document.createElement('canvas'),sc=Math.min(1,1000/Math.max(im.width,im.height));cv.width=im.width*sc;cv.height=im.height*sc;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);rec.fotos[k]=cv.toDataURL('image/jpeg',.7)}}
@@ -97,6 +109,6 @@ if(window.__lpComp)(async()=>{const B=document.body;B.classList.add('comp');cons
       const d=await crypto.subtle.encrypt({name:'AES-GCM',iv},ak,new TextEncoder().encode(JSON.stringify(rec))),kk=await crypto.subtle.encrypt({name:'RSA-OAEP'},pub,await crypto.subtle.exportKey('raw',ak));
       const r=await fetch(SB.url+'/rest/v1/rpc/entregar_pre',{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify({t:token,c:JSON.stringify({v:1,k:b64u(kk),iv:b64u(iv),d:b64u(d)})})});
       if(!r.ok||!(await r.json()))throw 0;try{sessionStorage.removeItem(SK)}catch(e){}history.replaceState(null,'',location.pathname);
-      const n=Object.keys(rec.campos).length,f=Object.keys(rec.fotos).length;fim('Enviado ✓',`${n} valor${n===1?'':'es'}${f?` e ${f} foto${f===1?'':'s'}`:''} a caminho do PC: aparecem já nos seus sítios. Podes fechar esta página.`)}
+      const n=Object.keys(rec.campos).length,f=Object.keys(rec.fotos).length;scrollTo(0,0);fim('Enviado ✓',`${n} valor${n===1?'':'es'}${f?` e ${f} foto${f===1?'':'s'}`:''} a caminho do PC: aparecem já nos seus sítios. Podes fechar esta página.`)}
     catch(e){b.disabled=false;contar();say('Não foi possível enviar. Verifica a internet e toca outra vez em Enviar: nada se perdeu.')}};
 })();
