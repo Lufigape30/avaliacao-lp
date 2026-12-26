@@ -158,3 +158,17 @@
 html,body{overflow-x:clip}
 @media (max-width:380px){.tabs{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar{display:none}.tabs>*{flex-shrink:0}}
 @media (max-width:380px){.snw .tabs{flex:1 1 auto;min-width:0}.tabs [role=tab]{padding-left:14px!important;padding-right:14px!important}}
+/* v43.4: botão Sair no ecrã de entrada */
+.gSair{position:fixed;z-index:4;right:clamp(16px,2.4vw,28px);bottom:calc(env(safe-area-inset-bottom) + clamp(54px,7vh,64px));display:flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid rgba(227,203,147,.35);background:rgba(10,10,11,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#e3cb93;font:600 12px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;animation:gUp 1s 1s both;transition:border-color .2s,background .2s}
+.gSair::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpath d='M16 17l5-5-5-5'/%3E%3Cpath d='M21 12H9'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpath d='M16 17l5-5-5-5'/%3E%3Cpath d='M21 12H9'/%3E%3C/svg%3E") center/contain no-repeat}
+.gSair:hover{border-color:#e3cb93;background:rgba(227,203,147,.1)}
+@media (max-width:640px) and (orientation:portrait){.gSair{bottom:auto;top:calc(env(safe-area-inset-top) + 50px);right:16px;min-height:38px;padding:8px 14px;font-size:10.5px}}
+@media (orientation:landscape) and (max-height:600px){.gSair{bottom:auto;top:calc(env(safe-area-inset-top) + 12px);right:16px;min-height:36px;padding:7px 14px;font-size:10.5px}}
+#lpGate.bye>*:not(.gBye):not(canvas):not(.gAur){opacity:0;pointer-events:none;transition:opacity .4s}
+.gBye{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}
+.gBye[hidden]{display:none}
+.gBye span{font:600 11px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#b8925a}
+.gBye b{font:500 clamp(40px,9vw,64px)/1 'Cormorant Garamond',Georgia,serif;color:#f2eee6}
+.gBye p{margin:0;max-width:30ch;color:#a39d92;line-height:1.6}
+.gBye button{margin-top:14px;min-height:44px;padding:10px 22px;border-radius:999px;border:1px solid rgba(227,203,147,.4);background:none;color:#e3cb93;font:600 13px Montserrat,sans-serif;cursor:pointer}
+@media (orientation:landscape) and (max-height:600px){.gIn{padding-top:calc(env(safe-area-inset-top) + 58px)}}

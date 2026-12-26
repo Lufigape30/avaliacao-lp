@@ -6,7 +6,7 @@ async function ecraInteiro(on){try{if(on&&!fsOn()){const el=document.documentEle
   else if(!on&&fsOn()){await (document.exitFullscreen?document.exitFullscreen():document.webkitExitFullscreen())}}catch(e){}}
 window.__lpFS=()=>{if(fsPref())ecraInteiro(true)};
 // v42.1: ecrã inteiro logo ao primeiro toque, clique ou tecla no ecrã de entrada (o navegador não deixa entrar sozinho, sem um gesto)
-{const g=()=>{const G=document.getElementById('lpGate'),vis=G&&G.isConnected&&getComputedStyle(G).display!=='none'&&getComputedStyle(G).visibility!=='hidden';if(vis&&fsPref())ecraInteiro(true);['pointerdown','keydown'].forEach(t=>removeEventListener(t,g,true))};['pointerdown','keydown'].forEach(t=>addEventListener(t,g,true))}
+{const g=e=>{if(e&&e.target&&e.target.closest&&e.target.closest('#gSair,#gBye'))return;const G=document.getElementById('lpGate'),vis=G&&G.isConnected&&getComputedStyle(G).display!=='none'&&getComputedStyle(G).visibility!=='hidden';if(vis&&fsPref())ecraInteiro(true);['pointerdown','keydown'].forEach(t=>removeEventListener(t,g,true))};['pointerdown','keydown'].forEach(t=>addEventListener(t,g,true))}
 // app instalada no PC (janela própria): abre já com o tamanho todo do ecrã
 try{if(matchMedia('(display-mode: standalone)').matches&&!/Android|iPad|iPhone/i.test(navigator.userAgent)){moveTo(screen.availLeft||0,screen.availTop||0);resizeTo(screen.availWidth,screen.availHeight)}}catch(e){}
 $('bFS').addEventListener('click',()=>{const on=!fsOn();try{localStorage.setItem('lp-fs',on?'1':'0')}catch(e){}ecraInteiro(on)});

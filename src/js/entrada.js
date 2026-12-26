@@ -112,6 +112,10 @@
  addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));if(window.visualViewport)visualViewport.addEventListener('resize',fit);new ResizeObserver(fit).observe(G.querySelector('.gIn'));
  function lock(){DEST='cont';try{window.dispatchEvent(new Event('lp-lock'));document.activeElement&&document.activeElement.blur()}catch(e){};try{window.__lpV&&window.__lpV.fechar()}catch(e){}scrollTo(0,0);setSes(false);pin='';G.hidden=false;document.body.style.overflow='hidden';$g('gPad').style.display='';$g('gRec').hidden=true;hi();stats();setMode(st.get()?'enter':'new');fx()}
  window.lpLock=lock;
+ // v43.4: Sair — fecha a janela da app (instalada); se o navegador não deixar, mostra a despedida
+ $g('gSair').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen()}catch(e){}pin='';try{window.close()}catch(e){}
+  setTimeout(()=>{if(document.visibilityState==='visible'&&!window.closed){G.classList.add('bye');$g('gBye').hidden=false;$g('gVoltar').focus()}},350)};
+ $g('gVoltar').onclick=()=>{G.classList.remove('bye');$g('gBye').hidden=true};
  window.lpChangePin=()=>{lock();CHG=true;setTimeout(()=>{skipIntro();msg('Para alterar, introduz o PIN atual')},50)};
  let last=Date.now();['pointerdown','keydown','scroll','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(G.hidden){if(Date.now()-last>idleMs())lock();last=Date.now()}},{passive:true,capture:true}));
  setInterval(()=>{if(G.hidden&&Date.now()-last>idleMs())lock()},30e3);
