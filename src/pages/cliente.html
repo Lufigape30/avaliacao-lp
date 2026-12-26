@@ -119,6 +119,7 @@ const dPT=d=>d?new Date(d+'T12:00').toLocaleDateString('pt-PT'):'–';
 /*FLUXO*/
 
 const ADES=['Quase nunca','Às vezes','Na maioria das semanas','Sempre'];
+function posR(p){if(!p)return '';const C=['ok','warn','warn','bad'];return `<div class="card"><h2>A tua postura</h2>${p.ok?'<p>Sem assimetrias relevantes nas fotos. Vamos manter o equilíbrio com treino dos dois lados por igual.</p>':`<div class="md">${p.A.map(a=>`<div class="m ${C[a.lvl]}"><span>${esc(a.nome)}</span><b>${esc(a.txt)}</b><em>${esc(a.dir||'')}</em></div>`).join('')}</div>${p.foco.length?`<p style="margin-top:12px"><b>O que vamos fazer:</b> ${p.foco.map(f=>esc(f.foco.toLowerCase())+' ('+f.ex.map(e=>esc(e.toLowerCase())).join(' e ')+')').join('; ')}.</p>`:''}`}<p class="mu">Pequenas diferenças entre lados são normais. Medimos nas fotos para equilibrar o treino, não para diagnosticar.</p></div>`}
 function mpR(m){if(!m||!(m.txt||m.pct!=null||m.hab))return '';const fm=v=>Number(v).toLocaleString('pt-PT',{maximumFractionDigits:m.dec||0,minimumFractionDigits:m.dec||0});
   const p=m.pct==null?null:Math.max(0,Math.min(100,m.pct)),col={up:'var(--ok)',warn:'var(--warn)',down:'var(--bad)'}[m.cls]||'var(--g)';
   return `<div class="card mpC"><span class="lvl">A tua meta</span>${m.txt?`<p class="mq">“${esc(m.txt)}”</p>`:''}${m.estado?`<span class="ms" style="color:${col};border-color:${col}">${esc(m.estado)}</span>`:''}
@@ -138,6 +139,7 @@ async function rel(v){const [token,key]=v.split('.');let j=null;try{const r=awai
     </div>`:''}
   ${x.mud.length?`<div class="card"><h2>O que mudou</h2><p class="mu">Desde ${dPT(x.prevData)}. Só dizemos “mudança real” quando a diferença ultrapassa o erro de medição publicado.</p><div class="md">${x.mud.map(m=>`<div class="m ${esc(m.cls)}"><span>${esc(m.l)}</span><b>${esc(m.txt)}</b><em>${m.real===true?'✓ mudança real':m.real===false?'≈ dentro do erro':''}</em></div>`).join('')}</div></div>`:''}
   ${mpR(x.meta)}
+  ${posR(x.postura)}
   ${x.dist?'<p class="mu">Estas medidas e testes foram feitos por ti, em casa. Para ver a tua evolução, comparamos só com avaliações feitas da mesma forma.</p>':''}
   ${x.metas.length?`<div class="card"><h2>Os teus objetivos</h2><ol class="mt">${x.metas.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${x.previsao?`<p class="mu">${esc(x.previsao)}</p>`:''}</div>`:''}
   <div class="cta"><span class="lvl">Próximo passo</span><h2 style="margin-top:8px">${x.reav?`Reavaliação a ${dPT(x.reav)}`:'Vamos ao trabalho'}</h2><p class="mu">Voltamos a medir para confirmar o progresso com números.</p></div>

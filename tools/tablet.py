@@ -76,6 +76,8 @@ r("Marcar no Google Calendar</button>","Adicionar ao Google Calendar</button>")
 shutil.copy(os.path.join(RAIZ,'assets','lib','xlsx.full.min.js'),OUT+'/lib/')
 r("loadJs('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js')","loadJs('lib/xlsx.full.min.js')")
 for f in ['pdf.min.js','pdf.worker.min.js']:shutil.copy(os.path.join(RAIZ,'assets','lib',f),OUT+'/lib/')
+shutil.copytree(os.path.join(RAIZ,'assets','lib','pose'),OUT+'/lib/pose')
+r("const POSEB='https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/';","const POSEB='lib/pose/';")
 r("const PDFJS='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',PDFJSW='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';","const PDFJS='lib/pdf.min.js',PDFJSW='lib/pdf.worker.min.js';")
 
 # Drive: partilha dos 2 PDFs (escolhe "Drive" no menu do Android)
