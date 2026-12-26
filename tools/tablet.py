@@ -97,7 +97,7 @@ s=s[:a]+r'''async function paraDrive(x,btn){
 a=s.index("(async()=>{try{const d=await window.claude?.use?.('desktop')"); b=s.index('}catch(e){}})();',a)+len('}catch(e){}})();')
 s=s[:a]+r'''let PROMPT=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();PROMPT=e;const b=$('bInst');b.hidden=false;b.onclick=async()=>{b.hidden=true;PROMPT.prompt();await PROMPT.userChoice.catch(()=>{});PROMPT=null}});
 addEventListener('appinstalled',()=>{$('bInst').hidden=true;say('App instalada. Já a encontras no ecrã principal.')});
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));'''+s[b:]
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));'''+s[b:]
 r("const APP_ICON='data:image/png;base64,","const APP_ICON0='data:image/png;base64,")
 r("try{window.__lpIcon=APP_ICON}catch(e){}","window.__lpIcon=APP_ICON0;")
 # pedir armazenamento persistente (o Android não apaga os dados)
@@ -148,12 +148,14 @@ open(OUT+'/manifest.webmanifest','w').write('''{
   ]
 }
 ''')
-open(OUT+'/sw.js','w').write('''const C='avaliacao-lp-v27';
+import hashlib
+VERSAO_SW=hashlib.sha256(open(OUT+'/index.html','rb').read()).hexdigest()[:10]
+open(OUT+'/sw.js','w').write('''const C='avaliacao-lp-'''+VERSAO_SW+'''';
 const FILES=['./','index.html','manifest.webmanifest','lib/jspdf.umd.min.js','lib/jspdf.plugin.autotable.min.js','lib/xlsx.full.min.js','lib/pdf.min.js','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','''+','.join("'fonts/"+f+"'" for f in sorted(os.listdir(FF)))+'''];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
-  // rede primeiro (apanha atualizações), cache se não houver internet
-  e.respondWith(fetch(e.request).then(r=>{const k=r.clone();caches.open(C).then(c=>c.put(e.request,k));return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('index.html'))))});
+  // rede primeiro, sem a cache do navegador (apanha logo cada atualização); a cópia guardada só serve sem internet
+  e.respondWith(fetch(new Request(e.request.url,{cache:'no-cache',credentials:'same-origin'})).then(r=>{const k=r.clone();caches.open(C).then(c=>c.put(e.request,k));return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('index.html'))))});
 ''')
 print('ok',len(s))

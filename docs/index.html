@@ -3927,7 +3927,7 @@ document.addEventListener('fullscreenchange',fsUI);document.addEventListener('we
 // app instalada no computador: janela do tamanho do ecrã ao abrir
 let PROMPT=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();PROMPT=e;const b=$('bInst');b.hidden=false;b.onclick=async()=>{b.hidden=true;PROMPT.prompt();await PROMPT.userChoice.catch(()=>{});PROMPT=null}});
 addEventListener('appinstalled',()=>{$('bInst').hidden=true;say('App instalada. Já a encontras no ecrã principal.')});
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 (async()=>{try{const d=await window.claude?.use?.('desktop');if(d?.app?.dock){d.app.dock.setIcon(APP_ICON).catch(()=>{});return}if(!d||!d.install||d.fs)return;const st=await d.install.state(),b=$('bInst');
   if(st==='available'){b.hidden=false;b.onclick=async()=>{try{await d.install.request()}catch(e){say('A instalação foi cancelada.')}}}
   else if(st==='installed'&&d.install.open){b.hidden=false;b.textContent='Abrir a app';b.onclick=()=>d.install.open()}}catch(e){}})();
