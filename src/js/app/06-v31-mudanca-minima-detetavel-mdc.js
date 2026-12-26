@@ -189,7 +189,7 @@ async function gerarPDF(x,ret){
   const lg=LOGOPDF();if(lg){try{doc.addImage(lg,'PNG',M,7,16,16,undefined,'FAST')}catch(e){}}else{doc.setDrawColor(...G);doc.setLineWidth(.6);doc.rect(M,7,16,16);doc.setTextColor(...G);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text('LP',M+8,17.6,{align:'center'})}
   doc.setDrawColor(...G);doc.setLineWidth(.3);doc.line(0,30,PW,30);doc.setFont('helvetica','bold');
   doc.setTextColor(255,255,255);doc.setFontSize(13);doc.text('LUÍS',M+21,13);doc.setTextColor(...G);doc.text('PEREIRA',M+21+doc.getTextWidth('LUÍS '),13);
-  doc.setTextColor(220,214,200);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text('PERSONAL TRAINER · TPTEF n.º 142569 (IPDJ)',M+21,18.5);doc.text('Fitness Factory Torres Vedras',M+21,22.5);
+  doc.setTextColor(220,214,200);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text('PERSONAL TRAINER · TPTEF n.º 142569 (IPDJ)',M+21,18.5);doc.text('Torres Vedras',M+21,22.5);
   doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(14);doc.text('Relatório de Avaliação Física',PW-M,15,{align:'right'});
   doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...G);doc.text('Data da avaliação: '+dPT(x.data),PW-M,21,{align:'right'});
   y=38;
@@ -343,7 +343,7 @@ async function gerarPDFCliente(x,ret){
    doc.setFont('times','normal');doc.setFontSize(20);doc.setTextColor(242,238,230);doc.text(W(String(x.nome)),PW/2,198,{align:'center'});
    doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...G);doc.text(W(dPT(x.data)),PW/2,206,{align:'center'});
    doc.setDrawColor(...G);doc.line(PW/2-30,250,PW/2+30,250);doc.setFontSize(8);doc.setTextColor(157,151,139);doc.setCharSpace(.8);
-   doc.text(W('LUÍS PEREIRA · PERSONAL TRAINER'),PW/2,258,{align:'center'});doc.setCharSpace(0);doc.text(W('Fitness Factory Torres Vedras'),PW/2,263,{align:'center'});
+   doc.text(W('LUÍS PEREIRA · PERSONAL TRAINER'),PW/2,258,{align:'center'});doc.setCharSpace(0);doc.text(W('Torres Vedras'),PW/2,263,{align:'center'});
    doc.addPage()}
   doc.setFillColor(...K);doc.rect(0,0,PW,44,'F');
   {const lg=LOGOPDF();if(lg){try{doc.addImage(lg,'PNG',M,9,14,14,undefined,'FAST')}catch(e){}}else{doc.setDrawColor(...G);doc.setLineWidth(.6);doc.rect(M,9,14,14);doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(...G);doc.text('LP',M+7,18.3,{align:'center'})}}

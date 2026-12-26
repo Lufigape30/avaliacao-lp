@@ -127,7 +127,7 @@ function abrirCarta(){if(!R.nome||R.nome==='Sem nome'){say('Escreve primeiro o n
   if($('ctOk'))$('ctOk').onclick=()=>cartaCriar(X,temNuvem)}
 async function cartaCriar(X,temNuvem){const L=id=>($(id).value||'').split('\n').map(s=>s.trim()).filter(Boolean);
   const P={nome:R.nome,k:kNome(R.nome),nasc:$('nasc').value,data:today(),aval:$('data').value||today(),motivos:L('ctM'),plano:$('ctP').value.trim(),pergunta:$('ctQ').value.trim(),dados:X.D,cond:X.cond,med:X.med,
-    pt:{nome:'Luís Pereira',titulo:'Personal Trainer · TPTEF n.º 142569 (IPDJ)',local:'Fitness Factory Torres Vedras',email:SB.email||''}};
+    pt:{nome:'Luís Pereira',titulo:'Personal Trainer · TPTEF n.º 142569 (IPDJ)',local:'Torres Vedras',email:SB.email||''}};
   if(!P.motivos.length){say('Indica pelo menos um motivo para o pedido.');return}
   $('ctOk').disabled=true;let lk=null;
   if(temNuvem){lk=await novoConvite('med',P,+$('ctV').value||30);if(!lk){$('ctOk').disabled=false;return}

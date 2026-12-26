@@ -39,7 +39,7 @@ input,select,button{font:inherit;font-size:16px;color:inherit}
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gAur" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v43.2 · ONLINE</span><span id="gClk">--:--:--</span></div>
+<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v43.3 · ONLINE</span><span id="gClk">--:--:--</span></div>
 <div class="gTel tr"><span id="gDate" aria-hidden="true"></span><span aria-hidden="true">TORRES VEDRAS</span></div>
 <div class="gTel bl" aria-hidden="true"><span>PROTOCOLO</span><b>PAR-Q+ 2025 · ACSM 2026</b></div>
 <div class="gTel br" aria-hidden="true"><span>ENCRIPTAÇÃO</span><b>PBKDF2 · SHA-256</b></div>
@@ -2007,7 +2007,7 @@ async function gerarPDF(x,ret){
   const lg=LOGOPDF();if(lg){try{doc.addImage(lg,'PNG',M,7,16,16,undefined,'FAST')}catch(e){}}else{doc.setDrawColor(...G);doc.setLineWidth(.6);doc.rect(M,7,16,16);doc.setTextColor(...G);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text('LP',M+8,17.6,{align:'center'})}
   doc.setDrawColor(...G);doc.setLineWidth(.3);doc.line(0,30,PW,30);doc.setFont('helvetica','bold');
   doc.setTextColor(255,255,255);doc.setFontSize(13);doc.text('LUÍS',M+21,13);doc.setTextColor(...G);doc.text('PEREIRA',M+21+doc.getTextWidth('LUÍS '),13);
-  doc.setTextColor(220,214,200);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text('PERSONAL TRAINER · TPTEF n.º 142569 (IPDJ)',M+21,18.5);doc.text('Fitness Factory Torres Vedras',M+21,22.5);
+  doc.setTextColor(220,214,200);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text('PERSONAL TRAINER · TPTEF n.º 142569 (IPDJ)',M+21,18.5);doc.text('Torres Vedras',M+21,22.5);
   doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(14);doc.text('Relatório de Avaliação Física',PW-M,15,{align:'right'});
   doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...G);doc.text('Data da avaliação: '+dPT(x.data),PW-M,21,{align:'right'});
   y=38;
@@ -2161,7 +2161,7 @@ async function gerarPDFCliente(x,ret){
    doc.setFont('times','normal');doc.setFontSize(20);doc.setTextColor(242,238,230);doc.text(W(String(x.nome)),PW/2,198,{align:'center'});
    doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...G);doc.text(W(dPT(x.data)),PW/2,206,{align:'center'});
    doc.setDrawColor(...G);doc.line(PW/2-30,250,PW/2+30,250);doc.setFontSize(8);doc.setTextColor(157,151,139);doc.setCharSpace(.8);
-   doc.text(W('LUÍS PEREIRA · PERSONAL TRAINER'),PW/2,258,{align:'center'});doc.setCharSpace(0);doc.text(W('Fitness Factory Torres Vedras'),PW/2,263,{align:'center'});
+   doc.text(W('LUÍS PEREIRA · PERSONAL TRAINER'),PW/2,258,{align:'center'});doc.setCharSpace(0);doc.text(W('Torres Vedras'),PW/2,263,{align:'center'});
    doc.addPage()}
   doc.setFillColor(...K);doc.rect(0,0,PW,44,'F');
   {const lg=LOGOPDF();if(lg){try{doc.addImage(lg,'PNG',M,9,14,14,undefined,'FAST')}catch(e){}}else{doc.setDrawColor(...G);doc.setLineWidth(.6);doc.rect(M,9,14,14);doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(...G);doc.text('LP',M+7,18.3,{align:'center'})}}
@@ -3185,7 +3185,7 @@ async function partilhar(x){if(precisaNuvem())return;if(!x){say('Guarda a avalia
     comp:[['% massa gorda',x.mg,'%',x.mg!=null&&C(cls.mg,x.mg,x.sexo),1],['Massa magra',x.mm,'kg',null,1],['Peso',x.peso,'kg',null,1],['Cintura',x.cintura,'cm',x.cintura&&C(cls.cin,x.cintura,x.sexo),0],['IMC',x.imc,'',x.imc&&C(cls.imc,x.imc),1]].filter(z=>z[1]!=null),
     cats:cats.map(c=>({nome:c.nome,avg:c.avg})),radar:cats.length>=3?C(radarSVG,cats,mesmoModo(prev,x)&&prev.testes&&prev.testes.cats?Object.assign([...prev.testes.cats],{data:prev.data}):null):'',
     mud:(x.mud||[]).map(m=>({l:m.l,txt:m.txt,cls:m.cls,real:m.real})),prevData:prev&&prev.data,metas:(x.metas||[]).slice(0,6),meta:x.meta||null,previsao:x.previsao||'',reav:x.reav||'',dist:x.dist?1:0,
-    pt:{nome:'Luís Pereira',funcao:'Personal Trainer',local:'Fitness Factory Torres Vedras'}};
+    pt:{nome:'Luís Pereira',funcao:'Personal Trainer',local:'Torres Vedras'}};
   const key=crypto.getRandomValues(new Uint8Array(32)),ak=await crypto.subtle.importKey('raw',key,'AES-GCM',false,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12));
   const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},ak,new TextEncoder().encode(JSON.stringify(snap))),cifra=b64u(iv)+'.'+b64u(ct),token=rndU(18),exp=new Date(Date.now()+30*864e5).toISOString();
   const r=await sbReq('/rest/v1/partilhas',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify([{owner:SB.s.uid,token,cifra,expira:exp}])});if(!r.ok){say('Não foi possível criar o link ('+r.status+').');return}
@@ -3606,7 +3606,7 @@ function abrirCarta(){if(!R.nome||R.nome==='Sem nome'){say('Escreve primeiro o n
   if($('ctOk'))$('ctOk').onclick=()=>cartaCriar(X,temNuvem)}
 async function cartaCriar(X,temNuvem){const L=id=>($(id).value||'').split('\n').map(s=>s.trim()).filter(Boolean);
   const P={nome:R.nome,k:kNome(R.nome),nasc:$('nasc').value,data:today(),aval:$('data').value||today(),motivos:L('ctM'),plano:$('ctP').value.trim(),pergunta:$('ctQ').value.trim(),dados:X.D,cond:X.cond,med:X.med,
-    pt:{nome:'Luís Pereira',titulo:'Personal Trainer · TPTEF n.º 142569 (IPDJ)',local:'Fitness Factory Torres Vedras',email:SB.email||''}};
+    pt:{nome:'Luís Pereira',titulo:'Personal Trainer · TPTEF n.º 142569 (IPDJ)',local:'Torres Vedras',email:SB.email||''}};
   if(!P.motivos.length){say('Indica pelo menos um motivo para o pedido.');return}
   $('ctOk').disabled=true;let lk=null;
   if(temNuvem){lk=await novoConvite('med',P,+$('ctV').value||30);if(!lk){$('ctOk').disabled=false;return}
