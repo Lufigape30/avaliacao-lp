@@ -274,6 +274,7 @@ async function gerarPDF(x,ret){
       rw('Tensão sistólica','pas',' mmHg',0),rw('Tensão diastólica','pad',' mmHg',0),rw('FC de repouso','fcr',' bpm',0),rw('Braço',z=>z.per&&z.per.braco,' cm',1),rw('Tórax',z=>z.per&&z.per.torax,' cm',1),rw('Coxa média',z=>z.per&&z.per.coxa,' cm',1),rw('Gémeo',z=>z.per&&z.per.gemeo,' cm',1),rw('Índice de aptidão (1–5)',z=>z.testes&&z.testes.avg,'',1)].filter(Boolean);
     T(['Parâmetro',`Anterior (${dPT(ant.data)})`,`Atual (${dPT(x.data)})`,'Variação'],lin,{0:{cellWidth:56}});}
   try{posPDFTec(x,H,P,T)}catch(e){}
+  try{ohsPDFTec(x,H,P,T)}catch(e){}
   if(x.fotos&&Object.keys(x.fotos).length)P(`Fotografias de progresso registadas (${Object.keys(x.fotos).length}), com autorização do cliente; não incluídas neste relatório por privacidade.`,{fs:8.5,c:[90,90,90]});
   if(x.obs){H('Observações do avaliador');P(x.obs);y+=2}
   const sp=supPDF(x);if(sp){H('Suplementação (orientação geral)');
@@ -425,6 +426,7 @@ async function gerarPDFCliente(x,ret){
         try{if(antF){const w2=(cw2-2)/2,h2=w2*4/3;if(a)doc.addImage(a,'JPEG',x0,y+5,w2,h2);if(b)doc.addImage(b,'JPEG',x0+w2+2,y+5,w2,h2)}else if(b)doc.addImage(b,'JPEG',x0,y+5,cw2,cw2*4/3)}catch(e){}});
       y+=ih+10}}
   try{await posPDFCli(x,{doc,H,P,room,M,CW,get y(){return y},set y(v){y=v}})}catch(e){}
+  try{ohsPDFCli(x,{doc,H,P,room,M,CW,get y(){return y},set y(v){y=v}})}catch(e){}
   // metas
   if(x.meta&&(x.meta.txt||x.meta.pct!=null||x.meta.hab)){const m=x.meta,fm=v=>Number(v).toLocaleString('pt-PT',{maximumFractionDigits:m.dec,minimumFractionDigits:m.dec});H('A tua meta pessoal');if(m.txt)P(`"${m.txt}"`);
     if(m.pct!=null)P(`${m.lab}: início ${fm(m.ini.v)} ${m.un} (${dPT(m.ini.d)}) · hoje ${fm(m.cur)} ${m.un} · meta ${fm(m.alvo)} ${m.un}${m.data?' até '+dPT(m.data):''}. Progresso: ${Math.max(0,m.pct)}%${m.estado?' · '+m.estado:''}.`);

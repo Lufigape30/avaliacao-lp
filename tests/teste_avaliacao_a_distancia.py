@@ -86,6 +86,7 @@ try:
   C.screenshot(path="/tmp/d_12b.png");nxt(C)
   aud(C,'13flex');assert "joelhos" in C.inner_text(".pas");C.locator("[data-st=t_flex] button").nth(0).click();nxt(C)
   aud(C,'14bal');C.click("#cr");C.wait_for_timeout(8300);C.screenshot(path="/tmp/d_14b.png");C.mouse.click(180,60);C.wait_for_timeout(300);assert "melhor" in C.inner_text("#balR"),C.inner_text("#balR");nxt(C)
+  assert "Agachamento em vídeo" in C.inner_text("h2"),C.inner_text("h2");aud(C,'14ohs');nxt(C)
   aud(C,'15fot');C.click("#cF >> xpath=..");C.click("[data-ft=frente]");C.wait_for_timeout(1200);C.screenshot(path="/tmp/d_15b.png");C.click("#camG");C.wait_for_timeout(11200);assert C.locator(".ft img").count()==1;C.screenshot(path="/tmp/d_15c.png",full_page=True);nxt(C)
   aud(C,'16fim');falta(C,'dor');esc(C,'dorT','1');C.fill("#dorTxt","joelho direito");C.click("#bNext");C.wait_for_timeout(2000);assert "Obrigado, Marta" in C.inner_text("h1");C.screenshot(path="/tmp/d_17.png")
   assert 'lp-f-' not in C.evaluate("JSON.stringify(localStorage)");assert "Marta" not in json.dumps(PRE)

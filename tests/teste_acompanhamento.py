@@ -75,7 +75,10 @@ try:
   # o treinador recebe
   A.evaluate("sincronizar()");A.wait_for_timeout(3000);A.click("#tCl");A.wait_for_timeout(600)
   assert not A.locator("#preL [data-pre]").count(),"não deve ir para as pré-avaliações"
-  t=A.inner_text("#acL");assert "Sofia Reis" in t and "1 por ver" in t.lower() and "fez 1 de 3" in t,t
+  assert A.inner_text("#bNotif b")=="1",A.inner_text("#bNotif b");A.click("#bNotif");A.wait_for_timeout(300);t=A.inner_text("#ntP");assert "Sofia Reis enviou o acompanhamento" in t and "agora mesmo" in t,t;A.locator("#ntP").screenshot(path="/tmp/nt.png")
+  A.click("#ntP [data-nt-id]");A.wait_for_timeout(500);assert "ACOMPANHAMENTO EM CASA" in A.inner_text("#setBox").upper();assert A.inner_text("#bNotif b")=="";fecha()
+  A.evaluate("()=>{const L=__lpList();}");
+  t=A.inner_text("#acL");assert "Sofia Reis" in t and "0 por ver" in t.lower() and "fez 1 de 3" in t,t
   A.click("[data-acv]");A.wait_for_timeout(500);t=A.inner_text("#setBox");A.locator("#setBox").screenshot(path="/tmp/ac_ver.png")
   for x in ["Adesão baixa","Mudança de saúde","Medicação nova","Bem-estar","Dores: joelho","Passa o plano de 3 para 2 dias","corpo inteiro","descarga","afundos","Dorme 6,5 h","Ter, Sáb","antes das 9 h","-0,8 kg","Obrigada"]:assert x in t.replace('−','-'),(x,t)
   assert "Responder no WhatsApp" in t;fecha();A.wait_for_timeout(300);assert "0 por ver" in A.inner_text("#acL").lower()

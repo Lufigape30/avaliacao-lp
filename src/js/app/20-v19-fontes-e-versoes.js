@@ -1,6 +1,11 @@
 /* v19: fontes e versões */
 var FONTES_REV='2026-12-27';
 var FONTES=[
+ ['Agachamento em vídeo','NASM Essentials of Corrective Exercise Training (overhead squat assessment)','Clark & Lucett, NASM / Lippincott Williams & Wilkins','2010','https://www.nasm.org'],
+ ['Agachamento em vídeo','Validation of single-camera MediaPipe BlazePose for knee joint angle measurement across multiple functional tasks','Yue, Gu & Yu, JMIR Rehabil Assist Technol 13:e102399','2026','https://preprints.jmir.org/preprint/102399/accepted'],
+ ['Agachamento em vídeo','Quantifying frontal plane knee motion during single limb squats: reliability and validity of 2-dimensional measures','Gwynne & Curran, Int J Sports Phys Ther 9(7):898–906','2014','https://pmc.ncbi.nlm.nih.gov/articles/PMC4275194'],
+ ['Agachamento em vídeo','Muscle strength and flexibility characteristics of people displaying excessive medial knee displacement','Bell, Padua & Clark, Arch Phys Med Rehabil 89(7):1323–1328','2008','https://doi.org/10.1016/j.apmr.2007.11.048'],
+ ['Agachamento em vídeo','Specific tests that measure knee separation distance (razão de separação joelho-tornozelo)','Barber-Westin, Noyes & Galloway, Am J Sports Med 33(2):197–207','2005','https://doi.org/10.1177/0363546504266484'],
  ['Esforço da sessão','A new approach to monitoring exercise training (session RPE, escala CR-10)','Foster et al., J Strength Cond Res 15(1):109–115','2001','https://pubmed.ncbi.nlm.nih.gov/11708692/'],
  ['Bem-estar subjetivo','Monitoring the athlete training response: subjective self-reported measures trump commonly used objective measures','Saw, Main & Gastin, Br J Sports Med 50(5):281–291','2016','https://doi.org/10.1136/bjsports-2015-094758'],
  ['Sono em adultos','Recommended amount of sleep for a healthy adult (AASM e SRS)','Watson et al., Sleep 38(6):843–844','2015','https://doi.org/10.5665/sleep.4716'],
