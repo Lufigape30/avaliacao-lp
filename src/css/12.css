@@ -248,3 +248,8 @@ button.fiChip{cursor:pointer}.fiChip.online{border-color:var(--gold);color:var(-
  .fiDock .fiDx{display:none}.fiDock .fiDm{display:block;width:46px;padding:0;font-size:20px}.fiDock{justify-content:space-between}.fiDock button{flex:1 1 auto}.fiDock .fiDm{flex:0 0 46px}}
 .fiId h2{color:var(--ink)!important}.fiCt a{color:var(--ink)!important;background:none!important}.fiCt a.fiWa{color:#2f8f5b!important}.fi h3,.fi h4{color:inherit}
 .hc header .fiNome,.rv .fiNome{background:none!important;border:0!important;border-bottom:1px dashed color-mix(in srgb,var(--gold) 60%,transparent)!important;border-radius:0!important;padding:0!important;min-height:0!important;color:var(--ink)!important;font:700 15px Montserrat,sans-serif!important;box-shadow:none!important;cursor:pointer}.hc header .fiNome:hover,.rv .fiNome:hover{color:var(--gold)!important}
+/* v46: código de recuperação */
+.rcBox{display:flex;gap:10px;align-items:center;margin:14px 0}.rcBox code{flex:1;text-align:center;padding:16px;border-radius:14px;border:1px dashed var(--gold);font:600 26px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:var(--gold)}
+.rcBox button{min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line)!important;background:none!important;color:inherit!important;font:600 14px Montserrat,sans-serif;cursor:pointer}
+.rcOk{margin:12px 0}.rcAj{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px}.rcAj summary{cursor:pointer;font-weight:600;color:var(--gold)}
+.rcPerigo{width:100%;min-height:48px;margin-top:10px;border-radius:12px;border:1px solid var(--bad)!important;background:none!important;color:var(--bad)!important;font:700 14px Montserrat,sans-serif;cursor:pointer}.rcPerigo:disabled{opacity:.4;cursor:not-allowed}

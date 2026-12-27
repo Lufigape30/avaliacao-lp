@@ -33,5 +33,6 @@
 32-v45-receber-respostas.js
 33-v45-voltar-atras.js
 34-v46-ficha-do-cliente.js
+35-v46-codigo-de-recuperacao.js
 20-v19-fontes-e-versoes.js
 21-v28-ecra-inteiro-ajustado.js

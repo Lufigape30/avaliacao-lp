@@ -38,6 +38,8 @@
   // junta este aparelho ao cofre da nuvem (outro aparelho): passa a usar a chave da nuvem
   async adotar(c,rec){if(!PK)throw new Error('Volta a entrar com o PIN e repete.');const k=await unwrap(c.rw,await kek(rec,c.rs));
     const m=meta();m.pw=await wrap(k,PK);m.rs=c.rs;m.rw=c.rw;const old=DEK;DEK=k;setMeta(m);await guardarSessao();gen++;return old},
+  // v46: novo código de recuperação num aparelho já ligado (a chave dos dados não muda; só o “cadeado” do código)
+  async novoRec(rec){if(!DEK)throw new Error('cofre fechado');const m=meta();if(!m)throw new Error('sem cofre');const rs=b64(rnd(16));m.rs=rs;m.rw=await wrap(DEK,await kek(rec,rs));setMeta(m);return true},
   enc,dec,kvGet,kvSet,b64,ub64,
   async chaveDeCopia(c,rec){return unwrap(c.rw,await kek(rec,c.rs))},
   async encB(buf){if(!DEK)throw new Error('cofre fechado');const iv=rnd(12),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},DEK,buf);const o=new Uint8Array(12+ct.byteLength);o.set(iv);o.set(new Uint8Array(ct),12);return o},
