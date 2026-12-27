@@ -63,7 +63,9 @@ $('hist').addEventListener('click',e=>{
     else{e.target.dataset.sure=1;e.target.textContent='Confirmar';setTimeout(()=>{if(e.target.isConnected){delete e.target.dataset.sure;e.target.textContent='Apagar'}},3000)}
   }
 });
-function abrirRegisto(x){
+/* abrir uma avaliação: os módulos ouvem registo:antes / registo:aberto (00-eventos.js) */
+function abrirRegisto(x){LP.emit('registo:antes',x);const r=abrirRegisto0(x);LP.emit('registo:aberto',x);try{calc()}catch(e){}return r}
+function abrirRegisto0(x){
     const set=(id,v)=>{$(id).value=v??''};
     set('nome',x.nome);set('email',x.email);set('tel',x.tel);set('data',x.data);set('nasc',x.nasc);set('idade',x.idade);set('peso',x.peso);set('altura',x.altura);set('cintura',x.cintura);set('anca',x.anca);
     $(x.sexo==='f'?'sx_f':'sx_m').checked=true;$('m_'+(x.met||'jp3')).checked=true;

@@ -31,7 +31,7 @@ SECS.forEach((id,k)=>{const sec=$(id),h=sec.querySelector('h2');sec.dataset.fold
   if(k<SECS.length-1){const d=document.createElement('div');d.className='nxt';d.innerHTML=`<button type="button">Concluído · seguinte ›</button>`;sec.appendChild(d);
     d.firstChild.onclick=()=>{if(document.body.classList.contains('passo')){secAtiva(SECS[k+1]);return}sec.classList.add('fold');const nx=$(SECS[k+1]);nx.classList.remove('fold');requestAnimationFrame(()=>nx.scrollIntoView({behavior:'smooth',block:'start'}))}}});
 $('secnav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const id=a.getAttribute('href').slice(1);$(id)?.classList.remove('fold');if(document.body.classList.contains('passo')&&SECS.includes(id)){e.preventDefault();e.stopImmediatePropagation();secAtiva(id)}},true);
-const _abrir=abrirRegisto;abrirRegisto=function(x){view('av');abrirTudo();return _abrir(x)};
+LP.on('registo:antes',()=>{view('av');abrirTudo()});
 const _reav=reavaliar;reavaliar=function(x){view('av');abrirTudo();return _reav(x)};
 const _limpar=limparTudo;limparTudo=function(){abrirTudo();return _limpar()};
 window.__lpGo=d=>{try{if(d==='nova'){limparTudo();view('av');scrollTo(0,0);setTimeout(()=>$('nome').focus(),950)}

@@ -52,7 +52,7 @@ addEventListener('lp-lock',()=>{acesso('Sessão terminada');setTimeout(()=>{if(c
 /* registo de acessos (RGPD art. 30.º e 32.º): fica encriptado no cofre */
 let ACESSOS=null;
 async function acesso(a,cli){const V=window.__lpV;if(!V||!V.aberto())return;try{if(!ACESSOS)ACESSOS=(await V.ler('acessos'))||[];ACESSOS.push({t:Date.now(),a,c:cli||''});if(ACESSOS.length>2000)ACESSOS=ACESSOS.slice(-2000);V.gravar('acessos',ACESSOS);SBD.acessos=1}catch(e){}}
-{const _ar=abrirRegisto;abrirRegisto=function(x){acesso('Abriu avaliação',x&&x.nome);return _ar.apply(this,arguments)}}
+LP.on('registo:antes',x=>acesso('Abriu avaliação',x&&x.nome));
 ['bPdf','bPdfC','bApr'].forEach(id=>$(id)&&$(id).addEventListener('click',()=>acesso({bPdf:'PDF médico',bPdfC:'PDF do cliente',bApr:'Apresentação ao cliente'}[id],R&&R.nome)));
 addEventListener('lp-saved',e=>acesso('Guardou avaliação',e.detail&&e.detail.nome));
 

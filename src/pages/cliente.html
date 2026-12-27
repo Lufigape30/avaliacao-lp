@@ -40,6 +40,7 @@ button.b{font:inherit;font-size:16px;padding:15px 18px;border-radius:14px;border
 button.b.pri{background:linear-gradient(135deg,#e8d29e,#b48d52);color:#141210;border:0;font-weight:600;flex:2}button.b:disabled{opacity:.4}
 .err{color:var(--bad);font-size:14px;min-height:20px;margin:10px 0 0}
 .done{text-align:center;padding:60px 10px}.done .logo{margin:0 auto 18px;width:72px;height:72px;font-size:28px}
+.done .sair{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}.done .sair button,.done .sair a{min-height:48px;padding:0 22px;border-radius:14px;font:600 15px Montserrat,sans-serif;display:inline-grid;place-items:center;text-decoration:none;cursor:pointer}.done .sair button{border:0;background:linear-gradient(135deg,#b8955e,#e2c485 55%,#b8955e);color:#111}.done .sair a{border:1px solid #3a3a3a;color:inherit}.done #fimN{margin-top:18px}
 .small{font-size:12.5px;color:var(--mu);line-height:1.6}
 /* relatório */
 .kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.k{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
@@ -112,7 +113,8 @@ const ub=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.cha
 const rpc=(f,b)=>fetch(SB.url+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify(b)});
 const H=new URLSearchParams(location.hash.slice(1));
 const app=$('app'),head=app.innerHTML.replace(/<p class="mu" id="load">.*<\/p>/,'');
-function fim(t1,t2){$('bar').hidden=true;app.innerHTML=head+`<div class="done"><div class="logo">LP</div><h1>${t1}</h1><p>${t2}</p></div>`}
+function fim(t1,t2){$('bar').hidden=true;app.innerHTML=head+`<div class="done"><div class="logo">LP</div><h1>${t1}</h1><p>${t2}</p><div class="sair"><button type="button" id="fimX">Fechar</button><a href="https://wa.me/" id="fimW">Voltar ao WhatsApp</a></div><p class="mu" id="fimN" hidden>Para sair, fecha este separador do navegador (no ✕ ou no botão dos separadores) ou volta à app que usavas.</p></div>`;
+  $('fimX').onclick=()=>{try{window.close()}catch(e){}setTimeout(()=>{if(!window.closed){$('fimN').hidden=false;$('fimX').hidden=true}},300)}}
 const f1=x=>x==null?'–':Number(x).toLocaleString('pt-PT',{maximumFractionDigits:1,minimumFractionDigits:1});
 const dPT=d=>d?new Date(d+'T12:00').toLocaleDateString('pt-PT'):'–';
 

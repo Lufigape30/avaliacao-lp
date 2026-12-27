@@ -39,7 +39,7 @@ input,select,button{font:inherit;font-size:16px;color:inherit}
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gAur" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v44.2 · ONLINE</span><span id="gClk">--:--:--</span></div>
+<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v45 · ONLINE</span><span id="gClk">--:--:--</span></div>
 <div class="gTel tr"><span id="gDate" aria-hidden="true"></span><span aria-hidden="true">TORRES VEDRAS</span></div>
 <div class="gTel bl" aria-hidden="true"><span>PROTOCOLO</span><b>PAR-Q+ 2025 · ACSM 2026</b></div>
 <div class="gTel br" aria-hidden="true"><span>ENCRIPTAÇÃO</span><b>PBKDF2 · SHA-256</b></div>
@@ -883,8 +883,8 @@ body{padding-bottom:84px}
 <div class="modal" id="pcModal" role="dialog" aria-modal="true" aria-labelledby="pcT"><div class="pcm" id="pcBox"></div></div>
 
 <style>/* v40: cinco etapas */
-.sample button{background:none;border:0;padding:0;color:#8a6a34;font:600 13px Montserrat,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
-.segH{font:600 16px Montserrat,sans-serif;margin:24px 0 4px}.card .hint{color:#6b665c}
+.sample button{background:none;border:0;padding:0;color:light-dark(#8a6a34,#d4b274);font:600 13px Montserrat,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
+.segH{font:600 16px Montserrat,sans-serif;margin:24px 0 4px}.card .hint{color:light-dark(#6b665c,#a39d92)}
 .pq .pqi{display:flex;align-items:center;gap:14px;justify-content:space-between;border:1px solid var(--line);border-radius:14px;padding:10px 12px 10px 14px;font-size:14.5px;line-height:1.4}.pq .pqi p{margin:0;flex:1}
 .pq .pqi>div{display:flex;gap:6px;flex:none}.pq .pqi button{min-width:58px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px Montserrat,sans-serif;cursor:pointer}
 .pq .pqi button[aria-checked=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}.pq .pqi.sim{border-color:var(--bad)}.pq .pqi.sim button[data-v="1"]{background:var(--bad);border-color:var(--bad);color:#fff}
@@ -898,11 +898,11 @@ body{padding-bottom:84px}
 .secnav #secnav a.ok i{background:var(--ok);color:#fff;box-shadow:none}.secnav #secnav a.warn i{background:var(--warn);color:#111;box-shadow:none}.secnav #secnav a.bad i{background:var(--bad);color:#fff;box-shadow:none}
 .secnav #secnav a.act i{background:#0b0b0c;color:#e3cb93}
 #etB{margin-bottom:14px}body:not(.passo) #etB{display:none}.etT{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-#etT{margin:0;font:600 20px Montserrat,sans-serif;color:var(--ink)}#etT small{display:block;font-size:12.5px;font-weight:500;color:#6b665c;margin-bottom:2px}
-.etM{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}.etM button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;color:#6b665c;font:600 13px Montserrat,sans-serif;cursor:pointer}.etM button[aria-checked=true]{background:var(--ink);color:var(--card)}
+#etT{margin:0;font:600 20px Montserrat,sans-serif;color:var(--ink)}#etT small{display:block;font-size:12.5px;font-weight:500;color:light-dark(#6b665c,#a39d92);margin-bottom:2px}
+.etM{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}.etM button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;color:light-dark(#6b665c,#a39d92);font:600 13px Montserrat,sans-serif;cursor:pointer}.etM button[aria-checked=true]{background:var(--ink);color:var(--card)}
 #etS{display:flex;gap:8px;overflow-x:auto;margin-top:12px;scrollbar-width:none}#etS[hidden]{display:none}#etS button{flex:none;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Montserrat,sans-serif;cursor:pointer}
-#etS button.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);font-weight:600}#etS button.bad{color:var(--bad)}#etS small{color:#6b665c;font-weight:400;font-size:12px}
-#etH{margin-top:10px;font-size:14px}#etH summary{cursor:pointer;color:#8a6a34;font-weight:600;min-height:40px;display:flex;align-items:center;list-style:none}#etH summary::before{content:"?";width:22px;height:22px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:12px;margin-right:8px}#etH summary::-webkit-details-marker{display:none}
+#etS button.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);font-weight:600}#etS button.bad{color:var(--bad)}#etS small{color:light-dark(#6b665c,#a39d92);font-weight:400;font-size:12px}
+#etH{margin-top:10px;font-size:14px}#etH summary{cursor:pointer;color:light-dark(#8a6a34,#d4b274);font-weight:600;min-height:40px;display:flex;align-items:center;list-style:none}#etH summary::before{content:"?";width:22px;height:22px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:12px;margin-right:8px}#etH summary::-webkit-details-marker{display:none}
 #etH ul{margin:2px 0 6px;padding:12px 16px 12px 34px;background:var(--card);border:1px solid var(--line);border-radius:14px}#etH li{margin:5px 0;line-height:1.5}
 /* passo a passo em ecrãs pequenos */
 body.passo main>div:first-child>section.card:not(.cpOn){display:none!important}body.passo .nxt,body.passo .card[data-fold] h2::after{display:none}body.passo .card[data-fold] h2{cursor:default}
@@ -912,14 +912,14 @@ body.cockpit #etB{position:relative}body.cockpit main>div:first-child{gap:12px!i
 @media(max-width:620px){#bFS{display:none}.secnav #secnav a{padding:0 8px;flex:0 0 auto}.secnav #secnav a:not(.act) span{display:none}.secnav #secnav a.act{padding-right:14px;flex:1 1 auto}body.passo main{padding:16px 12px!important}.card{padding:18px 16px 20px}.etT{flex-wrap:nowrap}.etM button{padding:0 11px}#etT{font-size:18px}}
 /* essencial */
 body.ess section.card:not(.mais) .op:not(.tem){display:none!important}body.ess #testes:not(.mais) .test:not(.rec):not(.tem),body.ess #testes:not(.mais) .cat:not(:has(.test.rec)):not(:has(.test.tem)){display:none}
-.maisB{display:none}body.ess .maisB{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;width:100%;margin-top:18px;min-height:48px;padding:12px 16px;border:1px dashed #b9ad97;border-radius:14px;background:none;color:var(--ink);font:600 14px Montserrat,sans-serif;text-align:left;cursor:pointer}.maisB small{font-weight:400;font-size:13px;color:#6b665c}
+.maisB{display:none}body.ess .maisB{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;width:100%;margin-top:18px;min-height:48px;padding:12px 16px;border:1px dashed #b9ad97;border-radius:14px;background:none;color:var(--ink);font:600 14px Montserrat,sans-serif;text-align:left;cursor:pointer}.maisB small{font-weight:400;font-size:13px;color:light-dark(#6b665c,#a39d92)}
 /* barra inferior */
 .abw{gap:10px}.bAnt{width:48px;height:48px;border-radius:50%;border:1px solid #3a3a3a;background:#1e1e1e;color:#f3f0ea;font-size:24px;line-height:1;cursor:pointer;flex:none}.bAnt:disabled{opacity:.3}.bAnt[hidden],.abtns>button[hidden]{display:none!important}
 .asum{flex:0 1 auto;overflow:visible}.asum small{font-size:12px;letter-spacing:0;text-transform:none;color:#b8b1a3}.asum b{font-size:16px;font-weight:500}.abtns{margin-left:auto}.saveSt{margin-right:0}
 #bSeg{min-height:50px;padding:0 24px!important;border-radius:999px;display:flex;gap:8px;align-items:center;justify-content:center}#bSeg em{font-style:normal;font-weight:500}#bSave2{display:none}
 @media(max-width:980px){.asum b{white-space:nowrap}}@media(max-width:760px){#bSeg em{display:none}body.passo.noFim #bSave{display:none}#bSave2{display:block}.abtns>#bSave{display:grid!important}body.passo.noFim .abtns>#bSave{display:none!important}}
 /* entregar */
-.fimG{display:grid;gap:10px;margin-top:14px}#sec-fim .plBtn{margin:0;min-height:72px;border:1px solid var(--line);background:var(--card);color:var(--ink)}#sec-fim .plBtn small{font-size:13px;color:#6b665c}#sec-fim .plBtn span::after{color:#8a6a34}#sec-fim .plBtn.pri{background:var(--goldg);border-color:transparent;color:#0b0b0c}#sec-fim .plBtn.pri small{color:#2b241a}#sec-fim .plBtn.pri span::after{color:#0b0b0c}
+.fimG{display:grid;gap:10px;margin-top:14px}#sec-fim .plBtn{margin:0;min-height:72px;border:1px solid var(--line);background:var(--card);color:var(--ink)}#sec-fim .plBtn small{font-size:13px;color:light-dark(#6b665c,#a39d92)}#sec-fim .plBtn span::after{color:light-dark(#8a6a34,#d4b274)}#sec-fim .plBtn.pri{background:var(--goldg);border-color:transparent;color:#0b0b0c}#sec-fim .plBtn.pri small{color:#2b241a}#sec-fim .plBtn.pri span::after{color:#0b0b0c}
 .fimR{border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.fimR b{font:600 15px Montserrat,sans-serif}.fimR div{display:flex;gap:8px;flex-wrap:wrap}.fimR button{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--ink);font:600 14px Montserrat,sans-serif;cursor:pointer}
 .fimL{border:1px solid var(--gold);border-radius:16px;padding:14px 16px}.fimL.bad{border-color:var(--bad)}.fimL.ok{border-color:var(--ok);color:var(--ok)}.fimL div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.fimL button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:500 14px Montserrat,sans-serif;cursor:pointer}.fimL button::after{content:" ›"}
 .demoB{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:2px dashed var(--gold);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:14px}.demoB[hidden]{display:none}.demoB span{flex:1;min-width:180px}.demoB button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--ink);font:600 13.5px Montserrat,sans-serif;cursor:pointer}
@@ -1022,6 +1022,33 @@ body.comp .posW{display:none!important}
 .cpcL b{display:block;font-size:14.5px;line-height:1.4}.cpcL small{display:block;margin-top:4px;font-size:12.5px;color:var(--mute,#8a8478);line-height:1.45}
 .cpcAlt{margin:10px 0 0 34px;padding:0;border:0;background:none;color:var(--mute,#8a8478);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer}
 .sigw[hidden]{display:none}
+/* v45: telemóvel — cabeçalho compacto, barra que se esconde ao descer, separadores com indicação de mais */
+@media(max-width:640px){
+ body.passo #etT{display:none}
+ body.passo #etB{gap:8px 10px}
+ body.passo #etS{order:1;flex:1 0 100%;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}
+ body.passo #etS.fim{-webkit-mask-image:none;mask-image:none}
+ body.passo #etH{order:2;flex:0 1 auto;min-width:0}
+ body.passo .etT{order:3;flex:0 0 auto;margin-left:auto}
+ body.passo #etH[open]{order:4}
+ body.passo .etM button{min-height:34px;padding:0 10px;font-size:12px}body.passo #etH summary{font-size:13px}
+ body.passo #etS button{min-height:40px;padding:0 14px}
+ nav.secnav{transition:transform .22s ease}
+ body.navEsc:not(.comp) nav.secnav{transform:translateY(-100%)}
+}
+/* v45: reavaliações online */
+.rv .rvTag{display:inline-grid;min-height:26px;margin:4px 0 0;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:600;letter-spacing:.02em;background:transparent!important;border:1px solid #3a3a3a!important;color:#a39d92!important}
+.rv .rvTag.online{border-color:var(--gold)!important;color:var(--gold)!important}
+.rv button.rvSec{background:transparent;color:#f3f0ea;border:1px solid #3a3a3a;font-weight:500}
+.rvLote{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 10px;padding:10px 12px;border:1px solid var(--gold);border-radius:12px;background:rgba(212,178,116,.08)}.rvLote p{margin:0;flex:1 1 180px;font-size:13.5px}
+.rvLote button{min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--goldg);color:#111;font-weight:700;cursor:pointer}
+.rvLL{display:grid;gap:8px;margin:12px 0;max-height:52vh;overflow:auto}.rvLi{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.rvLi span{flex:1;min-width:0}.rvLi small{display:block;color:var(--mute);font-size:12.5px}.rvLi input{width:20px;height:20px;accent-color:var(--gold)}
+.rvLi a,.rvLi button{min-height:38px;padding:0 12px;border-radius:10px;border:1px solid currentColor!important;background:none!important;color:inherit!important;font:600 13px Montserrat,sans-serif;display:inline-grid;place-items:center;text-decoration:none;cursor:pointer}.rvLi a.pri{background:var(--goldg)!important;color:#111!important;border:0!important}
+/* v45: cópia semanal */
+.bakW{display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px}.bakW.velha{border-color:var(--warn);background:rgba(217,166,46,.07)}
+.bakW>div{flex:1 1 260px}.bakW h3{margin:0 0 4px;font:600 15px Montserrat,sans-serif}.bakW p{margin:0;font-size:13px;color:var(--mute);line-height:1.45}.bakW p b{color:var(--ink)}
+.bakB{display:flex;gap:8px;flex-wrap:wrap}.bakB button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:none;color:inherit;font:600 13px Montserrat,sans-serif;cursor:pointer}.bakB button.pri{background:var(--goldg);color:#111;border:0}
 </style>
 <script>/* v39: registo de erros técnicos. Nunca guarda textos entre aspas, números longos, e-mails nem endereços completos. */
 window.__lpErr=(()=>{const K='lp-erros',V='v42',ler=()=>{try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return []}};
@@ -1091,7 +1118,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
  window.__lpV=V;
 })();
 </script>
-<script>
+<script>/* v45: avisos entre módulos. Em vez de cada funcionalidade “embrulhar” funções de outras, ouve um aviso:
+   LP.on('registo:antes', x=>…)  antes de abrir uma avaliação no formulário (preparar estado)
+   LP.on('registo:aberto', x=>…) depois de a abrir (preencher campos próprios, repor ecrãs)
+   Cada ouvinte corre isolado: se um falhar, os outros e a app continuam. */
+const LP={_h:{},on(n,f){(this._h[n]=this._h[n]||[]).push(f)},emit(n,...a){for(const f of this._h[n]||[])try{f(...a)}catch(e){if(self.reportError)reportError(e);else setTimeout(()=>{throw e})}}};
+
 {
 const $=i=>document.getElementById(i);
 const PQX=[
@@ -1918,7 +1950,9 @@ $('hist').addEventListener('click',e=>{
     else{e.target.dataset.sure=1;e.target.textContent='Confirmar';setTimeout(()=>{if(e.target.isConnected){delete e.target.dataset.sure;e.target.textContent='Apagar'}},3000)}
   }
 });
-function abrirRegisto(x){
+/* abrir uma avaliação: os módulos ouvem registo:antes / registo:aberto (00-eventos.js) */
+function abrirRegisto(x){LP.emit('registo:antes',x);const r=abrirRegisto0(x);LP.emit('registo:aberto',x);try{calc()}catch(e){}return r}
+function abrirRegisto0(x){
     const set=(id,v)=>{$(id).value=v??''};
     set('nome',x.nome);set('email',x.email);set('tel',x.tel);set('data',x.data);set('nasc',x.nasc);set('idade',x.idade);set('peso',x.peso);set('altura',x.altura);set('cintura',x.cintura);set('anca',x.anca);
     $(x.sexo==='f'?'sx_f':'sx_m').checked=true;$('m_'+(x.met||'jp3')).checked=true;
@@ -2463,13 +2497,15 @@ async function importarPC(nome){
 }
 $('bImpPC').addEventListener('click',()=>importarPC($('nome').value));
 /* cópia de segurança (compatível com a app do tablet) */
-$('bBak').addEventListener('click',async()=>{
-  const dl=await window.claude?.use?.('downloads');if(!dl){say('Neste ecrã não é possível descarregar ficheiros.');return}
-  say('A preparar a cópia…');const fotos={};
+async function copiaBlob(){const fotos={};
   for(const x of LIST)for(const id of Object.values(x.fotos||{})){if(!fotos[id]){const d=await fotoData(id);if(d)fotos[id]=d}}
   const V=window.__lpV,base={app:'avaliacao-lp',versao:1,criado:new Date().toISOString(),avaliacoes:LIST,fotos};
   const blob=new Blob([JSON.stringify(V&&V.aberto()?{app:'avaliacao-lp',versao:2,cifrado:true,criado:base.criado,n:LIST.length,chave:await V.chaveNuvem(),dados:await V.enc(base)}:base)],{type:'application/json'});
-  try{await dl.save({filename:`Copia_Avaliacoes_LP_${today()}.json`,data:blob});say(`Cópia com ${LIST.length} avaliação(ões) e ${Object.keys(fotos).length} foto(s) guardada.`)}
+  return {blob,n:LIST.length,nf:Object.keys(fotos).length,nome:`Copia_Avaliacoes_LP_${today()}.json`}}
+$('bBak').addEventListener('click',async()=>{
+  const dl=await window.claude?.use?.('downloads');if(!dl){say('Neste ecrã não é possível descarregar ficheiros.');return}
+  say('A preparar a cópia…');const c=await copiaBlob();
+  try{await dl.save({filename:c.nome,data:c.blob});try{localStorage.setItem('lp-bak-ult',String(Date.now()))}catch(e){}try{bakUI()}catch(e){}say(`Cópia com ${c.n} avaliação(ões) e ${c.nf} foto(s) guardada.`)}
   catch(e){say(e&&e.code==='declined'?'Cópia cancelada.':'Não foi possível guardar a cópia.')}});
 $('fBak').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   let j;try{j=JSON.parse(await f.text());if(j.app!=='avaliacao-lp')throw 0;if(j.cifrado){j=await abrirCopia(j);if(!j)return}if(!Array.isArray(j.avaliacoes))throw 0}catch(err){say('Este ficheiro não é uma cópia de segurança da app.');return}
@@ -2513,7 +2549,7 @@ SECS.forEach((id,k)=>{const sec=$(id),h=sec.querySelector('h2');sec.dataset.fold
   if(k<SECS.length-1){const d=document.createElement('div');d.className='nxt';d.innerHTML=`<button type="button">Concluído · seguinte ›</button>`;sec.appendChild(d);
     d.firstChild.onclick=()=>{if(document.body.classList.contains('passo')){secAtiva(SECS[k+1]);return}sec.classList.add('fold');const nx=$(SECS[k+1]);nx.classList.remove('fold');requestAnimationFrame(()=>nx.scrollIntoView({behavior:'smooth',block:'start'}))}}});
 $('secnav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const id=a.getAttribute('href').slice(1);$(id)?.classList.remove('fold');if(document.body.classList.contains('passo')&&SECS.includes(id)){e.preventDefault();e.stopImmediatePropagation();secAtiva(id)}},true);
-const _abrir=abrirRegisto;abrirRegisto=function(x){view('av');abrirTudo();return _abrir(x)};
+LP.on('registo:antes',()=>{view('av');abrirTudo()});
 const _reav=reavaliar;reavaliar=function(x){view('av');abrirTudo();return _reav(x)};
 const _limpar=limparTudo;limparTudo=function(){abrirTudo();return _limpar()};
 window.__lpGo=d=>{try{if(d==='nova'){limparTudo();view('av');scrollTo(0,0);setTimeout(()=>$('nome').focus(),950)}
@@ -2553,7 +2589,7 @@ addEventListener('keydown',e=>{if(!document.body.classList.contains('passo')||!e
 document.addEventListener('click',e=>{const b=e.target.closest('[data-irs]');if(b){irSec(b.dataset.irs);if(b.dataset.irc)setTimeout(()=>irPara(b.dataset.irc),80)}});
 {const _v=view;view=function(v){_v(v);setTimeout(cockpit,0)}}
 {const _ir=irPara;irPara=function(id){const el=$(id),sec=el&&el.closest('section.card');if(sec&&document.body.classList.contains('passo')&&sec.id!==ATIVA)secAtiva(sec.id);setTimeout(()=>_ir(id),60)}}
-{const _ab=abrirRegisto;abrirRegisto=function(x){const r=_ab(x);setTimeout(()=>{cockpit();secAtiva(SECS[0])},0);return r}}
+LP.on('registo:aberto',()=>setTimeout(()=>{cockpit();secAtiva(SECS[0])},0));
 {const _lt=limparTudo;limparTudo=function(){const r=_lt();setTimeout(()=>{cockpit();secAtiva(SECS[0])},0);return r}}
 setTimeout(cockpit,0);setTimeout(cockpit,800);
 /* essencial / completo */
@@ -2971,7 +3007,7 @@ function isakOff(){document.querySelectorAll('#pregas .rep').forEach(d=>d.remove
 function isakReset(){if(!$('isakOn').checked)return;isakOff();isakBuild()}
 $('isakOn').checked=PREF('lp-isak','0')==='1';if($('isakOn').checked)isakBuild();
 $('isakOn').addEventListener('change',e=>{try{localStorage.setItem('lp-isak',e.target.checked?'1':'0')}catch(_){}e.target.checked?isakBuild():isakOff()});
-{const _ar=abrirRegisto;abrirRegisto=function(){const x=_ar.apply(this,arguments);setTimeout(isakReset,0);return x};
+{LP.on('registo:aberto',()=>setTimeout(isakReset,0));
  const _lt=limparTudo;limparTudo=function(){const x=_lt.apply(this,arguments);setTimeout(isakReset,0);return x}}
 
 /* v31: modo apresentação ao cliente */
@@ -3028,7 +3064,7 @@ addEventListener('lp-lock',()=>{acesso('Sessão terminada');setTimeout(()=>{if(c
 /* registo de acessos (RGPD art. 30.º e 32.º): fica encriptado no cofre */
 let ACESSOS=null;
 async function acesso(a,cli){const V=window.__lpV;if(!V||!V.aberto())return;try{if(!ACESSOS)ACESSOS=(await V.ler('acessos'))||[];ACESSOS.push({t:Date.now(),a,c:cli||''});if(ACESSOS.length>2000)ACESSOS=ACESSOS.slice(-2000);V.gravar('acessos',ACESSOS);SBD.acessos=1}catch(e){}}
-{const _ar=abrirRegisto;abrirRegisto=function(x){acesso('Abriu avaliação',x&&x.nome);return _ar.apply(this,arguments)}}
+LP.on('registo:antes',x=>acesso('Abriu avaliação',x&&x.nome));
 ['bPdf','bPdfC','bApr'].forEach(id=>$(id)&&$(id).addEventListener('click',()=>acesso({bPdf:'PDF médico',bPdfC:'PDF do cliente',bApr:'Apresentação ao cliente'}[id],R&&R.nome)));
 addEventListener('lp-saved',e=>acesso('Guardou avaliação',e.detail&&e.detail.nome));
 
@@ -3316,7 +3352,7 @@ function mpUI(){const m=mpCalc();$('mpEst').innerHTML=m?mpHTML(m,false):'';const
 function mpCarregar(x){const m=x&&x.meta;$('mp_txt').value=m&&m.txt||'';$('mp_met').value=m&&m.met||'peso';$('mp_alvo').value=m&&m.alvo!=null?m.alvo:'';$('mp_data').value=m&&m.data||'';$('mp_hab').value=m&&m.hab||'';$('mp_ades').value='';
   MPINI=m&&m.ini?{...m.ini,met:m.met}:null;calc()}
 {const _rv=reavaliar;reavaliar=function(x){const r=_rv.apply(this,arguments);mpCarregar(x);return r}}
-{const _ar=abrirRegisto;abrirRegisto=function(x){const r=_ar.apply(this,arguments);mpCarregar(x);if(x&&x.meta&&x.meta.ades!=null)$('mp_ades').value=x.meta.ades;calc();return r}}
+LP.on('registo:aberto',x=>{mpCarregar(x);if(x&&x.meta&&x.meta.ades!=null)$('mp_ades').value=x.meta.ades});
 {const _lt=limparTudo;limparTudo=function(){const r=_lt.apply(this,arguments);['mp_txt','mp_alvo','mp_data','mp_hab'].forEach(i=>$(i).value='');$('mp_met').value='peso';$('mp_ades').value='';MPINI=null;calc();return r}}
 $('mp_met').innerHTML=Object.entries(MPM).map(([k,v])=>`<option value="${k}">${v[0]}${v[1]?` (${v[1]})`:''}</option>`).join('');
 ['mp_met','mp_ades','mp_data'].forEach(i=>$(i).addEventListener('change',()=>calc()));
@@ -3420,7 +3456,7 @@ function extUI(){R.externa=EXT||null;const w=$('extRes');if(!w)return;w.hidden=!
   $('exDel').onclick=()=>{if($('exDel').dataset.s){EXT=null;calc();say('Pesagem externa removida desta avaliação.')}else{$('exDel').dataset.s=1;$('exDel').textContent='Confirmar'}};
   $('exEd').onclick=()=>extConfirmar(EXT,'',EXT.ficheiro||'pesagem','')}
 $('bImp').onclick=()=>$('fImp').click();$('fImp').onchange=e=>{const f=e.target.files[0];e.target.value='';importarPesagem(f)};
-{const _ar=abrirRegisto;abrirRegisto=function(x){EXT=x&&x.externa||null;const r=_ar.apply(this,arguments);calc();return r}}
+LP.on('registo:antes',x=>{EXT=x&&x.externa||null});
 {const _lt=limparTudo;limparTudo=function(){EXT=null;return _lt.apply(this,arguments)}}
 // arrastar e largar o ficheiro na secção da composição corporal
 $('sec-comp').addEventListener('dragover',e=>{e.preventDefault();$('sec-comp').classList.add('exDrop')});$('sec-comp').addEventListener('dragleave',()=>$('sec-comp').classList.remove('exDrop'));
@@ -3521,16 +3557,16 @@ function saudeDocs(){const D=(SAUDE&&SAUDE.docs||[]).slice().sort((a,b)=>(a.data
   $('setModal').classList.add('on');$('setBox').querySelectorAll('[data-sdx]').forEach(b=>b.onclick=()=>{if(!b.dataset.s){b.dataset.s=1;b.textContent='Confirmar';return}SAUDE.docs=SAUDE.docs.filter(d=>d.id!==b.dataset.sdx);if(!SAUDE.docs.length)SAUDE=null;sujo=true;calc();acesso('Removeu documento médico',R.nome);saudeDocs()})}
 $('bMed').onclick=()=>$('fMed').click();$('fMed').onchange=e=>{const f=e.target.files[0];e.target.value='';medImportar(f)};
 {const _rv=reavaliar;reavaliar=function(x){const r=_rv.apply(this,arguments);SAUDE=x&&x.saude||null;calc();return r}}
-{const _ar=abrirRegisto;abrirRegisto=function(x){SAUDE=x&&x.saude||null;const r=_ar.apply(this,arguments);calc();return r}}
+LP.on('registo:antes',x=>{SAUDE=x&&x.saude||null});
 {const _lt=limparTudo;limparTudo=function(){SAUDE=null;return _lt.apply(this,arguments)}}
 /* v37: entre avaliações — ponte com o médico e pulso do cliente.
    Tudo passa pelos convites de uso único da pré-avaliação: o que o médico e o cliente veem vai encriptado com uma chave
    que só existe no link (depois do “#”), e o que respondem é encriptado com a chave pública do treinador. */
 let ENT=null;
-async function entLer(){const V=window.__lpV;if(ENT)return ENT;ENT=(V&&V.aberto()?await V.ler('entre'):null)||{};['env','resp','med'].forEach(k=>ENT[k]=ENT[k]||[]);return ENT}
+async function entLer(){const V=window.__lpV;if(ENT)return ENT;ENT=(V&&V.aberto()?await V.ler('entre'):null)||{};['env','resp','med','tag'].forEach(k=>ENT[k]=ENT[k]||[]);return ENT}
 async function entGravar(sync){const V=window.__lpV;if(!V||!V.aberto()||!ENT)return;ENT.pend=1;await V.gravar('entre',ENT);try{entUI()}catch(e){}if(sync)agendarSync()}
 async function entSync(){const V=window.__lpV;await entLer();let r=await sbReq('/rest/v1/registos?select=cifra&id=eq.__entre');if(!r.ok)return;const q=await r.json();let mud=false;
-  if(q[0]&&q[0].cifra){try{const N=await V.dec(q[0].cifra);for(const k of ['env','resp','med']){const m=new Map(ENT[k].map(x=>[x.id,x]));
+  if(q[0]&&q[0].cifra){try{const N=await V.dec(q[0].cifra);for(const k of ['env','resp','med','tag']){const m=new Map(ENT[k].map(x=>[x.id,x]));
       for(const x of N[k]||[]){const a=m.get(x.id);if(!a||(x.upd||0)>(a.upd||0)){m.set(x.id,x);mud=true}}ENT[k]=[...m.values()]}}catch(e){}}
   if(mud)await V.gravar('entre',ENT);
   if(!q[0]||ENT.pend||mud){const env={...ENT};delete env.pend;r=await sbReq('/rest/v1/registos?on_conflict=owner,id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify([{owner:SB.s.uid,id:'__entre',tipo:'dados',cifra:await V.enc(env)}])});
@@ -3771,7 +3807,7 @@ const TPK='lp-tempos',tpLer=()=>{try{return JSON.parse(localStorage.getItem(TPK)
 setInterval(()=>{const g=$('lpGate');if(!TPsec||document.hidden||(g&&!g.hidden)||Date.now()-TPult>60000)return;TPO[TPsec]=(TPO[TPsec]||0)+1},1000);
 const tpZero=()=>{TPO={};TPsec='';TPult=0};
 {const a=limparTudo;limparTudo=function(){const r=a();tpZero();return r}}
-{const a=abrirRegisto;abrirRegisto=function(x){const r=a(x);tpZero();return r}}
+LP.on('registo:aberto',()=>tpZero());
 addEventListener('lp-saved',()=>{const t=Object.values(TPO).reduce((a,b)=>a+b,0);if(t>=120)try{localStorage.setItem(TPK,JSON.stringify([...tpLer(),{d:today(),s:TPO}].slice(-60)))}catch(e){}tpZero()});
 const persistir=async()=>{try{if(!navigator.storage||!navigator.storage.persist)return null;return await navigator.storage.persisted()||await navigator.storage.persist()}catch(e){return null}};
 addEventListener('lp-desbloqueado',()=>{persistir()});
@@ -3861,7 +3897,7 @@ function cicUI(){const c=R.ciclo,w=$('cicRes'),P=cicAnterior();$('cicIn').hidden
 {const _h=mpHTML;mpHTML=function(m){const t=_h.apply(this,arguments);return m&&m.hip?`<p class="mpP">Combinado: <b>${esc(m.hip)}</b></p>`+t:t}}
 {const _u=mpUI;mpUI=function(){const r=_u.apply(this,arguments);try{cicUI()}catch(e){$('cicRes').hidden=true}return r}}
 {const _c=mpCarregar;mpCarregar=function(x){$('mp_freq').value=x&&x.meta&&x.meta.freq||'';['mp_feitos','mp_alim','mp_dec'].forEach(i=>$(i).value='');return _c.apply(this,arguments)}}
-{const _a=abrirRegisto;abrirRegisto=function(x){const r=_a.apply(this,arguments),c=x&&x.ciclo;if(c){$('mp_feitos').value=c.feitos??'';$('mp_alim').value=c.alim??'';$('mp_dec').value=c.dec||'';calc()}return r}}
+LP.on('registo:aberto',x=>{const c=x&&x.ciclo;if(c){$('mp_feitos').value=c.feitos??'';$('mp_alim').value=c.alim??'';$('mp_dec').value=c.dec||''}});
 {const _l=limparTudo;limparTudo=function(){['mp_freq','mp_feitos','mp_alim','mp_dec'].forEach(i=>$(i).value='');return _l.apply(this,arguments)}}
 
 /* v41: semáforo da dor. Orienta a carga e o encaminhamento; não diagnostica.
@@ -4094,7 +4130,7 @@ $('posGo').onclick=async()=>{const b=$('posGo'),ks=POSES.filter(([k])=>FOTOS[k])
   catch(e){say(/lib|Failed|network|fetch/i.test(String(e&&e.message||e))?'Sem ligação para carregar o detetor de postura. Liga a internet uma vez e tenta de novo.':'Não foi possível analisar neste aparelho ('+String(e&&e.message||e).slice(0,60)+').')}
   finally{b.disabled=false;if(b.textContent.startsWith('A '))b.textContent=t0;posUI()}};
 {const _c=calc;calc=function(){const r=_c.apply(this,arguments);try{posUI()}catch(e){}return r}}
-{const _a=abrirRegisto;abrirRegisto=function(x){POST=x&&x.postura||null;return _a.apply(this,arguments)}}
+LP.on('registo:antes',x=>{POST=x&&x.postura||null});
 {const _rv=reavaliar;reavaliar=function(x){const r=_rv.apply(this,arguments);POST=null;try{posUI()}catch(e){}return r}}
 {const _l=limparTudo;limparTudo=function(){POST=null;return _l.apply(this,arguments)}}
 
@@ -4150,11 +4186,85 @@ let CPC=false;
     mostrar(true);$('cpcOk').checked=CPC};
   window.__lpCPC(null)})();
 {const _c=calc;calc=function(){const r=_c.apply(this,arguments);R.consPC=CPC||undefined;return r}}
-{const _a=abrirRegisto;abrirRegisto=function(x){const r=_a.apply(this,arguments);try{window.__lpCPC(x)}catch(e){}return r}}
+LP.on('registo:aberto',x=>window.__lpCPC(x));
 {const _l=limparTudo;limparTudo=function(){const r=_l.apply(this,arguments);try{window.__lpCPC(null)}catch(e){}return r}}
 {const _rv=reavaliar;reavaliar=function(x){const r=_rv.apply(this,arguments);try{window.__lpCPC(null)}catch(e){}return r}}
 {const _cu=consUI;consUI=function(){const r=_cu.apply(this,arguments);const st=$('csState');if(st&&!$('cpcW').hidden)st.textContent=st.textContent.replace('assinatura','a tua confirmação');return r}}
 consUI();
+/* v45: no telemóvel a barra de cima esconde-se ao descer e volta ao subir; os separadores da etapa mostram o ativo */
+(function(){if(window.__lpComp)return;const mq=matchMedia('(max-width:640px)');let y0=scrollY,ac=0;
+  addEventListener('scroll',()=>{const y=scrollY,d=y-y0;if(!mq.matches||Math.abs(d)<6){if(y<80)document.body.classList.remove('navEsc');return}
+    ac+=d;if(y<80||ac<-40){document.body.classList.remove('navEsc');ac=0}else if(ac>60&&!document.querySelector('.modal.on,#setModal.on,#plModal.on')){document.body.classList.add('navEsc');ac=0}y0=y},{passive:true});
+  addEventListener('focusin',e=>{if(e.target.closest&&e.target.closest('nav.secnav'))document.body.classList.remove('navEsc')});
+  const S=$('etS');if(!S)return;const fim=()=>S.classList.toggle('fim',S.scrollLeft+S.clientWidth>=S.scrollWidth-4);S.addEventListener('scroll',fim,{passive:true});
+  new MutationObserver(()=>{const b=S.querySelector('button.on');if(b&&mq.matches){const l=b.offsetLeft-S.offsetLeft-16;if(l<S.scrollLeft||b.offsetLeft+b.offsetWidth>S.scrollLeft+S.clientWidth)S.scrollTo({left:Math.max(0,l),behavior:'smooth'})}fim()}).observe(S,{subtree:true,childList:true,attributes:true,attributeFilter:['class']})})();
+/* v45: reavaliações para clientes online — etiqueta Online/Presencial por cliente, botão “À distância” no painel
+   e envio dos links a todos os clientes online que estão na altura (o WhatsApp abre com a mensagem; és tu que envias). */
+function modoCli(k,x){const t=((ENT&&ENT.tag)||[]).find(z=>z.id===k);return t?t.v:(x&&x.dist?'online':'pres')}
+async function modoCliDef(k,v){await entLer();const L=ENT.tag,i=L.findIndex(z=>z.id===k),o={id:k,v,upd:Date.now()};if(i<0)L.push(o);else L[i]=o;await entGravar(true);reavUI()}
+const _reavUI45=reavUI;
+reavUI=function(){_reavUI45();if(!ENT&&window.__lpV&&window.__lpV.aberto()&&!reavUI.lendo){reavUI.lendo=1;entLer().then(()=>{reavUI.lendo=0;reavUI()}).catch(()=>reavUI.lendo=0)}
+  const nuvem=SB.disponivel&&SB.disponivel();let n=0;
+  document.querySelectorAll('#rv>div').forEach(d=>{const br=d.querySelector('button[data-r]');if(!br)return;const x=LIST[+br.dataset.r];if(!x)return;const k=kNome(x.nome),m=modoCli(k,x);
+    const p=d.querySelector('p');p.insertAdjacentHTML('beforeend',`<button type="button" class="rvTag ${m}" data-modo-k="${esc(k)}" data-modo-v="${m==='online'?'pres':'online'}" title="Tocar para mudar">${m==='online'?'Online':'Presencial'}</button>`);
+    if(nuvem){br.insertAdjacentHTML(m==='online'?'beforebegin':'afterend',`<button type="button" data-dist-nome="${esc(x.nome)}" class="${m==='online'?'':'rvSec'}">À distância</button>`);if(m!=='online')br.classList.remove('rvSec');else br.classList.add('rvSec')}
+    if(m==='online'&&(d.classList.contains('bad')||d.classList.contains('warn'))&&x.nasc)n++});
+  let lote=$('rvLote');if(!lote){$('rvSum').insertAdjacentHTML('afterend','<div id="rvLote" class="rvLote" hidden></div>');lote=$('rvLote')}
+  lote.hidden=!(nuvem&&n);if(n)lote.innerHTML=`<p><b>${n} cliente${n>1?'s':''} online</b> na altura de reavaliar.</p><button type="button" id="rvLoteB">Preparar links para todos</button>`};
+$('rv').addEventListener('click',e=>{const t=e.target.closest('[data-modo-k]');if(t){modoCliDef(t.dataset.modoK,t.dataset.modoV);return}
+  const d=e.target.closest('[data-dist-nome]');if(d)distNovo(d.dataset.distNome)});
+document.addEventListener('click',e=>{if(e.target.closest('#rvLoteB'))rvLote()});
+async function rvLote(){if(precisaNuvem())return;await entLer();const hoje=today();
+  const G=new Map();LIST.forEach(x=>{const k=kNome(x.nome),c=G.get(k);if(!c||x.data>c.data)G.set(k,x)});
+  const L=[...G.entries()].map(([k,x])=>({k,x,rv:x.reav||addDays(x.data,56)})).filter(z=>modoCli(z.k,z.x)==='online'&&z.rv<=addDays(hoje,7)).sort((a,b)=>a.rv<b.rv?-1:1);
+  $('setBox').innerHTML=`<span class="lvl">REAVALIAÇÃO À DISTÂNCIA</span><h3 id="setT">Links para os clientes online</h3><p class="rgN">Cada cliente recebe o seu link (uso único, 14 dias, versão curta de 10 minutos). A app prepara a mensagem; tu tocas em enviar no WhatsApp, um de cada vez.</p>
+   <div class="rvLL">${L.map((z,i)=>`<label class="rvLi"><input type="checkbox" data-li="${i}" ${z.x.nasc?'checked':'disabled'}><span><b>${esc(z.x.nome)}</b><small>${z.rv<hoje?'Atrasada desde ':'Prevista '}${esc(dPT(z.rv))}${z.x.nasc?'':' · falta a data de nascimento: usa a versão de cliente novo'}${z.x.tel?'':' · sem telemóvel registado'}</small></span></label>`).join('')}</div>
+   <div class="mbtns"><button data-x>Cancelar</button><button class="pri" id="rlOk">Criar links</button></div>`;$('setModal').classList.add('on');
+  $('rlOk').onclick=async()=>{const sel=[...document.querySelectorAll('.rvLi input:checked')].map(i=>L[+i.dataset.li]);if(!sel.length){say('Escolhe pelo menos um cliente.');return}
+    $('rlOk').disabled=true;$('rlOk').textContent='A criar…';const R=[];
+    for(const z of sel){const x=z.x,L2=await novoConvite('dist',{modo:'curta',nome:x.nome,k:z.k,responsavel:'Luís Pereira',contacto:SB.email,prazo:prazoAnos(),nasc:x.nasc,sexo:x.sexo,altura:x.altura},14);
+      if(!L2){R.push({z,erro:1});continue}acesso('Criou link de avaliação à distância',x.nome);const pn=String(x.nome).split(/\s+/)[0],
+      txt=`Olá ${pn}! Está na altura de ver o teu progresso. Faz tudo em casa, no telemóvel, em cerca de 10 minutos. Vais precisar de balança, fita métrica e uma cadeira firme. Podes parar a meio e continuar depois. — Luís`;
+      R.push({z,link:L2.link,wa:`https://wa.me/${String(x.tel||'').replace(/\D/g,'').replace(/^(9\d{8})$/,'351$1')}?text=${encodeURIComponent(txt+'\n'+L2.link)}`})}
+    $('setBox').innerHTML=`<span class="lvl">REAVALIAÇÃO À DISTÂNCIA</span><h3 id="setT">${R.filter(r=>r.link).length} link(s) prontos</h3><p class="rgN">Toca em “WhatsApp” em cada cliente: abre a conversa com a mensagem e o link já escritos. Quando responderem, as avaliações aparecem em Clientes, prontas a rever.</p>
+     <div class="rvLL">${R.map((r,i)=>`<div class="rvLi"><span><b>${esc(r.z.x.nome)}</b><small>${r.erro?'Não foi possível criar o link: tenta outra vez.':r.z.x.tel?'Telemóvel registado':'Sem telemóvel: escolhe o contacto no WhatsApp ou copia o link'}</small></span>${r.link?`<a class="pri" href="${r.wa}" target="_blank" rel="noopener" data-wa="${i}">WhatsApp</a><button type="button" data-cp="${i}">Copiar</button>`:''}</div>`).join('')}</div>
+     <div class="mbtns"><button class="pri" data-x>Concluir</button></div>`;
+    RVR=R}}
+let RVR=[];$('setModal').addEventListener('click',async e=>{const a=e.target.closest('.rvLi [data-wa]');if(a){a.textContent='Aberto ✓';a.classList.remove('pri')}const c=e.target.closest('.rvLi [data-cp]');if(c){try{await navigator.clipboard.writeText(RVR[+c.dataset.cp].link);c.textContent='Copiado ✓'}catch(er){say('Não foi possível copiar.')}}});
+/* v45: cópia de segurança semanal fora da nuvem. No PC (Chrome/Edge) escolhes uma pasta uma vez, por exemplo a pasta
+   da Google Drive no computador, e a app grava lá a cópia encriptada todas as semanas (guarda as 8 mais recentes).
+   No tablet e no telemóvel a app lembra-te uma vez por semana e a partilha deixa escolher a Google Drive. */
+const BAKD=7,PODEPASTA='showDirectoryPicker' in window;
+function bakIdade(){let t=0;try{t=+localStorage.getItem('lp-bak-ult')||0}catch(e){}return t?Math.floor((Date.now()-t)/864e5):null}
+function bakDb(){return new Promise((ok,er)=>{const r=indexedDB.open('lp-bak',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>ok(r.result);r.onerror=()=>er(r.error)})}
+let BAKH=null;
+async function bakPasta(h){if(window.__lpBakMock)return h===undefined?(BAKH||window.__lpBakMock()):(BAKH=h);if(h!==undefined)BAKH=h;else if(BAKH)return BAKH;try{const d=await bakDb();return await new Promise(ok=>{const t=d.transaction('h',h===undefined?'readonly':'readwrite'),s=t.objectStore('h');if(h===undefined){const q=s.get('pasta');q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)}else{h?s.put(h,'pasta'):s.delete('pasta');t.oncomplete=()=>ok(h)}})}catch(e){return null}}
+async function bakEscrever(h){const c=await copiaBlob(),f=await h.getFileHandle(c.nome,{create:true}),w=await f.createWritable();await w.write(c.blob);await w.close();
+  const L=[];for await(const [n,e] of h.entries())if(e.kind==='file'&&/^Copia_Avaliacoes_LP_\d{4}-\d{2}-\d{2}\.json$/.test(n))L.push(n);L.sort();for(const n of L.slice(0,-8))try{await h.removeEntry(n)}catch(e){}
+  try{localStorage.setItem('lp-bak-ult',String(Date.now()))}catch(e){}acesso('Cópia de segurança na pasta',h.name);return c}
+async function bakUI(){let w=$('bakW');if(!w){const n=$('preWrap');if(!n)return;n.insertAdjacentHTML('beforebegin','<div id="bakW" class="bakW" hidden></div>');w=$('bakW')}
+  if(!LIST.length||cofreBloqueado()){w.hidden=true;return}const a=bakIdade(),h=PODEPASTA?await bakPasta():null,velha=a===null||a>=BAKD;
+  w.hidden=false;w.classList.toggle('velha',velha);
+  w.innerHTML=`<div><h3>Cópia de segurança fora da nuvem</h3><p>${a===null?'Ainda não fizeste nenhuma cópia.':a===0?'Última cópia: hoje.':`Última cópia: há ${a} dia${a>1?'s':''}.`} ${h?`Pasta: <b>${esc(h.name)}</b> · a app grava lá uma cópia encriptada todas as semanas.`:PODEPASTA?'Escolhe uma pasta (por exemplo, a da Google Drive no PC) e a app passa a guardar a cópia sozinha todas as semanas.':'Uma vez por semana, guarda a cópia encriptada na Google Drive (escolhe “Drive” ao partilhar).'}</p></div>
+   <span class="bakB">${h?`<button type="button" class="${velha?'pri':''}" data-bak="agora">Guardar agora</button><button type="button" data-bak="pasta">Mudar pasta</button>`:PODEPASTA?`<button type="button" class="pri" data-bak="pasta">Escolher pasta</button>`:`<button type="button" class="${velha?'pri':''}" data-bak="share">Fazer cópia agora</button>`}</span>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-bak]');if(!b)return;const k=b.dataset.bak;
+  if(k==='share'){$('bBak').click();return}
+  try{let h=await bakPasta();
+    if(k==='pasta'||!h){h=await window.showDirectoryPicker({id:'lp-copias',mode:'readwrite',startIn:'documents'});await bakPasta(h)}
+    if(await h.queryPermission({mode:'readwrite'})!=='granted'&&await h.requestPermission({mode:'readwrite'})!=='granted'){say('Sem autorização para gravar nessa pasta.');return}
+    b.disabled=true;say('A guardar a cópia…');const c=await bakEscrever(h);say(`Cópia guardada em “${h.name}”: ${c.n} avaliação(ões) e ${c.nf} foto(s).`)}
+  catch(er){if(er&&er.name==='AbortError')return;say('Não foi possível guardar a cópia nessa pasta.')}finally{b.disabled=false;bakUI()}});
+/* uma vez por sessão, quando o cofre está aberto: grava sozinha se a pasta já tem autorização; senão fica o aviso */
+(function vigia(){if(window.__lpComp)return;let feito=false;const t=setInterval(async()=>{if(feito||!LIST.length||cofreBloqueado())return;feito=true;clearInterval(t);
+  try{const a=bakIdade(),h=PODEPASTA?await bakPasta():null;if(h&&(a===null||a>=BAKD)&&await h.queryPermission({mode:'readwrite'})==='granted'){const c=await bakEscrever(h);say(`Cópia semanal guardada em “${h.name}” (${c.n} avaliações).`)}}catch(e){}bakUI()},4000)})();
+$('tCl')&&$('tCl').addEventListener('click',()=>setTimeout(bakUI,50));
+/* v45: as respostas dos clientes (pré-avaliação, à distância, pulso, médico) chegam sozinhas: a app verifica
+   a cada minuto enquanto está aberta, ao voltar a ela e ao abrir Clientes. Antes só chegavam na sincronização. */
+(function(){if(window.__lpComp)return;let ocup=false,ult=0;
+  async function ver(forca){if(ocup||!(SB.disponivel&&SB.disponivel())||!SB.s||cofreBloqueado()||document.hidden)return;if(!forca&&Date.now()-ult<20000)return;ocup=true;ult=Date.now();
+    try{const r=await sbReq('/rest/v1/pre_respostas?select=id&limit=1');if(r.ok&&(await r.json()).length){await preReceber();try{preUI()}catch(e){}try{entUI()}catch(e){}}}catch(e){}finally{ocup=false}}
+  setInterval(()=>ver(),60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ver(true)});addEventListener('focus',()=>ver());
+  $('tCl')&&$('tCl').addEventListener('click',()=>ver(true));window.__lpVerRespostas=ver})();
 /* v19: fontes e versões */
 var FONTES_REV='2026-12-25';
 var FONTES=[

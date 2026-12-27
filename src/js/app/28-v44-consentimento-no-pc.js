@@ -15,7 +15,7 @@ let CPC=false;
     mostrar(true);$('cpcOk').checked=CPC};
   window.__lpCPC(null)})();
 {const _c=calc;calc=function(){const r=_c.apply(this,arguments);R.consPC=CPC||undefined;return r}}
-{const _a=abrirRegisto;abrirRegisto=function(x){const r=_a.apply(this,arguments);try{window.__lpCPC(x)}catch(e){}return r}}
+LP.on('registo:aberto',x=>window.__lpCPC(x));
 {const _l=limparTudo;limparTudo=function(){const r=_l.apply(this,arguments);try{window.__lpCPC(null)}catch(e){}return r}}
 {const _rv=reavaliar;reavaliar=function(x){const r=_rv.apply(this,arguments);try{window.__lpCPC(null)}catch(e){}return r}}
 {const _cu=consUI;consUI=function(){const r=_cu.apply(this,arguments);const st=$('csState');if(st&&!$('cpcW').hidden)st.textContent=st.textContent.replace('assinatura','a tua confirmação');return r}}

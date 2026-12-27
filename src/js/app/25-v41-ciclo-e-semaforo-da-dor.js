@@ -74,7 +74,7 @@ function cicUI(){const c=R.ciclo,w=$('cicRes'),P=cicAnterior();$('cicIn').hidden
 {const _h=mpHTML;mpHTML=function(m){const t=_h.apply(this,arguments);return m&&m.hip?`<p class="mpP">Combinado: <b>${esc(m.hip)}</b></p>`+t:t}}
 {const _u=mpUI;mpUI=function(){const r=_u.apply(this,arguments);try{cicUI()}catch(e){$('cicRes').hidden=true}return r}}
 {const _c=mpCarregar;mpCarregar=function(x){$('mp_freq').value=x&&x.meta&&x.meta.freq||'';['mp_feitos','mp_alim','mp_dec'].forEach(i=>$(i).value='');return _c.apply(this,arguments)}}
-{const _a=abrirRegisto;abrirRegisto=function(x){const r=_a.apply(this,arguments),c=x&&x.ciclo;if(c){$('mp_feitos').value=c.feitos??'';$('mp_alim').value=c.alim??'';$('mp_dec').value=c.dec||'';calc()}return r}}
+LP.on('registo:aberto',x=>{const c=x&&x.ciclo;if(c){$('mp_feitos').value=c.feitos??'';$('mp_alim').value=c.alim??'';$('mp_dec').value=c.dec||''}});
 {const _l=limparTudo;limparTudo=function(){['mp_freq','mp_feitos','mp_alim','mp_dec'].forEach(i=>$(i).value='');return _l.apply(this,arguments)}}
 
 /* v41: semáforo da dor. Orienta a carga e o encaminhamento; não diagnostica.

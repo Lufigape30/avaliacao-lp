@@ -162,7 +162,7 @@ function mpUI(){const m=mpCalc();$('mpEst').innerHTML=m?mpHTML(m,false):'';const
 function mpCarregar(x){const m=x&&x.meta;$('mp_txt').value=m&&m.txt||'';$('mp_met').value=m&&m.met||'peso';$('mp_alvo').value=m&&m.alvo!=null?m.alvo:'';$('mp_data').value=m&&m.data||'';$('mp_hab').value=m&&m.hab||'';$('mp_ades').value='';
   MPINI=m&&m.ini?{...m.ini,met:m.met}:null;calc()}
 {const _rv=reavaliar;reavaliar=function(x){const r=_rv.apply(this,arguments);mpCarregar(x);return r}}
-{const _ar=abrirRegisto;abrirRegisto=function(x){const r=_ar.apply(this,arguments);mpCarregar(x);if(x&&x.meta&&x.meta.ades!=null)$('mp_ades').value=x.meta.ades;calc();return r}}
+LP.on('registo:aberto',x=>{mpCarregar(x);if(x&&x.meta&&x.meta.ades!=null)$('mp_ades').value=x.meta.ades});
 {const _lt=limparTudo;limparTudo=function(){const r=_lt.apply(this,arguments);['mp_txt','mp_alvo','mp_data','mp_hab'].forEach(i=>$(i).value='');$('mp_met').value='peso';$('mp_ades').value='';MPINI=null;calc();return r}}
 $('mp_met').innerHTML=Object.entries(MPM).map(([k,v])=>`<option value="${k}">${v[0]}${v[1]?` (${v[1]})`:''}</option>`).join('');
 ['mp_met','mp_ades','mp_data'].forEach(i=>$(i).addEventListener('change',()=>calc()));
@@ -266,7 +266,7 @@ function extUI(){R.externa=EXT||null;const w=$('extRes');if(!w)return;w.hidden=!
   $('exDel').onclick=()=>{if($('exDel').dataset.s){EXT=null;calc();say('Pesagem externa removida desta avaliação.')}else{$('exDel').dataset.s=1;$('exDel').textContent='Confirmar'}};
   $('exEd').onclick=()=>extConfirmar(EXT,'',EXT.ficheiro||'pesagem','')}
 $('bImp').onclick=()=>$('fImp').click();$('fImp').onchange=e=>{const f=e.target.files[0];e.target.value='';importarPesagem(f)};
-{const _ar=abrirRegisto;abrirRegisto=function(x){EXT=x&&x.externa||null;const r=_ar.apply(this,arguments);calc();return r}}
+LP.on('registo:antes',x=>{EXT=x&&x.externa||null});
 {const _lt=limparTudo;limparTudo=function(){EXT=null;return _lt.apply(this,arguments)}}
 // arrastar e largar o ficheiro na secção da composição corporal
 $('sec-comp').addEventListener('dragover',e=>{e.preventDefault();$('sec-comp').classList.add('exDrop')});$('sec-comp').addEventListener('dragleave',()=>$('sec-comp').classList.remove('exDrop'));
@@ -367,5 +367,5 @@ function saudeDocs(){const D=(SAUDE&&SAUDE.docs||[]).slice().sort((a,b)=>(a.data
   $('setModal').classList.add('on');$('setBox').querySelectorAll('[data-sdx]').forEach(b=>b.onclick=()=>{if(!b.dataset.s){b.dataset.s=1;b.textContent='Confirmar';return}SAUDE.docs=SAUDE.docs.filter(d=>d.id!==b.dataset.sdx);if(!SAUDE.docs.length)SAUDE=null;sujo=true;calc();acesso('Removeu documento médico',R.nome);saudeDocs()})}
 $('bMed').onclick=()=>$('fMed').click();$('fMed').onchange=e=>{const f=e.target.files[0];e.target.value='';medImportar(f)};
 {const _rv=reavaliar;reavaliar=function(x){const r=_rv.apply(this,arguments);SAUDE=x&&x.saude||null;calc();return r}}
-{const _ar=abrirRegisto;abrirRegisto=function(x){SAUDE=x&&x.saude||null;const r=_ar.apply(this,arguments);calc();return r}}
+LP.on('registo:antes',x=>{SAUDE=x&&x.saude||null});
 {const _lt=limparTudo;limparTudo=function(){SAUDE=null;return _lt.apply(this,arguments)}}

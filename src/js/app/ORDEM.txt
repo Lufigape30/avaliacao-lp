@@ -1,3 +1,4 @@
+00-eventos.js
 01-inicio.js
 01b-v38-adesao-e-distancia.js
 02-v21-estilo-de-vida-ipaq-curto-sono.js
@@ -26,5 +27,9 @@
 26-v43-continuar-no-telemovel.js
 27-v44-analise-postural.js
 28-v44-consentimento-no-pc.js
+29-v45-telemovel-compacto.js
+30-v45-reavaliacao-a-distancia.js
+31-v45-copia-semanal.js
+32-v45-receber-respostas.js
 20-v19-fontes-e-versoes.js
 21-v28-ecra-inteiro-ajustado.js

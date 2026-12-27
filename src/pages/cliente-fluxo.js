@@ -195,7 +195,7 @@ async function fluxo({token,c,I,modo,segredo}){
     if(dist){if(!S.parte1){rec.peso=nPt(S.peso);rec.altura=nPt(S.altura);if(rec.peso!=null)ids.push('peso');if(a!=null&&d!=null){rec.cintura=Math.round((a+d)*5)/10;ids.push('cintura')}rec.fotosB64=S.cons&&S.cons.fotos||S.consF?S.fotos||{}:{}}
       Object.assign(rec,{tipo:'dist',tok:token,k:I.k||'',modo,dist:{ids,parte1:!!S.parte1,semTestes:S.parte1?'parte1':semTestes()?'saude':S.saltaT?'saltou':'',bal:S.bal||[],dor:S.dorT==='1'?S.dorTxt||'sim':'',consF:S.consF||null,data:new Date().toISOString().slice(0,10)}})}
     try{await devolver(c,token,rec);feito=true;R$.apagar();window.__lpErr.limpar();$('errB').hidden=true;pararCr();
-      fim('Obrigado'+(S.nome?', '+esc(S.nome.split(/\s+/)[0]):'')+'!',dist?'A tua avaliação chegou, encriptada. Vou analisar os resultados e falo contigo sobre o próximo passo. Podes fechar esta página.':'As tuas respostas chegaram, encriptadas. Até breve na avaliação!')}
+      fim('Obrigado'+(S.nome?', '+esc(S.nome.split(/\s+/)[0]):'')+'!',dist?'A tua avaliação chegou, encriptada. Vou analisar os resultados e falo contigo sobre o próximo passo. Podes fechar esta página.':'As tuas respostas chegaram, encriptadas. Até breve na avaliação! Podes fechar esta página.')}
     catch(x){b.disabled=false;b.textContent='Tentar de novo';erro(['Não foi possível enviar. As tuas respostas estão guardadas: verifica a internet e tenta de novo.','.err'])}}
   /* ---- arranque: retoma onde ficou ---- */
   const D=await R$.ler();if(D&&D.S&&D.id){S={...S,...D.S};const i=ordem().indexOf(D.id);if(i>0){ir(i);app.querySelector('.secT').insertAdjacentHTML('afterend','<p class="ret">Bem-vindo(a) de volta. Continuas onde ficaste.</p>');return}}

@@ -24,6 +24,6 @@ function isakOff(){document.querySelectorAll('#pregas .rep').forEach(d=>d.remove
 function isakReset(){if(!$('isakOn').checked)return;isakOff();isakBuild()}
 $('isakOn').checked=PREF('lp-isak','0')==='1';if($('isakOn').checked)isakBuild();
 $('isakOn').addEventListener('change',e=>{try{localStorage.setItem('lp-isak',e.target.checked?'1':'0')}catch(_){}e.target.checked?isakBuild():isakOff()});
-{const _ar=abrirRegisto;abrirRegisto=function(){const x=_ar.apply(this,arguments);setTimeout(isakReset,0);return x};
+{LP.on('registo:aberto',()=>setTimeout(isakReset,0));
  const _lt=limparTudo;limparTudo=function(){const x=_lt.apply(this,arguments);setTimeout(isakReset,0);return x}}
 

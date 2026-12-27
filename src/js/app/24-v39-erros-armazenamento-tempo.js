@@ -6,7 +6,7 @@ const TPK='lp-tempos',tpLer=()=>{try{return JSON.parse(localStorage.getItem(TPK)
 setInterval(()=>{const g=$('lpGate');if(!TPsec||document.hidden||(g&&!g.hidden)||Date.now()-TPult>60000)return;TPO[TPsec]=(TPO[TPsec]||0)+1},1000);
 const tpZero=()=>{TPO={};TPsec='';TPult=0};
 {const a=limparTudo;limparTudo=function(){const r=a();tpZero();return r}}
-{const a=abrirRegisto;abrirRegisto=function(x){const r=a(x);tpZero();return r}}
+LP.on('registo:aberto',()=>tpZero());
 addEventListener('lp-saved',()=>{const t=Object.values(TPO).reduce((a,b)=>a+b,0);if(t>=120)try{localStorage.setItem(TPK,JSON.stringify([...tpLer(),{d:today(),s:TPO}].slice(-60)))}catch(e){}tpZero()});
 const persistir=async()=>{try{if(!navigator.storage||!navigator.storage.persist)return null;return await navigator.storage.persisted()||await navigator.storage.persist()}catch(e){return null}};
 addEventListener('lp-desbloqueado',()=>{persistir()});

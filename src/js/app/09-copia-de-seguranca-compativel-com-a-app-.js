@@ -1,11 +1,13 @@
 /* cópia de segurança (compatível com a app do tablet) */
-$('bBak').addEventListener('click',async()=>{
-  const dl=await window.claude?.use?.('downloads');if(!dl){say('Neste ecrã não é possível descarregar ficheiros.');return}
-  say('A preparar a cópia…');const fotos={};
+async function copiaBlob(){const fotos={};
   for(const x of LIST)for(const id of Object.values(x.fotos||{})){if(!fotos[id]){const d=await fotoData(id);if(d)fotos[id]=d}}
   const V=window.__lpV,base={app:'avaliacao-lp',versao:1,criado:new Date().toISOString(),avaliacoes:LIST,fotos};
   const blob=new Blob([JSON.stringify(V&&V.aberto()?{app:'avaliacao-lp',versao:2,cifrado:true,criado:base.criado,n:LIST.length,chave:await V.chaveNuvem(),dados:await V.enc(base)}:base)],{type:'application/json'});
-  try{await dl.save({filename:`Copia_Avaliacoes_LP_${today()}.json`,data:blob});say(`Cópia com ${LIST.length} avaliação(ões) e ${Object.keys(fotos).length} foto(s) guardada.`)}
+  return {blob,n:LIST.length,nf:Object.keys(fotos).length,nome:`Copia_Avaliacoes_LP_${today()}.json`}}
+$('bBak').addEventListener('click',async()=>{
+  const dl=await window.claude?.use?.('downloads');if(!dl){say('Neste ecrã não é possível descarregar ficheiros.');return}
+  say('A preparar a cópia…');const c=await copiaBlob();
+  try{await dl.save({filename:c.nome,data:c.blob});try{localStorage.setItem('lp-bak-ult',String(Date.now()))}catch(e){}try{bakUI()}catch(e){}say(`Cópia com ${c.n} avaliação(ões) e ${c.nf} foto(s) guardada.`)}
   catch(e){say(e&&e.code==='declined'?'Cópia cancelada.':'Não foi possível guardar a cópia.')}});
 $('fBak').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   let j;try{j=JSON.parse(await f.text());if(j.app!=='avaliacao-lp')throw 0;if(j.cifrado){j=await abrirCopia(j);if(!j)return}if(!Array.isArray(j.avaliacoes))throw 0}catch(err){say('Este ficheiro não é uma cópia de segurança da app.');return}

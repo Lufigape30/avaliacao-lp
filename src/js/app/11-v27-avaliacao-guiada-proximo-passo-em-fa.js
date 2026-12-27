@@ -29,7 +29,7 @@ addEventListener('keydown',e=>{if(!document.body.classList.contains('passo')||!e
 document.addEventListener('click',e=>{const b=e.target.closest('[data-irs]');if(b){irSec(b.dataset.irs);if(b.dataset.irc)setTimeout(()=>irPara(b.dataset.irc),80)}});
 {const _v=view;view=function(v){_v(v);setTimeout(cockpit,0)}}
 {const _ir=irPara;irPara=function(id){const el=$(id),sec=el&&el.closest('section.card');if(sec&&document.body.classList.contains('passo')&&sec.id!==ATIVA)secAtiva(sec.id);setTimeout(()=>_ir(id),60)}}
-{const _ab=abrirRegisto;abrirRegisto=function(x){const r=_ab(x);setTimeout(()=>{cockpit();secAtiva(SECS[0])},0);return r}}
+LP.on('registo:aberto',()=>setTimeout(()=>{cockpit();secAtiva(SECS[0])},0));
 {const _lt=limparTudo;limparTudo=function(){const r=_lt();setTimeout(()=>{cockpit();secAtiva(SECS[0])},0);return r}}
 setTimeout(cockpit,0);setTimeout(cockpit,800);
 /* essencial / completo */

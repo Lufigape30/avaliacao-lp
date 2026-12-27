@@ -2,10 +2,10 @@
    Tudo passa pelos convites de uso único da pré-avaliação: o que o médico e o cliente veem vai encriptado com uma chave
    que só existe no link (depois do “#”), e o que respondem é encriptado com a chave pública do treinador. */
 let ENT=null;
-async function entLer(){const V=window.__lpV;if(ENT)return ENT;ENT=(V&&V.aberto()?await V.ler('entre'):null)||{};['env','resp','med'].forEach(k=>ENT[k]=ENT[k]||[]);return ENT}
+async function entLer(){const V=window.__lpV;if(ENT)return ENT;ENT=(V&&V.aberto()?await V.ler('entre'):null)||{};['env','resp','med','tag'].forEach(k=>ENT[k]=ENT[k]||[]);return ENT}
 async function entGravar(sync){const V=window.__lpV;if(!V||!V.aberto()||!ENT)return;ENT.pend=1;await V.gravar('entre',ENT);try{entUI()}catch(e){}if(sync)agendarSync()}
 async function entSync(){const V=window.__lpV;await entLer();let r=await sbReq('/rest/v1/registos?select=cifra&id=eq.__entre');if(!r.ok)return;const q=await r.json();let mud=false;
-  if(q[0]&&q[0].cifra){try{const N=await V.dec(q[0].cifra);for(const k of ['env','resp','med']){const m=new Map(ENT[k].map(x=>[x.id,x]));
+  if(q[0]&&q[0].cifra){try{const N=await V.dec(q[0].cifra);for(const k of ['env','resp','med','tag']){const m=new Map(ENT[k].map(x=>[x.id,x]));
       for(const x of N[k]||[]){const a=m.get(x.id);if(!a||(x.upd||0)>(a.upd||0)){m.set(x.id,x);mud=true}}ENT[k]=[...m.values()]}}catch(e){}}
   if(mud)await V.gravar('entre',ENT);
   if(!q[0]||ENT.pend||mud){const env={...ENT};delete env.pend;r=await sbReq('/rest/v1/registos?on_conflict=owner,id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify([{owner:SB.s.uid,id:'__entre',tipo:'dados',cifra:await V.enc(env)}])});

@@ -86,7 +86,7 @@ $('posGo').onclick=async()=>{const b=$('posGo'),ks=POSES.filter(([k])=>FOTOS[k])
   catch(e){say(/lib|Failed|network|fetch/i.test(String(e&&e.message||e))?'Sem ligação para carregar o detetor de postura. Liga a internet uma vez e tenta de novo.':'Não foi possível analisar neste aparelho ('+String(e&&e.message||e).slice(0,60)+').')}
   finally{b.disabled=false;if(b.textContent.startsWith('A '))b.textContent=t0;posUI()}};
 {const _c=calc;calc=function(){const r=_c.apply(this,arguments);try{posUI()}catch(e){}return r}}
-{const _a=abrirRegisto;abrirRegisto=function(x){POST=x&&x.postura||null;return _a.apply(this,arguments)}}
+LP.on('registo:antes',x=>{POST=x&&x.postura||null});
 {const _rv=reavaliar;reavaliar=function(x){const r=_rv.apply(this,arguments);POST=null;try{posUI()}catch(e){}return r}}
 {const _l=limparTudo;limparTudo=function(){POST=null;return _l.apply(this,arguments)}}
 
