@@ -31,5 +31,6 @@
 30-v45-reavaliacao-a-distancia.js
 31-v45-copia-semanal.js
 32-v45-receber-respostas.js
+33-v45-voltar-atras.js
 20-v19-fontes-e-versoes.js
 21-v28-ecra-inteiro-ajustado.js

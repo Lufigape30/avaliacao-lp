@@ -10,7 +10,7 @@ const caminho=()=>SECS.filter(id=>!essen()||!OPCS.includes(id)||id===ATIVA);
 function pintaPasso(){const P=document.body.classList.contains('passo');SECS.forEach(x=>{const e=$(x);e.classList.toggle('cpOn',P&&x===ATIVA);if(P&&x===ATIVA)e.classList.remove('fold')});
   document.body.classList.toggle('noFim',P&&ATIVA!=='sec-fim');const C=caminho(),k=C.indexOf(ATIVA),nx=C[k+1];
   $('bAnt').hidden=!P;$('bAnt').disabled=k<=0;$('bSeg').hidden=!P||!nx;$('bSeg').innerHTML=nx?`<span>Seguinte<em>: ${SECN[nx]}</em></span> ›`:'';$('bSave').classList.toggle('pri',!P||!nx);if(ATIVA==='sec-fim')fimUI();barraUI()}
-function secAtiva(id){if(!SECS.includes(id))return;ATIVA=id;avisado='';navUI();pintaPasso();const w=$('etS').querySelector('.on');if(w)$('etS').scrollLeft=w.offsetLeft-$('etS').offsetLeft-20;
+function secAtiva(id){if(!SECS.includes(id))return;const ant=ATIVA;ATIVA=id;LP.emit('sec:ativa',id,ant);avisado='';navUI();pintaPasso();const w=$('etS').querySelector('.on');if(w)$('etS').scrollLeft=w.offsetLeft-$('etS').offsetLeft-20;
   if(document.body.classList.contains('passo')){const col=$(id).parentElement;col.scrollTop=0;if(!document.body.classList.contains('cockpit'))scrollTo(0,0);$(id).classList.remove('cpIn');void $(id).offsetWidth;$(id).classList.add('cpIn')}}
 /* um único "seguinte": avisa uma vez do que falta e deixa avançar ao segundo toque */
 let avisado='';

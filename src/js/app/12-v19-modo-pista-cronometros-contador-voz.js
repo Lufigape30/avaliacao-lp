@@ -13,30 +13,36 @@ let AC=null;const bip=(f=880,d=.18)=>{try{if($('pVoz')&&!$('pVoz').checked)retur
 const falar=()=>{};
 
 let PS=null,WL=null;
-function pistaAbrir(id){const c=PISTA[id],t=ALLT.find(z=>z.id===id);PS={id,c,t,t0:0,acc:0,run:false,n:0,dados:new Set(),raf:0};
-  $('pista').innerHTML=`<div class="pbox"><header><small>Modo pista</small><h3>${t.nome}</h3><button type="button" id="pX" aria-label="Fechar">×</button></header>
+function pistaAbrir(id){if(PS){$('pista').classList.add('on');pistaPill();if(PS.id!==id)say(`Já há um cronómetro de ${PS.t.nome} a decorrer. Guarda-o ou repõe-no primeiro.`);return}const c=PISTA[id],t=ALLT.find(z=>z.id===id);PS={id,c,t,t0:0,acc:0,run:false,n:0,dados:new Set(),raf:0};
+  $('pista').innerHTML=`<div class="pbox"><header><button type="button" id="pV" class="pV" aria-label="Voltar">‹ Voltar</button><div><small>Modo pista</small><h3>${t.nome}</h3></div><button type="button" id="pX" aria-label="Fechar">×</button></header>
   <div class="pclk" id="pClk" ${c.modo==='conta'?'hidden':''}>${c.modo==='down'?fmt(c.seg):c.modo==='conta'?'0':'00:00'}</div>${c.modo!=='conta'&&c.conta||c.modo==='conta'?`<button type="button" class="ptap" id="pTap"><b id="pN">0</b><span>Toca a cada repetição</span></button>`:''}
   <p class="pnota">${c.nota}</p><div class="pbtns">${c.modo==='conta'?`<button type="button" id="pMenos">−1</button><button type="button" class="pri" id="pOk">Guardar ${'repetições'}</button>`:`<button type="button" id="pRst">Repor</button><button type="button" class="pri" id="pGo">Iniciar</button>`}</div>
   <label class="pvoz"><input type="checkbox" id="pVoz" ${localStorage.getItem('lp-voz')==='0'?'':'checked'}>Sinais sonoros</label></div>`;
   $('pista').classList.add('on');$('pVoz').onchange=e=>{try{localStorage.setItem('lp-voz',e.target.checked?'1':'0')}catch(x){}};
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>WL=w).catch(()=>{})}catch(e){}}
-function pistaFechar(){if(PS){cancelAnimationFrame(PS.raf);PS=null}$('pista').classList.remove('on');try{WL&&WL.release();WL=null;speechSynthesis.cancel()}catch(e){}}
+/* v45.2: fechar (×, Voltar, tocar fora, Esc, voltar do telemóvel) com o cronómetro a contar ou com valores não apaga nada:
+   a janela recolhe para uma pastilha em baixo, que continua a contar e volta ao teste com um toque. Só “Repor” ou “Guardar” terminam. */
+function pistaAtivo(){return PS&&(PS.run||PS.acc>0||PS.n>0)}
+function pistaPill(){let p=$('pPill');if(!p){p=document.createElement('button');p.type='button';p.id='pPill';p.className='pPill';p.hidden=true;document.body.appendChild(p);p.onclick=()=>{$('pista').classList.add('on');pistaPill()}}
+  const ab=$('pista').classList.contains('on');if(!PS||ab||!pistaAtivo()){p.hidden=true;return}const c=PS.c,fim=$('pGo')&&$('pGo').dataset.fim;
+  p.hidden=false;p.innerHTML=`<i>${PS.run?'●':'❚❚'}</i><b>${c.modo==='conta'?PS.n+' rep.':$('pClk').textContent}</b><span>${esc(PS.t.nome)} · ${fim?'toca para guardar':'voltar ao teste'}</span>`}
+function pistaFechar(forca){if(!forca&&pistaAtivo()){$('pista').classList.remove('on');pistaPill();return}if(PS){cancelAnimationFrame(PS.raf);PS=null}$('pista').classList.remove('on');try{WL&&WL.release();WL=null;speechSynthesis.cancel()}catch(e){}pistaPill()}
 function pistaT(){return PS.acc+(PS.run?(performance.now()-PS.t0)/1000:0)}
 function pistaTick(){if(!PS)return;const c=PS.c,t=pistaT();
   if(c.modo==='down'){const rest=c.seg-t,k=Math.ceil(rest);$('pClk').textContent=fmt(Math.ceil(Math.max(0,rest)));
     (c.avisos||[]).forEach(a=>{if(t>=a&&!PS.dados.has(a)){PS.dados.add(a);bip(660);falar((c.fala||{})[a]||'')}});
     if(rest<=3&&rest>0&&!PS.dados.has('c'+k)){PS.dados.add('c'+k);bip(520,.1)}
-    if(rest<=0){PS.run=false;PS.acc=c.seg;bip(990,.6);falar(c.fim||'Tempo!');$('pClk').classList.add('end');$('pGo').textContent='Guardar';$('pGo').dataset.fim=1;return}}
+    if(rest<=0){PS.run=false;PS.acc=c.seg;bip(990,.6);falar(c.fim||'Tempo!');$('pClk').classList.add('end');$('pGo').textContent='Guardar';$('pGo').dataset.fim=1;pistaPill();return}}
   else{if(c.max&&t>=c.max){PS.run=false;PS.acc=c.max;bip(990,.5);falar('Quarenta e cinco segundos');$('pClk').textContent=fmt(c.max);$('pGo').textContent='Guardar';$('pGo').dataset.fim=1;return}
     $('pClk').textContent=c.dec?t.toFixed(1)+' s':fmt(Math.floor(t))}
-  if(PS.run)PS.raf=requestAnimationFrame(pistaTick)}
+  if(!$('pista').classList.contains('on'))pistaPill();if(PS.run)PS.raf=requestAnimationFrame(pistaTick)}
 function pistaGrava(){const c=PS.c,id=PS.id;
   if(c.grava)c.grava(pistaT());if(c.conta||c.alvo)$(c.conta||c.alvo).value=PS.n;
   const el=$(c.conta||c.alvo||(PS.t.inp[0][0]));el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));
-  pistaFechar();say(c.grava||c.conta||c.alvo?'Resultado do modo pista registado no teste.':'Teste cronometrado. Regista a distância.');
+  pistaFechar(true);say(c.grava||c.conta||c.alvo?'Resultado do modo pista registado no teste.':'Teste cronometrado. Regista a distância.');
   if(!(c.grava||c.conta||c.alvo)){const f=$(ALLT.find(z=>z.id===id).inp[0][0]);f&&f.focus()}}
 $('pista').addEventListener('click',e=>{if(!PS)return;const b=e.target.closest('button');if(e.target.id==='pista'){pistaFechar();return}if(!b)return;
-  if(b.id==='pX')return pistaFechar();
+  if(b.id==='pX'||b.id==='pV')return pistaFechar();
   if(b.id==='pTap'){PS.n++;$('pN').textContent=PS.n;if(PS.c.modo==='conta')$('pClk').textContent=PS.n;bip(1200,.05);navigator.vibrate&&navigator.vibrate(15);return}
   if(b.id==='pMenos'){PS.n=Math.max(0,PS.n-1);$('pN').textContent=PS.n;$('pClk').textContent=PS.n;return}
   if(b.id==='pOk')return pistaGrava();

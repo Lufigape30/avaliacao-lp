@@ -167,3 +167,15 @@ body.comp .posW{display:none!important}
 .bakB{display:flex;gap:8px;flex-wrap:wrap}.bakB button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:none;color:inherit;font:600 13px Montserrat,sans-serif;cursor:pointer}.bakB button.pri{background:var(--goldg);color:#111;border:0}
 /* v45.1: avisos por cima das janelas (abaixo do ecrã de entrada) */
 .msg{z-index:60}
+/* v45.2: voltar atrás — modo pista recolhe em vez de apagar; botão Voltar nas etapas e no telemóvel companheiro */
+.pbox header{flex-wrap:nowrap!important}.pbox header>div{flex:1;min-width:0;text-align:center}.pbox header>div small{display:block}
+.pV{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:transparent;color:#f2eee6;font:600 14px Montserrat,sans-serif;cursor:pointer;white-space:nowrap}
+.pPill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));z-index:55;display:flex;align-items:center;gap:10px;max-width:92vw;min-height:52px;padding:0 18px 0 14px;border-radius:999px;border:1px solid #b8955e;background:#15130f;color:#f2eee6;box-shadow:0 14px 40px -12px rgba(0,0,0,.7);font:500 13px Montserrat,sans-serif;cursor:pointer}
+.pPill i{font-style:normal;color:#e2c485;font-size:12px;animation:pulse 1.4s infinite}.pPill b{font:600 19px Montserrat,sans-serif;font-variant-numeric:tabular-nums;color:#e2c485}.pPill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cfc8bb}
+body.comp .pPill{bottom:calc(84px + env(safe-area-inset-bottom))}
+@keyframes pulse{50%{opacity:.35}}
+.etVolta{order:0;min-height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:none;color:inherit;font:600 13px Montserrat,sans-serif;cursor:pointer;white-space:nowrap}
+@media(max-width:640px){body.passo .etVolta{order:2}}
+.compVolta{position:fixed;left:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:54;min-height:42px;padding:0 14px;border-radius:999px;border:1px solid #3a3a3a;background:#15130f;color:#f2eee6;font:600 13px Montserrat,sans-serif;box-shadow:0 10px 30px -12px rgba(0,0,0,.7)}
+.pPill[hidden],.etVolta[hidden],.compVolta[hidden]{display:none!important}
+.msg{width:max-content;max-width:min(92vw,640px);border-radius:14px}

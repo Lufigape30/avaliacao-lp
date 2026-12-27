@@ -39,7 +39,7 @@ input,select,button{font:inherit;font-size:16px;color:inherit}
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gAur" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v45.1 · ONLINE</span><span id="gClk">--:--:--</span></div>
+<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v45.2 · ONLINE</span><span id="gClk">--:--:--</span></div>
 <div class="gTel tr"><span id="gDate" aria-hidden="true"></span><span aria-hidden="true">TORRES VEDRAS</span></div>
 <div class="gTel bl" aria-hidden="true"><span>PROTOCOLO</span><b>PAR-Q+ 2025 · ACSM 2026</b></div>
 <div class="gTel br" aria-hidden="true"><span>ENCRIPTAÇÃO</span><b>PBKDF2 · SHA-256</b></div>
@@ -1051,6 +1051,18 @@ body.comp .posW{display:none!important}
 .bakB{display:flex;gap:8px;flex-wrap:wrap}.bakB button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:none;color:inherit;font:600 13px Montserrat,sans-serif;cursor:pointer}.bakB button.pri{background:var(--goldg);color:#111;border:0}
 /* v45.1: avisos por cima das janelas (abaixo do ecrã de entrada) */
 .msg{z-index:60}
+/* v45.2: voltar atrás — modo pista recolhe em vez de apagar; botão Voltar nas etapas e no telemóvel companheiro */
+.pbox header{flex-wrap:nowrap!important}.pbox header>div{flex:1;min-width:0;text-align:center}.pbox header>div small{display:block}
+.pV{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:transparent;color:#f2eee6;font:600 14px Montserrat,sans-serif;cursor:pointer;white-space:nowrap}
+.pPill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));z-index:55;display:flex;align-items:center;gap:10px;max-width:92vw;min-height:52px;padding:0 18px 0 14px;border-radius:999px;border:1px solid #b8955e;background:#15130f;color:#f2eee6;box-shadow:0 14px 40px -12px rgba(0,0,0,.7);font:500 13px Montserrat,sans-serif;cursor:pointer}
+.pPill i{font-style:normal;color:#e2c485;font-size:12px;animation:pulse 1.4s infinite}.pPill b{font:600 19px Montserrat,sans-serif;font-variant-numeric:tabular-nums;color:#e2c485}.pPill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cfc8bb}
+body.comp .pPill{bottom:calc(84px + env(safe-area-inset-bottom))}
+@keyframes pulse{50%{opacity:.35}}
+.etVolta{order:0;min-height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:none;color:inherit;font:600 13px Montserrat,sans-serif;cursor:pointer;white-space:nowrap}
+@media(max-width:640px){body.passo .etVolta{order:2}}
+.compVolta{position:fixed;left:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:54;min-height:42px;padding:0 14px;border-radius:999px;border:1px solid #3a3a3a;background:#15130f;color:#f2eee6;font:600 13px Montserrat,sans-serif;box-shadow:0 10px 30px -12px rgba(0,0,0,.7)}
+.pPill[hidden],.etVolta[hidden],.compVolta[hidden]{display:none!important}
+.msg{width:max-content;max-width:min(92vw,640px);border-radius:14px}
 </style>
 <script>/* v39: registo de erros técnicos. Nunca guarda textos entre aspas, números longos, e-mails nem endereços completos. */
 window.__lpErr=(()=>{const K='lp-erros',V='v42',ler=()=>{try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return []}};
@@ -2572,7 +2584,7 @@ const caminho=()=>SECS.filter(id=>!essen()||!OPCS.includes(id)||id===ATIVA);
 function pintaPasso(){const P=document.body.classList.contains('passo');SECS.forEach(x=>{const e=$(x);e.classList.toggle('cpOn',P&&x===ATIVA);if(P&&x===ATIVA)e.classList.remove('fold')});
   document.body.classList.toggle('noFim',P&&ATIVA!=='sec-fim');const C=caminho(),k=C.indexOf(ATIVA),nx=C[k+1];
   $('bAnt').hidden=!P;$('bAnt').disabled=k<=0;$('bSeg').hidden=!P||!nx;$('bSeg').innerHTML=nx?`<span>Seguinte<em>: ${SECN[nx]}</em></span> ›`:'';$('bSave').classList.toggle('pri',!P||!nx);if(ATIVA==='sec-fim')fimUI();barraUI()}
-function secAtiva(id){if(!SECS.includes(id))return;ATIVA=id;avisado='';navUI();pintaPasso();const w=$('etS').querySelector('.on');if(w)$('etS').scrollLeft=w.offsetLeft-$('etS').offsetLeft-20;
+function secAtiva(id){if(!SECS.includes(id))return;const ant=ATIVA;ATIVA=id;LP.emit('sec:ativa',id,ant);avisado='';navUI();pintaPasso();const w=$('etS').querySelector('.on');if(w)$('etS').scrollLeft=w.offsetLeft-$('etS').offsetLeft-20;
   if(document.body.classList.contains('passo')){const col=$(id).parentElement;col.scrollTop=0;if(!document.body.classList.contains('cockpit'))scrollTo(0,0);$(id).classList.remove('cpIn');void $(id).offsetWidth;$(id).classList.add('cpIn')}}
 /* um único "seguinte": avisa uma vez do que falta e deixa avançar ao segundo toque */
 let avisado='';
@@ -2658,30 +2670,36 @@ let AC=null;const bip=(f=880,d=.18)=>{try{if($('pVoz')&&!$('pVoz').checked)retur
 const falar=()=>{};
 
 let PS=null,WL=null;
-function pistaAbrir(id){const c=PISTA[id],t=ALLT.find(z=>z.id===id);PS={id,c,t,t0:0,acc:0,run:false,n:0,dados:new Set(),raf:0};
-  $('pista').innerHTML=`<div class="pbox"><header><small>Modo pista</small><h3>${t.nome}</h3><button type="button" id="pX" aria-label="Fechar">×</button></header>
+function pistaAbrir(id){if(PS){$('pista').classList.add('on');pistaPill();if(PS.id!==id)say(`Já há um cronómetro de ${PS.t.nome} a decorrer. Guarda-o ou repõe-no primeiro.`);return}const c=PISTA[id],t=ALLT.find(z=>z.id===id);PS={id,c,t,t0:0,acc:0,run:false,n:0,dados:new Set(),raf:0};
+  $('pista').innerHTML=`<div class="pbox"><header><button type="button" id="pV" class="pV" aria-label="Voltar">‹ Voltar</button><div><small>Modo pista</small><h3>${t.nome}</h3></div><button type="button" id="pX" aria-label="Fechar">×</button></header>
   <div class="pclk" id="pClk" ${c.modo==='conta'?'hidden':''}>${c.modo==='down'?fmt(c.seg):c.modo==='conta'?'0':'00:00'}</div>${c.modo!=='conta'&&c.conta||c.modo==='conta'?`<button type="button" class="ptap" id="pTap"><b id="pN">0</b><span>Toca a cada repetição</span></button>`:''}
   <p class="pnota">${c.nota}</p><div class="pbtns">${c.modo==='conta'?`<button type="button" id="pMenos">−1</button><button type="button" class="pri" id="pOk">Guardar ${'repetições'}</button>`:`<button type="button" id="pRst">Repor</button><button type="button" class="pri" id="pGo">Iniciar</button>`}</div>
   <label class="pvoz"><input type="checkbox" id="pVoz" ${localStorage.getItem('lp-voz')==='0'?'':'checked'}>Sinais sonoros</label></div>`;
   $('pista').classList.add('on');$('pVoz').onchange=e=>{try{localStorage.setItem('lp-voz',e.target.checked?'1':'0')}catch(x){}};
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>WL=w).catch(()=>{})}catch(e){}}
-function pistaFechar(){if(PS){cancelAnimationFrame(PS.raf);PS=null}$('pista').classList.remove('on');try{WL&&WL.release();WL=null;speechSynthesis.cancel()}catch(e){}}
+/* v45.2: fechar (×, Voltar, tocar fora, Esc, voltar do telemóvel) com o cronómetro a contar ou com valores não apaga nada:
+   a janela recolhe para uma pastilha em baixo, que continua a contar e volta ao teste com um toque. Só “Repor” ou “Guardar” terminam. */
+function pistaAtivo(){return PS&&(PS.run||PS.acc>0||PS.n>0)}
+function pistaPill(){let p=$('pPill');if(!p){p=document.createElement('button');p.type='button';p.id='pPill';p.className='pPill';p.hidden=true;document.body.appendChild(p);p.onclick=()=>{$('pista').classList.add('on');pistaPill()}}
+  const ab=$('pista').classList.contains('on');if(!PS||ab||!pistaAtivo()){p.hidden=true;return}const c=PS.c,fim=$('pGo')&&$('pGo').dataset.fim;
+  p.hidden=false;p.innerHTML=`<i>${PS.run?'●':'❚❚'}</i><b>${c.modo==='conta'?PS.n+' rep.':$('pClk').textContent}</b><span>${esc(PS.t.nome)} · ${fim?'toca para guardar':'voltar ao teste'}</span>`}
+function pistaFechar(forca){if(!forca&&pistaAtivo()){$('pista').classList.remove('on');pistaPill();return}if(PS){cancelAnimationFrame(PS.raf);PS=null}$('pista').classList.remove('on');try{WL&&WL.release();WL=null;speechSynthesis.cancel()}catch(e){}pistaPill()}
 function pistaT(){return PS.acc+(PS.run?(performance.now()-PS.t0)/1000:0)}
 function pistaTick(){if(!PS)return;const c=PS.c,t=pistaT();
   if(c.modo==='down'){const rest=c.seg-t,k=Math.ceil(rest);$('pClk').textContent=fmt(Math.ceil(Math.max(0,rest)));
     (c.avisos||[]).forEach(a=>{if(t>=a&&!PS.dados.has(a)){PS.dados.add(a);bip(660);falar((c.fala||{})[a]||'')}});
     if(rest<=3&&rest>0&&!PS.dados.has('c'+k)){PS.dados.add('c'+k);bip(520,.1)}
-    if(rest<=0){PS.run=false;PS.acc=c.seg;bip(990,.6);falar(c.fim||'Tempo!');$('pClk').classList.add('end');$('pGo').textContent='Guardar';$('pGo').dataset.fim=1;return}}
+    if(rest<=0){PS.run=false;PS.acc=c.seg;bip(990,.6);falar(c.fim||'Tempo!');$('pClk').classList.add('end');$('pGo').textContent='Guardar';$('pGo').dataset.fim=1;pistaPill();return}}
   else{if(c.max&&t>=c.max){PS.run=false;PS.acc=c.max;bip(990,.5);falar('Quarenta e cinco segundos');$('pClk').textContent=fmt(c.max);$('pGo').textContent='Guardar';$('pGo').dataset.fim=1;return}
     $('pClk').textContent=c.dec?t.toFixed(1)+' s':fmt(Math.floor(t))}
-  if(PS.run)PS.raf=requestAnimationFrame(pistaTick)}
+  if(!$('pista').classList.contains('on'))pistaPill();if(PS.run)PS.raf=requestAnimationFrame(pistaTick)}
 function pistaGrava(){const c=PS.c,id=PS.id;
   if(c.grava)c.grava(pistaT());if(c.conta||c.alvo)$(c.conta||c.alvo).value=PS.n;
   const el=$(c.conta||c.alvo||(PS.t.inp[0][0]));el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));
-  pistaFechar();say(c.grava||c.conta||c.alvo?'Resultado do modo pista registado no teste.':'Teste cronometrado. Regista a distância.');
+  pistaFechar(true);say(c.grava||c.conta||c.alvo?'Resultado do modo pista registado no teste.':'Teste cronometrado. Regista a distância.');
   if(!(c.grava||c.conta||c.alvo)){const f=$(ALLT.find(z=>z.id===id).inp[0][0]);f&&f.focus()}}
 $('pista').addEventListener('click',e=>{if(!PS)return;const b=e.target.closest('button');if(e.target.id==='pista'){pistaFechar();return}if(!b)return;
-  if(b.id==='pX')return pistaFechar();
+  if(b.id==='pX'||b.id==='pV')return pistaFechar();
   if(b.id==='pTap'){PS.n++;$('pN').textContent=PS.n;if(PS.c.modo==='conta')$('pClk').textContent=PS.n;bip(1200,.05);navigator.vibrate&&navigator.vibrate(15);return}
   if(b.id==='pMenos'){PS.n=Math.max(0,PS.n-1);$('pN').textContent=PS.n;$('pClk').textContent=PS.n;return}
   if(b.id==='pOk')return pistaGrava();
@@ -4270,6 +4288,33 @@ $('tCl')&&$('tCl').addEventListener('click',()=>setTimeout(bakUI,50));
     try{const r=await sbReq('/rest/v1/pre_respostas?select=id&limit=1');if(r.ok&&(await r.json()).length){await preReceber();try{preUI()}catch(e){}try{entUI()}catch(e){}}}catch(e){}finally{ocup=false}}
   setInterval(()=>ver(),60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ver(true)});addEventListener('focus',()=>ver());
   $('tCl')&&$('tCl').addEventListener('click',()=>ver(true));window.__lpVerRespostas=ver})();
+/* v45.2: voltar atrás em todo o lado. O botão “Voltar” do telemóvel (ou o gesto) e o botão ‹ Voltar da app fazem o mesmo,
+   por esta ordem: recolher o cronómetro, fechar a apresentação, a procura ou a janela aberta, e só depois voltar à parte
+   da avaliação onde estavas. Nada se perde: um cronómetro a contar continua numa pastilha em baixo. */
+(function(){const COMP=!!window.__lpComp,NAV={pilha:[],aPop:false,ign:0,esp:0,ab:0};
+  const hpush=t=>{try{history.pushState({lp:t,n:Date.now()},'')}catch(e){}};
+  const tirar=()=>{NAV.ign++;try{history.back()}catch(e){NAV.ign--}};
+  const gate=()=>{const g=$('lpGate');return g&&!g.hidden&&getComputedStyle(g).display!=='none'};
+  const abertos=()=>{let n=0;if($('pista')&&$('pista').classList.contains('on'))n++;if($('apr')&&!$('apr').hidden)n++;if($('cmdk')&&!$('cmdk').hidden)n++;document.querySelectorAll('.modal.on').forEach(()=>n++);return n};
+  function fecharTopo(){if($('pista').classList.contains('on')){pistaFechar();return true}
+    if($('apr')&&!$('apr').hidden){aprFechar();return true}
+    if($('cmdk')&&!$('cmdk').hidden){fecharCmd();return true}
+    const M=[...document.querySelectorAll('.modal.on')];if(M.length){const m=M[M.length-1];
+      if(m.id==='modal'){const c=m.querySelector('.mbtns button:not(.pri)')||m.querySelector('[data-x]');if(c)c.click();else m.classList.remove('on')}else m.classList.remove('on');return true}
+    return false}
+  function voltar(dePop){if(gate())return false;if(dePop)NAV.esp++;if(fecharTopo())return true;if(dePop)NAV.esp--;
+    if(COMP){const y=NAV.pilha.pop();if(y==null)return false;scrollTo({top:y,behavior:'smooth'});voltaUI();return true}
+    const id=NAV.pilha.pop();if(!id)return false;NAV.aPop=true;try{secAtiva(id)}finally{NAV.aPop=false}const s=$(id);s&&scrollTo({top:Math.max(0,s.getBoundingClientRect().top+scrollY-120)});voltaUI();return true}
+  addEventListener('popstate',()=>{if(NAV.ign){NAV.ign--;return}voltar(true)});
+  /* janelas: ao abrir cria um passo no histórico; ao fechar pela própria janela, retira-o */
+  new MutationObserver(()=>{const n=abertos();if(n>NAV.ab)for(let i=NAV.ab;i<n;i++)hpush('ov');else if(n<NAV.ab)for(let i=n;i<NAV.ab;i++){if(NAV.esp)NAV.esp--;else tirar()}NAV.ab=n})
+    .observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','hidden']});
+  function voltaUI(){if(COMP){let b=$('compVolta');if(!b){b=document.createElement('button');b.type='button';b.id='compVolta';b.className='compVolta';b.textContent='‹ Voltar';document.body.appendChild(b);b.onclick=()=>{if(voltar())tirar()}}b.hidden=!NAV.pilha.length;return}
+    let b=$('etVolta');if(!b){const S=$('etS');if(!S)return;b=document.createElement('button');b.type='button';b.id='etVolta';b.className='etVolta';S.before(b);b.onclick=()=>{if(voltar())tirar()}}
+    const id=NAV.pilha[NAV.pilha.length-1];b.hidden=!id;if(id){b.textContent='‹ '+(SECN[id]||'Voltar');b.title='Voltar a '+(SECN[id]||'onde estavas')}}
+  if(COMP){document.addEventListener('click',e=>{const t=e.target.closest('#compTabs [data-ir]');if(!t)return;NAV.pilha.push(scrollY);if(NAV.pilha.length>30)NAV.pilha.shift();hpush('comp');voltaUI()},true);return}
+  LP.on('sec:ativa',(id,ant)=>{if(NAV.aPop||!ant||ant===id||gate())return;NAV.pilha.push(ant);if(NAV.pilha.length>30)NAV.pilha.shift();hpush('sec');voltaUI()});
+  LP.on('registo:aberto',()=>{NAV.pilha=[];setTimeout(voltaUI,0)});window.__lpVoltar=voltar})();
 /* v19: fontes e versões */
 var FONTES_REV='2026-12-25';
 var FONTES=[
