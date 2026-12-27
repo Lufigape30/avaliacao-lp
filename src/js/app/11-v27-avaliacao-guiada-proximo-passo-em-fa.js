@@ -55,7 +55,7 @@ function barraUI(){const st=secEst(),fs={'ok':'✓ completo','warn':'atenção',
   const F=faltas(),e=etapaDe(ATIVA),P=document.body.classList.contains('passo');
   $('asum').innerHTML=`<span><small>${P?`Etapa ${e+1} de 5`:'Avaliação'}</small><b>${F.length?`${F.length} em falta`:'✓ Completa'}</b></span>`;demoUI();if(ATIVA==='sec-fim'||!P)fimUI();
   const L=new Map();LIST.forEach(x=>{const k=String(x.nome).toLowerCase(),c=L.get(k);if(!c||x.data>c.data)L.set(k,x)});
-  const hoje=today(),atr=[...L.values()].filter(x=>(x.reav||addDays(x.data,56))<hoje).length;$('tClN').textContent=atr;$('tClN').classList.toggle('on',atr>0);$('tClN').title=atr+' reavaliação(ões) em atraso';
+  const hoje=today(),atr=[...L.values()].filter(x=>(x.reav||addDays(x.data,56))<hoje).length;$('tClN').textContent=atr;$('tClN').classList.toggle('on',atr>0);$('tClN').title=atr+' reavaliação(ões) em atraso';LP.emit('barra');
 }
 const _nav=navUI;navUI=function(){_nav();barraUI()};
 const _hist=hist;hist=function(){_hist();barraUI();if(document.body.classList.contains('cli'))$('cliEmpty').hidden=LIST.length>0};
