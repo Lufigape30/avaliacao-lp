@@ -6,7 +6,7 @@ const _reavUI45=reavUI;
 reavUI=function(){_reavUI45();if(!ENT&&window.__lpV&&window.__lpV.aberto()&&!reavUI.lendo){reavUI.lendo=1;entLer().then(()=>{reavUI.lendo=0;reavUI()}).catch(()=>reavUI.lendo=0)}
   const nuvem=SB.disponivel&&SB.disponivel();let n=0;
   document.querySelectorAll('#rv>div').forEach(d=>{const br=d.querySelector('button[data-r]');if(!br)return;const x=LIST[+br.dataset.r];if(!x)return;const k=kNome(x.nome),m=modoCli(k,x);
-    const p=d.querySelector('p');p.insertAdjacentHTML('beforeend',`<button type="button" class="rvTag ${m}" data-modo-k="${esc(k)}" data-modo-v="${m==='online'?'pres':'online'}" title="Tocar para mudar">${m==='online'?'Online':'Presencial'}</button>`);
+    const p=d.querySelector('p'),nb=p.querySelector('b');if(nb&&!nb.closest('.fiNome'))nb.outerHTML=`<button type="button" class="fiNome" data-ficha="${esc(x.nome)}">${nb.innerHTML}</button>`;p.insertAdjacentHTML('beforeend',`<button type="button" class="rvTag ${m}" data-modo-k="${esc(k)}" data-modo-v="${m==='online'?'pres':'online'}" title="Tocar para mudar">${m==='online'?'Online':'Presencial'}</button>`);
     if(nuvem){br.insertAdjacentHTML(m==='online'?'beforebegin':'afterend',`<button type="button" data-dist-nome="${esc(x.nome)}" class="${m==='online'?'':'rvSec'}">À distância</button>`);if(m!=='online')br.classList.remove('rvSec');else br.classList.add('rvSec')}
     if(m==='online'&&(d.classList.contains('bad')||d.classList.contains('warn'))&&x.nasc)n++});
   let lote=$('rvLote');if(!lote){$('rvSum').insertAdjacentHTML('afterend','<div id="rvLote" class="rvLote" hidden></div>');lote=$('rvLote')}

@@ -5,12 +5,13 @@
   const hpush=t=>{try{history.pushState({lp:t,n:Date.now()},'')}catch(e){}};
   const tirar=()=>{NAV.ign++;try{history.back()}catch(e){NAV.ign--}};
   const gate=()=>{const g=$('lpGate');return g&&!g.hidden&&getComputedStyle(g).display!=='none'};
-  const abertos=()=>{let n=0;if($('pista')&&$('pista').classList.contains('on'))n++;if($('apr')&&!$('apr').hidden)n++;if($('cmdk')&&!$('cmdk').hidden)n++;document.querySelectorAll('.modal.on').forEach(()=>n++);return n};
+  const abertos=()=>{let n=0;if($('pista')&&$('pista').classList.contains('on'))n++;if($('apr')&&!$('apr').hidden)n++;if($('cmdk')&&!$('cmdk').hidden)n++;document.querySelectorAll('.modal.on').forEach(()=>n++);if($('ficha')&&!$('ficha').hidden)n++;return n};
   function fecharTopo(){if($('pista').classList.contains('on')){pistaFechar();return true}
     if($('apr')&&!$('apr').hidden){aprFechar();return true}
     if($('cmdk')&&!$('cmdk').hidden){fecharCmd();return true}
     const M=[...document.querySelectorAll('.modal.on')];if(M.length){const m=M[M.length-1];
       if(m.id==='modal'){const c=m.querySelector('.mbtns button:not(.pri)')||m.querySelector('[data-x]');if(c)c.click();else m.classList.remove('on')}else m.classList.remove('on');return true}
+    if($('ficha')&&!$('ficha').hidden){fecharFicha();return true}
     return false}
   function voltar(dePop){if(gate())return false;if(dePop)NAV.esp++;if(fecharTopo())return true;if(dePop)NAV.esp--;
     if(COMP){const y=NAV.pilha.pop();if(y==null)return false;scrollTo({top:y,behavior:'smooth'});voltaUI();return true}
