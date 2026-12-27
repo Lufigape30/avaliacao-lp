@@ -39,7 +39,7 @@ input,select,button{font:inherit;font-size:16px;color:inherit}
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gAur" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v45 · ONLINE</span><span id="gClk">--:--:--</span></div>
+<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v45.1 · ONLINE</span><span id="gClk">--:--:--</span></div>
 <div class="gTel tr"><span id="gDate" aria-hidden="true"></span><span aria-hidden="true">TORRES VEDRAS</span></div>
 <div class="gTel bl" aria-hidden="true"><span>PROTOCOLO</span><b>PAR-Q+ 2025 · ACSM 2026</b></div>
 <div class="gTel br" aria-hidden="true"><span>ENCRIPTAÇÃO</span><b>PBKDF2 · SHA-256</b></div>
@@ -1049,6 +1049,8 @@ body.comp .posW{display:none!important}
 .bakW{display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px}.bakW.velha{border-color:var(--warn);background:rgba(217,166,46,.07)}
 .bakW>div{flex:1 1 260px}.bakW h3{margin:0 0 4px;font:600 15px Montserrat,sans-serif}.bakW p{margin:0;font-size:13px;color:var(--mute);line-height:1.45}.bakW p b{color:var(--ink)}
 .bakB{display:flex;gap:8px;flex-wrap:wrap}.bakB button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:none;color:inherit;font:600 13px Montserrat,sans-serif;cursor:pointer}.bakB button.pri{background:var(--goldg);color:#111;border:0}
+/* v45.1: avisos por cima das janelas (abaixo do ecrã de entrada) */
+.msg{z-index:60}
 </style>
 <script>/* v39: registo de erros técnicos. Nunca guarda textos entre aspas, números longos, e-mails nem endereços completos. */
 window.__lpErr=(()=>{const K='lp-erros',V='v42',ler=()=>{try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return []}};
@@ -4192,6 +4194,9 @@ LP.on('registo:aberto',x=>window.__lpCPC(x));
 {const _cu=consUI;consUI=function(){const r=_cu.apply(this,arguments);const st=$('csState');if(st&&!$('cpcW').hidden)st.textContent=st.textContent.replace('assinatura','a tua confirmação');return r}}
 consUI();
 /* v45: no telemóvel a barra de cima esconde-se ao descer e volta ao subir; os separadores da etapa mostram o ativo */
+/* v45.1: os avisos (#msg) estavam dentro do painel de resultados, que tem animação; com isso ficavam presos ao painel
+   e podiam aparecer fora do ecrã. Passam a viver no corpo da página, sempre visíveis em baixo. */
+{const m=$('msg');if(m&&m.parentElement!==document.body)document.body.appendChild(m)}
 (function(){if(window.__lpComp)return;const mq=matchMedia('(max-width:640px)');let y0=scrollY,ac=0;
   addEventListener('scroll',()=>{const y=scrollY,d=y-y0;if(!mq.matches||Math.abs(d)<6){if(y<80)document.body.classList.remove('navEsc');return}
     ac+=d;if(y<80||ac<-40){document.body.classList.remove('navEsc');ac=0}else if(ac>60&&!document.querySelector('.modal.on,#setModal.on,#plModal.on')){document.body.classList.add('navEsc');ac=0}y0=y},{passive:true});
