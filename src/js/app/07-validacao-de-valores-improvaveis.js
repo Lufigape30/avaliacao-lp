@@ -1,7 +1,7 @@
 /* validação de valores improváveis */
 const RNG={per_braco:[18,60],per_torax:[65,160],per_coxa:[35,95],per_gemeo:[25,60],peso:[35,250],altura:[120,220],cintura:[50,180],anca:[60,190],pas:[80,240],pad:[40,140],fcr:[35,130],bio:[3,60],
   t_cooper:[800,4200],t_rp_min:[8,35],t_rp_fc:[60,210],t_flex:[0,100],t_sr:[-20,60],t_bal:[0,120],t_grip:[5,90],t_chair:[0,40],t_arm:[0,45],t_walk:[150,900],t_tug:[2,30],t_rm_kg:[1,400],t_rm_reps:[1,20]};
-JP7.forEach(k=>RNG['p_'+k]=[2,60]);
+[...JP7,'bicipite'].forEach(k=>RNG['p_'+k]=[2,60]);
 const RNOME={per_braco:'braço',per_torax:'tórax',per_coxa:'coxa',per_gemeo:'gémeo',peso:'peso',altura:'altura',cintura:'cintura',anca:'anca',pas:'tensão sistólica',pad:'tensão diastólica',fcr:'FC de repouso',bio:'% massa gorda'};
 function validar(){const bad=[];Object.entries(RNG).forEach(([id,[lo,hi]])=>{const el=$(id);if(!el)return;const v=parseFloat(el.value),w=el.value!==''&&isFinite(v)&&(v<lo||v>hi);
   el.classList.toggle('warnv',w);el.title=w?`Valor fora do habitual (${lo}–${hi}). Confirma a medição.`:'';if(w)bad.push(RNOME[id]||(id.startsWith('p_')?'prega '+PNOME[id.slice(2)].toLowerCase():'teste'))});
@@ -15,7 +15,7 @@ function faltaEm(id){const F=[],f=(ok,c,t)=>{if(!ok)F.push([c,t])},sx=$('sx_m').
   if(id==='sec-vida'){f($('ad_exp').value,'ad_exp','experiência');f($('ad_dias').value,'ad_dias','dias por semana');f($('ad_min').value,'ad_min','tempo por treino');f($('ad_loc').value,'ad_loc','local')}
   if(id==='sec-pq'){const k=pqFalta();f(!k,'pqi'+(PARQ.findIndex((_,i)=>pqVal(i)==null)+1),k===7?'PAR-Q+':k===1?'1 resposta do PAR-Q+':k+' respostas do PAR-Q+');f($('ad_dor').value,'dorG','dores');f(n('pas')!=null&&n('pad')!=null,'pas','tensão arterial')}
   if(id==='sec-ant'){f(n('peso')!=null,'peso','peso');f(n('altura')!=null,'altura','altura');f(n('cintura')!=null,'cintura','cintura')}
-  if(id==='sec-comp')f(R.mg!=null||$('fu_grav').checked,met()==='bio'?'bio':'m_jp3','composição corporal');
+  if(id==='sec-comp')f(R.mg!=null||$('fu_grav').checked,met()==='bio'?'bio':met()==='rfm'?'cintura':'m_jp3','composição corporal');
   if(id==='testes')f($('testes').classList.contains('locked')||(R.testes&&R.testes.all.length),'recbox','pelo menos um teste');
   return F}
 function secEst(){const lv=riskLvl(),au=$('pq_auth').checked,E={};Object.keys(SECN).forEach(id=>E[id]=faltaEm(id).length?'':'ok');

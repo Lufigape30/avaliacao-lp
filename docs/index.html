@@ -1320,13 +1320,20 @@ section.card>p.hint.curta{display:block;cursor:auto;padding-right:0}section.card
 /* v49: tema claro coerente — superfícies de trabalho claras; “moldura” escura (cabeçalho, etapas, barra de baixo,
    painel de resultados, Clientes, janelas, procura, cronómetro, avisos). Dentro da moldura as cores resolvem-se como no escuro. */
 body>header,nav.secnav,.abar,.res,.modal,.cmdk,#pista,.pPill,.msg,#lpGate,.compVolta{color-scheme:dark}
+
+/* ===== v50: testes por perfil ===== */
+#cat-senior .test#d_pot .grid{display:none}
+
+.metSeg .sm{display:none}
+@media (max-width:640px){.metSeg{height:auto;flex-wrap:wrap}.metSeg label{flex:1 0 33.3%;min-height:44px;border-top:1px solid var(--line);margin-top:-1px}.metSeg label:nth-child(4){border-left:0}.metSeg label:nth-child(n+4){flex-basis:50%}}
+@media (max-width:1100px){.metSeg .lg{display:none}.metSeg .sm{display:inline}}
 </style>
 </head>
 <body>
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gAur" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v49 · ONLINE</span><span id="gClk">--:--:--</span></div>
+<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v50 · ONLINE</span><span id="gClk">--:--:--</span></div>
 <div class="gTel tr"><span id="gDate" aria-hidden="true"></span><span aria-hidden="true">TORRES VEDRAS</span></div>
 <div class="gTel bl" aria-hidden="true"><span>PROTOCOLO</span><b>PAR-Q+ 2025 · ACSM 2026</b></div>
 <div class="gTel br" aria-hidden="true"><span>ENCRIPTAÇÃO</span><b>PBKDF2 · SHA-256</b></div>
@@ -1537,10 +1544,12 @@ window.claude={use:async n=>LOCAL[n]||null};
 <section class="card" id="sec-comp">
 <h2><i>6</i>Composição corporal</h2>
 <p class="hint" id="metHint"></p>
-<div class="seg" role="radiogroup" aria-label="Método" style="margin-bottom:14px">
+<div class="seg metSeg" role="radiogroup" aria-label="Método" style="margin-bottom:14px">
 <label><input type="radio" name="met" id="m_jp3" value="jp3" checked>3 pregas</label>
+<label><input type="radio" name="met" id="m_dw" value="dw">4 pregas</label>
 <label><input type="radio" name="met" id="m_jp7" value="jp7">7 pregas</label>
-<label><input type="radio" name="met" id="m_bio" value="bio">Bioimpedância</label>
+<label><input type="radio" name="met" id="m_rfm" value="rfm">Fita (RFM)</label>
+<label><input type="radio" name="met" id="m_bio" value="bio"><span class="lg">Bioimpedância</span><span class="sm">Bioimp.</span></label>
 </div>
 <div class="impBar"><button type="button" id="bImp">⇪ Importar pesagem de outro profissional</button><small>PDF, foto do relatório, CSV ou Excel (InBody, Tanita, Omron…). Também podes arrastar o ficheiro para aqui.</small><input type="file" id="fImp" accept=".pdf,image/*,.csv,.txt,.xlsx,.xls" hidden></div>
 <div id="extRes" class="extRes" hidden></div>
@@ -1549,6 +1558,7 @@ window.claude={use:async n=>LOCAL[n]||null};
 <label class="f" data-p="peito">Peitoral<span class="u"><input id="p_peito" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
 <label class="f" data-p="axilar">Axilar média<span class="u"><input id="p_axilar" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
 <label class="f" data-p="tricipite">Tricipital<span class="u"><input id="p_tricipite" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
+<label class="f" data-p="bicipite">Bicipital<span class="u"><input id="p_bicipite" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
 <label class="f" data-p="subescapular">Subescapular<span class="u"><input id="p_subescapular" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
 <label class="f" data-p="abdominal">Abdominal<span class="u"><input id="p_abdominal" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
 <label class="f" data-p="suprailiaca">Suprailíaca<span class="u"><input id="p_suprailiaca" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
@@ -2032,7 +2042,12 @@ const CATS=[
    como:['Percurso plano de 1609 m. Numa pista de 400 m: 4 voltas completas + 9 m.','Caminhar o mais depressa possível, sem correr.','Parar o cronómetro no fim e medir logo a FC (relógio ou 15 s no pulso × 4).','Registar tempo e FC final.'],
    inp:[['t_rp_min','Minutos','min',1],['t_rp_s','Segundos','s',1],['t_rp_fc','FC final','bpm',1]],
    f:(v,c)=>{if(!(v.t_rp_min>0&&v.t_rp_fc>0&&c.p&&c.a))return null;const t=v.t_rp_min+(v.t_rp_s||0)/60;
-     return vo2Res(132.853-0.0769*c.p*2.2046-0.3877*c.a+6.315*(c.s==='m'?1:0)-3.2649*t-0.1565*v.t_rp_fc,c)}}
+     return vo2Res(132.853-0.0769*c.p*2.2046-0.3877*c.a+6.315*(c.s==='m'?1:0)-3.2649*t-0.1565*v.t_rp_fc,c)}},
+  {id:'step',nome:'Teste do degrau YMCA (3 minutos)',why:'Cabe em qualquer ginásio: 3 minutos, um degrau e um metrónomo. Quanto mais baixa a FC de recuperação, melhor a aptidão aeróbia.',
+   como:['Degrau de 30,5 cm e metrónomo a 96 batidas por minuto (24 subidas por minuto: sobe-sobe-desce-desce). O modo pista dá a batida.','Subir e descer durante 3 minutos seguidos, sem aquecimento intenso antes.','No fim, sentar logo e, nos primeiros 5 segundos, começar a contar a FC durante 1 minuto completo (pulso ou cardiofrequencímetro).','Registar as batidas desse minuto.'],
+   inp:[['t_step','FC no 1.º minuto','bpm',1]],
+   f:(v,c)=>{if(!(v.t_step>0))return null;const k=c.a<=25?0:c.a<=35?1:c.a<=45?2:c.a<=55?3:c.a<=65?4:5,[bo,fr]=STEPN[c.s][k],s=v.t_step<=bo?4:v.t_step>=fr?2:3;
+     return{val:f0(v.t_step)+' bpm',score:s,lab:['','','Abaixo da média','Na média','Bom a excelente'][s],exp:`Bom ≤ ${bo} bpm · abaixo da média ≥ ${fr} bpm (YMCA, ${c.s==='m'?'homens':'mulheres'} desta idade)`}}}
  ]},
  {id:'forca',nome:'Força e resistência muscular',desc:'Resistência muscular da parte superior e força máxima estimada para orientar cargas.',tests:[
   {id:'flex',nome:'Flexões de braços (máximo)',why:'Resistência muscular de peito, ombros e tríceps.',
@@ -2050,7 +2065,11 @@ const CATS=[
    inp:[['t_grip','Melhor valor','kg',0.5]],
    f:(v,c)=>{if(!(v.t_grip>0))return null;const t=NORM.grip[c.s][Math.max(0,Math.min(14,Math.round((c.a-20)/5)))],low=v.t_grip<(c.s==='m'?27:16);
      let s=sc(v.t_grip,[t[0],t[1],t[3],t[4]]);if(low)s=1;
-     return{val:f1(v.t_grip)+' kg',score:s,lab:low?'Baixa (critério EWGSOP2)':['','Abaixo do P10','P10–P25','Normal (P25–P75)','P75–P90','Acima do P90'][s],exp:`Mediana para a idade: ${t[2]} kg · normal ${t[1]}–${t[3]} kg`}}}
+     return{val:f1(v.t_grip)+' kg',score:s,lab:low?'Baixa (critério EWGSOP2)':['','Abaixo do P10','P10–P25','Normal (P25–P75)','P75–P90','Acima do P90'][s],exp:`Mediana para a idade: ${t[2]} kg · normal ${t[1]}–${t[3]} kg`}}},
+  {id:'salto',nome:'Salto horizontal (potência)',why:'Mede a potência dos membros inferiores. Não há normas fiáveis para adultos, por isso compara-se o cliente consigo próprio.',
+   como:['Aquecer 5 min e fazer 2 saltos de ensaio.','Pés à largura da anca atrás de uma linha; balanço de braços permitido.','Saltar o mais longe possível para a frente, aterrando com os dois pés e sem cair para trás.','Medir da linha ao calcanhar mais recuado. 3 tentativas, regista a melhor.'],
+   inp:[['t_salto','Melhor tentativa','cm',1]],
+   f:(v,c)=>{if(!(v.t_salto>0))return null;const h=n('altura');return{val:f0(v.t_salto)+' cm',score:null,lab:'Compara contigo na próxima avaliação',exp:(h?`${f1(v.t_salto/h*100).replace(',0','')}% da altura. `:'')+'Mudança real: mais de ~5 cm entre avaliações.'}}}
  ]},
  {id:'mobil',nome:'Mobilidade e padrões de movimento',desc:'Qualidade do movimento antes de carregar: agachamento, ombro e mapa articular (avaliação por articulação).',tests:[
   {id:'dsq',nome:'Agachamento profundo (FMS)',why:'Mostra limitações de tornozelo, anca, torácica e ombro num só padrão.',
@@ -2071,6 +2090,22 @@ const CATS=[
    inp:[['t_sr','Melhor tentativa','cm',0.5]],
    f:(v,c)=>{if($('t_sr').value==='')return null;const t=NORM.sr[c.s][grp(c.a,CSEP_AG)],s=sc(v.t_sr,t);return{val:f1(v.t_sr)+' cm',score:s,lab:LBL[s],exp:`Bom ≥ ${t[1]} · Excelente ≥ ${t[3]} cm`}}}
  ]},
+ {id:'tronco',nome:'Resistência do tronco',desc:'Resistência dos extensores, flexores e laterais do tronco (McGill). Útil em quem tem ou teve dor lombar.',tests:[
+  {id:'sor',nome:'Extensores do tronco (Biering-Sørensen)',why:'Nos homens, menos de 176 s prevê lombalgia nos anos seguintes; também entra nas proporções de McGill.',
+   como:['Deitado de barriga para baixo num banco, com o tronco fora a partir das cristas ilíacas; pernas presas (cintas ou ajudante).','Braços cruzados no peito; manter o tronco na horizontal.','Cronometrar até o tronco descer da horizontal ou até 240 s.','Parar logo se houver dor.'],
+   inp:[['t_sor','Tempo','s',1]],
+   f:(v,c)=>{if(!(v.t_sor>0))return null;const t=Math.min(v.t_sor,240);if(c.s!=='m')return{val:f0(t)+' s',score:null,lab:'Sem valor preditivo nas mulheres',exp:'Compara contigo e usa as proporções de McGill.'};
+     const s=t<176?2:t>198?4:3;return{val:f0(t)+' s',score:s,lab:['','','Abaixo de 176 s (risco aumentado)','Zona intermédia','Acima de 198 s'][s],exp:'Biering-Sørensen (1984): < 176 s associado a lombalgia; > 198 s à sua ausência (homens).'}}},
+  {id:'mcg',nome:'Flexores e pranchas laterais (McGill)',why:'Mais do que os tempos, contam as proporções entre lados e músculos: desequilíbrios estão ligados a dor lombar.',
+   como:['Flexores: sentado, tronco inclinado a 60° (encostado a uma cunha), joelhos e ancas a 90°, pés presos. Retirar a cunha 10 cm e cronometrar até o tronco descer.','Prancha lateral: apoio no antebraço e nos pés (pé de cima à frente), anca elevada e corpo alinhado. Cronometrar até a anca descer. Repetir do outro lado.','Fazer depois do teste dos extensores, com 5 min de pausa entre testes.'],
+   inp:[['t_mg_flex','Flexores','s',1],['t_mg_ld','Prancha lateral dir.','s',1],['t_mg_le','Prancha lateral esq.','s',1]],
+   f:(v,c)=>{const fl=v.t_mg_flex,d=v.t_mg_ld,e=v.t_mg_le,x=v.t_sor;if(!(fl>0||d>0||e>0))return null;const R=[],mal=[],r2=k=>k.toFixed(2).replace('.',',');
+     if(fl>0&&x>0){const q=fl/x;R.push('flexores/extensores '+r2(q));if(q>=1)mal.push('flexores fortes demais face aos extensores')}
+     if(d>0&&e>0){const q=d/e;R.push('direita/esquerda '+r2(q));if(q<.95||q>1.05)mal.push(`lado ${q<1?'direito':'esquerdo'} mais fraco`)}
+     if(x>0)[[d,'direita'],[e,'esquerda']].forEach(([w,l])=>{if(w>0){const q=w/x;R.push(`lateral ${l}/extensores `+r2(q));if(q>=.75)mal.push('extensores fracos face às laterais')}});
+     if(!R.length)return{val:[fl&&f0(fl)+' s',d&&f0(d)+' s',e&&f0(e)+' s'].filter(Boolean).join(' · '),score:null,lab:'Faz os dois lados e os extensores para ver as proporções',exp:''};
+     const M=[...new Set(mal)],s=!M.length?4:M.length===1?3:2;return{val:`${R.length-mal.length} de ${R.length} proporções certas`,score:s,lab:M.length?M.join('; '):'Proporções equilibradas',exp:R.join(' · ')+'. Alvo (McGill, 1999): flexores/extensores < 1,0; direita/esquerda 0,95–1,05; lateral/extensores < 0,75.'}}}
+ ]},
  {id:'equil',nome:'Equilíbrio',desc:'Controlo postural, importante para prevenção de quedas e estabilidade nos exercícios.',tests:[
   {id:'bal',nome:'Apoio unipodal (olhos abertos)',why:'Simples, rápido e com valores de referência por idade.',
    como:['Descalço, braços cruzados no peito, olhar num ponto fixo.','Levantar um pé sem o encostar à outra perna.','Cronometrar até baixar o pé, mexer o pé de apoio, descruzar os braços ou chegar aos 45 s.','3 tentativas; registar a melhor.'],
@@ -2082,6 +2117,10 @@ const CATS=[
   {id:'chair',nome:'Levantar e sentar da cadeira (30 s)',why:'Força dos membros inferiores.',
    como:['Cadeira de 43 cm encostada à parede, braços cruzados no peito.','Levantar até extensão completa e sentar, o máximo de vezes em 30 s.','Contar as repetições completas.'],
    inp:[['t_chair','Repetições','reps',1]],f:(v,c)=>$('t_chair').value===''?null:{val:v.t_chair+' reps',...(c.a<60&&distTem('t_chair')?{score:null,lab:'Sem norma abaixo dos 60: compara consigo próprio',exp:'Vale a evolução entre avaliações à distância'}:sftRes('chair',v.t_chair,c))}},
+  {id:'pot',nome:'Potência ao levantar da cadeira',why:'A potência cai mais cedo do que a força e prevê melhor a perda de autonomia. Calculada a partir do teste da cadeira, do peso e da altura.',
+   como:['Não há nada a fazer: usa as repetições do teste de levantar e sentar (30 s), o peso e a altura.','Equação de Alcazar et al. (2018), cadeira de 43 cm.'],inp:[],
+   f:(v,c)=>{const r=v.t_chair,h=n('altura');if(!(r>0&&c.p&&h))return null;const P=c.p*0.9*9.81*(h/200-0.43)/((30/r)*0.5);if(!(P>0))return null;const rel=P/c.p,cut=c.s==='m'?2.53:2.01,low=rel<cut;
+     return{val:rel.toFixed(2).replace('.',',')+' W/kg',score:c.a>=60?(low?2:4):null,lab:c.a<60?'Sem limiar abaixo dos 60: compara contigo':low?'Baixa (risco de perda de autonomia)':'Acima do limiar de risco',exp:`${f0(P)} W no total. Limiar de risco: ${String(cut).replace('.',',')} W/kg (${c.s==='m'?'homens':'mulheres'}).`}}},
   {id:'arm',nome:'Flexão do antebraço (30 s)',why:'Força dos membros superiores.',
    como:['Sentado, halter de 2,3 kg (mulheres) ou 3,6 kg (homens) na mão dominante.','Fletir o cotovelo em amplitude completa o máximo de vezes em 30 s.'],
    inp:[['t_arm','Repetições','reps',1]],f:(v,c)=>$('t_arm').value===''?null:{val:v.t_arm+' reps',...sftRes('arm',v.t_arm,c)}},
@@ -2106,7 +2145,13 @@ $('chips').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)retu
 function recomendar(c){
   const a=c.a,sed=c.sed,ob=c.imc!=null&&c.imc>=30,pq=c.parq,sen=a>=60,R={};
   const set=(id,ok,why)=>R[id]={ok,why};
-  set('cooper',!sen&&!sed&&!ob&&!pq,pq?'Evitar até haver autorização médica (PAR-Q+).':sen?'Para 60+ prefere os 6 minutos a andar.':(sed||ob)?'Muito exigente para já: prefere a caminhada de Rockport.':'Cliente ativo: teste de corrida adequado.');
+  const ob0=$('obj')?$('obj').value:'',ativo=!sen&&!sed&&!ob&&!pq,corre=/Desempenho|Resistência/.test(ob0);
+  set('cooper',ativo&&corre,pq?'Evitar até haver autorização médica (PAR-Q+).':sen?'Para 60+ prefere os 6 minutos a andar.':(sed||ob)?'Muito exigente para já: prefere a caminhada de Rockport.':corre?'Objetivo de resistência ou desempenho: o Cooper discrimina melhor quem já corre.':'Opcional: com pista ou passadeira, discrimina melhor quem já corre (12 min).');
+  set('step',ativo&&!corre,pq?'Evitar até haver autorização médica (PAR-Q+).':sen?'Para 60+ prefere os 6 minutos a andar.':(sed||ob)?'Opcional: para quem está a começar, a caminhada é mais segura para os joelhos.':corre?'Opcional: o Cooper discrimina melhor para este objetivo.':'Cliente ativo no ginásio: 3 minutos, sem pista.');
+  set('salto',ativo&&a<60&&/Desempenho|Força/.test(ob0),pq?'Só com autorização médica (PAR-Q+).':sen?'Para 60+ a potência vem do teste da cadeira.':!ativo?'Opcional: só quando já houver base de treino.':/Desempenho|Força/.test(ob0)?'Objetivo de força ou desempenho: acompanha a potência.':'Opcional: útil se o objetivo for desempenho ou força.');
+  const lomb=$('ad_dor')&&$('ad_dor').value.split(',').includes('lom'),posL=/Regresso/.test(ob0);
+  ['sor','mcg'].forEach(id=>set(id,!pq&&(lomb||posL),pq?'Só com autorização médica (PAR-Q+).':lomb?'Dor no fundo das costas: a resistência do tronco orienta o treino (McGill).':posL?'Regresso ao treino: mostra desequilíbrios do tronco antes de carregar.':'Opcional: indicado sobretudo com dor lombar, atual ou passada.'));
+  set('pot',sen,sen?'Calculado automaticamente a partir do teste da cadeira.':'Opcional: o limiar de risco só existe para 60+.');
   set('rockport',!sen&&!pq&&(sed||ob),pq?'Só com autorização médica (PAR-Q+).':sen?'Para 60+ prefere os 6 minutos a andar.':(sed||ob)?'Só marcha, seguro para quem está a começar.':'Opcional: o Cooper discrimina melhor clientes ativos.');
   set('flex',!sen&&!pq,pq?'Só com autorização médica (PAR-Q+).':sen?'Para 60+ a flexão do antebraço substitui.':'Resistência muscular superior.');
   set('rm',!sen&&!sed&&!pq,pq?'Só com autorização médica (PAR-Q+).':sen?'Opcional: a bateria 60+ chega para avaliar a força.':sed?'Primeiro 4–6 semanas de adaptação técnica.':'Para definir cargas de treino.');
@@ -2120,14 +2165,16 @@ function recomendar(c){
   /* v42: as dores mudam os testes. Regra prudente nossa (não é um protocolo publicado): não testar em esforço a zona que dói */
   const D=$('ad_dor')?$('ad_dor').value.split(',').filter(z=>AD_ZON[z]):[],forte=D.length&&$('ad_dorN').value==='for',tem=(...z)=>D.filter(q=>z.includes(q)).map(q=>AD_ZON[q].toLowerCase()).join(' e ');
   const tira=(ids,z,t)=>{if(z)ids.forEach(id=>{if(R[id].ok)R[id]={ok:false,why:`Dor (${z}): ${t}`}})},perna=tem('joe','tor','anc','lom');
-  if(perna&&R.cooper.ok&&!forte)R.rockport={ok:true,why:`Dor (${perna}): a caminhar em vez de correr. Para se a dor aumentar.`};
-  tira(['cooper'],perna,'evita a corrida.');tira(['flex'],tem('omb','pun','cot','cer'),'não testar até ao máximo.');tira(['grip'],tem('pun','cot'),'evita apertar com força máxima.');tira(['rm'],D.length?D.map(q=>AD_ZON[q].toLowerCase()).join(' e '):'','deixa as cargas altas para quando passar.');
-  if(forte){tira(['rockport','walk','chair','tug','dsq','bal'],perna,'é forte, não testar esta zona.');tira(['shm','arm'],tem('omb','cot','cer'),'é forte, não testar esta zona.');tira(['sr'],tem('lom','anc'),'é forte, não testar esta zona.')}
+  if(perna&&(R.cooper.ok||R.step.ok)&&!forte)R.rockport={ok:true,why:`Dor (${perna}): a caminhar em vez de correr. Para se a dor aumentar.`};
+  tira(['cooper'],perna,'evita a corrida.');tira(['flex'],tem('omb','pun','cot','cer'),'não testar até ao máximo.');tira(['step','salto'],perna,'evita impacto e degrau.');tira(['mcg'],tem('omb','cot'),'a prancha lateral carrega o ombro.');tira(['grip'],tem('pun','cot'),'evita apertar com força máxima.');tira(['rm'],D.length?D.map(q=>AD_ZON[q].toLowerCase()).join(' e '):'','deixa as cargas altas para quando passar.');
+  if(forte){tira(['rockport','walk','chair','tug','dsq','bal'],perna,'é forte, não testar esta zona.');tira(['shm','arm'],tem('omb','cot','cer'),'é forte, não testar esta zona.');tira(['sr','sor','mcg'],tem('lom','anc'),'é forte, não testar esta zona.')}
   return R;
 }
+/* v50: YMCA 3 min step test. FC de recuperação [limite de "bom" ou melhor, início de "abaixo da média"] por idade 18–25, 26–35, 36–45, 46–55, 56–65, >65 */
+const STEPN={m:[[84,101],[86,104],[90,107],[93,113],[96,116],[102,119]],f:[[93,111],[94,112],[96,120],[101,125],[103,127],[105,131]]};
 let recKey='';
 function aplicarRec(c){
-  if(!c.a){$('recbox').textContent='Indica a data de nascimento para a app destacar os testes recomendados.';ALLT.forEach(t=>{$('tag_'+t.id).textContent='';$('rw_'+t.id).textContent='';$('d_'+t.id).classList.remove('rec')});recKey='';return}
+  if(!c.a){$('recbox').textContent='Indica a data de nascimento para a app destacar os testes recomendados.';ALLT.forEach(t=>{$('tag_'+t.id).textContent='';$('rw_'+t.id).textContent='';$('d_'+t.id).classList.remove('rec')});recKey='';ocUI();return}
   const R=recomendar(c),key=JSON.stringify(R);
   ALLT.forEach(t=>{const r=R[t.id],d=$('d_'+t.id);
     d.classList.toggle('rec',r.ok);$('tag_'+t.id).textContent=r.ok?'Prioridade':'Opcional';$('rw_'+t.id).textContent=r.why;
@@ -2139,8 +2186,11 @@ function aplicarRec(c){
   CATS.forEach(cat=>{const n=cat.tests.filter(t=>R[t.id].ok).length;$('chip-'+cat.id).lastChild.textContent=cat.nome+(n?` · ${n}`:'')});
   const n=ALLT.filter(t=>R[t.id].ok).length,perfil=[`${c.a} anos`,c.sed&&'sedentário',c.imc>=30&&'IMC ≥ 30',c.parq&&'PAR-Q+ com "Sim"',$('ad_dor')&&$('ad_dor').value&&$('ad_dor').value!=='nada'&&'com dor'].filter(Boolean).join(', ');
   $('recbox').innerHTML=`<b>${n} testes recomendados</b> para este perfil (${esc(perfil)}). Estão marcados a dourado. Faz só estes, pela ordem em que aparecem.`;
-  recKey=key;
+  recKey=key;ocUI();
 }
+/* v50: no modo Essencial só ficam à vista os testes recomendados (e os já preenchidos); o botão diz quantos ficam guardados */
+function ocUI(){const b=document.querySelector('#testes .maisB');if(!b)return;const n=ALLT.filter(t=>!$('d_'+t.id).classList.contains('rec')&&!$('d_'+t.id).classList.contains('tem')).length;
+  b.dataset.t=n?`mais ${n} ${n===1?'teste opcional':'testes opcionais'} para este perfil`:'todos os outros testes';if(!$('testes').classList.contains('mais'))b.innerHTML=`+ Mais opções <small>${b.dataset.t}</small>`}
 const dotC=s=>s==null?'':s>=3?'ok':s===2?'warn':'bad';
 function calcTests(c){
   aplicarRec(c);
@@ -2170,29 +2220,38 @@ function calcTests(c){
 
 const SITES={m:{jp3:['peito','abdominal','coxa']},f:{jp3:['tricipite','suprailiaca','coxa']}};
 const JP7=['peito','axilar','tricipite','subescapular','abdominal','suprailiaca','coxa'];
+/* v50: Durnin & Womersley (1974), 4 pregas; coeficientes por sexo e idade (D = c − m·log10 Σ4) */
+const DW4=['bicipite','tricipite','subescapular','suprailiaca'];
+const DWC={m:[[0,1.1533,0.0643],[17,1.1620,0.0630],[20,1.1631,0.0632],[30,1.1422,0.0544],[40,1.1620,0.0700],[50,1.1715,0.0779]],f:[[0,1.1369,0.0598],[17,1.1549,0.0678],[20,1.1599,0.0717],[30,1.1423,0.0632],[40,1.1333,0.0612],[50,1.1339,0.0645]]};
+const sitesDe=(m,s)=>m==='bio'||m==='rfm'?[]:m==='jp7'?JP7:m==='dw'?DW4:SITES[s==='f'?'f':'m'].jp3;
+/* v50: Relative Fat Mass (Woolcott & Bergman 2018): só altura e cintura */
+const rfmDe=(alt,cin,s)=>alt>0&&cin>0?(s==='f'?76:64)-20*(alt/cin):null;
 const n=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:null};
 const sexo=()=>$('sx_f').checked?'f':'m';
-const met=()=>$('m_jp7').checked?'jp7':$('m_bio').checked?'bio':'jp3';
+const met=()=>$('m_jp7').checked?'jp7':$('m_bio').checked?'bio':$('m_dw')&&$('m_dw').checked?'dw':$('m_rfm')&&$('m_rfm').checked?'rfm':'jp3';
 const f1=x=>x==null?'–':x.toLocaleString('pt-PT',{maximumFractionDigits:1,minimumFractionDigits:1});
 const f0=x=>x==null?'–':Math.round(x).toLocaleString('pt-PT');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function sites(){const m=met();return m==='bio'?['bio']:m==='jp7'?JP7:SITES[sexo()].jp3}
+function sites(){const m=met();return m==='bio'?['bio']:sitesDe(m,sexo())}
 function showSites(){
   const s=sites();
   document.querySelectorAll('#pregas [data-p]').forEach(l=>l.hidden=!s.includes(l.dataset.p));
+  if(met()==='rfm'){$('metHint').textContent='Sem adipómetro: a % de massa gorda é estimada pela altura e pela cintura (Relative Fat Mass, Woolcott & Bergman, 2018; validada contra DEXA). Mede a cintura com cuidado: é ela que manda. Só se compara com outras avaliações feitas da mesma forma.';return}
   $('metHint').textContent=met()==='bio'?'Introduz a % de massa gorda dada pela balança ou aparelho de bioimpedância (de preferência em jejum e sempre nas mesmas condições).':
-    `Pregas do lado direito, em mm. Mede cada uma 2–3 vezes e usa a média. ${met()==='jp3'?(sexo()==='m'?'Homem: peitoral, abdominal e coxa.':'Mulher: tricipital, suprailíaca e coxa.'):'Sete locais de Jackson-Pollock.'}`;
+    `Pregas do lado direito, em mm. Mede cada uma 2–3 vezes e usa a média. ${met()==='jp3'?(sexo()==='m'?'Homem: peitoral, abdominal e coxa.':'Mulher: tricipital, suprailíaca e coxa.'):met()==='dw'?'Durnin-Womersley: bicipital, tricipital, subescapular e suprailíaca. Indicada para adultos de todas as idades e para quem tem mais gordura.':'Sete locais de Jackson-Pollock.'}`;
 }
 
 function pctGordura(){
   const s=sexo(),a=n('idade'),m=met();
   if(m==='bio')return n('bio');
+  if(m==='rfm')return rfmDe(n('altura'),n('cintura'),s);
   const v=sites().map(p=>n('p_'+p));
   if(v.some(x=>x==null)||a==null)return null;
   const S=v.reduce((x,y)=>x+y,0);
   let D;
-  if(m==='jp3')D=s==='m'?1.10938-0.0008267*S+0.0000016*S*S-0.0002574*a:1.0994921-0.0009929*S+0.0000023*S*S-0.0001392*a;
+  if(m==='dw'){const T=DWC[s];let k=T[0];T.forEach(r=>{if(a>=r[0])k=r});D=k[1]-k[2]*Math.log10(S)}
+  else if(m==='jp3')D=s==='m'?1.10938-0.0008267*S+0.0000016*S*S-0.0002574*a:1.0994921-0.0009929*S+0.0000023*S*S-0.0001392*a;
   else D=s==='m'?1.112-0.00043499*S+0.00000055*S*S-0.00028826*a:1.097-0.00046971*S+0.00000056*S*S-0.00012828*a;
   return 495/D-450;
 }
@@ -2202,7 +2261,9 @@ const cls={
   mg:(v,s)=>{const t=s==='m'?[6,14,18,25]:[14,21,25,32];return v<t[0]?['warn','Abaixo do essencial/atleta']:v<t[1]?['ok','Atleta']:v<t[2]?['ok','Fitness']:v<t[3]?['warn','Aceitável']:['bad','Elevada']},
   cin:(v,s)=>{const t=s==='m'?[94,102]:[80,88];return v<t[0]?['ok','Sem risco aumentado']:v<t[1]?['warn','Risco aumentado']:['bad','Risco muito aumentado']},
   rca:v=>v<0.5?['ok','Saudável']:v<0.6?['warn','Risco aumentado']:['bad','Risco elevado'],
-  rcq:(v,s)=>v<(s==='m'?0.9:0.85)?['ok','Sem risco aumentado']:['bad','Risco aumentado']
+  rcq:(v,s)=>v<(s==='m'?0.9:0.85)?['ok','Sem risco aumentado']:['bad','Risco aumentado'],
+  /* v50: FFMI. Baixo: <17 (H) / <15 (M), ESPEN 2015; medianas 18,9 / 15,4 (Schutz et al., 2002) */
+  ffmi:(v,s)=>v<(s==='m'?17:15)?['warn','Baixo (critério ESPEN)']:v<(s==='m'?18.9:15.4)?['ok','Adequado, abaixo da mediana']:['ok','Acima da mediana da população']
 };
 
 let R={};
@@ -2226,14 +2287,14 @@ function calc(){
   const imc=p&&h?p/((h/100)**2):null;
   const mg=pctGordura();
   const mgKg=mg!=null&&p?p*mg/100:null, mm=mgKg!=null?p-mgKg:null;
-  const rca=c&&h?c/h:null, rcq=c&&an?c/an:null;
+  const rca=c&&h?c/h:null, rcq=c&&an?c/an:null, rfm=met()!=='rfm'?rfmDe(h,c,s):null, ffmi=mm!=null&&h?mm/((h/100)**2):null;
   let tmb=null,eq='';
   if(mm!=null){tmb=370+21.6*mm;eq='Katch-McArdle'}
   else if(p&&h&&a){tmb=10*p+6.25*h-5*a+(s==='m'?5:-161);eq='Mifflin-St Jeor'}
   const get=tmb?tmb*fa:null;
   const pqL=riskLvl(),pqAuth=$('pq_auth').checked,parq=pqL>0&&!pqAuth;pqUI();consUI();
   const pas=n('pas'),pad=n('pad'),fcr=n('fcr'),bp=bpCls(pas,pad);
-  R={dist:DIST,pqInc:pqFalta(),nome:$('nome').value.trim()||'Sem nome',data:$('data').value,nasc:$('nasc').value,pqL,pqAuth,sexo:s,idade:a,peso:p,altura:h,cintura:c,anca:an,imc,mg,mgKg,mm,rca,rcq,tmb,get,eq,parq,met:met(),pas,pad,fcr,bp,obj:$('obj').value,obs:$('obs').value.trim(),per:{braco:n('per_braco'),torax:n('per_torax'),coxa:n('per_coxa'),gemeo:n('per_gemeo')},fotos:{...FOTOS},cons:{dados:$('cs_dados').checked,verdade:$('cs_verdade').checked,partilha:$('cs_partilha').checked,fotos:$('cs_fotos').checked,sup:$('cs_sup').checked}};
+  R={dist:DIST,pqInc:pqFalta(),nome:$('nome').value.trim()||'Sem nome',data:$('data').value,nasc:$('nasc').value,pqL,pqAuth,sexo:s,idade:a,peso:p,altura:h,cintura:c,anca:an,imc,mg,mgKg,mm,rca,rcq,rfm,ffmi,tmb,get,eq,parq,met:met(),pas,pad,fcr,bp,obj:$('obj').value,obs:$('obs').value.trim(),per:{braco:n('per_braco'),torax:n('per_torax'),coxa:n('per_coxa'),gemeo:n('per_gemeo')},fotos:{...FOTOS},cons:{dados:$('cs_dados').checked,verdade:$('cs_verdade').checked,partilha:$('cs_partilha').checked,fotos:$('cs_fotos').checked,sup:$('cs_sup').checked}};
 
   $('who').textContent=`${R.nome} · ${!$('sx_m').checked&&!$('sx_f').checked?'sexo por indicar':s==='m'?'Masculino':'Feminino'}${a?`, ${a} anos`:''} · ${R.data?new Date(R.data+'T12:00').toLocaleDateString('pt-PT'):''}${DIST?' · à distância':''}`;
   $('hMg').textContent=mg!=null?f1(mg)+'%':'–';
@@ -2247,6 +2308,8 @@ function calc(){
     ['Perímetro da cintura',c,c&&cls.cin(c,s),f1(c)+' cm'],
     ['Relação cintura/altura',rca,rca&&cls.rca(rca),rca?rca.toFixed(2).replace('.',','):'–'],
     ['Relação cintura/anca',rcq,rcq&&cls.rcq(rcq,s),rcq?rcq.toFixed(2).replace('.',','):'–'],
+    ...(mm!=null?[['Índice de massa magra (FFMI)',ffmi,ffmi&&cls.ffmi(ffmi,s),ffmi?f1(ffmi)+' kg/m²':'–']]:[]),
+    ...(rfm!=null?[['%MG pela cintura (RFM)',rfm,[mg!=null&&Math.abs(rfm-mg)>8?'warn':'',mg!=null&&Math.abs(rfm-mg)>8?`Difere ${f0(Math.abs(rfm-mg))} pp das pregas: confirma as medições`:'Estimativa só com fita, para comparar'],f1(rfm)+' %']]:[]),
     ['Metabolismo basal',tmb,tmb&&['', eq],f0(tmb)+' kcal'],
     ['Tensão arterial',bp,bp&&[bp.dot,bp.lab],`${pas??'–'}/${pad??'–'} mmHg`],
     ['FC de repouso',fcr,fcr&&fcCls(fcr),f0(fcr)+' bpm']
@@ -2272,7 +2335,7 @@ function calc(){
   else if(imc!=null||mg!=null)P.push('Composição corporal saudável: foco no objetivo (força, hipertrofia ou capacidade aeróbia).');
   if((rca&&rca>=0.5)||(c&&cls.cin(c,s)[0]!=='ok'))P.push('Gordura abdominal acima do ideal: reavaliar a cintura a cada 4–6 semanas.');
   if(!baixo&&mm!=null&&p&&mm/p<(s==='m'?0.75:0.68))P.push('Pouca massa magra para o peso: dar prioridade ao treino de força.');
-  const CP={mobil:'Melhorar a qualidade do movimento (agachamento e ombro) antes de aumentar cargas.',cardio:'Melhorar a capacidade aeróbia: 3–5 sessões/semana de cárdio, sobretudo moderado, com progressão gradual.',forca:'Desenvolver força e massa muscular: todos os grandes grupos musculares pelo menos 2x/semana, com progressão gradual. Força: cargas perto de 80% de 1RM, 2–3 séries por exercício; hipertrofia: cerca de 10 séries por grupo muscular por semana (ACSM, 2026).',flexib:'Trabalhar a mobilidade da cadeia posterior (isquiotibiais e anca) no fim de cada sessão.',equil:'Incluir exercícios de equilíbrio e estabilidade (apoio unipodal, base instável progressiva).',senior:'Reforçar a autonomia funcional: força de pernas, marcha e agilidade, 2–3x/semana.'};
+  const CP={tronco:'Treinar a resistência do tronco 2–3x/semana: curl-up, prancha lateral e bird-dog (McGill), em séries curtas e repetidas, sem dor.',mobil:'Melhorar a qualidade do movimento (agachamento e ombro) antes de aumentar cargas.',cardio:'Melhorar a capacidade aeróbia: 3–5 sessões/semana de cárdio, sobretudo moderado, com progressão gradual.',forca:'Desenvolver força e massa muscular: todos os grandes grupos musculares pelo menos 2x/semana, com progressão gradual. Força: cargas perto de 80% de 1RM, 2–3 séries por exercício; hipertrofia: cerca de 10 séries por grupo muscular por semana (ACSM, 2026).',flexib:'Trabalhar a mobilidade da cadeia posterior (isquiotibiais e anca) no fim de cada sessão.',equil:'Incluir exercícios de equilíbrio e estabilidade (apoio unipodal, base instável progressiva).',senior:'Reforçar a autonomia funcional: força de pernas, marcha e agilidade, 2–3x/semana.'};
   const dfc=ARTIC.filter(a=>$(a[0]).value==='d').map(a=>a[1]);if(dfc.length)P.push(`Mobilidade articular dirigida: ${dfc.join(', ')} (4–5 exercícios no início ou no fim do treino).`);
   if($('t_dsq').value==='0'||$('t_shm').value==='0')P.push('Dor num teste de movimento (pontuação 0): encaminhar para fisioterapeuta ou médico antes de carregar esse padrão.');
   T.cats.filter(x=>x.avg<2.5).sort((x,y)=>x.avg-y.avg).forEach(x=>P.push(CP[x.id]));
@@ -2335,7 +2398,7 @@ function anterior(x){const L=LIST.filter(y=>String(y.nome).toLowerCase()===Strin
 function serie(x){const k=String(x.nome).toLowerCase(),m=new Map();LIST.filter(y=>String(y.nome).toLowerCase()===k&&!!y.dist===!!x.dist).forEach(y=>m.set(y.data,y));m.set(x.data,x);return [...m.values()].sort((a,b)=>a.data<b.data?-1:1).slice(-8)}
 /* v40: só se comparam medições de gordura feitas com o mesmo método; soma de pregas em mm; margem na previsão */
 const mesmoMet=(a,b)=>!a.met||!b.met||a.met===b.met;
-function somaPregas(y){if(!y||y.met==='bio'||!y.met)return null;const L=y.met==='jp7'?JP7:SITES[y.sexo==='f'?'f':'m'].jp3,v=L.map(k=>y===R?n('p_'+k):parseFloat((y.campos||{})['p_'+k]));return v.every(q=>q!=null&&isFinite(q)&&q>0)?Math.round(v.reduce((a,b)=>a+b,0)*10)/10:null}
+function somaPregas(y){if(!y||y.met==='bio'||y.met==='rfm'||!y.met)return null;const L=sitesDe(y.met,y.sexo),v=L.map(k=>y===R?n('p_'+k):parseFloat((y.campos||{})['p_'+k]));return v.every(q=>q!=null&&isFinite(q)&&q>0)?Math.round(v.reduce((a,b)=>a+b,0)*10)/10:null}
 const EVO=[['Peso','peso',' kg',true],['% massa gorda','mg','%',true],['Soma das pregas',somaPregas,' mm',true],['Cintura','cintura',' cm',true],['Aptidão (0–5)',y=>y.testes&&y.testes.avg,'',false]];
 let svgN=0;
 function svgLinha(pts,inv){const W=300,H=90,p=12;const vs=pts.map(q=>q.v),mn=Math.min(...vs),mx=Math.max(...vs),rg=mx-mn||1,id='eg'+(++svgN);
@@ -2425,7 +2488,7 @@ function faUI(){const el=$('faWrap'),vo2=R.testes&&R.testes.vo2,fa=R.idade?idade
   el.innerHTML=`<div class="fa ${cl}"><div><small>Idade cardiorrespiratória</small><b>${R.fitLo}–${R.fitHi}<span> anos</span></b><em>${faFrase(R.fitLo,R.fitHi,R.idade)} (${R.idade})</em></div>
    <p>Idades em que o VO₂máx estimado (${f1(vo2)} ml/kg/min) é o valor mediano do mesmo sexo, nas normas do Cooper Institute. O intervalo é largo porque um teste de campo erra cerca de ±5 ml/kg/min. Fala só da capacidade aeróbia, não da saúde global. Para ver progresso, usa o VO₂máx.</p></div>`}
 /* v19: coerência com a avaliação anterior */
-var METN={jp3:'pregas (3)',jp7:'pregas (7)',bio:'bioimpedância'};
+var METN={jp3:'pregas (3)',jp7:'pregas (7)',dw:'pregas (4, Durnin)',rfm:'fita (RFM)',bio:'bioimpedância'};
 function coerencia(prev){const el=$('cohMsg');if(!prev){el.hidden=true;return}
   const sem=Math.max(1,(new Date(R.data+'T12:00')-new Date(prev.data+'T12:00'))/6048e5),L=[];
   const d=(a,b)=>a!=null&&b!=null?a-b:null;
@@ -2585,7 +2648,7 @@ function abrirRegisto0(x){
     const set=(id,v)=>{$(id).value=v??''};
     set('nome',x.nome);set('email',x.email);set('tel',x.tel);set('data',x.data);set('nasc',x.nasc);set('idade',x.idade);set('peso',x.peso);set('altura',x.altura);set('cintura',x.cintura);set('anca',x.anca);
     $(x.sexo==='f'?'sx_f':'sx_m').checked=true;$('m_'+(x.met||'jp3')).checked=true;
-    [...JP7.map(k=>'p_'+k),'bio'].forEach(i=>set(i,''));
+    [...JP7.map(k=>'p_'+k),'p_bicipite','bio'].forEach(i=>set(i,''));
     TIDS.forEach(i=>$(i).tagName==='SELECT'?$(i).selectedIndex=0:set(i,''));VIDA.forEach(i=>set(i,''));
     if(x.campos)Object.entries(x.campos).forEach(([k,v])=>{if($(k))set(k,v)});
     $('ativ').value=x.ativ||'1.375';$('obj').value=x.obj||'';$('obs').value=x.obs||'';
@@ -2641,12 +2704,13 @@ $('cs_fotos').addEventListener('change',()=>{fotosUI.k=''});
 async function fotoData(id){try{const r=await fetch(blobURL(id));if(!r.ok)return null;const b=await r.blob();return await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b)})}catch(e){return null}}
 /* ---------- Premium Coach ---------- */
 const PC='Premium coach';
-const DOBRA={peito:'peitoral',axilar:'axilar_media',tricipite:'triceps',subescapular:'subescapular',abdominal:'abdominal',suprailiaca:'supra_iliaca',coxa:'coxa'};
+const DOBRA={bicipite:'biceps',peito:'peitoral',axilar:'axilar_media',tricipite:'triceps',subescapular:'subescapular',abdominal:'abdominal',suprailiaca:'supra_iliaca',coxa:'coxa'};
 function payloadPC(x,alunoId){
   const num=v=>v===''||v==null||!isFinite(+v)?undefined:+v,cl=o=>{Object.keys(o).forEach(k=>o[k]===undefined&&delete o[k]);return o};
   const med={circunferencias:cl({cintura:num(x.cintura),quadril:num(x.anca),braco_relaxado_direito:num(x.per&&x.per.braco),torax:num(x.per&&x.per.torax),coxa_medial_direita:num(x.per&&x.per.coxa),panturrilha_direita:num(x.per&&x.per.gemeo)})};
   if(x.met==='bio'){if(num(x.mg)!=null)med.composicao_corporal={percentual_gordura:num(x.mg)}}
-  else if(x.campos){const ss=x.met==='jp7'?JP7:SITES[x.sexo||'m'].jp3;med.protocolo_dobras=x.met==='jp7'?'jackson_pollock_7':'jackson_pollock_3';med.dobras=cl(Object.fromEntries(ss.map(k=>[DOBRA[k],num(x.campos['p_'+k])])))}
+  else if(x.met==='rfm'){if(num(x.mg)!=null)med.composicao_corporal={percentual_gordura:num(x.mg)}}
+  else if(x.campos){const ss=sitesDe(x.met,x.sexo);med.protocolo_dobras=x.met==='jp7'?'jackson_pollock_7':x.met==='dw'?'durnin_womersley_4':'jackson_pollock_3';med.dobras=cl(Object.fromEntries(ss.map(k=>[DOBRA[k],num(x.campos['p_'+k])])))}
   const tests=(x.testes&&x.testes.all||[]).map(t=>`- ${t.nome}: ${t.val} (${t.lab})`).join('\n');
   const obsTxt=[`Avaliação feita na app Avaliação física LP em ${dPT(x.data)}.`,x.obj&&`Objetivo: ${x.obj}.`,(x.pas||x.pad)&&`Tensão arterial: ${x.pas??'–'}/${x.pad??'–'} mmHg${x.bp?' ('+x.bp.lab+')':''}. FC de repouso: ${x.fcr??'–'} bpm.`,
     `PAR-Q+: ${x.pqInc?'incompleto, por confirmar':!x.pqL?'sem restrições':x.pqAuth?'respostas Sim, com autorização médica':'respostas Sim, requer autorização médica'}.`,tests&&`Testes de aptidão:\n${tests}`,x.testes&&x.testes.avg!=null&&`Índice de aptidão: ${f1(x.testes.avg)}/5 (${x.testes.lab}).`,
@@ -2663,7 +2727,7 @@ async function paraPC(x){
   const best=aviso?'':al[0].id;
   $('pcBox').innerHTML=`<h3 id="pcT">Enviar para a Premium Coach</h3><p>${aviso?`Não encontrei "${esc(x.nome)}" pelo nome. Escolhe o aluno certo:`:'Confirma o aluno. A avaliação fica em Avaliações, na ficha dele.'}</p>
    <select id="pcSel">${aviso?'<option value="">Escolher aluno…</option>':''}${al.map(a=>`<option value="${esc(a.id)}" ${a.id===best?'selected':''}>${esc(a.nome)}${a.status==='inativo'?' (inativo)':''}</option>`).join('')}</select>
-   <ul><li>Peso, altura, fator de atividade${x.met==='bio'?', % de gordura':', pregas (Jackson & Pollock)'} e perímetros</li><li>Tensão, PAR-Q+, testes, prioridades e observações (nas observações)</li><li>As fotos não são enviadas</li></ul>
+   <ul><li>Peso, altura, fator de atividade${x.met==='bio'||x.met==='rfm'?', % de gordura':x.met==='dw'?', pregas (Durnin-Womersley)':', pregas (Jackson & Pollock)'} e perímetros</li><li>Tensão, PAR-Q+, testes, prioridades e observações (nas observações)</li><li>As fotos não são enviadas</li></ul>
    <div class="mbtns"><button class="pri" id="pcGo" style="--c:#b8955e">Enviar avaliação de ${esc(dPT(x.data))}</button><button id="pcNo">Cancelar</button></div><p id="pcMsg" style="margin-top:10px;color:#e2c485"></p>`;
   $('pcModal').classList.add('on');
   $('pcNo').onclick=()=>$('pcModal').classList.remove('on');
@@ -2674,7 +2738,7 @@ async function paraPC(x){
     catch(e){$('pcGo').disabled=false;$('pcMsg').textContent=e&&e.code==='tool_error'?'A Premium Coach recusou o envio: '+(e.message||'').slice(0,140):'Não foi possível enviar. Tenta de novo.'}};
 }
 function registo(){
-  const campos={};[...JP7,'bio'].forEach(p=>{const id=p==='bio'?'bio':'p_'+p;campos[id]=$(id).value});TIDS.forEach(i=>campos[i]=$(i).value);VIDA.forEach(i=>campos[i]=$(i).value);
+  const campos={};[...JP7,'bicipite','bio'].forEach(p=>{const id=p==='bio'?'bio':'p_'+p;campos[id]=$(id).value});TIDS.forEach(i=>campos[i]=$(i).value);VIDA.forEach(i=>campos[i]=$(i).value);
   return JSON.parse(JSON.stringify({...R,campos,tem:TEMS||(LIST.find(y=>docId(y)===docId(R))||{}).tem,ativ:$('ativ').value,pq:PARQ.map((_,i)=>$('q'+(i+1)).checked),pqR:PARQ.map((_,i)=>pqVal(i)??null),pqfu:fuSel(),pqfuOk:$('fu_ok').checked,pqAdiar:{doente:$('fu_doente').checked,grav:$('fu_grav').checked},assin:sigURL(),email:$('email').value.trim(),tel:$('tel').value.trim(),agendada:(LIST.find(y=>docId(y)===docId(R))||{}).agendada,guardado:Date.now()}));
 }
 let salvarInc=0;
@@ -2696,8 +2760,8 @@ let libs=null;
 const loadJs=src=>new Promise((ok,ko)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>ko(new Error('lib'));document.head.appendChild(e)});
 const getLibs=()=>libs||(libs=loadJs('lib/jspdf.umd.min.js').then(()=>loadJs('lib/jspdf.plugin.autotable.min.js')).catch(e=>{libs=null;throw e}));
 const ATIV={'1.2':'Sedentário','1.375':'Ligeiro (1–3x/semana)','1.55':'Moderado (3–5x/semana)','1.725':'Elevado (6–7x/semana)','1.9':'Muito elevado'};
-const MET={jp3:'Pregas cutâneas: Jackson & Pollock, 3 locais (1978/1980), densidade convertida em %MG pela equação de Siri (1961). Medições do lado direito, com adipómetro.',jp7:'Pregas cutâneas: Jackson & Pollock, 7 locais (1978/1980), densidade convertida em %MG pela equação de Siri (1961). Medições do lado direito, com adipómetro.',bio:'Bioimpedância: % de massa gorda indicada pelo aparelho.'};
-const PNOME={peito:'Peitoral',axilar:'Axilar média',tricipite:'Tricipital',subescapular:'Subescapular',abdominal:'Abdominal',suprailiaca:'Suprailíaca',coxa:'Coxa'};
+const MET={dw:'Pregas cutâneas: Durnin & Womersley, 4 locais (bicipital, tricipital, subescapular, suprailíaca; 1974), densidade por sexo e idade convertida em %MG pela equação de Siri (1961). Medições do lado direito, com adipómetro.',rfm:'Sem adipómetro: Relative Fat Mass (Woolcott & Bergman, Sci Rep 2018), a partir da altura e do perímetro da cintura; validada contra DEXA. Estimativa populacional: comparar só com avaliações feitas da mesma forma.',jp3:'Pregas cutâneas: Jackson & Pollock, 3 locais (1978/1980), densidade convertida em %MG pela equação de Siri (1961). Medições do lado direito, com adipómetro.',jp7:'Pregas cutâneas: Jackson & Pollock, 7 locais (1978/1980), densidade convertida em %MG pela equação de Siri (1961). Medições do lado direito, com adipómetro.',bio:'Bioimpedância: % de massa gorda indicada pelo aparelho.'};
+const PNOME={bicipite:'Bicipital',peito:'Peitoral',axilar:'Axilar média',tricipite:'Tricipital',subescapular:'Subescapular',abdominal:'Abdominal',suprailiaca:'Suprailíaca',coxa:'Coxa'};
 const W=t=>String(t??'').replace(/≥/g,'>=').replace(/≤/g,'<=').replace(/₂/g,'2').replace(/[−]/g,'-').replace(/≈/g,'~').replace(/→/g,'->').replace(/[“”]/g,'"');
 const dPT=d=>d?new Date(d+'T12:00').toLocaleDateString('pt-PT'):'–';
 const LOGOPDF=()=>{try{return window.__lpIcon||APP_ICON}catch(e){return window.__lpIcon||null}};
@@ -2765,6 +2829,8 @@ async function gerarPDF(x,ret){
     ['Relação cintura/anca',x.rcq?x.rcq.toFixed(2).replace('.',','):'–',x.rcq?cls.rcq(x.rcq,x.sexo)[1]:'–',fem?'OMS (M): >=0,85 risco aumentado':'OMS (H): >=0,90 risco aumentado'],
     ['Massa gorda',x.mg!=null?f1(x.mg)+' % ('+f1(x.mgKg)+' kg)':'–',x.mg!=null?cls.mg(x.mg,x.sexo)[1]:'–',fem?'ACE (M): atleta 14–20; fitness 21–24; aceitável 25–31; >=32 elevada':'ACE (H): atleta 6–13; fitness 14–17; aceitável 18–24; >=25 elevada'],
     ['Massa magra',x.mm!=null?f1(x.mm)+' kg':'–','',''],
+    ...(x.ffmi!=null?[['Índice de massa magra (FFMI)',f1(x.ffmi)+' kg/m²',cls.ffmi(x.ffmi,x.sexo)[1],fem?'Baixo <15 (ESPEN 2015); mediana 15,4 (Schutz 2002)':'Baixo <17 (ESPEN 2015); mediana 18,9 (Schutz 2002)']]:[]),
+    ...(x.rfm!=null?[['%MG pela cintura (RFM)',f1(x.rfm)+' %',cls.mg(x.rfm,x.sexo)[1],'Woolcott & Bergman (2018): estimativa com altura e cintura']]:[]),
     ['Metabolismo basal',x.tmb?f0(x.tmb)+' kcal/dia':'–','',x.eq?'Equação de '+x.eq:''],
     ['Gasto energético diário estimado',x.get?f0(x.get)+' kcal/dia':'–','',x.ativ?'Metabolismo basal × fator de atividade '+String(x.ativ).replace('.',','):''],
     ['Tensão arterial em repouso',x.pas||x.pad?`${x.pas??'–'}/${x.pad??'–'} mmHg`:'–',x.bp?x.bp.lab:'–','ESH 2023: ótima <120/80; normal 120–129/80–84; normal-alta 130–139/85–89; HTA grau 1 140–159/90–99; grau 2 160–179/100–109; grau 3 >=180/110'],
@@ -2772,7 +2838,7 @@ async function gerarPDF(x,ret){
     ...[['Perímetro do braço (relaxado)','braco'],['Perímetro do tórax','torax'],['Perímetro da coxa média','coxa'],['Perímetro do gémeo','gemeo']].filter(([,k])=>x.per&&x.per[k]!=null).map(([l,k])=>[l,f1(x.per[k])+' cm','','Lado direito'])];
   T(['Parâmetro','Valor','Classificação','Critério de referência'],rows,{0:{cellWidth:44},1:{cellWidth:30},2:{cellWidth:32}});
   P('Método de composição corporal: '+(MET[x.met]||'–'),{fs:8.5});
-  if(x.met!=='bio'&&x.campos){const ss=(x.met==='jp7'?JP7:SITES[x.sexo||'m'].jp3);const pr=ss.map(k=>[PNOME[k],x.campos['p_'+k]?String(x.campos['p_'+k]).replace('.',',')+' mm':'–']);
+  if(x.met!=='bio'&&x.met!=='rfm'&&x.campos){const ss=sitesDe(x.met,x.sexo);const pr=ss.map(k=>[PNOME[k],x.campos['p_'+k]?String(x.campos['p_'+k]).replace('.',',')+' mm':'–']);
     const tot=ss.reduce((a,k)=>a+(parseFloat(x.campos['p_'+k])||0),0);pr.push(['Soma',f1(tot)+' mm']);
     T(['Prega cutânea','Medida'],pr,{0:{cellWidth:60}})}
   if(x.zonas&&x.zonas.length){P(`Zonas de frequência cardíaca para prescrição do treino aeróbio. FC máxima estimada: ${x.fcmax} bpm (Tanaka, 2001). ${x.zMet||''}`,{fs:8.5});
@@ -3034,7 +3100,7 @@ if(!(window.__lpV&&__lpV.temCofre())){let d=null;try{d=JSON.parse(localStorage.g
 /* validação de valores improváveis */
 const RNG={per_braco:[18,60],per_torax:[65,160],per_coxa:[35,95],per_gemeo:[25,60],peso:[35,250],altura:[120,220],cintura:[50,180],anca:[60,190],pas:[80,240],pad:[40,140],fcr:[35,130],bio:[3,60],
   t_cooper:[800,4200],t_rp_min:[8,35],t_rp_fc:[60,210],t_flex:[0,100],t_sr:[-20,60],t_bal:[0,120],t_grip:[5,90],t_chair:[0,40],t_arm:[0,45],t_walk:[150,900],t_tug:[2,30],t_rm_kg:[1,400],t_rm_reps:[1,20]};
-JP7.forEach(k=>RNG['p_'+k]=[2,60]);
+[...JP7,'bicipite'].forEach(k=>RNG['p_'+k]=[2,60]);
 const RNOME={per_braco:'braço',per_torax:'tórax',per_coxa:'coxa',per_gemeo:'gémeo',peso:'peso',altura:'altura',cintura:'cintura',anca:'anca',pas:'tensão sistólica',pad:'tensão diastólica',fcr:'FC de repouso',bio:'% massa gorda'};
 function validar(){const bad=[];Object.entries(RNG).forEach(([id,[lo,hi]])=>{const el=$(id);if(!el)return;const v=parseFloat(el.value),w=el.value!==''&&isFinite(v)&&(v<lo||v>hi);
   el.classList.toggle('warnv',w);el.title=w?`Valor fora do habitual (${lo}–${hi}). Confirma a medição.`:'';if(w)bad.push(RNOME[id]||(id.startsWith('p_')?'prega '+PNOME[id.slice(2)].toLowerCase():'teste'))});
@@ -3048,7 +3114,7 @@ function faltaEm(id){const F=[],f=(ok,c,t)=>{if(!ok)F.push([c,t])},sx=$('sx_m').
   if(id==='sec-vida'){f($('ad_exp').value,'ad_exp','experiência');f($('ad_dias').value,'ad_dias','dias por semana');f($('ad_min').value,'ad_min','tempo por treino');f($('ad_loc').value,'ad_loc','local')}
   if(id==='sec-pq'){const k=pqFalta();f(!k,'pqi'+(PARQ.findIndex((_,i)=>pqVal(i)==null)+1),k===7?'PAR-Q+':k===1?'1 resposta do PAR-Q+':k+' respostas do PAR-Q+');f($('ad_dor').value,'dorG','dores');f(n('pas')!=null&&n('pad')!=null,'pas','tensão arterial')}
   if(id==='sec-ant'){f(n('peso')!=null,'peso','peso');f(n('altura')!=null,'altura','altura');f(n('cintura')!=null,'cintura','cintura')}
-  if(id==='sec-comp')f(R.mg!=null||$('fu_grav').checked,met()==='bio'?'bio':'m_jp3','composição corporal');
+  if(id==='sec-comp')f(R.mg!=null||$('fu_grav').checked,met()==='bio'?'bio':met()==='rfm'?'cintura':'m_jp3','composição corporal');
   if(id==='testes')f($('testes').classList.contains('locked')||(R.testes&&R.testes.all.length),'recbox','pelo menos um teste');
   return F}
 function secEst(){const lv=riskLvl(),au=$('pq_auth').checked,E={};Object.keys(SECN).forEach(id=>E[id]=faltaEm(id).length?'':'ok');
@@ -3279,6 +3345,8 @@ const PISTA={
  chair:{modo:'down',seg:30,conta:'t_chair',avisos:[15],fala:{15:'Quinze segundos'},fim:'Tempo!',nota:'Toca no ecrã a cada repetição completa.'},
  arm:{modo:'down',seg:30,conta:'t_arm',avisos:[15],fala:{15:'Quinze segundos'},fim:'Tempo!',nota:'Toca no ecrã a cada flexão completa.'},
  walk:{modo:'down',seg:360,avisos:[60,120,180,240,300],fala:{60:'Está a ir bem, faltam cinco minutos',120:'Continue assim, faltam quatro minutos',180:'Metade do teste, faltam três minutos',240:'Está a ir bem, faltam dois minutos',300:'Continue assim, falta um minuto'},fim:'Tempo! Pare onde está.',nota:'No fim, mede a distância total em metros.'},
+ step:{modo:'down',seg:180,bate:96,avisos:[60,120],fala:{60:'Um minuto',120:'Dois minutos, falta um'},fim:'Tempo! Senta já e conta a frequência cardíaca durante um minuto.',nota:'A batida (96 por minuto) marca cada passo: sobe, sobe, desce, desce. No fim, senta e conta a FC durante 60 s completos.'},
+ sor:{modo:'up',max:240,maxFala:'Quatro minutos, terminou',grava:t=>{$('t_sor').value=Math.min(240,Math.round(t))},nota:'Para quando o tronco desce da horizontal. Pára sozinho aos 240 s.'},
  tug:{modo:'up',dec:true,grava:t=>{$('t_tug').value=(Math.round(t*10)/10).toFixed(1)},nota:'Inicia ao "vai" e para quando o cliente se senta.'}};
 const fmt=t=>{t=Math.max(0,t);const m=Math.floor(t/60),sg=t%60;return `${String(m).padStart(2,'0')}:${(sg<10?'0':'')+sg.toFixed(0)}`};
 let AC=null;const bip=(f=880,d=.18)=>{try{if($('pVoz')&&!$('pVoz').checked)return;AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.25,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.start();o.stop(AC.currentTime+d)}catch(e){}};
@@ -3301,11 +3369,12 @@ function pistaPill(){let p=$('pPill');if(!p){p=document.createElement('button');
 function pistaFechar(forca){if(!forca&&pistaAtivo()){$('pista').classList.remove('on');pistaPill();return}if(PS){cancelAnimationFrame(PS.raf);PS=null}$('pista').classList.remove('on');try{WL&&WL.release();WL=null;speechSynthesis.cancel()}catch(e){}pistaPill()}
 function pistaT(){return PS.acc+(PS.run?(performance.now()-PS.t0)/1000:0)}
 function pistaTick(){if(!PS)return;const c=PS.c,t=pistaT();
-  if(c.modo==='down'){const rest=c.seg-t,k=Math.ceil(rest);$('pClk').textContent=fmt(Math.ceil(Math.max(0,rest)));
+  if(c.modo==='down'){const rest=c.seg-t,k=Math.ceil(rest);
+    if(c.bate&&rest>0){const b=Math.floor(t*c.bate/60);if(b>(PS.lb??-1)){PS.lb=b;bip(b%4===0?990:700,.04)}}$('pClk').textContent=fmt(Math.ceil(Math.max(0,rest)));
     (c.avisos||[]).forEach(a=>{if(t>=a&&!PS.dados.has(a)){PS.dados.add(a);bip(660);falar((c.fala||{})[a]||'')}});
     if(rest<=3&&rest>0&&!PS.dados.has('c'+k)){PS.dados.add('c'+k);bip(520,.1)}
     if(rest<=0){PS.run=false;PS.acc=c.seg;bip(990,.6);falar(c.fim||'Tempo!');$('pClk').classList.add('end');$('pGo').textContent='Guardar';$('pGo').dataset.fim=1;pistaPill();return}}
-  else{if(c.max&&t>=c.max){PS.run=false;PS.acc=c.max;bip(990,.5);falar('Quarenta e cinco segundos');$('pClk').textContent=fmt(c.max);$('pGo').textContent='Guardar';$('pGo').dataset.fim=1;return}
+  else{if(c.max&&t>=c.max){PS.run=false;PS.acc=c.max;bip(990,.5);falar(c.maxFala||'Quarenta e cinco segundos');$('pClk').textContent=fmt(c.max);$('pGo').textContent='Guardar';$('pGo').dataset.fim=1;return}
     $('pClk').textContent=c.dec?t.toFixed(1)+' s':fmt(Math.floor(t))}
   if(!$('pista').classList.contains('on'))pistaPill();if(PS.run)PS.raf=requestAnimationFrame(pistaTick)}
 function pistaGrava(){const c=PS.c,id=PS.id;
@@ -3318,7 +3387,7 @@ $('pista').addEventListener('click',e=>{if(!PS)return;const b=e.target.closest('
   if(b.id==='pTap'){PS.n++;$('pN').textContent=PS.n;if(PS.c.modo==='conta')$('pClk').textContent=PS.n;bip(1200,.05);navigator.vibrate&&navigator.vibrate(15);return}
   if(b.id==='pMenos'){PS.n=Math.max(0,PS.n-1);$('pN').textContent=PS.n;$('pClk').textContent=PS.n;return}
   if(b.id==='pOk')return pistaGrava();
-  if(b.id==='pRst'){cancelAnimationFrame(PS.raf);Object.assign(PS,{acc:0,run:false,n:0,dados:new Set()});$('pClk').classList.remove('end');$('pClk').textContent=PS.c.modo==='down'?fmt(PS.c.seg):'00:00';if($('pN'))$('pN').textContent='0';$('pGo').textContent='Iniciar';delete $('pGo').dataset.fim;return}
+  if(b.id==='pRst'){cancelAnimationFrame(PS.raf);Object.assign(PS,{acc:0,run:false,n:0,dados:new Set()});$('pClk').classList.remove('end');PS.lb=-1;$('pClk').textContent=PS.c.modo==='down'?fmt(PS.c.seg):'00:00';if($('pN'))$('pN').textContent='0';$('pGo').textContent='Iniciar';delete $('pGo').dataset.fim;return}
   if(b.id==='pGo'){if(b.dataset.fim)return pistaGrava();
     if(PS.run){PS.acc=pistaT();PS.run=false;cancelAnimationFrame(PS.raf);b.textContent=PS.c.modo==='up'?'Guardar':'Continuar';if(PS.c.modo==='up'){b.dataset.fim=1}}
     else{bip(880,.25);falar(PS.acc?'Continua':'Vai!');PS.t0=performance.now();PS.run=true;b.textContent=PS.c.modo==='up'?'Parar':'Pausa';pistaTick()}}});
@@ -5176,8 +5245,16 @@ function avPasso(){const p=$('avPx');if(!p)return;if(document.body.classList.con
     if(a==='demo'){const x=$('demoX');x&&x.click()}else if(a==='guardar'){(document.body.classList.contains('passo')?secAtiva('sec-fim'):0);const g=$('bFimG')||$('bSave');g&&g.click()}
     else if(a==='plano')$('bPlano').click();else if(a.startsWith('sec:'))irSec(a.slice(4));else if(a.startsWith('campo:'))irPara(a.slice(6));setTimeout(avPasso,300)});ag()})();
 /* v19: fontes e versões */
-var FONTES_REV='2026-12-25';
+var FONTES_REV='2026-12-27';
 var FONTES=[
+ ['Teste do degrau','YMCA Fitness Testing and Assessment Manual, 4.ª ed.: teste do degrau de 3 minutos (30,5 cm, 96 bpm)','Golding, YMCA of the USA','2000','https://www.ymca.org'],
+ ['Pregas (4 locais)','Body fat assessed from total body density and its estimation from skinfold thickness','Durnin & Womersley, Br J Nutr 32(1):77–97','1974','https://doi.org/10.1079/BJN19740060'],
+ ['Gordura só com fita','Relative fat mass (RFM) as a new estimator of whole-body fat percentage','Woolcott & Bergman, Sci Rep 8:10980','2018','https://doi.org/10.1038/s41598-018-29362-1'],
+ ['Índice de massa magra','Fat-free mass index and fat mass index percentiles in Caucasians aged 18–98 y','Schutz, Kyle & Pichard, Int J Obes 26(7):953–960','2002','https://doi.org/10.1038/sj.ijo.0802037'],
+ ['Massa magra baixa','Diagnostic criteria for malnutrition: an ESPEN consensus statement','Cederholm et al., Clin Nutr 34(3):335–340','2015','https://doi.org/10.1016/j.clnu.2015.03.001'],
+ ['Extensores do tronco','Physical measurements as risk indicators for low-back trouble over a one-year period','Biering-Sørensen, Spine 9(2):106–119','1984','https://doi.org/10.1097/00007632-198403000-00002'],
+ ['Proporções do tronco','Endurance times for low back stabilization exercises: clinical targets for testing and training','McGill, Childs & Liebenson, Arch Phys Med Rehabil 80(8):941–944','1999','https://doi.org/10.1016/S0003-9993(99)90087-4'],
+ ['Potência 60+','Cut-off points for low relative 30-s sit-to-stand power and their associations with adverse health conditions','Garcia-Aguirre et al., J Cachexia Sarcopenia Muscle 16(1):e13676','2025','https://doi.org/10.1002/jcsm.13676'],
  ['Triagem','PAR-Q+ 2025 com perguntas de seguimento; ePARmed-X+','PAR-Q+ Collaboration','2025','https://eparmedx.com'],
  ['Ordem da avaliação','Guidelines for Exercise Testing and Prescription, 12.ª edição: triagem e repouso antes do esforço','American College of Sports Medicine','2025','https://acsm.org'],
  ['Treino de força','ACSM Position Stand: Resistance Training Prescription… Healthy Adults','Med Sci Sports Exerc 58(4):851–872','2026','https://doi.org/10.1249/MSS.0000000000003897'],

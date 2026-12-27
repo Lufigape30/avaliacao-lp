@@ -1293,3 +1293,10 @@ section.card>p.hint.curta{display:block;cursor:auto;padding-right:0}section.card
 /* v49: tema claro coerente — superfícies de trabalho claras; “moldura” escura (cabeçalho, etapas, barra de baixo,
    painel de resultados, Clientes, janelas, procura, cronómetro, avisos). Dentro da moldura as cores resolvem-se como no escuro. */
 body>header,nav.secnav,.abar,.res,.modal,.cmdk,#pista,.pPill,.msg,#lpGate,.compVolta{color-scheme:dark}
+
+/* ===== v50: testes por perfil ===== */
+#cat-senior .test#d_pot .grid{display:none}
+
+.metSeg .sm{display:none}
+@media (max-width:640px){.metSeg{height:auto;flex-wrap:wrap}.metSeg label{flex:1 0 33.3%;min-height:44px;border-top:1px solid var(--line);margin-top:-1px}.metSeg label:nth-child(4){border-left:0}.metSeg label:nth-child(n+4){flex-basis:50%}}
+@media (max-width:1100px){.metSeg .lg{display:none}.metSeg .sm{display:inline}}

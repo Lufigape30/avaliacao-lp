@@ -1,5 +1,5 @@
 /* v19: coerência com a avaliação anterior */
-var METN={jp3:'pregas (3)',jp7:'pregas (7)',bio:'bioimpedância'};
+var METN={jp3:'pregas (3)',jp7:'pregas (7)',dw:'pregas (4, Durnin)',rfm:'fita (RFM)',bio:'bioimpedância'};
 function coerencia(prev){const el=$('cohMsg');if(!prev){el.hidden=true;return}
   const sem=Math.max(1,(new Date(R.data+'T12:00')-new Date(prev.data+'T12:00'))/6048e5),L=[];
   const d=(a,b)=>a!=null&&b!=null?a-b:null;

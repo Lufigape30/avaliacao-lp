@@ -69,7 +69,7 @@ function abrirRegisto0(x){
     const set=(id,v)=>{$(id).value=v??''};
     set('nome',x.nome);set('email',x.email);set('tel',x.tel);set('data',x.data);set('nasc',x.nasc);set('idade',x.idade);set('peso',x.peso);set('altura',x.altura);set('cintura',x.cintura);set('anca',x.anca);
     $(x.sexo==='f'?'sx_f':'sx_m').checked=true;$('m_'+(x.met||'jp3')).checked=true;
-    [...JP7.map(k=>'p_'+k),'bio'].forEach(i=>set(i,''));
+    [...JP7.map(k=>'p_'+k),'p_bicipite','bio'].forEach(i=>set(i,''));
     TIDS.forEach(i=>$(i).tagName==='SELECT'?$(i).selectedIndex=0:set(i,''));VIDA.forEach(i=>set(i,''));
     if(x.campos)Object.entries(x.campos).forEach(([k,v])=>{if($(k))set(k,v)});
     $('ativ').value=x.ativ||'1.375';$('obj').value=x.obj||'';$('obs').value=x.obs||'';
@@ -118,12 +118,13 @@ $('cs_fotos').addEventListener('change',()=>{fotosUI.k=''});
 async function fotoData(id){try{const r=await fetch(blobURL(id));if(!r.ok)return null;const b=await r.blob();return await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b)})}catch(e){return null}}
 /* ---------- Premium Coach ---------- */
 const PC='Premium coach';
-const DOBRA={peito:'peitoral',axilar:'axilar_media',tricipite:'triceps',subescapular:'subescapular',abdominal:'abdominal',suprailiaca:'supra_iliaca',coxa:'coxa'};
+const DOBRA={bicipite:'biceps',peito:'peitoral',axilar:'axilar_media',tricipite:'triceps',subescapular:'subescapular',abdominal:'abdominal',suprailiaca:'supra_iliaca',coxa:'coxa'};
 function payloadPC(x,alunoId){
   const num=v=>v===''||v==null||!isFinite(+v)?undefined:+v,cl=o=>{Object.keys(o).forEach(k=>o[k]===undefined&&delete o[k]);return o};
   const med={circunferencias:cl({cintura:num(x.cintura),quadril:num(x.anca),braco_relaxado_direito:num(x.per&&x.per.braco),torax:num(x.per&&x.per.torax),coxa_medial_direita:num(x.per&&x.per.coxa),panturrilha_direita:num(x.per&&x.per.gemeo)})};
   if(x.met==='bio'){if(num(x.mg)!=null)med.composicao_corporal={percentual_gordura:num(x.mg)}}
-  else if(x.campos){const ss=x.met==='jp7'?JP7:SITES[x.sexo||'m'].jp3;med.protocolo_dobras=x.met==='jp7'?'jackson_pollock_7':'jackson_pollock_3';med.dobras=cl(Object.fromEntries(ss.map(k=>[DOBRA[k],num(x.campos['p_'+k])])))}
+  else if(x.met==='rfm'){if(num(x.mg)!=null)med.composicao_corporal={percentual_gordura:num(x.mg)}}
+  else if(x.campos){const ss=sitesDe(x.met,x.sexo);med.protocolo_dobras=x.met==='jp7'?'jackson_pollock_7':x.met==='dw'?'durnin_womersley_4':'jackson_pollock_3';med.dobras=cl(Object.fromEntries(ss.map(k=>[DOBRA[k],num(x.campos['p_'+k])])))}
   const tests=(x.testes&&x.testes.all||[]).map(t=>`- ${t.nome}: ${t.val} (${t.lab})`).join('\n');
   const obsTxt=[`Avaliação feita na app Avaliação física LP em ${dPT(x.data)}.`,x.obj&&`Objetivo: ${x.obj}.`,(x.pas||x.pad)&&`Tensão arterial: ${x.pas??'–'}/${x.pad??'–'} mmHg${x.bp?' ('+x.bp.lab+')':''}. FC de repouso: ${x.fcr??'–'} bpm.`,
     `PAR-Q+: ${x.pqInc?'incompleto, por confirmar':!x.pqL?'sem restrições':x.pqAuth?'respostas Sim, com autorização médica':'respostas Sim, requer autorização médica'}.`,tests&&`Testes de aptidão:\n${tests}`,x.testes&&x.testes.avg!=null&&`Índice de aptidão: ${f1(x.testes.avg)}/5 (${x.testes.lab}).`,
@@ -140,7 +141,7 @@ async function paraPC(x){
   const best=aviso?'':al[0].id;
   $('pcBox').innerHTML=`<h3 id="pcT">Enviar para a Premium Coach</h3><p>${aviso?`Não encontrei "${esc(x.nome)}" pelo nome. Escolhe o aluno certo:`:'Confirma o aluno. A avaliação fica em Avaliações, na ficha dele.'}</p>
    <select id="pcSel">${aviso?'<option value="">Escolher aluno…</option>':''}${al.map(a=>`<option value="${esc(a.id)}" ${a.id===best?'selected':''}>${esc(a.nome)}${a.status==='inativo'?' (inativo)':''}</option>`).join('')}</select>
-   <ul><li>Peso, altura, fator de atividade${x.met==='bio'?', % de gordura':', pregas (Jackson & Pollock)'} e perímetros</li><li>Tensão, PAR-Q+, testes, prioridades e observações (nas observações)</li><li>As fotos não são enviadas</li></ul>
+   <ul><li>Peso, altura, fator de atividade${x.met==='bio'||x.met==='rfm'?', % de gordura':x.met==='dw'?', pregas (Durnin-Womersley)':', pregas (Jackson & Pollock)'} e perímetros</li><li>Tensão, PAR-Q+, testes, prioridades e observações (nas observações)</li><li>As fotos não são enviadas</li></ul>
    <div class="mbtns"><button class="pri" id="pcGo" style="--c:#b8955e">Enviar avaliação de ${esc(dPT(x.data))}</button><button id="pcNo">Cancelar</button></div><p id="pcMsg" style="margin-top:10px;color:#e2c485"></p>`;
   $('pcModal').classList.add('on');
   $('pcNo').onclick=()=>$('pcModal').classList.remove('on');
@@ -151,7 +152,7 @@ async function paraPC(x){
     catch(e){$('pcGo').disabled=false;$('pcMsg').textContent=e&&e.code==='tool_error'?'A Premium Coach recusou o envio: '+(e.message||'').slice(0,140):'Não foi possível enviar. Tenta de novo.'}};
 }
 function registo(){
-  const campos={};[...JP7,'bio'].forEach(p=>{const id=p==='bio'?'bio':'p_'+p;campos[id]=$(id).value});TIDS.forEach(i=>campos[i]=$(i).value);VIDA.forEach(i=>campos[i]=$(i).value);
+  const campos={};[...JP7,'bicipite','bio'].forEach(p=>{const id=p==='bio'?'bio':'p_'+p;campos[id]=$(id).value});TIDS.forEach(i=>campos[i]=$(i).value);VIDA.forEach(i=>campos[i]=$(i).value);
   return JSON.parse(JSON.stringify({...R,campos,tem:TEMS||(LIST.find(y=>docId(y)===docId(R))||{}).tem,ativ:$('ativ').value,pq:PARQ.map((_,i)=>$('q'+(i+1)).checked),pqR:PARQ.map((_,i)=>pqVal(i)??null),pqfu:fuSel(),pqfuOk:$('fu_ok').checked,pqAdiar:{doente:$('fu_doente').checked,grav:$('fu_grav').checked},assin:sigURL(),email:$('email').value.trim(),tel:$('tel').value.trim(),agendada:(LIST.find(y=>docId(y)===docId(R))||{}).agendada,guardado:Date.now()}));
 }
 let salvarInc=0;
@@ -173,8 +174,8 @@ let libs=null;
 const loadJs=src=>new Promise((ok,ko)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>ko(new Error('lib'));document.head.appendChild(e)});
 const getLibs=()=>libs||(libs=loadJs('https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js').then(()=>loadJs('https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js')).catch(e=>{libs=null;throw e}));
 const ATIV={'1.2':'Sedentário','1.375':'Ligeiro (1–3x/semana)','1.55':'Moderado (3–5x/semana)','1.725':'Elevado (6–7x/semana)','1.9':'Muito elevado'};
-const MET={jp3:'Pregas cutâneas: Jackson & Pollock, 3 locais (1978/1980), densidade convertida em %MG pela equação de Siri (1961). Medições do lado direito, com adipómetro.',jp7:'Pregas cutâneas: Jackson & Pollock, 7 locais (1978/1980), densidade convertida em %MG pela equação de Siri (1961). Medições do lado direito, com adipómetro.',bio:'Bioimpedância: % de massa gorda indicada pelo aparelho.'};
-const PNOME={peito:'Peitoral',axilar:'Axilar média',tricipite:'Tricipital',subescapular:'Subescapular',abdominal:'Abdominal',suprailiaca:'Suprailíaca',coxa:'Coxa'};
+const MET={dw:'Pregas cutâneas: Durnin & Womersley, 4 locais (bicipital, tricipital, subescapular, suprailíaca; 1974), densidade por sexo e idade convertida em %MG pela equação de Siri (1961). Medições do lado direito, com adipómetro.',rfm:'Sem adipómetro: Relative Fat Mass (Woolcott & Bergman, Sci Rep 2018), a partir da altura e do perímetro da cintura; validada contra DEXA. Estimativa populacional: comparar só com avaliações feitas da mesma forma.',jp3:'Pregas cutâneas: Jackson & Pollock, 3 locais (1978/1980), densidade convertida em %MG pela equação de Siri (1961). Medições do lado direito, com adipómetro.',jp7:'Pregas cutâneas: Jackson & Pollock, 7 locais (1978/1980), densidade convertida em %MG pela equação de Siri (1961). Medições do lado direito, com adipómetro.',bio:'Bioimpedância: % de massa gorda indicada pelo aparelho.'};
+const PNOME={bicipite:'Bicipital',peito:'Peitoral',axilar:'Axilar média',tricipite:'Tricipital',subescapular:'Subescapular',abdominal:'Abdominal',suprailiaca:'Suprailíaca',coxa:'Coxa'};
 const W=t=>String(t??'').replace(/≥/g,'>=').replace(/≤/g,'<=').replace(/₂/g,'2').replace(/[−]/g,'-').replace(/≈/g,'~').replace(/→/g,'->').replace(/[“”]/g,'"');
 const dPT=d=>d?new Date(d+'T12:00').toLocaleDateString('pt-PT'):'–';
 const LOGOPDF=()=>{try{return window.__lpIcon||APP_ICON}catch(e){return window.__lpIcon||null}};
@@ -242,6 +243,8 @@ async function gerarPDF(x,ret){
     ['Relação cintura/anca',x.rcq?x.rcq.toFixed(2).replace('.',','):'–',x.rcq?cls.rcq(x.rcq,x.sexo)[1]:'–',fem?'OMS (M): >=0,85 risco aumentado':'OMS (H): >=0,90 risco aumentado'],
     ['Massa gorda',x.mg!=null?f1(x.mg)+' % ('+f1(x.mgKg)+' kg)':'–',x.mg!=null?cls.mg(x.mg,x.sexo)[1]:'–',fem?'ACE (M): atleta 14–20; fitness 21–24; aceitável 25–31; >=32 elevada':'ACE (H): atleta 6–13; fitness 14–17; aceitável 18–24; >=25 elevada'],
     ['Massa magra',x.mm!=null?f1(x.mm)+' kg':'–','',''],
+    ...(x.ffmi!=null?[['Índice de massa magra (FFMI)',f1(x.ffmi)+' kg/m²',cls.ffmi(x.ffmi,x.sexo)[1],fem?'Baixo <15 (ESPEN 2015); mediana 15,4 (Schutz 2002)':'Baixo <17 (ESPEN 2015); mediana 18,9 (Schutz 2002)']]:[]),
+    ...(x.rfm!=null?[['%MG pela cintura (RFM)',f1(x.rfm)+' %',cls.mg(x.rfm,x.sexo)[1],'Woolcott & Bergman (2018): estimativa com altura e cintura']]:[]),
     ['Metabolismo basal',x.tmb?f0(x.tmb)+' kcal/dia':'–','',x.eq?'Equação de '+x.eq:''],
     ['Gasto energético diário estimado',x.get?f0(x.get)+' kcal/dia':'–','',x.ativ?'Metabolismo basal × fator de atividade '+String(x.ativ).replace('.',','):''],
     ['Tensão arterial em repouso',x.pas||x.pad?`${x.pas??'–'}/${x.pad??'–'} mmHg`:'–',x.bp?x.bp.lab:'–','ESH 2023: ótima <120/80; normal 120–129/80–84; normal-alta 130–139/85–89; HTA grau 1 140–159/90–99; grau 2 160–179/100–109; grau 3 >=180/110'],
@@ -249,7 +252,7 @@ async function gerarPDF(x,ret){
     ...[['Perímetro do braço (relaxado)','braco'],['Perímetro do tórax','torax'],['Perímetro da coxa média','coxa'],['Perímetro do gémeo','gemeo']].filter(([,k])=>x.per&&x.per[k]!=null).map(([l,k])=>[l,f1(x.per[k])+' cm','','Lado direito'])];
   T(['Parâmetro','Valor','Classificação','Critério de referência'],rows,{0:{cellWidth:44},1:{cellWidth:30},2:{cellWidth:32}});
   P('Método de composição corporal: '+(MET[x.met]||'–'),{fs:8.5});
-  if(x.met!=='bio'&&x.campos){const ss=(x.met==='jp7'?JP7:SITES[x.sexo||'m'].jp3);const pr=ss.map(k=>[PNOME[k],x.campos['p_'+k]?String(x.campos['p_'+k]).replace('.',',')+' mm':'–']);
+  if(x.met!=='bio'&&x.met!=='rfm'&&x.campos){const ss=sitesDe(x.met,x.sexo);const pr=ss.map(k=>[PNOME[k],x.campos['p_'+k]?String(x.campos['p_'+k]).replace('.',',')+' mm':'–']);
     const tot=ss.reduce((a,k)=>a+(parseFloat(x.campos['p_'+k])||0),0);pr.push(['Soma',f1(tot)+' mm']);
     T(['Prega cutânea','Medida'],pr,{0:{cellWidth:60}})}
   if(x.zonas&&x.zonas.length){P(`Zonas de frequência cardíaca para prescrição do treino aeróbio. FC máxima estimada: ${x.fcmax} bpm (Tanaka, 2001). ${x.zMet||''}`,{fs:8.5});

@@ -1,6 +1,14 @@
 /* v19: fontes e versões */
-var FONTES_REV='2026-12-25';
+var FONTES_REV='2026-12-27';
 var FONTES=[
+ ['Teste do degrau','YMCA Fitness Testing and Assessment Manual, 4.ª ed.: teste do degrau de 3 minutos (30,5 cm, 96 bpm)','Golding, YMCA of the USA','2000','https://www.ymca.org'],
+ ['Pregas (4 locais)','Body fat assessed from total body density and its estimation from skinfold thickness','Durnin & Womersley, Br J Nutr 32(1):77–97','1974','https://doi.org/10.1079/BJN19740060'],
+ ['Gordura só com fita','Relative fat mass (RFM) as a new estimator of whole-body fat percentage','Woolcott & Bergman, Sci Rep 8:10980','2018','https://doi.org/10.1038/s41598-018-29362-1'],
+ ['Índice de massa magra','Fat-free mass index and fat mass index percentiles in Caucasians aged 18–98 y','Schutz, Kyle & Pichard, Int J Obes 26(7):953–960','2002','https://doi.org/10.1038/sj.ijo.0802037'],
+ ['Massa magra baixa','Diagnostic criteria for malnutrition: an ESPEN consensus statement','Cederholm et al., Clin Nutr 34(3):335–340','2015','https://doi.org/10.1016/j.clnu.2015.03.001'],
+ ['Extensores do tronco','Physical measurements as risk indicators for low-back trouble over a one-year period','Biering-Sørensen, Spine 9(2):106–119','1984','https://doi.org/10.1097/00007632-198403000-00002'],
+ ['Proporções do tronco','Endurance times for low back stabilization exercises: clinical targets for testing and training','McGill, Childs & Liebenson, Arch Phys Med Rehabil 80(8):941–944','1999','https://doi.org/10.1016/S0003-9993(99)90087-4'],
+ ['Potência 60+','Cut-off points for low relative 30-s sit-to-stand power and their associations with adverse health conditions','Garcia-Aguirre et al., J Cachexia Sarcopenia Muscle 16(1):e13676','2025','https://doi.org/10.1002/jcsm.13676'],
  ['Triagem','PAR-Q+ 2025 com perguntas de seguimento; ePARmed-X+','PAR-Q+ Collaboration','2025','https://eparmedx.com'],
  ['Ordem da avaliação','Guidelines for Exercise Testing and Prescription, 12.ª edição: triagem e repouso antes do esforço','American College of Sports Medicine','2025','https://acsm.org'],
  ['Treino de força','ACSM Position Stand: Resistance Training Prescription… Healthy Adults','Med Sci Sports Exerc 58(4):851–872','2026','https://doi.org/10.1249/MSS.0000000000003897'],

@@ -15,7 +15,7 @@
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gAur" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v49 · ONLINE</span><span id="gClk">--:--:--</span></div>
+<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v50 · ONLINE</span><span id="gClk">--:--:--</span></div>
 <div class="gTel tr"><span id="gDate" aria-hidden="true"></span><span aria-hidden="true">TORRES VEDRAS</span></div>
 <div class="gTel bl" aria-hidden="true"><span>PROTOCOLO</span><b>PAR-Q+ 2025 · ACSM 2026</b></div>
 <div class="gTel br" aria-hidden="true"><span>ENCRIPTAÇÃO</span><b>PBKDF2 · SHA-256</b></div>
@@ -211,10 +211,12 @@
 <section class="card" id="sec-comp">
 <h2><i>6</i>Composição corporal</h2>
 <p class="hint" id="metHint"></p>
-<div class="seg" role="radiogroup" aria-label="Método" style="margin-bottom:14px">
+<div class="seg metSeg" role="radiogroup" aria-label="Método" style="margin-bottom:14px">
 <label><input type="radio" name="met" id="m_jp3" value="jp3" checked>3 pregas</label>
+<label><input type="radio" name="met" id="m_dw" value="dw">4 pregas</label>
 <label><input type="radio" name="met" id="m_jp7" value="jp7">7 pregas</label>
-<label><input type="radio" name="met" id="m_bio" value="bio">Bioimpedância</label>
+<label><input type="radio" name="met" id="m_rfm" value="rfm">Fita (RFM)</label>
+<label><input type="radio" name="met" id="m_bio" value="bio"><span class="lg">Bioimpedância</span><span class="sm">Bioimp.</span></label>
 </div>
 <div class="impBar"><button type="button" id="bImp">⇪ Importar pesagem de outro profissional</button><small>PDF, foto do relatório, CSV ou Excel (InBody, Tanita, Omron…). Também podes arrastar o ficheiro para aqui.</small><input type="file" id="fImp" accept=".pdf,image/*,.csv,.txt,.xlsx,.xls" hidden></div>
 <div id="extRes" class="extRes" hidden></div>
@@ -223,6 +225,7 @@
 <label class="f" data-p="peito">Peitoral<span class="u"><input id="p_peito" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
 <label class="f" data-p="axilar">Axilar média<span class="u"><input id="p_axilar" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
 <label class="f" data-p="tricipite">Tricipital<span class="u"><input id="p_tricipite" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
+<label class="f" data-p="bicipite">Bicipital<span class="u"><input id="p_bicipite" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
 <label class="f" data-p="subescapular">Subescapular<span class="u"><input id="p_subescapular" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
 <label class="f" data-p="abdominal">Abdominal<span class="u"><input id="p_abdominal" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
 <label class="f" data-p="suprailiaca">Suprailíaca<span class="u"><input id="p_suprailiaca" type="number" inputmode="decimal" step="0.5"><span>mm</span></span></label>
