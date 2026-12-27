@@ -98,6 +98,8 @@ ol.mt{padding-left:20px}ol.mt li{margin:8px 0;line-height:1.5}
 .lk{background:none;border:0;color:var(--g);font:inherit;text-decoration:underline;text-underline-offset:4px;padding:14px 6px;cursor:pointer}.alerta{border:1px solid rgba(224,165,74,.5);background:rgba(224,165,74,.08);border-radius:14px;padding:14px 16px;line-height:1.5;font-size:16px;margin:14px 0}
 .ret{background:rgba(226,196,133,.1);border-radius:12px;padding:12px 14px;color:var(--g)}.rsm{list-style:none;margin:8px 0 0;padding:0}.rsm li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}.rsm li:last-child{border:0}.rsm b{color:var(--tx)}
 .falta{outline:2px solid var(--warn);outline-offset:6px;border-radius:14px}#errB{margin:0 auto 10px;max-width:760px;background:#2a2012;border:1px solid rgba(224,165,74,.6);color:#f3d9a8;border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.4}#errB[hidden]{display:none}.bar:has(#errB){flex-direction:column;align-items:center}.flx .w .err{display:none}.esc.e11 label{min-height:48px}
+.chips.col{display:grid;grid-template-columns:1fr}.chips.col label{justify-content:flex-start;text-align:left}
+.esc label{word-break:break-word;hyphens:auto}
 @media(max-width:480px){.esc.e11{grid-template-columns:repeat(6,1fr);gap:6px}}
 .fg{width:100%;max-width:300px;display:block;margin:6px auto;color:var(--g)}.fa{animation:fA 2.4s steps(1) infinite}.fb{animation:fB 2.4s steps(1) infinite}@keyframes fA{0%,100%{opacity:1}50%{opacity:0}}@keyframes fB{0%,100%{opacity:0}50%{opacity:1}}
 .cr{position:relative;width:210px;height:210px;margin:18px auto;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;border-radius:50%;background:rgba(226,196,133,.08)}.cr svg{width:100%;height:100%;transform:rotate(-90deg)}.cr circle{fill:none;stroke:rgba(255,255,255,.12);stroke-width:7}.cr .on{stroke:var(--g);stroke-linecap:round}
@@ -160,6 +162,7 @@ const dPT=d=>d?new Date(d+'T12:00').toLocaleDateString('pt-PT'):'–';
    modo 'pre'      : perguntas antes da sessão presencial
    modo 'completa' : cliente online novo (perguntas + medidas, testes simples e fotos em casa)
    modo 'curta'    : quem já é cliente (saúde + medidas, testes e fotos)
+   modo 'acomp'    : v51, acompanhamento em casa de quem já é cliente: só perguntas (plano, esforço, bem-estar, rotina, horários, saúde), sem testes
    O progresso fica guardado neste telemóvel, encriptado com a chave do próprio link, até ser enviado. */
 const nPt=s=>{const v=parseFloat(String(s??'').trim().replace(',','.'));return isFinite(v)?v:null};
 const idadeDe=n=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(n||''))return null;const h=new Date(),d=new Date(n+'T12:00');let a=h.getFullYear()-d.getFullYear();if(h.getMonth()<d.getMonth()||(h.getMonth()===d.getMonth()&&h.getDate()<d.getDate()))a--;return a>=0&&a<120?a:null};
@@ -188,11 +191,18 @@ const PNOM={frente:'De frente',lado:'De lado',costas:'De costas'};
 const BARR=[['tempo','Falta de tempo'],['cansaco','Cansaço'],['motiv','Perder a motivação'],['dores','Dores ou medo de me magoar'],['saber','Não saber o que fazer'],['vergonha','Sentir-me observado(a)'],['turnos','Horários ou turnos'],['familia','Família e filhos'],['dinheiro','Dinheiro'],['nada','Nada em especial']];
 
 const ZON=[['nada','Não me dói nada'],['cer','Pescoço'],['omb','Ombro'],['cot','Cotovelo'],['pun','Punho ou mão'],['lom','Fundo das costas'],['anc','Anca'],['joe','Joelho'],['tor','Tornozelo ou pé']];
+const BARA=[['tempo','Falta de tempo'],['trabalho','Trabalho ou turnos'],['horario','Os horários do ginásio não davam'],['cansaco','Cansaço'],['doenca','Estive doente'],['dores','Dores'],['motiv','Falta de motivação'],['familia','Família e filhos'],['ferias','Férias ou viagens'],['nada','Não falhei nenhum']];
+const ROT=[['horario','Novo horário de trabalho'],['turnos','Turnos'],['mais','Mais trabalho ou stress'],['familia','Família ou filhos'],['casa','Mudei de casa'],['ferias','Férias'],['estudo','Estudos ou exames'],['nada','Nenhuma mudança']];
+const SAUA=[['peito','Dor ou aperto no peito, tonturas, desmaio ou falta de ar fora do normal'],['coracao','Um médico disse-me que tenho um problema de coração ou tensão alta'],['nova','Nova doença ou diagnóstico'],['medic','Comecei ou mudei medicação'],['lesao','Lesão, cirurgia, internamento ou ida às urgências'],['nada','Nada disto']];
+const WD=[['1','Seg'],['2','Ter'],['3','Qua'],['4','Qui'],['5','Sex'],['6','Sáb'],['0','Dom']],HOR=[['cedo','Antes das 9 h'],['manha','Manhã'],['almoco','Hora de almoço'],['tarde','Tarde'],['fim','Fim do dia (18–20 h)'],['noite','Depois das 20 h']];
 const MATS=[['halt','Halteres ou kettlebell'],['elas','Elásticos'],['banco','Banco de treino'],['nada','Nada']];
 
 async function fluxo({token,c,I,modo,segredo}){
-  const dist=modo!=='pre',curta=modo==='curta',pn=String(I.nome||'').split(/\s+/)[0],R$=rascunho(token,segredo,Date.parse(c.expira)||Date.now()+14*864e5);
+  const dist=modo!=='pre',acomp=modo==='acomp',curta=modo==='curta'||acomp,pn=String(I.nome||'').split(/\s+/)[0],R$=rascunho(token,segredo,Date.parse(c.expira)||Date.now()+14*864e5);
   let S={},passo=0,feito=false;document.body.classList.add('flx');
+  const r15=(n,ops,sel)=>`<div class="esc">${ops.map((t,i)=>`<label title="${t}"><input type="radio" name="${n}" value="${i+1}"${String(sel)===String(i+1)?' checked':''}><b>${i+1}</b></label>`).join('')}</div><div class="escL"><span>${ops[0]}</span><span>${ops[4]}</span></div>`;
+  const r010=(n,sel,a,b)=>`<div class="esc e11">${[0,1,2,3,4,5,6,7,8,9,10].map(i=>`<label><input type="radio" name="${n}" value="${i}"${String(sel)===String(i)?' checked':''}><b>${i}</b></label>`).join('')}</div><div class="escL"><span>${a}</span><span>${b}</span></div>`;
+  const temA=(L,k)=>(L||[]).includes(k),simS=()=>(S.ac_sau||[]).some(k=>k==='peito'||k==='coracao');
   if(curta){S.nome=I.nome;S.nasc=I.nasc;S.sexo=I.sexo;S.altura=I.altura!=null?String(I.altura).replace('.',','):''}
   const g=id=>$(id)?$(id).value.trim():undefined,ck=(n,m)=>[...document.querySelectorAll(`input[name="${n}"]:checked`)].map(x=>x.value);
   /* componentes */
@@ -272,6 +282,63 @@ async function fluxo({token,c,I,modo,segredo}){
    fot:{sec:'Fotos',h:()=>`<h2>Fotos de progresso <small class="opc">opcional</small></h2><p>Daqui a uns meses, são muitas vezes a melhor prova do teu progresso. Só eu as vejo.</p><ul class="tick"><li>Roupa justa ou de desporto, luz de frente.</li><li>Telemóvel apoiado à altura da anca, a 2 ou 3 passos.</li><li>A cara não é precisa: podes ficar de fora ou tapá-la.</li></ul>
       ${S.cons&&S.cons.fotos||S.consF?'':`<label class="ck cx"><input type="checkbox" id="cF"><span>Autorizo estas fotografias, guardadas de forma privada e usadas só para acompanhar a minha evolução. Nunca são publicadas sem nova autorização escrita.</span></label>`}
       <div class="fts" id="fts"${S.cons&&S.cons.fotos||S.consF?'':' hidden'}>${Object.keys(PNOM).map(k=>`<div><div class="ft">${S.fotos&&S.fotos[k]?`<img src="${S.fotos[k]}" alt="${PNOM[k]}">`:`<svg viewBox="0 0 100 145" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8">${SILH[k]}</g></svg>`}</div><button type="button" class="b" data-ft="${k}">${S.fotos&&S.fotos[k]?'Repetir':PNOM[k]}</button>${S.fotos&&S.fotos[k]?`<button type="button" class="lk" data-ftx="${k}">Apagar</button>`:''}</div>`).join('')}</div><input type="file" accept="image/*" id="ftI" hidden>`,ler(){},pos:fotos,btF:()=>S.fotos&&Object.keys(S.fotos).length?'Continuar':'Continuar sem fotos'},
+   /* ---- v51: acompanhamento em casa ---- */
+   a_ola:{sec:'Início',h:()=>`<h1 class="h">Olá${pn?', '+esc(pn):''}! Como tens andado?</h1><p>Conta-me como correu o plano e como estás. São <b>cerca de 5 minutos</b>, quase sempre só com toques, e <b>não há testes físicos</b>.</p><ul class="tick"><li>Podes parar a meio: fica guardado neste telemóvel.</li><li>Sê sincero(a): é assim que ajusto o plano a ti.</li><li>Só eu leio o que respondes: vai tudo encriptado.</li></ul>`,bt:'Começar'},
+   a_pl:{sec:'O plano',h:()=>`<h2>Como correu o plano?</h2><p class="mu">Pensa nas últimas 2 a 4 semanas.</p>
+      ${P('Quantos treinos fizeste por semana, em média?',chips('ac_feitos',DIAS,S.ac_feitos))}
+      ${P('E quantos estavam previstos?',chips('ac_prev',DIAS.slice(1),S.ac_prev??I.dias))}
+      ${P('No geral, correu…',chips('ac_corr',[['4','Muito bem'],['3','Bem'],['2','Mais ou menos'],['1','Mal']],S.ac_corr))}
+      ${P('O que te fez falhar treinos? <small>até 3</small>',chips('ac_bar',BARA,S.ac_bar,true))}`,
+     ler(){S.ac_feitos=ck('ac_feitos')[0]??'';S.ac_prev=ck('ac_prev')[0]??'';S.ac_corr=ck('ac_corr')[0]??'';S.ac_bar=ck('ac_bar')},
+     val:()=>S.ac_feitos===''?['Escolhe quantos treinos fizeste (0 se nenhum).','[name=ac_feitos]']:S.ac_prev===''?['Escolhe quantos estavam previstos.','[name=ac_prev]']:!S.ac_corr?['Diz como correu no geral.','[name=ac_corr]']:!S.ac_bar.length?['Escolhe pelo menos uma opção (ou “Não falhei nenhum”).','[name=ac_bar]']:''},
+   a_esf:{sec:'O plano',h:()=>`<h2>Como sentiste os treinos?</h2>
+      ${P('Em média, quão duros foram? <small>0 = repouso, 5 = duro, 10 = o máximo que consegues</small>',r010('ac_rpe',S.ac_rpe,'Nada','Máximo'))}
+      ${P('Os exercícios estão…',chips('ac_dif',[['facil','Fáceis demais'],['certo','Na medida certa'],['dificil','Difíceis demais']],S.ac_dif))}
+      ${P('Conseguiste subir cargas ou repetições?',chips('ac_prog',[['sim','Sim, na maioria'],['alguns','Em alguns'],['nao','Não']],S.ac_prog))}
+      <label class="f">Algum exercício que te custe, doa ou de que não gostes? <small>opcional</small><input id="ac_ex" autocomplete="off" placeholder="Ex.: agachamento, sinto o joelho" value="${esc(S.ac_ex||'')}"></label>`,
+     ler(){S.ac_rpe=ck('ac_rpe')[0]??'';S.ac_dif=ck('ac_dif')[0]||'';S.ac_prog=ck('ac_prog')[0]||'';S.ac_ex=g('ac_ex')},
+     val:()=>S.ac_rpe===''?['Escolhe um número de 0 a 10.','[name=ac_rpe]']:!S.ac_dif?['Diz como estão os exercícios.','[name=ac_dif]']:!S.ac_prog?['Diz se conseguiste subir cargas ou repetições.','[name=ac_prog]']:''},
+   a_bem:{sec:'Como estás',h:()=>`<h2>Como te tens sentido?</h2><p class="mu">Nos últimos 7 dias. 1 é o pior, 5 o melhor.</p>
+      ${P('Energia',r15('ac_en',['Esgotado(a)','Cansado(a)','Normal','Bem','Cheio(a)'],S.ac_en))}
+      ${P('Qualidade do sono',r15('ac_so',['Péssima','Má','Normal','Boa','Ótima'],S.ac_so))}
+      ${P('Stress',r15('ac_st',['Muito alto','Alto','Normal','Baixo','Muito baixo'],S.ac_st))}
+      ${P('Dores musculares do treino',r15('ac_dm',['Muitas','Bastantes','Algumas','Poucas','Nenhumas'],S.ac_dm))}
+      ${P('Humor e vontade de treinar',r15('ac_hu',['Muito em baixo','Em baixo','Normal','Bom','Ótimo'],S.ac_hu))}
+      ${P('Quantas horas dormes por noite?',step('ac_sono',S.ac_sono,3,12,.5,7,'horas'))}`,
+     ler(){['ac_en','ac_so','ac_st','ac_dm','ac_hu'].forEach(k=>S[k]=ck(k)[0]??'');S.ac_sono=g('ac_sono')},
+     val(){for(const [k,t] of [['ac_en','Energia'],['ac_so','Sono'],['ac_st','Stress'],['ac_dm','Dores musculares'],['ac_hu','Humor']])if(S[k]==='')return [`Falta responder: ${t}.`,`[name=${k}]`];return S.ac_sono===''?['Toca em + para indicar as horas de sono.','[data-st=ac_sono]']:''}},
+   a_rot:{sec:'Rotina',h:()=>`<h2>A tua rotina mudou?</h2>${P('Desde a última vez, houve… <small>escolhe tudo o que se aplica</small>',chips('ac_mud',ROT,S.ac_mud,true))}
+      <label class="f" id="acMudW"${(S.ac_mud||[]).some(k=>k!=='nada')?'':' hidden'}>Conta-me em poucas palavras <small>opcional</small><input id="ac_mudT" autocomplete="off" placeholder="Ex.: passei a sair do trabalho às 19 h" value="${esc(S.ac_mudT||'')}"></label>
+      ${P('Fora do treino, mexes-te…',chips('ac_mex',[['menos','Menos do que antes'],['igual','O mesmo'],['mais','Mais do que antes']],S.ac_mex))}`,
+     ler(){S.ac_mud=ck('ac_mud');S.ac_mudT=(S.ac_mud||[]).some(k=>k!=='nada')?g('ac_mudT'):'';S.ac_mex=ck('ac_mex')[0]||''},
+     val:()=>!S.ac_mud.length?['Escolhe uma opção, ou “Nenhuma mudança”.','[name=ac_mud]']:!S.ac_mex?['Diz quanto te mexes fora do treino.','[name=ac_mex]']:''},
+   a_hor:{sec:'Daqui para a frente',h:()=>`<h2>Quando consegues treinar?</h2><p class="mu">Sê realista: prefiro 2 treinos que fazes a 4 que falhas.</p>
+      ${P('Quantos dias por semana?',chips('ad_dias',[1,2,3,4,5,6].map(i=>[i,''+i]),S.ad_dias??I.dias))}
+      ${P('Quanto tempo por treino?',chips('ad_min',[['20','20 min'],['30','30 min'],['45','45 min'],['60','1 h ou +']],S.ad_min??I.min))}
+      ${P('Que dias dão mais jeito? <small>escolhe todos os possíveis</small>',chips('ac_wd',WD,S.ac_wd,true))}
+      ${P('A que horas? <small>escolhe todas as possíveis</small>',chips('ac_h',HOR,S.ac_h,true))}`,
+     ler(){S.ad_dias=ck('ad_dias')[0]??'';S.ad_min=ck('ad_min')[0]??'';S.ac_wd=ck('ac_wd');S.ac_h=ck('ac_h')},
+     val:()=>S.ad_dias===''?['Escolhe quantos dias por semana.','[name=ad_dias]']:S.ad_min===''?['Escolhe o tempo por treino.','[name=ad_min]']:!S.ac_wd.length?['Escolhe pelo menos um dia.','[name=ac_wd]']:!S.ac_h.length?['Escolhe pelo menos um horário.','[name=ac_h]']:''},
+   a_sau:{sec:'Saúde',h:()=>`<h2>A tua saúde agora</h2><p class="mu">Desde a última vez que falámos, aconteceu alguma destas coisas?</p>${P('',chips('ac_sau',SAUA.concat(S.sexo==='m'?[]:[['grav','Estou grávida ou fui mãe há pouco tempo']]),S.ac_sau,true).replace('<div class="chips','<div class="chips col'))}
+      <div class="alerta" id="acAl"${simS()?'':' hidden'}><b>Antes do próximo treino, fala comigo</b> e, se ainda não o fizeste, com o teu médico. Se tiveres dor no peito agora ou desmaiares, liga <b>112</b>.</div>
+      <label class="f" id="acSauW"${(S.ac_sau||[]).some(k=>k!=='nada')?'':' hidden'}>O que aconteceu? <small>em poucas palavras</small><input id="ac_sauT" autocomplete="off" value="${esc(S.ac_sauT||'')}"></label>
+      <div class="card" style="padding:6px 16px"><label class="ck"><input type="checkbox" id="doente"${S.doente?' checked':''}><span>Estou doente agora (gripe, febre…)</span></label></div>`,
+     ler(){S.ac_sau=ck('ac_sau');S.ac_sauT=(S.ac_sau||[]).some(k=>k!=='nada')?g('ac_sauT'):'';S.doente=$('doente').checked;S.grav=temA(S.ac_sau,'grav')},
+     val:()=>!S.ac_sau.length?['Escolhe o que se aplica, ou “Nada disto”.','[name=ac_sau]']:(S.ac_sau.some(k=>k!=='nada')&&!S.ac_sauT)?['Escreve em poucas palavras o que aconteceu.','#ac_sauT']:''},
+   a_mot:{sec:'Motivação',h:()=>`<h2>Para as próximas semanas</h2>
+      ${P('Como tem corrido a alimentação?',r15('ac_ali',['Muito mal','Mal','Mais ou menos','Bem','Muito bem'],S.ac_ali))}
+      ${I.hab?P(`Cumpriste o hábito que combinámos? <small>“${esc(I.hab)}”</small>`,chips('ac_hab',[['0','Quase nunca'],['1','Às vezes'],['2','Na maioria dos dias'],['3','Sempre']],S.ac_hab)):''}
+      ${P('De 0 a 10, quão satisfeito(a) estás com o teu progresso?',r010('ac_sat',S.ac_sat,'Nada','Totalmente'))}
+      ${P('De 0 a 10, quão confiante estás de que vais cumprir nas próximas 4 semanas?',r010('ac_conf',S.ac_conf,'Nada','Totalmente'))}
+      ${P('O teu objetivo continua o mesmo?',chips('ac_obj',[['sim','Sim'],['mudar','Quero mudar']],S.ac_obj))}
+      <label class="f" id="acObjW"${S.ac_obj==='mudar'?'':' hidden'}>Qual é o objetivo agora?<input id="ac_objT" autocomplete="off" placeholder="Ex.: ganhar mais força nas pernas" value="${esc(S.ac_objT||'')}"></label>
+      <label class="f">O que gostavas que mudasse no plano? <small>opcional</small><textarea id="ac_mudP" rows="2">${esc(S.ac_mudP||'')}</textarea></label>`,
+     ler(){['ac_ali','ac_hab','ac_sat','ac_conf','ac_obj'].forEach(k=>S[k]=ck(k)[0]??'');S.ac_objT=S.ac_obj==='mudar'?g('ac_objT'):'';S.ac_mudP=g('ac_mudP')},
+     val:()=>S.ac_ali===''?['Diz como tem corrido a alimentação.','[name=ac_ali]']:I.hab&&S.ac_hab===''?['Diz se cumpriste o hábito.','[name=ac_hab]']:S.ac_sat===''?['Escolhe de 0 a 10 a satisfação.','[name=ac_sat]']:S.ac_conf===''?['Escolhe de 0 a 10 a confiança.','[name=ac_conf]']:!S.ac_obj?['Diz se o objetivo continua o mesmo.','[name=ac_obj]']:S.ac_obj==='mudar'&&!S.ac_objT?['Escreve o novo objetivo.','#ac_objT']:''},
+   a_peso:{sec:'Opcional',h:()=>`<h2>Pesaste-te? <small class="opc">opcional</small></h2><p class="mu">Só se tiveres balança. De manhã, antes de comer e sem sapatos. Se não, continua.</p><label class="f">Peso (kg)<input id="peso" inputmode="decimal" placeholder="Ex.: 72,5" value="${esc(S.peso||'')}"></label>`,
+     ler(){S.peso=g('peso')},val(){const p=nPt(S.peso);return S.peso&&(p==null||p<35||p>250)?['Confirma o peso, em quilos (ex.: 72,5), ou deixa em branco.','#peso']:''},btF:()=>S.peso?'Continuar':'Continuar sem peso'},
+   a_fim:{sec:'Enviar',h:()=>{const L=[['Treinos por semana',`${S.ac_feitos} de ${S.ac_prev}`],['Esforço',S.ac_rpe+'/10'],['Sono',String(S.ac_sono).replace('.',',')+' h'],['Daqui para a frente',`${S.ad_dias} dias · ${S.ad_min==='60'?'1 h ou +':S.ad_min+' min'}`],['Dores',(S.ad_dor||[]).includes('nada')?'nenhuma':(S.ad_dor||[]).length+' zona(s)'],['Confiança',S.ac_conf+'/10']];if(S.peso)L.push(['Peso',esc(S.peso)+' kg']);
+      return `<h2>Está quase!</h2><div class="card"><span class="lvl">O que vais enviar</span><ul class="rsm">${L.map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul></div><label class="f">Queres dizer-me mais alguma coisa? <small>opcional</small><textarea id="nota" rows="2">${esc(S.nota||'')}</textarea></label>`},bt:'Enviar',ler(){S.nota=g('nota')}},
    fim:{sec:'Enviar',h:()=>`<h2>Está quase!</h2>${fezT()?P('Sentiste dor ou mal-estar durante os testes?',chips('dorT',[['0','Não'],['1','Sim']],S.dorT))+`<label class="f" id="dorW"${S.dorT==='1'?'':' hidden'}>Onde, e em que teste?<input id="dorTxt" value="${esc(S.dorTxt||'')}" placeholder="Ex.: joelho direito, a levantar da cadeira"></label>`:''}
       <div class="card"><span class="lvl">O que vais enviar</span><ul class="rsm">${resumo().map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul></div><label class="f">Queres dizer-me mais alguma coisa? <small>opcional</small><textarea id="nota" rows="2">${esc(S.nota||'')}</textarea></label>`,bt:'Enviar',ler(){S.dorT=ck('dorT')[0]??'';S.dorTxt=g('dorTxt');S.nota=g('nota')},val:()=>fezT()&&S.dorT===''?['Falta dizeres se sentiste dor.','[name=dorT]']:'',env:true}};
   function mat(){return `<div class="card"><span class="lvl">Vais precisar de</span><ul class="tick" style="margin:8px 0 0"><li>Balança e fita métrica</li><li>Uma cadeira firme, sem rodas</li><li>Roupa confortável e um pouco de espaço</li></ul></div>`}
@@ -283,13 +350,13 @@ async function fluxo({token,c,I,modo,segredo}){
   function balT(){const b=S.bal||[];return b.length?`Tentativas: ${b.map(v=>v+' s').join(' · ')} · <b>melhor ${Math.max(...b)} s</b>`:'Faz até 3 tentativas. Fica a melhor.'}
   function resumo(){const r=[],t=(k,l,u)=>{if(!semTestes()&&!S.saltaT&&tst().includes(k)&&S[k]!=null&&S[k]!=='')r.push([l,S[k]+u])};if(S.peso)r.push(['Peso',esc(S.peso)+' kg']);if(S.altura)r.push(['Altura',esc(S.altura)+' cm']);const a=nPt(S.cin1),b=nPt(S.cin2);if(a&&b)r.push(['Cintura',f1((a+b)/2)+' cm']);
     t('t_chair','Levantar e sentar',' vezes');t('t_flex','Flexões','');if(!semTestes()&&!S.saltaT&&(S.bal||[]).length)r.push(['Equilíbrio',Math.max(...S.bal)+' s']);r.push(['Fotos',Object.keys(S.fotos||{}).length||'nenhuma']);return r}
-  function ordem(){const a=curta?['ola','pq']:['ola','eu','obj','pq'];a.push('fu','dor');if(!curta)a.push('sem','hab','ade','loc','ade2','con');if(!dist)return a;if(!curta)a.push('meio');a.push('med','prep');if(!semTestes()&&!S.saltaT)a.push(...tst());a.push('fot','fim');return a}
+  function ordem(){if(acomp)return ['a_ola','a_pl','a_esf','a_bem','a_rot','a_hor','loc','a_sau','dor','a_mot','a_peso','a_fim'];const a=curta?['ola','pq']:['ola','eu','obj','pq'];a.push('fu','dor');if(!curta)a.push('sem','hab','ade','loc','ade2','con');if(!dist)return a;if(!curta)a.push('meio');a.push('med','prep');if(!semTestes()&&!S.saltaT)a.push(...tst());a.push('fot','fim');return a}
   /* ---- navegação ---- */
   let id=null;
   const guardar=()=>{if(!feito)return R$.gravar({S,id})};
   function ir(n){const O=ordem();passo=Math.max(0,Math.min(O.length-1,n));id=O[passo];pintar();guardar()}
   // minutos que faltam até ao fim desta parte (mais útil para o cliente do que “passo 7 de 15”)
-  const TMP={eu:.7,obj:.5,pq:1,fu:.3,dor:.3,loc:.2,sem:.8,hab:.4,ade:.4,ade2:.5,con:.6,med:2,prep:1,t_chair:2,t_flex:1.5,t_bal:2,fot:1.5,fim:.5};
+  const TMP={a_pl:.6,a_esf:.5,a_bem:.6,a_rot:.3,a_hor:.5,a_sau:.4,a_mot:.7,a_peso:.2,a_fim:.3,eu:.7,obj:.5,pq:1,fu:.3,dor:.3,loc:.2,sem:.8,hab:.4,ade:.4,ade2:.5,con:.6,med:2,prep:1,t_chair:2,t_flex:1.5,t_bal:2,fot:1.5,fim:.5};
   function falta(O){if(id==='meio')return '';const m=O.indexOf('meio'),f=m>passo?m:O.length,t=O.slice(passo,f).reduce((s,k)=>s+(TMP[k]||0),0);return t<1?'Falta menos de 1 min':`Faltam cerca de ${Math.round(t)} min`}
   function pintar(){pararCr();const O=ordem(),e=E[id],secs=[...new Set(O.map(k=>E[k].sec))];
     app.innerHTML=head+`<div class="pgr" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(passo/(O.length-1)*100)}"><i style="width:${Math.max(4,passo/(O.length-1)*100)}%"></i></div><p class="secT"><span>${e.sec}</span><span>${passo?falta(O):''}</span></p>`+e.h()+'<p class="err" id="err" role="alert"></p>';
@@ -312,6 +379,10 @@ async function fluxo({token,c,I,modo,segredo}){
     if(n==='ad_dor'){const d=[...document.querySelectorAll('[name=ad_dor]:checked')].some(x=>x.value!=='nada');$('dorNW').hidden=!d}
     if(n==='ad_loc')$('matW').hidden=ev.target.value==='gin';
     if(n==='dorT')$('dorW').hidden=ev.target.value!=='1';
+    if(['ac_bar','ac_mud','ac_sau'].includes(n)){const c=[...document.querySelectorAll(`[name=${n}]:checked`)],z=n==='ac_bar'?'nada':'nada';if(ev.target.checked)c.forEach(x=>{if((x.value===z)!==(ev.target.value===z))x.checked=false});
+      const c2=[...document.querySelectorAll(`[name=${n}]:checked`)];if(n==='ac_bar'&&c2.length>3)ev.target.checked=false;
+      const alg=[...document.querySelectorAll(`[name=${n}]:checked`)].some(x=>x.value!=='nada');if(n==='ac_mud')$('acMudW').hidden=!alg;if(n==='ac_sau'){$('acSauW').hidden=!alg;$('acAl').hidden=![...document.querySelectorAll('[name=ac_sau]:checked')].some(x=>x.value==='peito'||x.value==='coracao')}}
+    if(n==='ac_obj')$('acObjW').hidden=ev.target.value!=='mudar';
     clearTimeout(fluxo.t);fluxo.t=setTimeout(()=>{if(feito)return;E[id].ler&&E[id].ler();guardar()},400)});
   app.addEventListener('input',()=>{clearTimeout(fluxo.t);fluxo.t=setTimeout(()=>{if(feito)return;E[id].ler&&E[id].ler();guardar()},900)});
   /* ---- assinatura ---- */
@@ -341,6 +412,16 @@ async function fluxo({token,c,I,modo,segredo}){
     $('ftI').onchange=e=>{const f=e.target.files[0],k=e.target.dataset.k;if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{guardaFoto(i,i.naturalWidth,i.naturalHeight,k);URL.revokeObjectURL(u)};i.onerror=()=>{erro(['Não consegui abrir essa imagem. Tenta outra.','#fts']);URL.revokeObjectURL(u)};i.src=u}}
   /* ---- envio ---- */
   async function enviar(){const b=$('bNext');b.disabled=true;b.textContent='A enviar…';
+    if(acomp){const nn=v=>v===''||v==null?null:+v;
+      const rec={tipo:'acomp',tok:token,k:I.k||'',nome:S.nome||I.nome,respondido:new Date().toISOString(),data:new Date().toISOString().slice(0,10),
+        ac:{pl:{feitos:nn(S.ac_feitos),prev:nn(S.ac_prev),corr:nn(S.ac_corr),bar:S.ac_bar||[]},esf:{rpe:nn(S.ac_rpe),dif:S.ac_dif,prog:S.ac_prog,ex:S.ac_ex||''},
+          bem:{en:nn(S.ac_en),so:nn(S.ac_so),st:nn(S.ac_st),dm:nn(S.ac_dm),hu:nn(S.ac_hu),sono:nPt(S.ac_sono)},rot:{mud:S.ac_mud||[],txt:S.ac_mudT||'',mex:S.ac_mex},
+          hor:{dias:nn(S.ad_dias),min:nn(S.ad_min),wd:S.ac_wd||[],h:S.ac_h||[],loc:S.ad_loc||'',mat:S.ad_mat||[]},sau:{L:S.ac_sau||[],txt:S.ac_sauT||'',doente:!!S.doente},
+          dor:{z:(S.ad_dor||[]).filter(z=>z!=='nada'),n:S.ad_dorN||''},mot:{ali:nn(S.ac_ali),hab:nn(S.ac_hab),sat:nn(S.ac_sat),conf:nn(S.ac_conf),obj:S.ac_obj,objT:S.ac_objT||'',plano:S.ac_mudP||''},
+          peso:nPt(S.peso),nota:S.nota||''}};const er=window.__lpErr.ler();if(er.length)rec.erros=er;
+      try{await devolver(c,token,rec);feito=true;R$.apagar();window.__lpErr.limpar();$('errB').hidden=true;
+        fim('Obrigado'+(pn?', '+esc(pn):'')+'!',simS()?'Recebi as tuas respostas. Como disseste que tiveste sintomas ou um problema de coração, <b>fala comigo antes do próximo treino</b>. Dor no peito ou desmaio: liga 112.':'Recebi as tuas respostas, encriptadas. Vou ajustar o teu plano e falo contigo em breve. Podes fechar esta página.')}
+      catch(x){b.disabled=false;b.textContent='Tentar de novo';erro(['Não foi possível enviar. As tuas respostas estão guardadas: verifica a internet e tenta de novo.','.err'])}return}
     const testes=dist&&!S.parte1&&!semTestes()&&!S.saltaT,T=testes?tst():[],a=nPt(S.cin1),d=nPt(S.cin2),campos={},ids=[];
     if(!curta){['v_vd','v_vm','v_md','v_mm','v_wd','v_wm','v_sit','v_sono','ad_exp','ad_dias','ad_min','ad_conf','ad_cont'].forEach(k=>campos[k]=S[k]??'');campos.ad_bar1=(S.ad_bar||[])[0]||'';campos.ad_bar2=(S.ad_bar||[])[1]||'';campos.ad_loc=S.ad_loc||'';campos.ad_mat=(S.ad_mat||[]).join(',')}
     campos.ad_dor=(S.ad_dor||[]).join(',');campos.ad_dorN=S.ad_dorN||'';
@@ -362,7 +443,7 @@ async function pre(token){let c=null;try{const r=await rpc('ler_convite',{t:toke
   if(!c){fim('Link indisponível','Este link já foi usado ou expirou. Pede um novo ao teu treinador.');return}
   await fluxo({token,c,I:c.info||{},modo:'pre',segredo:token})}
 async function distancia(v){const A=await abrirConvite(v);if(A.erro){fim('Link indisponível',A.erro);return}
-  document.title='Avaliação em casa · Luís Pereira';await fluxo({token:A.token,c:A.c,I:A.I,modo:A.I.modo==='curta'?'curta':'completa',segredo:String(v)})}
+  document.title=(A.I&&A.I.modo==='acomp'?'Acompanhamento':'Avaliação em casa')+' · Luís Pereira';await fluxo({token:A.token,c:A.c,I:A.I,modo:A.I.modo==='curta'?'curta':A.I.modo==='acomp'?'acomp':'completa',segredo:String(v)})}
 
 
 const ADES=['Quase nunca','Às vezes','Na maioria das semanas','Sempre'];

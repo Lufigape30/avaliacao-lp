@@ -37,5 +37,6 @@
 36-v47-acabamento-visual.js
 37-v48-sistema-de-design.js
 38-v49-avaliacao-com-proximo-passo.js
+39-v51-acompanhamento-em-casa.js
 20-v19-fontes-e-versoes.js
 21-v28-ecra-inteiro-ajustado.js

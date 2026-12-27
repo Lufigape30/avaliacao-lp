@@ -65,9 +65,10 @@ function fiTempo(c,R){const E=[];R.forEach(x=>E.push({d:x.data,ic:x.dist?'⌂':'
   const docs=new Map();R.forEach(x=>(x.saude&&x.saude.docs||[]).forEach(d=>docs.set(d.id,d)));docs.forEach(d=>E.push({d:d.data||d.importado,ic:'✚',t:'Documento de saúde: '+(d.tipo||'documento'),s:d.autor||''}));
   if(ENT){(ENT.env||[]).filter(z=>z.k===c.k&&!z.del).forEach(z=>E.push({d:new Date(z.enviado).toISOString().slice(0,10),ic:'↗',t:'Pulso enviado',s:z.resp?'respondido':Date.parse(z.expira)<Date.now()?'sem resposta':'à espera'}));
     (ENT.resp||[]).filter(z=>z.k===c.k&&!z.del).forEach(z=>{const b=bemEstar(z);E.push({d:z.data,ic:'♥',t:'Respondeu ao pulso',s:[b!=null?'bem-estar '+f1(b)+'/5':'',z.conf!=null?'confiança '+z.conf+'/10':'',z.dor>=4?'':z.dorTxt?'dor: '+z.dorTxt:''].filter(Boolean).join(' · '),n:z.nota})});
+    (ENT.acomp||[]).filter(z=>z.k===c.k&&!z.del).forEach(z=>{const Z=acompAnalise(z,c),p=z.ac&&z.ac.pl||{};E.push({d:z.data,ic:'☰',t:'Acompanhamento em casa',s:[p.prev?`${p.feitos} de ${p.prev} treinos/semana`:'',Z.bem!=null?'bem-estar '+f1(Z.bem)+'/5':'',Z.S.length?Z.S.length+' a rever':'tudo bem'].filter(Boolean).join(' · '),n:z.ac&&z.ac.nota,a:z.id})});
     (ENT.med||[]).filter(z=>z.k===c.k&&!z.del).forEach(z=>E.push({d:new Date(z.resp||z.enviado).toISOString().slice(0,10),ic:'✉',t:z.parecer?'Parecer médico recebido':'Pedido de parecer ao médico',s:z.parecer?({apto:'Apto',restr:'Apto com restrições',nao:'Não apto',consulta:'Pede consulta'}[z.parecer]||z.parecer):''}))}
   E.sort((a,b)=>a.d<b.d?1:-1);
-  return `<ol class="fiTl">${E.slice(0,40).map(e=>`<li${e.l!=null?` data-fi-l="${e.l}" tabindex="0"`:''}><i>${e.ic}</i><div><b>${esc(e.t)}</b>${e.s?`<span>${esc(e.s)}</span>`:''}${e.n?`<q>${esc(e.n)}</q>`:''}</div><time>${esc(dPT(e.d))}</time></li>`).join('')}</ol>`}
+  return `<ol class="fiTl">${E.slice(0,40).map(e=>`<li${e.l!=null?` data-fi-l="${e.l}" tabindex="0"`:e.a?` data-fi-ac="${e.a}" tabindex="0"`:''}><i>${e.ic}</i><div><b>${esc(e.t)}</b>${e.s?`<span>${esc(e.s)}</span>`:''}${e.n?`<q>${esc(e.n)}</q>`:''}</div><time>${esc(dPT(e.d))}</time></li>`).join('')}</ol>`}
 async function abrirFicha(nome){if(cofreBloqueado())return;const k=kNome(nome),R=fiRegs(k);if(!R.length)return;try{await entLer()}catch(e){}
   FI.k=k;const u=R.at(-1),p0=R[0],c={k,x:u,nome:u.nome,pn:String(u.nome).split(/\s+/)[0]},id=fiIdade(u.nasc),{L,Z}=fiPassos(c,R),on=typeof modoCli==='function'?modoCli(k,u):'pres';
   const est=!u.reav?'sem':u.reav<today()?'atr':fiDias(u.reav,today())<=7?'sem7':'ok',ESTT={atr:'Reavaliação em atraso',sem7:'Reavaliação esta semana',ok:'Em dia',sem:'Sem data'};
@@ -105,7 +106,8 @@ async function abrirFicha(nome){if(cofreBloqueado())return;const k=kNome(nome),R
      ${up?`<p class="fiSub">Última resposta: ${esc(dPT(up.data))}</p>${barra('Energia',up.en,5)}${barra('Sono',up.so,5)}${barra('Stress (5 = calmo)',up.st,5)}${barra('Sem dores',up.dor,5)}${up.hab!=null?barra('Hábito combinado',up.hab,3):''}${barra('Confiança',up.conf,10)}${up.nota?`<q class="fiQ">${esc(up.nota)}</q>`:''}`:'<p class="fiVz">Ainda sem respostas ao pulso. Seis perguntas no telemóvel, cerca de 20 segundos.</p>'}
      ${sin.length?`<ul class="fiSin">${sin.map(s=>`<li class="${s.lvl}">${esc(s.txt)}</li>`).join('')}</ul>`:''}
      ${u.adesao&&u.adesao.nivel?`<p class="fiSub">Perfil de adesão: <b>${esc(u.adesao.nivel)}</b>${u.adesao.M&&u.adesao.M.length?' · '+u.adesao.M.map(esc).join(', '):''}</p>`:''}
-     <button type="button" class="fiLnk" data-fi-a="pulso">Enviar pulso agora</button></section>
+     ${(()=>{const z=(ENT&&ENT.acomp||[]).filter(q=>q.k===FI.k&&!q.del).sort((a,b)=>a.data<b.data?1:-1)[0];return z?`<p class="fiSub">Último acompanhamento em casa: <button type="button" class="fiLnk" data-fi-ac="${z.id}">${esc(dPT(z.data))}</button></p>`:''})()}
+     <button type="button" class="fiLnk" data-fi-a="pulso">Enviar pulso agora</button><button type="button" class="fiLnk" data-fi-a="acomp">Enviar acompanhamento em casa (5 min)</button></section>
     <section class="fiC" id="fiPla"><h3>Plano e metas</h3>
      ${(u.metas||[]).length?`<h4>Metas</h4><ul class="fiUl">${u.metas.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}
      ${(u.prio||[]).length?`<h4>Prioridades do treino</h4><ul class="fiUl">${u.prio.slice(0,4).map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}
@@ -134,6 +136,7 @@ function fiEventos(w){w.addEventListener('input',e=>{if(e.target.type==='range'&
       case 'reav':fecharFicha();reavaliar(u);break;
       case 'dist':distNovo(u.nome);break;
       case 'pulso':pulsoEnviar(c);break;
+      case 'acomp':acompNovo(u.nome);break;
       case 'pdf':gerarPDFCliente(u);break;
       case 'link':partilhar(u);break;
       case 'rgpd':abrirRGPD(u.nome);break;

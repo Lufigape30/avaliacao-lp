@@ -1,6 +1,9 @@
 /* v19: fontes e versões */
 var FONTES_REV='2026-12-27';
 var FONTES=[
+ ['Esforço da sessão','A new approach to monitoring exercise training (session RPE, escala CR-10)','Foster et al., J Strength Cond Res 15(1):109–115','2001','https://pubmed.ncbi.nlm.nih.gov/11708692/'],
+ ['Bem-estar subjetivo','Monitoring the athlete training response: subjective self-reported measures trump commonly used objective measures','Saw, Main & Gastin, Br J Sports Med 50(5):281–291','2016','https://doi.org/10.1136/bjsports-2015-094758'],
+ ['Sono em adultos','Recommended amount of sleep for a healthy adult (AASM e SRS)','Watson et al., Sleep 38(6):843–844','2015','https://doi.org/10.5665/sleep.4716'],
  ['Teste do degrau','YMCA Fitness Testing and Assessment Manual, 4.ª ed.: teste do degrau de 3 minutos (30,5 cm, 96 bpm)','Golding, YMCA of the USA','2000','https://www.ymca.org'],
  ['Pregas (4 locais)','Body fat assessed from total body density and its estimation from skinfold thickness','Durnin & Womersley, Br J Nutr 32(1):77–97','1974','https://doi.org/10.1079/BJN19740060'],
  ['Gordura só com fita','Relative fat mass (RFM) as a new estimator of whole-body fat percentage','Woolcott & Bergman, Sci Rep 8:10980','2018','https://doi.org/10.1038/s41598-018-29362-1'],

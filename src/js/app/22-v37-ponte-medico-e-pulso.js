@@ -2,10 +2,10 @@
    Tudo passa pelos convites de uso único da pré-avaliação: o que o médico e o cliente veem vai encriptado com uma chave
    que só existe no link (depois do “#”), e o que respondem é encriptado com a chave pública do treinador. */
 let ENT=null;
-async function entLer(){const V=window.__lpV;if(ENT)return ENT;ENT=(V&&V.aberto()?await V.ler('entre'):null)||{};['env','resp','med','tag'].forEach(k=>ENT[k]=ENT[k]||[]);return ENT}
+async function entLer(){const V=window.__lpV;if(ENT)return ENT;ENT=(V&&V.aberto()?await V.ler('entre'):null)||{};['env','resp','med','tag','acomp'].forEach(k=>ENT[k]=ENT[k]||[]);return ENT}
 async function entGravar(sync){const V=window.__lpV;if(!V||!V.aberto()||!ENT)return;ENT.pend=1;await V.gravar('entre',ENT);try{entUI()}catch(e){}if(sync)agendarSync()}
 async function entSync(){const V=window.__lpV;await entLer();let r=await sbReq('/rest/v1/registos?select=cifra&id=eq.__entre');if(!r.ok)return;const q=await r.json();let mud=false;
-  if(q[0]&&q[0].cifra){try{const N=await V.dec(q[0].cifra);for(const k of ['env','resp','med','tag']){const m=new Map(ENT[k].map(x=>[x.id,x]));
+  if(q[0]&&q[0].cifra){try{const N=await V.dec(q[0].cifra);for(const k of ['env','resp','med','tag','acomp']){const m=new Map(ENT[k].map(x=>[x.id,x]));
       for(const x of N[k]||[]){const a=m.get(x.id);if(!a||(x.upd||0)>(a.upd||0)){m.set(x.id,x);mud=true}}ENT[k]=[...m.values()]}}catch(e){}}
   if(mud)await V.gravar('entre',ENT);
   if(!q[0]||ENT.pend||mud){const env={...ENT};delete env.pend;r=await sbReq('/rest/v1/registos?on_conflict=owner,id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify([{owner:SB.s.uid,id:'__entre',tipo:'dados',cifra:await V.enc(env)}])});
@@ -34,6 +34,8 @@ const ACAO={
   bem:['Bem-estar em baixo','Energia, sono ou stress pior do que o habitual: baixa o volume ou a intensidade esta semana e pergunta pelo sono e pelo trabalho. Questionários curtos de bem-estar detetam a fadiga antes de o desempenho cair (Hooper & Mackinnon, 1995; Saw et al., 2016).','Olá {n}! Pelas tuas respostas, esta semana está pesada. Vou ajustar o treino para te ajudar a recuperar. Como está o sono?'],
   dor:['Dor referida','Pergunta onde dói, desde quando e em que movimentos. Adapta ou troca os exercícios que provocam dor. Se durar mais de 2 semanas, piorar ou acordar o cliente à noite, encaminha para o médico ou fisioterapeuta.','Olá {n}! Disseste que tens dores. Onde é, e desde quando? Quero adaptar o próximo treino.'],
   sem:['Sem resposta','Envia uma mensagem pessoal, escrita por ti, sem pedir nada: perguntar como está a pessoa pesa mais do que um lembrete. O afastamento silencioso costuma anteceder o abandono.','Olá {n}! Há algum tempo que não falamos. Está tudo bem contigo?'],
+  saude:['Mudança de saúde','Fala com o cliente antes do próximo treino. Com sintomas cardiovasculares (dor no peito, desmaio, falta de ar anormal) ou um diagnóstico novo de coração ou tensão, não aumentes a intensidade e pede parecer médico: o PAR-Q+ manda repetir a triagem sempre que a saúde muda (Warburton et al., PAR-Q+).','Olá {n}! Vi o que me contaste sobre a tua saúde. Podemos falar hoje, antes do próximo treino?'],
+  ade:['Adesão baixa','Ajusta o plano aos dias e ao tempo que o cliente diz ter, e trata a principal barreira que referiu. Um plano mais curto que se cumpre vale mais do que um ideal que se falha: a dose que conta é a que é feita.','Olá {n}! Vi que as últimas semanas foram difíceis de encaixar. Vou ajustar o plano aos dias que me disseste. Pode ser?'],
   reav:['Reavaliação em atraso','Marca a reavaliação: ver progresso com números é dos reforços mais fortes para continuar.','Olá {n}! Já está na hora da tua reavaliação. Que dia te dá jeito?']};
 function pulsoSinais(c){const P=ENT.resp.filter(z=>z.k===c.k&&!z.del).sort((a,b)=>a.data<b.data?-1:1),E=ENT.env.filter(z=>z.k===c.k&&!z.del).sort((a,b)=>a.enviado-b.enviado),u=P.at(-1),S=[];
   let falhas=0;for(const e of [...E].reverse()){if(e.resp)break;if(Date.parse(e.expira)<Date.now())falhas++}
@@ -46,8 +48,9 @@ function pulsoSinais(c){const P=ENT.resp.filter(z=>z.k===c.k&&!z.del).sort((a,b)
     else if(wb!=null&&base!=null&&P.length>=3&&base-wb>=1)S.push({t:'bem',lvl:'warn',txt:`Bem-estar a descer (${f1(base)} → ${f1(wb)})`});
     if(u.dor!=null&&u.dor<=2)S.push({t:'dor',lvl:'warn',txt:'Dores'+(u.dorTxt?': '+u.dorTxt:'')})}
   if(c.x.reav&&c.x.reav<addDays(today(),-14))S.push({t:'reav',lvl:'warn',txt:`Reavaliação atrasada desde ${dPT(c.x.reav)}`});
+  if(typeof acompSinais==='function')acompSinais(c,S);
   const ord={bad:0,warn:1};S.sort((a,b)=>ord[a.lvl]-ord[b.lvl]);return {P,E,u,S}}
-function pulsoDevido(c,Z){const d=PDIAS();if(!d)return false;const ult=Math.max(Date.parse(c.x.data+'T12:00')||0,...Z.E.map(e=>e.enviado),...Z.P.map(p=>Date.parse(p.data+'T12:00')||0));
+function pulsoDevido(c,Z){const d=PDIAS();if(!d)return false;const ult=Math.max(Date.parse(c.x.data+'T12:00')||0,...Z.E.map(e=>e.enviado),...Z.P.map(p=>Date.parse(p.data+'T12:00')||0),...(ENT.acomp||[]).filter(z=>z.k===c.k&&!z.del).map(z=>Date.parse(z.data+'T12:00')||0));
   const pend=Z.E.some(e=>!e.resp&&Date.parse(e.expira)>Date.now());return !pend&&Date.now()-ult>=d*864e5}
 
 /* ---------- painel “Entre avaliações” (Clientes) ---------- */
@@ -91,15 +94,16 @@ function pulsoReceber(x,quando){const e=ENT.env.find(z=>z.id===x.tok),k=x.k||(e&
 
 /* ---------- receber tudo o que chega pelos convites ---------- */
 preReceber=async function(){try{await entSync()}catch(e){}let r=await sbReq('/rest/v1/pre_respostas?select=id,cifra,criado&order=id.asc');if(!r.ok)return 0;const rows=await r.json();if(!rows.length)return 0;
-  await preLista();await entLer();let n=0;const np=[],nm=[],nd=[];
+  await preLista();await entLer();let n=0;const np=[],nm=[],nd=[],na=[];
   for(const w of rows){let x;try{x=await abrirPreCifra(w.cifra)}catch(e){continue}const q=Date.parse(w.criado)||Date.now();
     if(x.tipo==='pulso'){const nn=pulsoReceber(x,q);if(nn)np.push(nn);await entGravar()}
+    else if(x.tipo==='acomp'){const nn=acompReceber(x,q);if(nn)na.push(nn);await entGravar()}
     else if(x.tipo==='med'){const nn=cartaReceber(x,q);if(nn)nm.push(nn);await entGravar()}
     else if(x.tipo==='ses'){try{await sesReceber(x,q)}catch(e){say('Não foi possível aplicar os valores do telemóvel.')}}
     else{x.recebido=q;PRE.push(x);n++;await preGuardar();acesso(x.tipo==='dist'?'Recebeu avaliação à distância':'Recebeu pré-avaliação',x.nome);if(x.tipo==='dist')nd.push(x.nome)}
     await sbReq('/rest/v1/pre_respostas?id=eq.'+w.id,{method:'DELETE'})}
-  const m=[];if(nd.length){m.push(nd.length===1?`Avaliação à distância de ${nd[0]||'um cliente'} recebida.`:`${nd.length} avaliações à distância recebidas.`);n-=nd.length}if(n)m.push(n===1?`Nova pré-avaliação de ${PRE.at(-1).nome||'um cliente'}.`:`${n} novas pré-avaliações.`);if(np.length)m.push(np.length===1?`${np[0]} respondeu ao pulso.`:`${np.length} pulsos respondidos.`);if(nm.length)m.push(`Parecer médico de ${nm.join(', ')} recebido: está na ficha de saúde.`);
-  if(m.length)say(m.join(' '));try{await entSync()}catch(e){}return n+nd.length+np.length+nm.length};
+  const m=[];if(nd.length){m.push(nd.length===1?`Avaliação à distância de ${nd[0]||'um cliente'} recebida.`:`${nd.length} avaliações à distância recebidas.`);n-=nd.length}if(n)m.push(n===1?`Nova pré-avaliação de ${PRE.at(-1).nome||'um cliente'}.`:`${n} novas pré-avaliações.`);if(np.length)m.push(np.length===1?`${np[0]} respondeu ao pulso.`:`${np.length} pulsos respondidos.`);if(na.length)m.push(na.length===1?`${na[0]} enviou o acompanhamento em casa: está em “Entre avaliações”.`:`${na.length} acompanhamentos em casa recebidos.`);if(nm.length)m.push(`Parecer médico de ${nm.join(', ')} recebido: está na ficha de saúde.`);
+  if(m.length)say(m.join(' '));try{await entSync()}catch(e){}return n+nd.length+np.length+nm.length+na.length};
 
 /* ---------- ponte com o médico ---------- */
 function cartaDados(){const M=[];PARQ.forEach((q,i)=>{if($('q'+(i+1)).checked)M.push('PAR-Q+: “Sim” a “'+q+'”')});

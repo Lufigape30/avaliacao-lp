@@ -1337,13 +1337,28 @@ body>header,nav.secnav,.abar,.res,.modal,.cmdk,#pista,.pPill,.msg,#lpGate,.compV
  .posT tr{display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line,rgba(0,0,0,.08))}
  .posT td{padding:0;border:0}.posT td:nth-child(1),.posT td:nth-child(5){grid-column:1/-1}
  .posT .posC{min-height:40px;font-size:13px}.posT .posC input{width:20px;height:20px}}
+
+/* ===== v51: acompanhamento em casa ===== */
+.acS{display:grid;gap:6px;margin:4px 0 14px}.acS p{margin:0;padding:10px 12px;border-radius:var(--r-s,12px);border:1px solid var(--line);font-size:14px;line-height:1.4}
+.acS p.bad{border-color:rgba(214,90,80,.55);background:rgba(214,90,80,.09)}.acS p.warn{border-color:rgba(214,170,74,.5);background:rgba(214,170,74,.08)}.acS b{display:block;font-size:13px;margin-bottom:2px}
+.acOk{margin:4px 0 14px;padding:10px 12px;border-radius:var(--r-s,12px);border:1px solid rgba(76,187,127,.45);background:rgba(76,187,127,.08);font-size:14px}
+.acK{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin:0 0 16px}.acK>div{border:1px solid var(--line);border-radius:var(--r-s,12px);padding:9px 11px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.acK small{font-size:11.5px;opacity:.75}.acK b{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}.acK em{font-style:normal;font-size:11.5px;opacity:.75}
+.acK>div.bad b{color:#d65a50}.acK>div.ok b{color:#4cbb7f}
+.acH{margin:14px 0 6px;font-size:13px;font-weight:600;letter-spacing:.02em}.acD{margin:0;padding:0 0 0 18px;display:grid;gap:6px;font-size:14px;line-height:1.45}.acD li.bad::marker{color:#d65a50}.acD li.warn::marker{color:#d6aa4a}.acD li.ok::marker{color:#4cbb7f}
+.acDisp{margin:0;font-size:14px}.acDisp small{display:block;opacity:.75;margin-top:3px}
+.acR{margin:14px 0 6px}.acR summary{cursor:pointer;font-size:13px;min-height:36px;display:flex;align-items:center}.acR .rsm{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px;font-size:13.5px}.acR .rsm li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:0 0 6px}.acR .rsm li b{font-weight:500;text-align:right}
+.acN{margin:12px 0;padding:10px 14px;border-left:3px solid var(--gold,#c9a96e);font-style:italic;font-size:14px}
+.acL{margin:0 0 14px}.acI{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.acI p{margin:0;min-width:0}.acI p small{display:block;font-size:12.5px;opacity:.85}.acI small .bad{color:#d65a50}.acI small .warn{color:#d6aa4a}
+.acI.novo b::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold,#c9a96e);margin-left:7px;vertical-align:middle}
+.fiTl li[data-fi-ac]{cursor:pointer}
 </style>
 </head>
 <body>
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gAur" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v50.1 · ONLINE</span><span id="gClk">--:--:--</span></div>
+<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v51 · ONLINE</span><span id="gClk">--:--:--</span></div>
 <div class="gTel tr"><span id="gDate" aria-hidden="true"></span><span aria-hidden="true">TORRES VEDRAS</span></div>
 <div class="gTel bl" aria-hidden="true"><span>PROTOCOLO</span><b>PAR-Q+ 2025 · ACSM 2026</b></div>
 <div class="gTel br" aria-hidden="true"><span>ENCRIPTAÇÃO</span><b>PBKDF2 · SHA-256</b></div>
@@ -4278,10 +4293,10 @@ LP.on('registo:antes',x=>{SAUDE=x&&x.saude||null});
    Tudo passa pelos convites de uso único da pré-avaliação: o que o médico e o cliente veem vai encriptado com uma chave
    que só existe no link (depois do “#”), e o que respondem é encriptado com a chave pública do treinador. */
 let ENT=null;
-async function entLer(){const V=window.__lpV;if(ENT)return ENT;ENT=(V&&V.aberto()?await V.ler('entre'):null)||{};['env','resp','med','tag'].forEach(k=>ENT[k]=ENT[k]||[]);return ENT}
+async function entLer(){const V=window.__lpV;if(ENT)return ENT;ENT=(V&&V.aberto()?await V.ler('entre'):null)||{};['env','resp','med','tag','acomp'].forEach(k=>ENT[k]=ENT[k]||[]);return ENT}
 async function entGravar(sync){const V=window.__lpV;if(!V||!V.aberto()||!ENT)return;ENT.pend=1;await V.gravar('entre',ENT);try{entUI()}catch(e){}if(sync)agendarSync()}
 async function entSync(){const V=window.__lpV;await entLer();let r=await sbReq('/rest/v1/registos?select=cifra&id=eq.__entre');if(!r.ok)return;const q=await r.json();let mud=false;
-  if(q[0]&&q[0].cifra){try{const N=await V.dec(q[0].cifra);for(const k of ['env','resp','med','tag']){const m=new Map(ENT[k].map(x=>[x.id,x]));
+  if(q[0]&&q[0].cifra){try{const N=await V.dec(q[0].cifra);for(const k of ['env','resp','med','tag','acomp']){const m=new Map(ENT[k].map(x=>[x.id,x]));
       for(const x of N[k]||[]){const a=m.get(x.id);if(!a||(x.upd||0)>(a.upd||0)){m.set(x.id,x);mud=true}}ENT[k]=[...m.values()]}}catch(e){}}
   if(mud)await V.gravar('entre',ENT);
   if(!q[0]||ENT.pend||mud){const env={...ENT};delete env.pend;r=await sbReq('/rest/v1/registos?on_conflict=owner,id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify([{owner:SB.s.uid,id:'__entre',tipo:'dados',cifra:await V.enc(env)}])});
@@ -4310,6 +4325,8 @@ const ACAO={
   bem:['Bem-estar em baixo','Energia, sono ou stress pior do que o habitual: baixa o volume ou a intensidade esta semana e pergunta pelo sono e pelo trabalho. Questionários curtos de bem-estar detetam a fadiga antes de o desempenho cair (Hooper & Mackinnon, 1995; Saw et al., 2016).','Olá {n}! Pelas tuas respostas, esta semana está pesada. Vou ajustar o treino para te ajudar a recuperar. Como está o sono?'],
   dor:['Dor referida','Pergunta onde dói, desde quando e em que movimentos. Adapta ou troca os exercícios que provocam dor. Se durar mais de 2 semanas, piorar ou acordar o cliente à noite, encaminha para o médico ou fisioterapeuta.','Olá {n}! Disseste que tens dores. Onde é, e desde quando? Quero adaptar o próximo treino.'],
   sem:['Sem resposta','Envia uma mensagem pessoal, escrita por ti, sem pedir nada: perguntar como está a pessoa pesa mais do que um lembrete. O afastamento silencioso costuma anteceder o abandono.','Olá {n}! Há algum tempo que não falamos. Está tudo bem contigo?'],
+  saude:['Mudança de saúde','Fala com o cliente antes do próximo treino. Com sintomas cardiovasculares (dor no peito, desmaio, falta de ar anormal) ou um diagnóstico novo de coração ou tensão, não aumentes a intensidade e pede parecer médico: o PAR-Q+ manda repetir a triagem sempre que a saúde muda (Warburton et al., PAR-Q+).','Olá {n}! Vi o que me contaste sobre a tua saúde. Podemos falar hoje, antes do próximo treino?'],
+  ade:['Adesão baixa','Ajusta o plano aos dias e ao tempo que o cliente diz ter, e trata a principal barreira que referiu. Um plano mais curto que se cumpre vale mais do que um ideal que se falha: a dose que conta é a que é feita.','Olá {n}! Vi que as últimas semanas foram difíceis de encaixar. Vou ajustar o plano aos dias que me disseste. Pode ser?'],
   reav:['Reavaliação em atraso','Marca a reavaliação: ver progresso com números é dos reforços mais fortes para continuar.','Olá {n}! Já está na hora da tua reavaliação. Que dia te dá jeito?']};
 function pulsoSinais(c){const P=ENT.resp.filter(z=>z.k===c.k&&!z.del).sort((a,b)=>a.data<b.data?-1:1),E=ENT.env.filter(z=>z.k===c.k&&!z.del).sort((a,b)=>a.enviado-b.enviado),u=P.at(-1),S=[];
   let falhas=0;for(const e of [...E].reverse()){if(e.resp)break;if(Date.parse(e.expira)<Date.now())falhas++}
@@ -4322,8 +4339,9 @@ function pulsoSinais(c){const P=ENT.resp.filter(z=>z.k===c.k&&!z.del).sort((a,b)
     else if(wb!=null&&base!=null&&P.length>=3&&base-wb>=1)S.push({t:'bem',lvl:'warn',txt:`Bem-estar a descer (${f1(base)} → ${f1(wb)})`});
     if(u.dor!=null&&u.dor<=2)S.push({t:'dor',lvl:'warn',txt:'Dores'+(u.dorTxt?': '+u.dorTxt:'')})}
   if(c.x.reav&&c.x.reav<addDays(today(),-14))S.push({t:'reav',lvl:'warn',txt:`Reavaliação atrasada desde ${dPT(c.x.reav)}`});
+  if(typeof acompSinais==='function')acompSinais(c,S);
   const ord={bad:0,warn:1};S.sort((a,b)=>ord[a.lvl]-ord[b.lvl]);return {P,E,u,S}}
-function pulsoDevido(c,Z){const d=PDIAS();if(!d)return false;const ult=Math.max(Date.parse(c.x.data+'T12:00')||0,...Z.E.map(e=>e.enviado),...Z.P.map(p=>Date.parse(p.data+'T12:00')||0));
+function pulsoDevido(c,Z){const d=PDIAS();if(!d)return false;const ult=Math.max(Date.parse(c.x.data+'T12:00')||0,...Z.E.map(e=>e.enviado),...Z.P.map(p=>Date.parse(p.data+'T12:00')||0),...(ENT.acomp||[]).filter(z=>z.k===c.k&&!z.del).map(z=>Date.parse(z.data+'T12:00')||0));
   const pend=Z.E.some(e=>!e.resp&&Date.parse(e.expira)>Date.now());return !pend&&Date.now()-ult>=d*864e5}
 
 /* ---------- painel “Entre avaliações” (Clientes) ---------- */
@@ -4367,15 +4385,16 @@ function pulsoReceber(x,quando){const e=ENT.env.find(z=>z.id===x.tok),k=x.k||(e&
 
 /* ---------- receber tudo o que chega pelos convites ---------- */
 preReceber=async function(){try{await entSync()}catch(e){}let r=await sbReq('/rest/v1/pre_respostas?select=id,cifra,criado&order=id.asc');if(!r.ok)return 0;const rows=await r.json();if(!rows.length)return 0;
-  await preLista();await entLer();let n=0;const np=[],nm=[],nd=[];
+  await preLista();await entLer();let n=0;const np=[],nm=[],nd=[],na=[];
   for(const w of rows){let x;try{x=await abrirPreCifra(w.cifra)}catch(e){continue}const q=Date.parse(w.criado)||Date.now();
     if(x.tipo==='pulso'){const nn=pulsoReceber(x,q);if(nn)np.push(nn);await entGravar()}
+    else if(x.tipo==='acomp'){const nn=acompReceber(x,q);if(nn)na.push(nn);await entGravar()}
     else if(x.tipo==='med'){const nn=cartaReceber(x,q);if(nn)nm.push(nn);await entGravar()}
     else if(x.tipo==='ses'){try{await sesReceber(x,q)}catch(e){say('Não foi possível aplicar os valores do telemóvel.')}}
     else{x.recebido=q;PRE.push(x);n++;await preGuardar();acesso(x.tipo==='dist'?'Recebeu avaliação à distância':'Recebeu pré-avaliação',x.nome);if(x.tipo==='dist')nd.push(x.nome)}
     await sbReq('/rest/v1/pre_respostas?id=eq.'+w.id,{method:'DELETE'})}
-  const m=[];if(nd.length){m.push(nd.length===1?`Avaliação à distância de ${nd[0]||'um cliente'} recebida.`:`${nd.length} avaliações à distância recebidas.`);n-=nd.length}if(n)m.push(n===1?`Nova pré-avaliação de ${PRE.at(-1).nome||'um cliente'}.`:`${n} novas pré-avaliações.`);if(np.length)m.push(np.length===1?`${np[0]} respondeu ao pulso.`:`${np.length} pulsos respondidos.`);if(nm.length)m.push(`Parecer médico de ${nm.join(', ')} recebido: está na ficha de saúde.`);
-  if(m.length)say(m.join(' '));try{await entSync()}catch(e){}return n+nd.length+np.length+nm.length};
+  const m=[];if(nd.length){m.push(nd.length===1?`Avaliação à distância de ${nd[0]||'um cliente'} recebida.`:`${nd.length} avaliações à distância recebidas.`);n-=nd.length}if(n)m.push(n===1?`Nova pré-avaliação de ${PRE.at(-1).nome||'um cliente'}.`:`${n} novas pré-avaliações.`);if(np.length)m.push(np.length===1?`${np[0]} respondeu ao pulso.`:`${np.length} pulsos respondidos.`);if(na.length)m.push(na.length===1?`${na[0]} enviou o acompanhamento em casa: está em “Entre avaliações”.`:`${na.length} acompanhamentos em casa recebidos.`);if(nm.length)m.push(`Parecer médico de ${nm.join(', ')} recebido: está na ficha de saúde.`);
+  if(m.length)say(m.join(' '));try{await entSync()}catch(e){}return n+nd.length+np.length+nm.length+na.length};
 
 /* ---------- ponte com o médico ---------- */
 function cartaDados(){const M=[];PARQ.forEach((q,i)=>{if($('q'+(i+1)).checked)M.push('PAR-Q+: “Sim” a “'+q+'”')});
@@ -4489,15 +4508,18 @@ document.querySelector('main').addEventListener('input',e=>{if(!DIST||!e.isTrust
 function distNovo(k){if(precisaNuvem())return;const C=clientesAtivos();
   $('setBox').innerHTML=`<span class="lvl">AVALIAÇÃO À DISTÂNCIA</span><h3 id="setT">Enviar ao cliente</h3><p class="rgN">Para clientes online. No telemóvel, o cliente responde às perguntas, mede peso, altura e cintura, faz 2 ou 3 testes simples com cronómetro e, se quiser, tira fotos com silhueta. Quem responder “Sim” na triagem de saúde não faz testes físicos.</p>
   <div class="rgA"><label class="rgL">Nome do cliente<input id="dvNome" list="dvL" autocomplete="off"><datalist id="dvL">${C.map(c=>`<option value="${esc(c.nome)}">`).join('')}</datalist></label>
-  <label class="rgL">Tipo<select id="dvModo"><option value="completa">Cliente novo: perguntas + medidas e testes (15 min)</option><option value="curta">Já é cliente: saúde + medidas e testes (10 min)</option></select></label>
+  <label class="rgL">Tipo<select id="dvModo"><option value="completa">Cliente novo: perguntas + medidas e testes (15 min)</option><option value="curta">Já é cliente: saúde + medidas e testes (10 min)</option><option value="acomp">Já é cliente: acompanhamento em casa, só perguntas (5 min)</option></select></label><p class="rgN" id="dvAcN" hidden>Sem testes nem medidas: como correu o plano, esforço, bem-estar, rotina, horários e dias disponíveis, saúde atual, dores e motivação. Chega a “Entre avaliações” com o que ajustar.</p>
   <label class="rgL">Telemóvel (para o WhatsApp, opcional)<input id="dvTel" type="tel" inputmode="tel" autocomplete="off" placeholder="912 345 678"></label>
   <label class="rgL">Validade<select id="dvDias"><option value="7">7 dias</option><option value="14" selected>14 dias</option><option value="30">30 dias</option></select></label></div>
   <div class="mbtns"><button data-x>Cancelar</button><button class="pri" id="dvOk">Criar link e QR</button></div>`;$('setModal').classList.add('on');
   const cli=()=>C.find(c=>c.k===kNome($('dvNome').value.trim()));
-  $('dvNome').oninput=()=>{const c=cli();$('dvModo').value=c?'curta':'completa';if(c&&c.x.tel)$('dvTel').value=c.x.tel};if(k){$('dvNome').value=k;$('dvNome').oninput()}$('dvNome').focus();
+  $('dvModo').onchange=()=>{$('dvAcN').hidden=$('dvModo').value!=='acomp'};
+  $('dvNome').oninput=()=>{const c=cli();if(!(c&&$('dvModo').value==='acomp'))$('dvModo').value=c?'curta':'completa';$('dvModo').onchange();if(c&&c.x.tel)$('dvTel').value=c.x.tel};if(k){$('dvNome').value=k;$('dvNome').oninput();if(distNovo.modo){$('dvModo').value=distNovo.modo;$('dvModo').onchange()}}distNovo.modo=null;$('dvNome').focus();
   $('dvOk').onclick=async()=>{const nome=$('dvNome').value.trim(),c=cli();let modo=$('dvModo').value,dias=+$('dvDias').value||14,tel=$('dvTel').value.trim();
-    if(!nome){say('Escreve o nome do cliente.');return}if(modo==='curta'&&(!c||!c.x.nasc)){say(c?'Falta a data de nascimento deste cliente: usa a versão de cliente novo.':'Não encontro este cliente: usa a versão de cliente novo.');$('dvModo').value='completa';return}
-    $('dvOk').disabled=true;const L=await novoConvite('dist',{modo,nome:c?c.nome:nome,k:c?c.k:'',responsavel:'Luís Pereira',contacto:SB.email,prazo:prazoAnos(),...(modo==='curta'?{nasc:c.x.nasc,sexo:c.x.sexo,altura:c.x.altura}:{})},dias);if(!L){$('dvOk').disabled=false;return}
+    if(!nome){say('Escreve o nome do cliente.');return}if(modo==='acomp'&&!c){say('O acompanhamento em casa é para quem já é cliente: escolhe o nome da lista.');return}
+    if(modo==='curta'&&(!c||!c.x.nasc)){say(c?'Falta a data de nascimento deste cliente: usa a versão de cliente novo.':'Não encontro este cliente: usa a versão de cliente novo.');$('dvModo').value='completa';return}
+    $('dvOk').disabled=true;const L=await novoConvite('dist',{modo,nome:c?c.nome:nome,k:c?c.k:'',responsavel:'Luís Pereira',contacto:SB.email,prazo:prazoAnos(),...(modo==='curta'?{nasc:c.x.nasc,sexo:c.x.sexo,altura:c.x.altura}:{}),...(modo==='acomp'?acompInfo(c):{})},dias);if(!L){$('dvOk').disabled=false;return}
+    if(modo==='acomp'){await acompEnviado(c,L);return}
     acesso('Criou link de avaliação à distância',nome);const pn=nome.split(/\s+/)[0];
     painelLink('Avaliação à distância · '+nome,`Válido ${dias} dias, uso único. O cliente pode parar a meio e continuar no mesmo telemóvel. Tudo é encriptado: nem o servidor consegue ler.`,L.link,
      `Olá ${pn}! ${modo==='curta'?'Está na altura de ver o teu progresso':'Vamos começar pela tua avaliação'}. Faz tudo em casa, no telemóvel, em cerca de ${modo==='curta'?10:15} minutos. Vais precisar de balança, fita métrica e uma cadeira firme. Podes parar a meio e continuar depois. — Luís`,tel)}}
@@ -5104,9 +5126,10 @@ function fiTempo(c,R){const E=[];R.forEach(x=>E.push({d:x.data,ic:x.dist?'⌂':'
   const docs=new Map();R.forEach(x=>(x.saude&&x.saude.docs||[]).forEach(d=>docs.set(d.id,d)));docs.forEach(d=>E.push({d:d.data||d.importado,ic:'✚',t:'Documento de saúde: '+(d.tipo||'documento'),s:d.autor||''}));
   if(ENT){(ENT.env||[]).filter(z=>z.k===c.k&&!z.del).forEach(z=>E.push({d:new Date(z.enviado).toISOString().slice(0,10),ic:'↗',t:'Pulso enviado',s:z.resp?'respondido':Date.parse(z.expira)<Date.now()?'sem resposta':'à espera'}));
     (ENT.resp||[]).filter(z=>z.k===c.k&&!z.del).forEach(z=>{const b=bemEstar(z);E.push({d:z.data,ic:'♥',t:'Respondeu ao pulso',s:[b!=null?'bem-estar '+f1(b)+'/5':'',z.conf!=null?'confiança '+z.conf+'/10':'',z.dor>=4?'':z.dorTxt?'dor: '+z.dorTxt:''].filter(Boolean).join(' · '),n:z.nota})});
+    (ENT.acomp||[]).filter(z=>z.k===c.k&&!z.del).forEach(z=>{const Z=acompAnalise(z,c),p=z.ac&&z.ac.pl||{};E.push({d:z.data,ic:'☰',t:'Acompanhamento em casa',s:[p.prev?`${p.feitos} de ${p.prev} treinos/semana`:'',Z.bem!=null?'bem-estar '+f1(Z.bem)+'/5':'',Z.S.length?Z.S.length+' a rever':'tudo bem'].filter(Boolean).join(' · '),n:z.ac&&z.ac.nota,a:z.id})});
     (ENT.med||[]).filter(z=>z.k===c.k&&!z.del).forEach(z=>E.push({d:new Date(z.resp||z.enviado).toISOString().slice(0,10),ic:'✉',t:z.parecer?'Parecer médico recebido':'Pedido de parecer ao médico',s:z.parecer?({apto:'Apto',restr:'Apto com restrições',nao:'Não apto',consulta:'Pede consulta'}[z.parecer]||z.parecer):''}))}
   E.sort((a,b)=>a.d<b.d?1:-1);
-  return `<ol class="fiTl">${E.slice(0,40).map(e=>`<li${e.l!=null?` data-fi-l="${e.l}" tabindex="0"`:''}><i>${e.ic}</i><div><b>${esc(e.t)}</b>${e.s?`<span>${esc(e.s)}</span>`:''}${e.n?`<q>${esc(e.n)}</q>`:''}</div><time>${esc(dPT(e.d))}</time></li>`).join('')}</ol>`}
+  return `<ol class="fiTl">${E.slice(0,40).map(e=>`<li${e.l!=null?` data-fi-l="${e.l}" tabindex="0"`:e.a?` data-fi-ac="${e.a}" tabindex="0"`:''}><i>${e.ic}</i><div><b>${esc(e.t)}</b>${e.s?`<span>${esc(e.s)}</span>`:''}${e.n?`<q>${esc(e.n)}</q>`:''}</div><time>${esc(dPT(e.d))}</time></li>`).join('')}</ol>`}
 async function abrirFicha(nome){if(cofreBloqueado())return;const k=kNome(nome),R=fiRegs(k);if(!R.length)return;try{await entLer()}catch(e){}
   FI.k=k;const u=R.at(-1),p0=R[0],c={k,x:u,nome:u.nome,pn:String(u.nome).split(/\s+/)[0]},id=fiIdade(u.nasc),{L,Z}=fiPassos(c,R),on=typeof modoCli==='function'?modoCli(k,u):'pres';
   const est=!u.reav?'sem':u.reav<today()?'atr':fiDias(u.reav,today())<=7?'sem7':'ok',ESTT={atr:'Reavaliação em atraso',sem7:'Reavaliação esta semana',ok:'Em dia',sem:'Sem data'};
@@ -5144,7 +5167,8 @@ async function abrirFicha(nome){if(cofreBloqueado())return;const k=kNome(nome),R
      ${up?`<p class="fiSub">Última resposta: ${esc(dPT(up.data))}</p>${barra('Energia',up.en,5)}${barra('Sono',up.so,5)}${barra('Stress (5 = calmo)',up.st,5)}${barra('Sem dores',up.dor,5)}${up.hab!=null?barra('Hábito combinado',up.hab,3):''}${barra('Confiança',up.conf,10)}${up.nota?`<q class="fiQ">${esc(up.nota)}</q>`:''}`:'<p class="fiVz">Ainda sem respostas ao pulso. Seis perguntas no telemóvel, cerca de 20 segundos.</p>'}
      ${sin.length?`<ul class="fiSin">${sin.map(s=>`<li class="${s.lvl}">${esc(s.txt)}</li>`).join('')}</ul>`:''}
      ${u.adesao&&u.adesao.nivel?`<p class="fiSub">Perfil de adesão: <b>${esc(u.adesao.nivel)}</b>${u.adesao.M&&u.adesao.M.length?' · '+u.adesao.M.map(esc).join(', '):''}</p>`:''}
-     <button type="button" class="fiLnk" data-fi-a="pulso">Enviar pulso agora</button></section>
+     ${(()=>{const z=(ENT&&ENT.acomp||[]).filter(q=>q.k===FI.k&&!q.del).sort((a,b)=>a.data<b.data?1:-1)[0];return z?`<p class="fiSub">Último acompanhamento em casa: <button type="button" class="fiLnk" data-fi-ac="${z.id}">${esc(dPT(z.data))}</button></p>`:''})()}
+     <button type="button" class="fiLnk" data-fi-a="pulso">Enviar pulso agora</button><button type="button" class="fiLnk" data-fi-a="acomp">Enviar acompanhamento em casa (5 min)</button></section>
     <section class="fiC" id="fiPla"><h3>Plano e metas</h3>
      ${(u.metas||[]).length?`<h4>Metas</h4><ul class="fiUl">${u.metas.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}
      ${(u.prio||[]).length?`<h4>Prioridades do treino</h4><ul class="fiUl">${u.prio.slice(0,4).map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}
@@ -5173,6 +5197,7 @@ function fiEventos(w){w.addEventListener('input',e=>{if(e.target.type==='range'&
       case 'reav':fecharFicha();reavaliar(u);break;
       case 'dist':distNovo(u.nome);break;
       case 'pulso':pulsoEnviar(c);break;
+      case 'acomp':acompNovo(u.nome);break;
       case 'pdf':gerarPDFCliente(u);break;
       case 'link':partilhar(u);break;
       case 'rgpd':abrirRGPD(u.nome);break;
@@ -5280,9 +5305,100 @@ function avPasso(){const p=$('avPx');if(!p)return;if(document.body.classList.con
   d.addEventListener('click',e=>{const b=e.target.closest('[data-av]');if(!b)return;const a=b.dataset.av;
     if(a==='demo'){const x=$('demoX');x&&x.click()}else if(a==='guardar'){(document.body.classList.contains('passo')?secAtiva('sec-fim'):0);const g=$('bFimG')||$('bSave');g&&g.click()}
     else if(a==='plano')$('bPlano').click();else if(a.startsWith('sec:'))irSec(a.slice(4));else if(a.startsWith('campo:'))irPara(a.slice(6));setTimeout(avPasso,300)});ag()})();
+/* v51: acompanhamento em casa. Para clientes que já treinam contigo e, por horários, não conseguem vir à sessão:
+   um questionário no telemóvel, sem testes físicos (plano e adesão, esforço da sessão, bem-estar, rotina, horários, saúde, dores e motivação).
+   Bases: esforço da sessão na escala CR-10 (Foster et al., 2001); bem-estar ao estilo do índice de Hooper (Hooper & Mackinnon, 1995; Saw et al., 2016);
+   nova triagem sempre que a saúde muda (PAR-Q+); autoeficácia como preditor de adesão (McAuley & Blissmer, 2000); sono ≥ 7 h em adultos (Watson et al., 2015). */
+const ACBAR={tempo:'falta de tempo',trabalho:'trabalho ou turnos',horario:'horários do ginásio',cansaco:'cansaço',doenca:'doença',dores:'dores',motiv:'motivação',familia:'família',ferias:'férias ou viagens'};
+const ACROT={horario:'novo horário de trabalho',turnos:'turnos',mais:'mais trabalho ou stress',familia:'família ou filhos',casa:'mudou de casa',ferias:'férias',estudo:'estudos ou exames'};
+const ACSAU={peito:'dor no peito, tonturas, desmaio ou falta de ar fora do normal',coracao:'problema de coração ou tensão alta (diagnóstico)',nova:'nova doença ou diagnóstico',medic:'medicação nova ou alterada',lesao:'lesão, cirurgia, internamento ou urgências',grav:'gravidez ou pós-parto'};
+const ACWD={1:'Seg',2:'Ter',3:'Qua',4:'Qui',5:'Sex',6:'Sáb',0:'Dom'},ACHOR={cedo:'antes das 9 h',manha:'manhã',almoco:'hora de almoço',tarde:'tarde',fim:'fim do dia',noite:'depois das 20 h'};
+const ACLOC={gin:'no ginásio',casa:'em casa',amb:'ginásio e casa'},ACDOR={cer:'pescoço',omb:'ombro',cot:'cotovelo',pun:'punho ou mão',lom:'fundo das costas',anc:'anca',joe:'joelho',tor:'tornozelo ou pé'};
+
+function acompInfo(c){const x=c.x||{},cp=x.campos||{};return {nome:c.nome,k:c.k,sexo:x.sexo||'',dias:cp.ad_dias||'',min:cp.ad_min||'',hab:x.meta&&x.meta.hab||''}}
+async function acompEnviado(c,L){acesso('Criou link de acompanhamento em casa',c.nome);
+  painelLink('Acompanhamento em casa · '+c.nome,'Só perguntas, cerca de 5 minutos, sem testes. Uso único e encriptado. As respostas chegam a “Entre avaliações”, com o que ajustar no plano.',L.link,
+    `Olá ${c.pn}! Como tem corrido o treino? Responde a este acompanhamento rápido (5 min, só perguntas, sem testes) para eu ajustar o teu plano aos teus horários e a como te sentes. — Luís`,c.x.tel)}
+function acompReceber(x,q){const C=clientesAtivos(),c=C.find(z=>z.k===(x.k||kNome(x.nome)));const k=c?c.k:(x.k||kNome(x.nome));if(!k||!x.ac)return null;
+  if(ENT.acomp.some(z=>z.tok&&z.tok===x.tok))return null;
+  ENT.acomp.push({id:'a'+rndU(6),k,nome:(c&&c.nome)||x.nome,data:x.data||new Date(q).toISOString().slice(0,10),ac:x.ac,tok:x.tok,visto:false,upd:Date.now()});
+  acesso('Recebeu acompanhamento em casa',(c&&c.nome)||x.nome);return (c&&c.nome)||x.nome}
+
+/* análise: sinais (o que pede atenção) e sugestões para o plano, com regras simples e explicáveis */
+function acompAnalise(a,c){const A=a.ac||{},pl=A.pl||{},es=A.esf||{},b=A.bem||{},h=A.hor||{},sa=A.sau||{},d=A.dor||{},m=A.mot||{},S=[],D=[];
+  const bem=mediaN([b.en,b.so,b.st,b.dm,b.hu]),ade=pl.prev>0&&pl.feitos!=null?pl.feitos/pl.prev:null,L=sa.L||[];
+  if(L.includes('peito')||L.includes('coracao'))S.push({t:'saude',lvl:'bad',txt:'Sintomas ou diagnóstico cardiovascular: '+L.filter(k=>k==='peito'||k==='coracao').map(k=>ACSAU[k]).join('; ')});
+  const out=L.filter(k=>ACSAU[k]&&k!=='peito'&&k!=='coracao');if(out.length){const t=out.map(k=>ACSAU[k]).join('; ');S.push({t:'saude',lvl:'warn',txt:t[0].toUpperCase()+t.slice(1)})}
+  if(sa.doente)S.push({t:'saude',lvl:'warn',txt:'Está doente agora'});
+  if(ade!=null&&ade<.8)S.push({t:'ade',lvl:ade<.5?'bad':'warn',txt:`Fez ${pl.feitos} de ${pl.prev} treinos por semana (${Math.round(ade*100)}%)`});
+  if(bem!=null&&bem<=3)S.push({t:'bem',lvl:bem<=2.4?'bad':'warn',txt:`Bem-estar ${f1(bem)} em 5`});
+  if((d.z||[]).length)S.push({t:'dor',lvl:d.n==='for'?'bad':'warn',txt:'Dores: '+d.z.map(z=>ACDOR[z]||z).join(', ')+(d.n?` (${({lig:'ligeira',mod:'moderada',for:'forte'})[d.n]})`:'')});
+  if(m.conf!=null&&m.conf<=6)S.push({t:'conf',lvl:m.conf<=4?'bad':'warn',txt:`Confiança para as próximas 4 semanas: ${m.conf}/10`});
+  if(m.hab===0)S.push({t:'hab',lvl:'warn',txt:'Hábito combinado: quase nunca'});
+  // sugestões para o plano
+  if(L.includes('peito')||L.includes('coracao'))D.push(['bad','Não aumentes a intensidade até haver parecer médico. Usa a ponte com o médico na ficha do cliente.']);
+  else if(out.length||sa.doente)D.push(['warn',(sa.doente?'Com febre ou sintomas fortes, pausa até melhorar e retoma mais leve. ':'')+(out.length?'Repete o PAR-Q+ completo na próxima sessão e adapta os exercícios.':'')]);
+  if(h.dias){const sp=h.dias<=3?'corpo inteiro em cada sessão (cada músculo ≥ 2×/semana; Schoenfeld et al., 2016)':h.dias===4?'divisão superior/inferior':'superior/inferior com 1 a 2 sessões extra, ou empurrar/puxar/pernas';
+    if(pl.prev&&h.dias!==pl.prev)D.push(['warn',`Passa o plano de ${pl.prev} para ${h.dias} dias por semana: ${sp}.`]);else if(ade!=null&&ade<.8)D.push(['warn',`Mantém ${h.dias} dias, mas trata a barreira principal${(pl.bar||[]).filter(z=>z!=='nada').length?': '+pl.bar.filter(z=>z!=='nada').map(z=>ACBAR[z]||z).join(', '):''}.`])}
+  if(h.min&&h.min<=30)D.push(['','Sessões de até 30 min: prioriza multiarticulares, 2 a 3 séries e superséries de músculos opostos para poupar tempo.']);
+  const pesado=es.rpe>=8||es.dif==='dificil';
+  if(pesado&&(bem!=null&&bem<=3||(b.sono!=null&&b.sono<6)))D.push(['warn','Esforço alto com recuperação fraca: semana de descarga (menos 30 a 50% de séries, mesma técnica) antes de voltar a progredir.']);
+  else if(pesado)D.push(['','Treinos sentidos como muito duros: baixa 1 a 2 séries por exercício ou deixa 2 a 3 repetições na reserva (RIR).']);
+  else if(es.dif==='facil'||(es.rpe!=null&&es.rpe<=4))D.push(['ok','Treinos fáceis demais: sobe a carga 2 a 10% quando chega ao topo das repetições com boa técnica (ACSM, 2009).']);
+  else if(es.prog==='nao')D.push(['','Não progrediu: confirma se regista as cargas e se o RIR alvo está claro. Dupla progressão (primeiro repetições, depois carga) simplifica.']);
+  if(es.ex)D.push(['warn',`Exercício referido pelo cliente: “${es.ex}”. Troca ou adapta.`]);
+  if(b.sono!=null&&b.sono<7)D.push(['',`Dorme ${String(b.sono).replace('.',',')} h: a recomendação para adultos é 7 h ou mais (Watson et al., 2015). Evita subir o volume enquanto o sono estiver curto.`]);
+  if((A.rot||{}).mex==='menos')D.push(['','Mexe-se menos fora do treino: combina uma meta de passos ou caminhadas curtas.']);
+  if(m.ali!=null&&m.ali<=2)D.push(['','Alimentação a correr mal: combina um passo pequeno e concreto (por exemplo, proteína em todas as refeições).']);
+  if(m.obj==='mudar')D.push(['warn',`Quer mudar o objetivo: “${m.objT}”. Revê o plano e a próxima reavaliação.`]);
+  if(m.sat!=null&&m.sat<=5)D.push(['warn',`Satisfação com o progresso ${m.sat}/10: mostra-lhe a evolução da ficha e combina uma meta curta e mensurável.`]);
+  if(m.plano)D.push(['',`Pedido do cliente para o plano: “${m.plano}”.`]);
+  return {S,D,bem,ade}}
+function acompSinais(c,S){const Z=(ENT&&ENT.acomp||[]).filter(z=>z.k===c.k&&!z.del).sort((a,b)=>a.data<b.data?-1:1).at(-1);if(!Z||Z.data<addDays(today(),-30))return;
+  const T=new Set(S.map(s=>s.t));acompAnalise(Z,c).S.forEach(s=>{if(!T.has(s.t)||s.lvl==='bad'){S.push({...s,txt:s.txt+' (acompanhamento)'});T.add(s.t)}})}
+const acDisp=h=>[h.dias?`${h.dias} ${h.dias===1?'dia':'dias'} × ${h.min===60?'1 h ou +':(h.min||'?')+' min'}`:'',(h.wd||[]).length?h.wd.map(w=>ACWD[w]).join(', '):'',(h.h||[]).length?h.h.map(z=>ACHOR[z]).join(', '):'',ACLOC[h.loc]||''].filter(Boolean).join(' · ');
+
+function acompVer(id){const a=(ENT.acomp||[]).find(z=>z.id===id);if(!a)return;const c=clientesAtivos().find(z=>z.k===a.k)||{k:a.k,nome:a.nome,pn:String(a.nome).split(/\s+/)[0],x:{}};
+  const A=a.ac||{},pl=A.pl||{},es=A.esf||{},b=A.bem||{},h=A.hor||{},sa=A.sau||{},m=A.mot||{},r=A.rot||{},{S,D,bem,ade}=acompAnalise(a,c);
+  const ult=LIST.filter(y=>kNome(y.nome)===a.k&&y.peso!=null).sort((x,y)=>x.data<y.data?1:-1)[0],dp=A.peso!=null&&ult?A.peso-ult.peso:null;
+  const cl=(v,lo,hi)=>v==null?'':v<=lo?'bad':v>=hi?'ok':'',K=[['Treinos/semana',pl.prev?`${pl.feitos??'–'} de ${pl.prev}`:'–',ade==null?'':ade<.5?'bad':ade<.8?'':'ok'],['Esforço (0–10)',es.rpe??'–',es.rpe>=8?'bad':''],['Bem-estar',bem!=null?f1(bem)+'/5':'–',cl(bem,2.4,4)],['Sono',b.sono!=null?String(b.sono).replace('.',',')+' h':'–',b.sono!=null&&b.sono<7?'bad':''],['Confiança',m.conf!=null?m.conf+'/10':'–',cl(m.conf,6,8)],['Satisfação',m.sat!=null?m.sat+'/10':'–',cl(m.sat,5,8)]];
+  if(A.peso!=null)K.push(['Peso (casa)',f1(A.peso)+' kg',dp!=null?'':'',dp!=null?`${dp>0?'+':''}${f1(dp)} kg desde ${dPT(ult.data)}`:'']);
+  const B=(t,v)=>v?`<li><span>${t}</span><b>${v}</b></li>`:'';const W=['Quase nunca','Às vezes','Na maioria','Sempre'],F=['','Esgotado','Cansado','Normal','Bem','Cheio'];
+  const tel=String(c.x&&c.x.tel||'').replace(/\D/g,'').replace(/^(9\d{8})$/,'351$1'),top=S[0]&&ACAO[S[0].t]?ACAO[S[0].t][2]:`Olá {n}! Obrigado pelo acompanhamento. Vou ajustar o teu plano ao que me disseste e envio-te as alterações.`;
+  $('setBox').innerHTML=`<span class="lvl">ACOMPANHAMENTO EM CASA · ${esc(dPT(a.data))}</span><h3 id="setT">${esc(a.nome)}</h3>
+   ${S.length?`<div class="acS">${S.map(s=>`<p class="${s.lvl}"><b>${esc((ACAO[s.t]||[s.t])[0])}</b> ${esc(s.txt)}</p>`).join('')}</div>`:'<p class="acOk">Sem sinais de alerta: está a correr bem.</p>'}
+   <div class="acK">${K.map(([t,v,k,s])=>`<div class="${k}"><small>${t}</small><b>${esc(String(v))}</b>${s?`<em>${esc(s)}</em>`:''}</div>`).join('')}</div>
+   ${D.length?`<h4 class="acH">O que ajustar no plano</h4><ul class="acD">${D.map(([l,t])=>`<li class="${l}">${esc(t)}</li>`).join('')}</ul>`:''}
+   <h4 class="acH">Disponibilidade daqui para a frente</h4><p class="acDisp">${esc(acDisp(h))||'–'}${(h.mat||[]).length&&h.loc!=='gin'?`<small>Em casa tem: ${esc(h.mat.map(z=>({halt:'halteres ou kettlebell',elas:'elásticos',banco:'banco',nada:'nada'})[z]||z).join(', '))}</small>`:''}</p>
+   <details class="acR"><summary>Todas as respostas</summary><ul class="rsm">
+    ${B('Correu no geral',['','Mal','Mais ou menos','Bem','Muito bem'][pl.corr]||'')}${B('O que fez falhar',(pl.bar||[]).filter(z=>z!=='nada').map(z=>ACBAR[z]).join(', ')||((pl.bar||[]).includes('nada')?'não falhou':''))}
+    ${B('Exercícios',({facil:'fáceis demais',certo:'na medida certa',dificil:'difíceis demais'})[es.dif])}${B('Subiu cargas ou repetições',({sim:'sim, na maioria',alguns:'em alguns',nao:'não'})[es.prog])}
+    ${B('Energia · sono · stress',[b.en,b.so,b.st].map(v=>v??'–').join(' · ')+' (5 = melhor)')}${B('Dores musculares · humor',[b.dm,b.hu].map(v=>v??'–').join(' · '))}
+    ${B('Rotina',(r.mud||[]).filter(z=>z!=='nada').map(z=>ACROT[z]).join(', ')||'sem mudanças')}${B('Detalhe',esc(r.txt||''))}${B('Fora do treino mexe-se',({menos:'menos',igual:'o mesmo',mais:'mais'})[r.mex])}
+    ${B('Saúde',(sa.L||[]).filter(z=>ACSAU[z]).map(z=>ACSAU[z]).join('; ')||'sem alterações')}${B('O que aconteceu',esc(sa.txt||''))}
+    ${B('Alimentação',m.ali!=null?m.ali+'/5':'')}${B('Hábito combinado',m.hab!=null?W[m.hab]:'')}${B('Objetivo',m.obj==='mudar'?'quer mudar: '+esc(m.objT):m.obj==='sim'?'mantém':'')}
+   </ul></details>
+   ${A.nota?`<blockquote class="acN">“${esc(A.nota)}”</blockquote>`:''}
+   <p class="rgN">Respostas do cliente, sem testes físicos: servem para ajustar o plano, não substituem a reavaliação. Bem-estar ao estilo do índice de Hooper (1 a 5, 5 = melhor); esforço na escala CR-10 (Foster et al., 2001).</p>
+   <div class="mbtns">${tel?`<a class="btnL" target="_blank" rel="noopener" href="https://wa.me/${tel}?text=${encodeURIComponent(top.replace('{n}',c.pn||''))}">Responder no WhatsApp</a>`:''}<button type="button" data-acfi="${esc(a.nome)}">Ver ficha</button><button class="pri" data-x>Fechar</button></div>`;
+  $('setModal').classList.add('on');if(!a.visto){a.visto=true;a.upd=Date.now();entGravar(true)}
+  $('setBox').querySelector('[data-acfi]').onclick=e=>{$('setModal').classList.remove('on');abrirFicha(e.target.dataset.acfi)}}
+
+/* lista em “Entre avaliações” */
+function acompLista(){const w=$('entWrap');if(!w||w.hidden||!ENT)return;const L=(ENT.acomp||[]).filter(z=>!z.del&&(!z.visto||z.data>=addDays(today(),-14))).sort((a,b)=>a.data<b.data?1:-1).slice(0,8);
+  let box=$('acL');if(!L.length){if(box)box.remove();return}if(!box){const h=w.querySelector('.preH');(h||w.firstChild)?(h||w.firstElementChild).insertAdjacentHTML('afterend','<div id="acL" class="acL"></div>'):w.insertAdjacentHTML('afterbegin','<div id="acL" class="acL"></div>');box=$('acL')}
+  box.innerHTML=`<h4 class="entT">Acompanhamentos em casa <small>(${L.filter(z=>!z.visto).length} por ver)</small></h4>${L.map(a=>{const Z=acompAnalise(a,{}),s=Z.S[0];return `<div class="acI${a.visto?'':' novo'}"><p><b>${esc(a.nome)}</b><small>${esc(dPT(a.data))} · ${Z.ade!=null?`fez ${a.ac.pl.feitos} de ${a.ac.pl.prev} treinos/semana`:'sem plano previsto'}${s?` · <span class="${s.lvl}">${esc((ACAO[s.t]||[s.t])[0])}</span>`:' · tudo bem'}</small></p><button type="button" class="${a.visto?'':'pri'}" data-acv="${a.id}">${a.visto?'Rever':'Ver'}</button></div>`}).join('')}`}
+{const _eu=entUI;entUI=async function(){await _eu();try{acompLista()}catch(e){reportError(e)}}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-acv],[data-fi-ac]');if(!b)return;acompVer(b.dataset.acv||b.dataset.fiAc)});
+
+/* botão rápido na lista de reavaliações e na ficha: “Acompanhamento” abre o envio já com o tipo certo */
+function acompNovo(nome){distNovo.modo='acomp';distNovo(nome)}
 /* v19: fontes e versões */
 var FONTES_REV='2026-12-27';
 var FONTES=[
+ ['Esforço da sessão','A new approach to monitoring exercise training (session RPE, escala CR-10)','Foster et al., J Strength Cond Res 15(1):109–115','2001','https://pubmed.ncbi.nlm.nih.gov/11708692/'],
+ ['Bem-estar subjetivo','Monitoring the athlete training response: subjective self-reported measures trump commonly used objective measures','Saw, Main & Gastin, Br J Sports Med 50(5):281–291','2016','https://doi.org/10.1136/bjsports-2015-094758'],
+ ['Sono em adultos','Recommended amount of sleep for a healthy adult (AASM e SRS)','Watson et al., Sleep 38(6):843–844','2015','https://doi.org/10.5665/sleep.4716'],
  ['Teste do degrau','YMCA Fitness Testing and Assessment Manual, 4.ª ed.: teste do degrau de 3 minutos (30,5 cm, 96 bpm)','Golding, YMCA of the USA','2000','https://www.ymca.org'],
  ['Pregas (4 locais)','Body fat assessed from total body density and its estimation from skinfold thickness','Durnin & Womersley, Br J Nutr 32(1):77–97','1974','https://doi.org/10.1079/BJN19740060'],
  ['Gordura só com fita','Relative fat mass (RFM) as a new estimator of whole-body fat percentage','Woolcott & Bergman, Sci Rep 8:10980','2018','https://doi.org/10.1038/s41598-018-29362-1'],
