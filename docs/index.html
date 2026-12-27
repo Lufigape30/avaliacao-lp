@@ -2,6 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
+<script>/* v47: tema escuro por omissão (a marca é preto e dourado); “Seguir o aparelho” nas Definições */try{if((localStorage.getItem('lp-tema')||'escuro')==='escuro')document.documentElement.style.colorScheme='dark'}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Avaliação LP</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -39,7 +40,7 @@ input,select,button{font:inherit;font-size:16px;color:inherit}
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gAur" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v46.1 · ONLINE</span><span id="gClk">--:--:--</span></div>
+<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v47 · ONLINE</span><span id="gClk">--:--:--</span></div>
 <div class="gTel tr"><span id="gDate" aria-hidden="true"></span><span aria-hidden="true">TORRES VEDRAS</span></div>
 <div class="gTel bl" aria-hidden="true"><span>PROTOCOLO</span><b>PAR-Q+ 2025 · ACSM 2026</b></div>
 <div class="gTel br" aria-hidden="true"><span>ENCRIPTAÇÃO</span><b>PBKDF2 · SHA-256</b></div>
@@ -1137,6 +1138,41 @@ button.fiChip{cursor:pointer}.fiChip.online{border-color:var(--gold);color:var(-
 .rcBox button{min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line)!important;background:none!important;color:inherit!important;font:600 14px Montserrat,sans-serif;cursor:pointer}
 .rcOk{margin:12px 0}.rcAj{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px}.rcAj summary{cursor:pointer;font-weight:600;color:var(--gold)}
 .rcPerigo{width:100%;min-height:48px;margin-top:10px;border-radius:12px;border:1px solid var(--bad)!important;background:none!important;color:var(--bad)!important;font:700 14px Montserrat,sans-serif;cursor:pointer}.rcPerigo:disabled{opacity:.4;cursor:not-allowed}
+/* ===== v47: acabamento visual ===== */
+/* escala tipográfica: nenhum rótulo abaixo de 11 px; rótulos de campo 11,5 px */
+label.f,div.f{font-size:11.5px!important;letter-spacing:.1em!important}
+.res h3,.fuh small,.exV small,.hst,.evo figcaption,.brand small,.gFoot{font-size:11.5px}
+.hero small,.apt .avg span,.tag,.plt th,.fa small,#prev b,.sldL,.sldR,.pbox header small,#cohMsg b{font-size:11px}
+.asum small,.srcG small,.plg small,.vres small,.cmdG,.gDest small{font-size:10.5px}
+/* Clientes: secções */
+.cliFer{margin-top:18px;padding-top:6px}.cliH{margin:18px 0 10px;font:600 11.5px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.rvLote[hidden],.bakW[hidden]{display:none!important}
+/* avaliações: ações principais + ⋯ */
+.hMais{position:relative;display:inline-block}.hMais>summary{list-style:none;cursor:pointer;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);display:grid;place-items:center;font-size:18px;line-height:1;color:inherit}
+.hMais>summary::-webkit-details-marker{display:none}.hMais[open]>summary{border-color:var(--gold);color:var(--gold)}
+.hMn{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:210px;display:grid;gap:2px;padding:6px;border-radius:14px;border:1px solid var(--line);background:var(--card);box-shadow:0 18px 40px -14px rgba(0,0,0,.6)}
+.hMn button{all:unset;display:block;padding:11px 12px;border-radius:9px;font:500 14px Montserrat,sans-serif;cursor:pointer;color:var(--ink)}.hMn button:hover,.hMn button:focus-visible{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.hMn button[data-d]{color:var(--bad)}
+.hc header .rgB{background:none!important;border:1px solid var(--line)!important;color:var(--mute)!important}
+/* reavaliações: só o principal a dourado */
+.rv>div button:not(.rvTag):not(.fiNome){background:none!important;border:1px solid var(--line)!important;color:var(--ink)!important;font-weight:600}
+.rv>div button.rvPri:not(.rvTag):not(.fiNome){background:var(--goldg)!important;border:0!important;color:#111!important;font-weight:700}
+/* Definições no telemóvel: rótulo em cima, escolha a toda a largura */
+@media(max-width:560px){.setG label{display:grid!important;grid-template-columns:1fr!important;gap:8px!important}.setG select{width:100%!important;min-height:46px}}
+/* telemóvel: Essencial/Completo no menu ⋯ */
+#bModoM{display:none}
+@media(max-width:640px){body.passo .etT{display:none!important}#bModoM{display:block}}
+/* exemplo mais discreto no telemóvel */
+@media(max-width:640px){.demoB,#demoBan{padding:10px 12px!important;gap:8px!important}}
+
+#vCli:has(#histWrap[hidden]) .cliFer{display:none}
+.cliFer .hbar{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:1100px){.negC svg{max-height:130px;width:100%}}
+@media(min-width:700px) and (max-width:1100px){.negG{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#hist .hMais .hMn{position:absolute!important;right:0;left:auto;top:calc(100% + 6px);display:grid!important;grid-template-columns:1fr!important;gap:2px!important;padding:6px!important;margin:0!important;border:1px solid var(--line)!important;border-radius:14px!important;background:var(--card)!important;box-shadow:0 18px 40px -14px rgba(0,0,0,.7)!important;min-width:220px;flex-direction:column}
+#hist .hMais .hMn button{all:unset;display:block!important;width:auto!important;padding:12px 14px!important;border-radius:9px;font:500 15px Montserrat,sans-serif;color:var(--ink);cursor:pointer;text-align:left;box-sizing:border-box}
+#hist .hMais .hMn button[data-d]{color:var(--bad)}
+@media(max-width:640px){#hist .hMais .hMn{position:fixed!important;left:12px;right:12px;top:auto;bottom:calc(96px + env(safe-area-inset-bottom));z-index:58;min-width:0}}
 </style>
 <script>/* v39: registo de erros técnicos. Nunca guarda textos entre aspas, números longos, e-mails nem endereços completos. */
 window.__lpErr=(()=>{const K='lp-erros',V='v42',ler=()=>{try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return []}};
@@ -1760,7 +1796,7 @@ const putLocal=()=>{LIST.sort((x,y)=>x.data<y.data?1:-1);store(LIST)};
   const tm=setTimeout(()=>fail('Sem ligação à nuvem: a guardar só neste aparelho por agora.'),10000);
   try{
     const db=await window.claude?.use?.('db'),us=await window.claude?.use?.('user'),uid=us&&await us.id();
-    if(!db||!uid){clearTimeout(tm);return fail('Guardado neste tablet. Faz uma cópia de segurança para a Drive com regularidade.')}
+    if(!db||!uid){clearTimeout(tm);return fail('Guardado neste aparelho. Faz uma cópia de segurança para a Drive com regularidade.')}
     COL=db.collection('data/users/'+uid);let first=true;
     COL.onSnapshot(async snap=>{
       if(snap.metadata.fromCache)return;
@@ -3057,6 +3093,7 @@ function abrirDef(){const op=(k,v,t)=>`<option value="${v}"${PREF(k,'')===String
   <div class="setG"><label><span>Campos<small>Essencial: só o indispensável; o resto fica em “Mais opções”</small></span><select data-k="lp-modo">${op('lp-modo','ess','Essencial')}${op('lp-modo','full','Completo')}</select></label>
   <label><span>Ajuda em cada etapa<small>“Como fazer esta etapa”</small></span><select data-k="lp-ajuda">${op('lp-ajuda','1','Mostrar')}${op('lp-ajuda','0','Esconder')}</select></label>
   <label><span>Vista<small>Um passo de cada vez, em qualquer aparelho</small></span><select data-k="lp-cockpit"><option value="1"${PREF('lp-cockpit','1')!=='0'?' selected':''}>Um passo de cada vez</option><option value="0"${PREF('lp-cockpit','1')==='0'?' selected':''}>Tudo seguido</option></select></label>
+  <label><span>Tema<small>Escuro: preto e dourado em todo o lado</small></span><select data-k="lp-tema"><option value="escuro"${PREF('lp-tema','escuro')!=='auto'?' selected':''}>Escuro</option><option value="auto"${PREF('lp-tema','escuro')==='auto'?' selected':''}>Seguir o aparelho</option></select></label>
   <label><span>Ecrã inteiro ao entrar<small>Precisa de um toque teu (o PIN serve)</small></span><select data-k="lp-fs"><option value="1"${PREF('lp-fs','1')!=='0'?' selected':''}>Sim</option><option value="0"${PREF('lp-fs','1')==='0'?' selected':''}>Não</option></select></label>
   <label><span>Apresentação de entrada<small>A versão completa com a mensagem animada</small></span><select data-k="lp-intro-modo">${op('lp-intro-modo','dia','Uma vez por dia').replace('value="dia"','value="dia"'+(PREF('lp-intro-modo','dia')==='dia'?' selected':''))}${op('lp-intro-modo','sempre','Sempre')}${op('lp-intro-modo','nunca','Sempre rápida')}</select></label>
   <label><span>Bloqueio automático<small>Volta ao PIN sem atividade</small></span><select data-k="lp-idle">${[5,15,30,60,0].map(m=>`<option value="${m}"${String(PREF('lp-idle','15'))===String(m)?' selected':''}>${m?m+' minutos':'Nunca'}</option>`).join('')}</select></label>
@@ -4576,6 +4613,33 @@ $('setModal').addEventListener('click',async e=>{const b=e.target.closest('[data
       const rc=rcNovo();await V.novoRec(rc);await rcSubirChave();await V.gravar('sb-meta',null);SB.conflito=null;acesso('Recomeçou a nuvem a partir deste aparelho');
       await sincronizar();rcMostrar(rc,'A nuvem recomeçou com os dados deste aparelho. Nos outros aparelhos, abre Definições › Nuvem LP e escreve este código para os voltar a juntar. ')}}
   catch(x){say('Não foi possível concluir ('+x.message+'). Verifica a internet e tenta de novo.');b.disabled=false}});
+/* v47: acabamento visual.
+   - Tema escuro por omissão (opção “Seguir o aparelho” nas Definições).
+   - Clientes arrumado por prioridade: números → enviar ao cliente → precisa de atenção → reavaliações → clientes → cópias.
+   - Cada avaliação mostra só “Abrir” e “PDF cliente”; o resto fica em ⋯ (menos ruído, as mesmas ações).
+   - Reavaliações: um só botão dourado por linha (o principal).
+   - Telemóvel: Essencial/Completo passa para o menu ⋯ da barra de baixo, para a etapa caber numa linha. */
+document.addEventListener('change',e=>{const s=e.target.closest&&e.target.closest('[data-k=lp-tema]');if(s)document.documentElement.style.colorScheme=s.value==='auto'?'':'dark'});
+/* Clientes: ordem e secções */
+(function(){const v=$('vCli');if(!v)return;const neg=$('negWrap'),pre=$('preWrap'),rv=$('reavWrap'),hw=$('histWrap');
+  const fer=document.createElement('section');fer.id='cliFer';fer.className='cliFer';fer.innerHTML='<h3 class="cliH">Cópias e exportação</h3>';
+  const sy=$('sync'),hb=hw&&hw.querySelector('.hbar');if(hw&&hw.parentNode){hw.after(fer);if(hb)fer.appendChild(hb);if(sy)fer.appendChild(sy);const h=hw.querySelector('h3');if(h)h.textContent='Todos os clientes';fer.hidden=false}
+  if(pre&&neg)neg.after(pre);
+  const mover=()=>{const b=$('bakW');if(b&&b.parentNode!==fer)fer.insertBefore(b,fer.children[1]||null);const en=$('entWrap');if(en&&rv&&en.nextElementSibling!==rv&&pre)pre.after(en)};
+  mover();new MutationObserver(mover).observe(v,{childList:true,subtree:false});setTimeout(mover,1500)})();
+/* Clientes: ações de cada avaliação em ⋯ */
+const _hist47=hist;hist=function(){_hist47.apply(this,arguments);
+  document.querySelectorAll('#hist section.hc>div').forEach(r=>{if(r.querySelector('.hMais'))return;const m=[...r.querySelectorAll('[data-sh],[data-p],[data-g],[data-em],[data-pc],[data-d]')];if(!m.length)return;
+    const d=document.createElement('details');d.className='hMais';d.innerHTML='<summary aria-label="Mais ações">⋯</summary><div class="hMn"></div>';m.forEach(b=>d.lastChild.appendChild(b));r.appendChild(d)})};
+document.addEventListener('click',e=>{document.querySelectorAll('.hMais[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.hMn button'))d.open=false})});
+/* Reavaliações: um só botão principal por linha */
+const _reavUI47=reavUI;reavUI=function(){_reavUI47.apply(this,arguments);document.querySelectorAll('#rv>div').forEach(d=>{const B=[...d.querySelectorAll('button:not(.rvTag):not(.fiNome)')];B.forEach(b=>b.classList.remove('rvPri'));
+  const pri=B.find(b=>b.dataset.distNome&&!b.classList.contains('rvSec'))||B.find(b=>b.dataset.r!=null&&!b.classList.contains('rvSec'))||B.find(b=>b.dataset.r!=null);pri&&pri.classList.add('rvPri')})};
+/* Telemóvel: Essencial/Completo no menu ⋯ */
+(function(){const mn=$('bSave2')&&$('bSave2').parentElement;if(!mn)return;const b=document.createElement('button');b.type='button';b.id='bModoM';mn.appendChild(b);
+  const pinta=()=>{const full=PREF('lp-modo','ess')==='full';b.textContent=full?'Mostrar só o essencial':'Mostrar todos os campos'};pinta();
+  b.onclick=()=>{const full=PREF('lp-modo','ess')==='full',t=document.querySelector(`.etM [data-modo="${full?'ess':'full'}"]`);if(t)t.click();else{SETP('lp-modo',full?'ess':'full');aplicaModo()}setTimeout(pinta,50);b.closest('details')&&(b.closest('details').open=false)};
+  new MutationObserver(pinta).observe(document.body,{attributes:true,attributeFilter:['class']})})();
 /* v19: fontes e versões */
 var FONTES_REV='2026-12-25';
 var FONTES=[

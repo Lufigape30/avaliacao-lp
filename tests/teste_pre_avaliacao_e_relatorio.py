@@ -91,7 +91,7 @@ try:
   # completa e guarda, depois partilha
   A.evaluate("(()=>{const s=(i,v)=>{const e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))};s('peso','64');s('altura','165');s('cintura','78');s('p_tricipite','18');s('p_suprailiaca','16');s('p_coxa','24')})()");A.wait_for_timeout(500)
   A.click("#bSave");A.wait_for_timeout(1500);print("guardar:",A.inner_text("#msg"))
-  A.click("#tCl");A.wait_for_timeout(400);A.click("[data-sh]");A.wait_for_timeout(1500);rlink=A.input_value(".lnkT");print("relatório:",rlink[:60],"…",len(rlink))
+  A.click("#tCl");A.wait_for_timeout(400);A.locator("#hist .hMais summary").first.click();A.click("[data-sh]");A.wait_for_timeout(1500);rlink=A.input_value(".lnkT");print("relatório:",rlink[:60],"…",len(rlink))
   print("servidor vê a chave?",rlink.split('.')[-1] in json.dumps(PART))
   C.goto("about:blank");C.goto(rlink.replace("http://localhost:8792/",BASE));C.wait_for_timeout(1800);rel_h1=C.inner_text("h1");print("rel:",rel_h1);C.screenshot(path="/tmp/rel1.png",full_page=True)
   # revogar

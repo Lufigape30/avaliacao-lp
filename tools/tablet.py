@@ -64,7 +64,7 @@ window.__lpFotoStore={ids:async()=>Object.keys(await IDB.all()),
 r("say('Fotos indisponíveis aqui: abre a app no claude.ai.')","say('Este navegador não permite guardar fotos.')")
 
 # texto de estado do histórico
-r("return fail('Nuvem indisponível aqui: o histórico fica só neste aparelho.')","return fail('Guardado neste tablet. Faz uma cópia de segurança para a Drive com regularidade.')")
+r("return fail('Nuvem indisponível aqui: o histórico fica só neste aparelho.')","return fail('Guardado neste aparelho. Faz uma cópia de segurança para a Drive com regularidade.')")
 # (botões de cópia já vêm da versão PC)
 
 # Premium Coach e Gmail não existem fora do Claude

@@ -46,7 +46,7 @@ try:
     assert "Tudo o que é essencial" in A.inner_text("#fimF"),A.inner_text("#fimF");A.click("#bFimG");A.wait_for_timeout(700);assert A.evaluate("__lpList().length")==1
     A.click("#bPlano");A.wait_for_timeout(300);assert "NÃO iniciar" not in A.inner_text("#plBox");A.click("#plX")
     # completo passa por todos
-    A.click("[data-modo=full]");A.evaluate("secAtiva('sec-cli')");P=[at()]
+    (A.click("[data-modo=full]") if A.is_visible("[data-modo=full]") else (A.click("details.more summary"),A.click("#bModoM")));A.evaluate("secAtiva('sec-cli')");P=[at()]
     while A.is_visible("#bSeg"):seg(True);P.append(at());ok()
     assert len(P)==11,P
     # registo incompleto: segundo toque guarda e fica marcado

@@ -253,3 +253,38 @@ button.fiChip{cursor:pointer}.fiChip.online{border-color:var(--gold);color:var(-
 .rcBox button{min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line)!important;background:none!important;color:inherit!important;font:600 14px Montserrat,sans-serif;cursor:pointer}
 .rcOk{margin:12px 0}.rcAj{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px}.rcAj summary{cursor:pointer;font-weight:600;color:var(--gold)}
 .rcPerigo{width:100%;min-height:48px;margin-top:10px;border-radius:12px;border:1px solid var(--bad)!important;background:none!important;color:var(--bad)!important;font:700 14px Montserrat,sans-serif;cursor:pointer}.rcPerigo:disabled{opacity:.4;cursor:not-allowed}
+/* ===== v47: acabamento visual ===== */
+/* escala tipográfica: nenhum rótulo abaixo de 11 px; rótulos de campo 11,5 px */
+label.f,div.f{font-size:11.5px!important;letter-spacing:.1em!important}
+.res h3,.fuh small,.exV small,.hst,.evo figcaption,.brand small,.gFoot{font-size:11.5px}
+.hero small,.apt .avg span,.tag,.plt th,.fa small,#prev b,.sldL,.sldR,.pbox header small,#cohMsg b{font-size:11px}
+.asum small,.srcG small,.plg small,.vres small,.cmdG,.gDest small{font-size:10.5px}
+/* Clientes: secções */
+.cliFer{margin-top:18px;padding-top:6px}.cliH{margin:18px 0 10px;font:600 11.5px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.rvLote[hidden],.bakW[hidden]{display:none!important}
+/* avaliações: ações principais + ⋯ */
+.hMais{position:relative;display:inline-block}.hMais>summary{list-style:none;cursor:pointer;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);display:grid;place-items:center;font-size:18px;line-height:1;color:inherit}
+.hMais>summary::-webkit-details-marker{display:none}.hMais[open]>summary{border-color:var(--gold);color:var(--gold)}
+.hMn{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:210px;display:grid;gap:2px;padding:6px;border-radius:14px;border:1px solid var(--line);background:var(--card);box-shadow:0 18px 40px -14px rgba(0,0,0,.6)}
+.hMn button{all:unset;display:block;padding:11px 12px;border-radius:9px;font:500 14px Montserrat,sans-serif;cursor:pointer;color:var(--ink)}.hMn button:hover,.hMn button:focus-visible{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.hMn button[data-d]{color:var(--bad)}
+.hc header .rgB{background:none!important;border:1px solid var(--line)!important;color:var(--mute)!important}
+/* reavaliações: só o principal a dourado */
+.rv>div button:not(.rvTag):not(.fiNome){background:none!important;border:1px solid var(--line)!important;color:var(--ink)!important;font-weight:600}
+.rv>div button.rvPri:not(.rvTag):not(.fiNome){background:var(--goldg)!important;border:0!important;color:#111!important;font-weight:700}
+/* Definições no telemóvel: rótulo em cima, escolha a toda a largura */
+@media(max-width:560px){.setG label{display:grid!important;grid-template-columns:1fr!important;gap:8px!important}.setG select{width:100%!important;min-height:46px}}
+/* telemóvel: Essencial/Completo no menu ⋯ */
+#bModoM{display:none}
+@media(max-width:640px){body.passo .etT{display:none!important}#bModoM{display:block}}
+/* exemplo mais discreto no telemóvel */
+@media(max-width:640px){.demoB,#demoBan{padding:10px 12px!important;gap:8px!important}}
+
+#vCli:has(#histWrap[hidden]) .cliFer{display:none}
+.cliFer .hbar{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:1100px){.negC svg{max-height:130px;width:100%}}
+@media(min-width:700px) and (max-width:1100px){.negG{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#hist .hMais .hMn{position:absolute!important;right:0;left:auto;top:calc(100% + 6px);display:grid!important;grid-template-columns:1fr!important;gap:2px!important;padding:6px!important;margin:0!important;border:1px solid var(--line)!important;border-radius:14px!important;background:var(--card)!important;box-shadow:0 18px 40px -14px rgba(0,0,0,.7)!important;min-width:220px;flex-direction:column}
+#hist .hMais .hMn button{all:unset;display:block!important;width:auto!important;padding:12px 14px!important;border-radius:9px;font:500 15px Montserrat,sans-serif;color:var(--ink);cursor:pointer;text-align:left;box-sizing:border-box}
+#hist .hMais .hMn button[data-d]{color:var(--bad)}
+@media(max-width:640px){#hist .hMais .hMn{position:fixed!important;left:12px;right:12px;top:auto;bottom:calc(96px + env(safe-area-inset-bottom));z-index:58;min-width:0}}
