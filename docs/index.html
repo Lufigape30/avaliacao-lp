@@ -1327,13 +1327,23 @@ body>header,nav.secnav,.abar,.res,.modal,.cmdk,#pista,.pPill,.msg,#lpGate,.compV
 .metSeg .sm{display:none}
 @media (max-width:640px){.metSeg{height:auto;flex-wrap:wrap}.metSeg label{flex:1 0 33.3%;min-height:44px;border-top:1px solid var(--line);margin-top:-1px}.metSeg label:nth-child(4){border-left:0}.metSeg label:nth-child(n+4){flex-basis:50%}}
 @media (max-width:1100px){.metSeg .lg{display:none}.metSeg .sm{display:inline}}
+
+/* ===== v50.1: postura com certeza e confirmação ===== */
+.posT tr.pend td:first-child b::after{content:" · por confirmar";font-weight:400;font-size:11.5px;color:var(--mute,#8a8478)}
+.posK{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.posK.k2{color:#4cbb7f}.posK.k1{color:#d6aa4a}.posK.k0{color:#d65a50}
+.posB2{margin:2px 0 12px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--gold,#c9a96e);background:transparent;color:var(--gold,#c9a96e);font:inherit;font-size:13px;cursor:pointer}
+@media (max-width:640px){.posT thead{display:none}.posT,.posT tbody{display:block;width:100%}
+ .posT tr{display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line,rgba(0,0,0,.08))}
+ .posT td{padding:0;border:0}.posT td:nth-child(1),.posT td:nth-child(5){grid-column:1/-1}
+ .posT .posC{min-height:40px;font-size:13px}.posT .posC input{width:20px;height:20px}}
 </style>
 </head>
 <body>
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gAur" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v50 · ONLINE</span><span id="gClk">--:--:--</span></div>
+<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v50.1 · ONLINE</span><span id="gClk">--:--:--</span></div>
 <div class="gTel tr"><span id="gDate" aria-hidden="true"></span><span aria-hidden="true">TORRES VEDRAS</span></div>
 <div class="gTel bl" aria-hidden="true"><span>PROTOCOLO</span><b>PAR-Q+ 2025 · ACSM 2026</b></div>
 <div class="gTel br" aria-hidden="true"><span>ENCRIPTAÇÃO</span><b>PBKDF2 · SHA-256</b></div>
@@ -4761,8 +4771,22 @@ const nivelP=(v,c)=>v<c[0]?0:v<c[1]?1:v<c[2]?2:3;
 async function poseCarregar(){if(POSE_P)return POSE_P;POSE_P=(async()=>{if(!window.Pose)await loadJs(POSEB+'pose.js');
   const p=new Pose({locateFile:f=>POSEB+f});p.setOptions({modelComplexity:1,smoothLandmarks:false,enableSegmentation:false,minDetectionConfidence:.5});await p.initialize();return p})();
   POSE_P.catch(()=>{POSE_P=null});return POSE_P}
-async function poseDetetar(url){const p=await poseCarregar(),img=new Image();img.src=url;await img.decode();
-  return await new Promise((ok,ko)=>{const t=setTimeout(()=>ko(new Error('tempo')),45000);p.onResults(r=>{clearTimeout(t);ok({lm:r.poseLandmarks?r.poseLandmarks.map(l=>[+l.x.toFixed(4),+l.y.toFixed(4),+l.visibility.toFixed(2)]):null,w:img.naturalWidth,h:img.naturalHeight})});p.send({image:img}).catch(e=>{clearTimeout(t);ko(e)})})}
+/* v50.1: leitura fixa. O detetor guardava o seguimento da foto anterior (modo vídeo), por isso cada análise dava valores diferentes.
+   Agora: reset antes de cada leitura e 3 leituras por foto (original, espelhada e com margem). A posição de cada ponto é a mediana
+   das 3 e a diferença entre leituras dá a certeza de cada medida. Com as mesmas fotos, o resultado é sempre igual. */
+const PSWAP=[0,4,5,6,1,2,3,8,7,10,9,12,11,14,13,16,15,18,17,20,19,22,21,24,23,26,25,28,27,30,29,32,31];
+async function poseLer(p,cv){if(p.reset)p.reset();return await new Promise((ok,ko)=>{const t=setTimeout(()=>ko(new Error('tempo')),45000);p.onResults(r=>{clearTimeout(t);ok(r.poseLandmarks||null)});p.send({image:cv}).catch(e=>{clearTimeout(t);ko(e)})})}
+async function poseDetetar(url){const p=await poseCarregar(),img=new Image();img.src=url;await img.decode();const w=img.naturalWidth,h=img.naturalHeight;
+  const tela=(f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.fillStyle='#808080';g.fillRect(0,0,w,h);f(g);return c};
+  const pd=.08,V=[
+    {cv:tela(g=>g.drawImage(img,0,0)),m:l=>l},
+    {cv:tela(g=>{g.translate(w,0);g.scale(-1,1);g.drawImage(img,0,0)}),m:L=>L.map((_,i)=>{const q=L[PSWAP[i]];return {x:1-q.x,y:q.y,visibility:q.visibility}})},
+    {cv:tela(g=>g.drawImage(img,w*pd,h*pd,w*(1-2*pd),h*(1-2*pd))),m:L=>L.map(q=>({x:(q.x-pd)/(1-2*pd),y:(q.y-pd)/(1-2*pd),visibility:q.visibility}))}];
+  const runs=[];for(const v of V){const L=await poseLer(p,v.cv);if(L)runs.push(v.m(L).map(l=>[l.x,l.y,l.visibility]))}
+  if(!runs.length)return {lm:null,runs:[],w,h};
+  const med=a=>{const b=[...a].sort((x,y)=>x-y);return b[Math.floor(b.length/2)]},r4=v=>+v.toFixed(4);
+  const lm=runs[0].map((_,i)=>[r4(med(runs.map(R=>R[i][0]))),r4(med(runs.map(R=>R[i][1]))),+Math.min(...runs.map(R=>R[i][2])).toFixed(2)]);
+  return {lm,runs,w,h}}
 
 /* ---------- medidas ---------- */
 function poseMedir(k,D){const L=D.lm,w=D.w,h=D.h;if(!L)return {erro:'Não encontrei uma pessoa na foto. Tira-a de corpo inteiro, com boa luz e fundo simples.'};
@@ -4770,7 +4794,7 @@ function poseMedir(k,D){const L=D.lm,w=D.w,h=D.h;if(!L)return {erro:'Não encont
   const tilt=(a,b)=>{let d=Math.abs(Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI);return d>90?180-d:d};
   // na foto de frente, o lado esquerdo da imagem é o lado direito do cliente; de costas, coincidem
   const lado=imgEsq=>k==='frente'?(imgEsq?'direito':'esquerdo'):(imgEsq?'esquerdo':'direito');
-  const A=[],add=(id,nome,val,un,c,dir,pts)=>{const lvl=nivelP(val,c);A.push({id,foto:k,nome,val:+val.toFixed(1),un,lvl,dir:lvl?dir:'',pts,on:true})};
+  const A=[],add=(id,nome,val,un,c,dir,pts)=>{const lvl=nivelP(val,c);A.push({id,foto:k,nome,val:+val.toFixed(1),un,lvl,dir:lvl?dir:'',pts,on:false})};
   if(k==='frente'||k==='costas'){
     if(!vis([11,12,23,24]))return {erro:'Não se veem bem os ombros e a anca. Repete de corpo inteiro, braços ao lado do corpo.'};
     const inc=(id,nome,i1,i2,parte)=>{const a=p(i1),b=p(i2),e=a.x<b.x?a:b,d=a.x<b.x?b:a,baixo=lado(e.y>d.y);add(id,nome,tilt(a,b),'°',[2,4,6],`${parte} ${baixo} mais baixo`,[i1,i2])};
@@ -4789,6 +4813,13 @@ function poseMedir(k,D){const L=D.lm,w=D.w,h=D.h;if(!L)return {erro:'Não encont
     if(vis([I[2],I[3],I[4]],.5)){const xl=hp.x+(an.x-hp.x)*(kn.y-hp.y)/((an.y-hp.y)||1),d=(kn.x-xl)*fw,g=Math.atan2(Math.abs(d),Math.abs(an.y-hp.y)/2)*180/Math.PI;
       if(d<0)add('joeH','Hiperextensão do joelho',g,'°',[5,10,15],'joelho para trás da linha anca–tornozelo',[I[2],I[3],I[4]])}}
   return {A}}
+/* certeza: quanto as 3 leituras concordam (e se dão o mesmo nível) */
+const PLIM={cab:[2,4,6],omb:[2,4,6],bac:[2,4,6],tro:[5,10,15],joe:[3,6,10],cabA:[2.5,4.5,6.5],ombA:[3,5,7],joeH:[5,10,15]};
+function poseCerteza(k,D,A){const R=(D.runs||[]).map(lm=>(poseMedir(k,{lm,w:D.w,h:D.h}).A||[]));
+  A.forEach(a=>{const vs=R.map(r=>{const z=r.find(q=>q.id===a.id);return z?z.val:null}).filter(v=>v!=null),c=PLIM[a.id]||[2,4,6];
+    if(vs.length<2){a.cert=1;a.var=null;return}const sp=Math.max(...vs)-Math.min(...vs),lv=new Set(vs.map(v=>nivelP(v,c)));a.var=+sp.toFixed(1);
+    a.cert=sp<=c[0]/2&&lv.size===1?2:sp<=c[0]?1:0})}
+const PCER=['Baixa','Média','Alta'];
 
 /* ---------- o que fazer: foco e exercícios, sempre opcionais para o treinador ---------- */
 const PCOR={
@@ -4809,29 +4840,33 @@ $('fotos').insertAdjacentHTML('afterend',`<div class="posW" id="posW" hidden><di
 function posUI(){const w=$('posW');if(!w)return;const tem=POSES.some(([k])=>FOTOS[k]);w.hidden=!tem&&!POST;if(w.hidden)return;R.postura=POST||null;
   const st=POST&&POSES.some(([k])=>FOTOS[k]&&POST.fotos&&POST.fotos[k]&&POST.fotos[k].id!==FOTOS[k]||FOTOS[k]&&!(POST.fotos||{})[k]);
   $('posGo').textContent=POST?(st?'Analisar de novo (há fotos novas)':'Analisar de novo'):'Analisar postura';$('posGo').classList.toggle('on',!POST||st);
-  if(!POST){$('posRes').innerHTML='<p class="posN">Tira as fotos de corpo inteiro, de pé, descalço, braços ao lado do corpo, câmara à altura da anca e direita (sem inclinar). Depois toca em <b>Analisar postura</b>: medimos ombros, bacia, cabeça, tronco e joelhos.</p>';return}
+  if(!POST){posUI.h='';$('posRes').innerHTML='<p class="posN">Tira as fotos de corpo inteiro, de pé, descalço, braços ao lado do corpo, câmara à altura da anca e direita (sem inclinar). Depois toca em <b>Analisar postura</b>: medimos ombros, bacia, cabeça, tronco e joelhos.</p>';return}
   const ant=posAnterior(R),va=(a)=>{const o=ant&&ant.postura.A.find(z=>z.id===a.id&&z.foto===a.foto);return o?`<small class="posAnt">antes ${String(o.val).replace('.',',')}${o.un}</small>`:''};
   const fotos=POSES.filter(([k])=>POST.fotos&&POST.fotos[k]);
-  $('posRes').innerHTML=`<div class="posG">${fotos.map(([k,l])=>{const F=POST.fotos[k];return `<figure class="posF"><div class="posI" data-pk="${k}"><img alt="${l}">${F.erro?'':posSVG(k)}</div><figcaption>${l}${F.erro?`<em>${esc(F.erro)}</em>`:''}</figcaption></figure>`}).join('')}</div>
-  ${POST.A.length?`<table class="posT"><thead><tr><th>O que medimos</th><th>Medida</th><th>Nível</th><th></th></tr></thead><tbody>${POST.A.map((a,i)=>`<tr class="${a.on?'':'off'}"><td><b>${esc(a.nome)}</b><small>${POSES.find(z=>z[0]===a.foto)[1]}${a.dir?' · '+esc(a.dir):''}</small></td><td>${String(a.val).replace('.',',')}${a.un}${va(a)}</td><td><span class="posL ${PCLS[a.lvl]}">${PNIV[a.lvl]}</span></td><td><label class="posC" title="Desmarca se a medição não estiver certa (roupa, pose, câmara)"><input type="checkbox" data-pi="${i}"${a.on?' checked':''}> confirmo</label></td></tr>`).join('')}</tbody></table>`:''}
-  ${posFoco(R).length?`<div class="posFo"><b>O que vai para o plano</b>${posFoco(R).map(f=>`<p><span class="posL ${PCLS[f.a.lvl]}">${PNIV[f.a.lvl]}</span> <b>${esc(f.foco)}</b>: ${f.ex.map(e=>esc(e[0])+' ('+e[1]+')').join('; ')}.${f.a.lvl===3?' <em>Acentuada: confirma presencialmente e considera encaminhar para fisioterapeuta.</em>':''}</p>`).join('')}</div>`:POST.A.length?'<p class="posN ok">Sem assimetrias relevantes nas medidas confirmadas.</p>':''}
-  <p class="posN">Níveis pelo erro de medição da fotogrametria (cerca de 1–2°) e pela linha de prumo (Kendall). É uma triagem para orientar o treino, não um diagnóstico: pequenas assimetrias são comuns e a postura parada por si só pouco prevê dor (Swain et al., 2020). Confirma cada achado com o cliente à frente.</p>`;
+  const html=`<div class="posG">${fotos.map(([k,l])=>{const F=POST.fotos[k];return `<figure class="posF"><div class="posI" data-pk="${k}"><img alt="${l}">${F.erro?'':posSVG(k)}</div><figcaption>${l}${F.erro?`<em>${esc(F.erro)}</em>`:''}</figcaption></figure>`}).join('')}</div>
+  ${POST.A.length?`<table class="posT"><thead><tr><th>O que medimos</th><th>Medida</th><th>Nível</th><th>Certeza</th><th></th></tr></thead><tbody>${POST.A.map((a,i)=>`<tr class="${a.lvl&&!a.on?'pend':''}"><td><b>${esc(a.nome)}</b><small>${POSES.find(z=>z[0]===a.foto)[1]}${a.dir?' · '+esc(a.dir):''}</small></td><td>${String(a.val).replace('.',',')}${a.un}${va(a)}</td><td><span class="posL ${PCLS[a.lvl]}">${PNIV[a.lvl]}</span></td><td>${a.cert==null?'<small class="posAnt">–</small>':`<span class="posK k${a.cert}" title="Diferença entre as 3 leituras: ${String(a.var??'–').replace('.',',')}${a.un}">${PCER[a.cert]}</span>`}</td><td>${a.lvl?`<label class="posC" title="Marca depois de confirmares com o cliente à frente (roupa, pose e câmara podem enganar)"><input type="checkbox" data-pi="${i}"${a.on?' checked':''}> ${a.on?'confirmado':'confirmo'}</label>`:'<small class="posAnt">nada a confirmar</small>'}</td></tr>`).join('')}</tbody></table>
+  ${POST.A.some(a=>a.lvl&&!a.on&&a.cert===2)?`<button type="button" class="posB2" id="posOkAlta">Confirmar os de certeza alta (${POST.A.filter(a=>a.lvl&&!a.on&&a.cert===2).length})</button>`:''}`:''}
+  ${posFoco(R).length?`<div class="posFo"><b>O que vai para o plano</b>${posFoco(R).map(f=>`<p><span class="posL ${PCLS[f.a.lvl]}">${PNIV[f.a.lvl]}</span> <b>${esc(f.foco)}</b>: ${f.ex.map(e=>esc(e[0])+' ('+e[1]+')').join('; ')}.${f.a.lvl===3?' <em>Acentuada: confirma presencialmente e considera encaminhar para fisioterapeuta.</em>':''}</p>`).join('')}</div>`:POST.A.some(a=>a.lvl&&!a.on)?`<p class="posN">${POST.A.filter(a=>a.lvl&&!a.on).length} achado(s) por confirmar: só entram no plano e no relatório do cliente depois de os confirmares.</p>`:POST.A.length?'<p class="posN ok">Sem assimetrias relevantes.</p>':''}
+  <p class="posN">Cada foto é lida 3 vezes (original, espelhada e com margem): usamos a mediana e a certeza mostra quanto as leituras concordam. Com as mesmas fotos, o resultado é sempre igual. Níveis pelo erro de medição da fotogrametria (cerca de 1–2°) e pela linha de prumo (Kendall). É uma triagem para orientar o treino, não um diagnóstico: pequenas assimetrias são comuns e a postura parada por si só pouco prevê dor (Swain et al., 2020). Confirma cada achado com o cliente à frente: só os confirmados vão para o plano e para o relatório do cliente.</p>`;
+  if(posUI.h===html&&$('posRes').firstChild)return;posUI.h=html;$('posRes').innerHTML=html;
   fotos.forEach(async([k])=>{const im=$('posRes').querySelector(`[data-pk="${k}"] img`);if(im){const u=await fotoData(FOTOS[k]||POST.fotos[k].id);if(u)im.src=u}})}
 function posSVG(k){const F=POST.fotos[k];if(!F||!F.lm)return '';const L=F.lm,ar=F.h/F.w,X=i=>L[i][0]*100,Y=i=>L[i][1]*100*ar,ln=(a,b,c)=>L[a]&&L[b]?`<line x1="${X(a)}" y1="${Y(a)}" x2="${X(b)}" y2="${Y(b)}" class="${c}"/>`:'';
-  const A=POST.A.filter(a=>a.foto===k&&a.on),cl=id=>{const a=A.find(z=>z.id===id);return a?'l'+PCLS[a.lvl]:'lbase'};let s='';
+  const A=POST.A.filter(a=>a.foto===k&&(a.on||!a.lvl)),cl=id=>{const a=A.find(z=>z.id===id);return a?'l'+PCLS[a.lvl]:'lbase'};let s='';
   if(k!=='lado'){s+=ln(7,8,cl('cab'))+ln(11,12,cl('omb'))+ln(23,24,cl('bac'));const mx=(L[27][0]+L[28][0])/2*100;s+=`<line x1="${mx}" y1="0" x2="${mx}" y2="${100*ar}" class="lprumo"/>`;if(k==='frente')s+=ln(23,25,cl('joe'))+ln(25,27,cl('joe'))+ln(24,26,cl('joe'))+ln(26,28,cl('joe'))}
   else{const sE=[7,11,23,25,27].reduce((q,i)=>q+L[i][2],0),sD=[8,12,24,26,28].reduce((q,i)=>q+L[i][2],0),I=sE>=sD?[7,11,23,25,27]:[8,12,24,26,28],ax=L[I[4]][0]*100;
     s+=`<line x1="${ax}" y1="0" x2="${ax}" y2="${100*ar}" class="lprumo"/>`+ln(I[0],I[1],cl('cabA'))+ln(I[1],I[2],cl('ombA'))+ln(I[2],I[3],cl('joeH'))+ln(I[3],I[4],cl('joeH'))}
   const P=k==='lado'?[0,7,8,11,12,23,24,25,26,27,28]:[7,8,11,12,23,24,25,26,27,28];s+=P.filter(i=>L[i][2]>=.4).map(i=>`<circle cx="${X(i)}" cy="${Y(i)}" r="1.1"/>`).join('');
   return `<svg viewBox="0 0 100 ${100*ar}" preserveAspectRatio="none">${s}</svg>`}
-$('posW').addEventListener('change',e=>{const i=e.target.dataset.pi;if(i==null||!POST)return;POST.A[+i].on=e.target.checked;sujo=true;posUI();try{guardarRascunho()}catch(x){}});
+$('posW').addEventListener('change',e=>{const i=e.target.dataset.pi;if(i==null||!POST)return;POST.A[+i].on=e.target.checked;sujo=true;calc();try{guardarRascunho()}catch(x){}});
+$('posW').addEventListener('click',e=>{if(e.target.id!=='posOkAlta'||!POST)return;POST.A.forEach(a=>{if(a.lvl&&a.cert===2)a.on=true});sujo=true;calc();try{guardarRascunho()}catch(x){}say('Confirmados os achados de certeza alta. Revê os outros com o cliente à frente.')});
 $('posGo').onclick=async()=>{const b=$('posGo'),ks=POSES.filter(([k])=>FOTOS[k]);if(!ks.length){say('Tira primeiro pelo menos uma foto.');return}
   b.disabled=true;const t0=b.textContent;b.textContent='A preparar a análise…';
-  try{const N={data:today(),ver:'MediaPipe Pose (full)',fotos:{},A:[]},ant=POST;
+  try{const N={data:today(),ver:'MediaPipe Pose (full) · 3 leituras',fotos:{},A:[]},ant=POST;
     for(const [k,l] of ks){b.textContent=`A analisar: ${l.toLowerCase()}…`;const u=await fotoData(FOTOS[k]);if(!u){N.fotos[k]={id:FOTOS[k],erro:'Não foi possível abrir a foto.'};continue}
-      const D=await poseDetetar(u),M=poseMedir(k,D);N.fotos[k]={id:FOTOS[k],w:D.w,h:D.h,lm:D.lm,erro:M.erro||''};(M.A||[]).forEach(a=>{const o=ant&&ant.A&&ant.A.find(z=>z.id===a.id&&z.foto===a.foto&&ant.fotos[a.foto]&&ant.fotos[a.foto].id===FOTOS[a.foto]);if(o)a.on=o.on;N.A.push(a)})}
+      const D=await poseDetetar(u),M=poseMedir(k,D);if(M.A)poseCerteza(k,D,M.A);N.fotos[k]={id:FOTOS[k],w:D.w,h:D.h,lm:D.lm,erro:M.erro||''};(M.A||[]).forEach(a=>{const o=ant&&ant.A&&ant.A.find(z=>z.id===a.id&&z.foto===a.foto&&ant.fotos[a.foto]&&ant.fotos[a.foto].id===FOTOS[a.foto]);if(o)a.on=o.on;N.A.push(a)})}
     POST=N;sujo=true;calc();try{guardarRascunho()}catch(x){}acesso('Analisou a postura nas fotos',R.nome);
-    const n=N.A.filter(a=>a.lvl>=1).length;say(n?`Análise feita: ${n} assimetria${n>1?'s':''} a confirmar.`:'Análise feita: sem assimetrias relevantes.');$('posW').scrollIntoView({behavior:'smooth',block:'start'})}
+    const n=N.A.filter(a=>a.lvl>=1).length,ig=ant&&ant.A&&N.A.length===ant.A.length&&N.A.every(a=>{const o=ant.A.find(z=>z.id===a.id&&z.foto===a.foto);return o&&o.val===a.val});
+    say(ig?'Mesmas fotos, mesmo resultado: nada mudou.':n?`Análise feita: ${n} assimetria${n>1?'s':''} por confirmar.`:'Análise feita: sem assimetrias relevantes.');$('posW').scrollIntoView({behavior:'smooth',block:'start'})}
   catch(e){say(/lib|Failed|network|fetch/i.test(String(e&&e.message||e))?'Sem ligação para carregar o detetor de postura. Liga a internet uma vez e tenta de novo.':'Não foi possível analisar neste aparelho ('+String(e&&e.message||e).slice(0,60)+').')}
   finally{b.disabled=false;if(b.textContent.startsWith('A '))b.textContent=t0;posUI()}};
 {const _c=calc;calc=function(){const r=_c.apply(this,arguments);try{posUI()}catch(e){}return r}}
@@ -4852,7 +4887,7 @@ LP.on('registo:antes',x=>{POST=x&&x.postura||null});
 /* ---------- relatórios ---------- */
 function posPDFTec(x,H,P,T){const P0=x.postura;if(!P0||!P0.A||!P0.A.length)return;const ant=posAnterior(x);
   H('Análise postural (fotografias)');
-  T(['Medida','Foto','Valor','Nível','Observação'],P0.A.map(a=>{const o=ant&&ant.postura.A.find(z=>z.id===a.id&&z.foto===a.foto);return [a.nome,POSES.find(z=>z[0]===a.foto)[1],`${String(a.val).replace('.',',')}${a.un}${o?` (antes ${String(o.val).replace('.',',')}${o.un})`:''}`,a.on?PNIV[a.lvl]:'Não confirmado',a.dir||'–']}));
+  T(['Medida','Foto','Valor','Nível','Observação'],P0.A.map(a=>{const o=ant&&ant.postura.A.find(z=>z.id===a.id&&z.foto===a.foto);return [a.nome,POSES.find(z=>z[0]===a.foto)[1],`${String(a.val).replace('.',',')}${a.un}${o?` (antes ${String(o.val).replace('.',',')}${o.un})`:''}`,a.on||!a.lvl?PNIV[a.lvl]:'Por confirmar',a.dir||'–']}));
   const F=posFoco(x);if(F.length){P('Foco no plano: '+F.map(f=>`${f.foco} (${f.ex.map(e=>e[0].toLowerCase()).join('; ')})`).join(' · '),{fs:8.5})}
   P(`Deteção automática (MediaPipe Pose) confirmada pelo avaliador. Níveis: erro da fotogrametria ~1–2° (Ferreira et al., 2010; 2011) e linha de prumo (Kendall et al., 2005). Triagem, não diagnóstico; a postura estática pouco prevê dor (Swain et al., 2020).`,{fs:7.5,c:[120,120,120]})}
 async function posPDFCli(x,o){const P0=x.postura;if(!P0||!P0.A||!P0.A.length)return;const {doc,H,P,room,M,CW}=o,F=posFoco(x),ant=posAnterior(x);
@@ -4860,12 +4895,12 @@ async function posPDFCli(x,o){const P0=x.postura;if(!P0||!P0.A||!P0.A.length)ret
   if(ks.length){const cols=ks.length,cw=Math.min(52,(CW-(cols-1)*5)/cols);let ih=0;const imgs=[];for(const [k,l] of ks){const u=await fotoData(x.fotos[k]);imgs.push([k,l,u]);const F0=P0.fotos[k];ih=Math.max(ih,cw*F0.h/F0.w)}
     room(ih+34);H('A tua postura');const y0=o.y;imgs.forEach(([k,l,u],q)=>{const F0=P0.fotos[k],x0=M+q*(cw+5),hh=cw*F0.h/F0.w,L=F0.lm,X=i=>x0+L[i][0]*cw,Y=i=>y0+L[i][1]*hh;
       try{if(u)doc.addImage(u,'JPEG',x0,y0,cw,hh)}catch(e){}
-      const A=P0.A.filter(a=>a.foto===k&&a.on),cor=id=>{const a=A.find(z=>z.id===id);return a?[[76,187,127],[214,170,74],[224,140,60],[214,90,80]][a.lvl]:[226,196,133]};
+      const A=P0.A.filter(a=>a.foto===k&&(a.on||!a.lvl)),cor=id=>{const a=A.find(z=>z.id===id);return a?[[76,187,127],[214,170,74],[224,140,60],[214,90,80]][a.lvl]:[226,196,133]};
       const ln=(a,b,id)=>{doc.setDrawColor(...cor(id));doc.setLineWidth(.6);doc.line(X(a),Y(a),X(b),Y(b))};
       if(k!=='lado'){ln(11,12,'omb');ln(23,24,'bac');if(L[7][2]>.4&&L[8][2]>.4)ln(7,8,'cab')}else{const sE=[7,11,23].reduce((s,i)=>s+L[i][2],0),sD=[8,12,24].reduce((s,i)=>s+L[i][2],0),I=sE>=sD?[7,11,23,25,27]:[8,12,24,26,28];ln(I[0],I[1],'cabA');ln(I[1],I[2],'ombA');ln(I[2],I[3],'joeH');ln(I[3],I[4],'joeH')}
       doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(90,90,90);doc.text(W(l),x0,y0+hh+4)});o.y=y0+ih+7}
   if(!ks.length){room(40);H('A tua postura')}
-  const A=P0.A.filter(a=>a.on);
+  const A=P0.A.filter(a=>a.on||!a.lvl);
   doc.autoTable({startY:o.y,head:[['O que medimos','Hoje',ant?'Antes':'','Nível']].map(r=>r.map(W)),body:A.map(a=>{const p=ant&&ant.postura.A.find(z=>z.id===a.id&&z.foto===a.foto);return [W(a.nome+(a.dir?' ('+a.dir+')':'')),`${String(a.val).replace('.',',')}${a.un}`,p?`${String(p.val).replace('.',',')}${p.un}`:'',W(PNIV[a.lvl])]}),
     theme:'plain',margin:{left:M,right:M},styles:{font:'helvetica',fontSize:9,cellPadding:1.6,textColor:[50,50,50]},headStyles:{fontStyle:'bold',textColor:[110,110,110]},
     didParseCell:d=>{if(d.section==='body'&&d.column.index===3){const l=A[d.row.index].lvl;d.cell.styles.textColor=[[60,150,100],[170,130,40],[200,110,40],[190,70,60]][l];d.cell.styles.fontStyle='bold'}}});
@@ -4874,6 +4909,7 @@ async function posPDFCli(x,o){const P0=x.postura;if(!P0||!P0.A||!P0.A.length)ret
   else P('Sem assimetrias relevantes: vamos manter o equilíbrio com treino dos dois lados por igual.');
   P('Pequenas diferenças entre lados são normais e comuns. Medimos para equilibrar o treino, não para diagnosticar.',{fs:8.5,c:[120,120,120]})}
 function posSnap(x){const A=posAtivos(x);if(!x.postura||!x.postura.A||!x.postura.A.length)return null;return {A:A.map(a=>({nome:a.nome,dir:a.dir,lvl:a.lvl,txt:PNIV[a.lvl]})),foco:posFoco(x).map(f=>({foco:f.foco,ex:f.ex.slice(0,2).map(e=>e[0])})),ok:!A.length}}
+window.__lpPose={detetar:poseDetetar,medir:poseMedir};
 /* v44.1: no PC (sem ecrã tátil) a assinatura com o rato dá lugar à confirmação do avaliador, com nome, data e hora.
    No tablet e no telemóvel mantém-se a assinatura com o dedo. O RGPD não exige assinatura manuscrita: exige que o
    responsável consiga demonstrar o consentimento (art. 7.º, n.º 1) e que, para dados de saúde, ele seja explícito (art. 9.º, n.º 2, al. a). */
