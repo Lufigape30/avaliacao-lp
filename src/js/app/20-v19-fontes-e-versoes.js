@@ -1,6 +1,10 @@
 /* v19: fontes e versões */
 var FONTES_REV='2026-12-28';
 var FONTES=[
+ ['Sarcopenia','Sarcopenia: revised European consensus on definition and diagnosis (EWGSOP2)','Cruz-Jentoft et al., Age Ageing 48(1):16–31','2019','https://doi.org/10.1093/ageing/afy169'],
+ ['Sarcopenia','SARC-F: a simple questionnaire to rapidly diagnose sarcopenia','Malmstrom & Morley, J Am Med Dir Assoc 14(8):531–532','2013','https://doi.org/10.1016/j.jamda.2013.05.018'],
+ ['Sarcopenia','International Clinical Practice Guidelines for Sarcopenia (ICFSR): treino de força como primeira linha','Dent et al., J Nutr Health Aging 22(10):1148–1161','2018','https://doi.org/10.1007/s12603-018-1139-9'],
+ ['Sarcopenia','Short Physical Performance Battery: protocolo da marcha de 4 m e dos 5 levantamentos da cadeira','Guralnik et al., J Gerontol 49(2):M85–M94','1994','https://doi.org/10.1093/geronj/49.2.M85'],
  ['Risco cardiovascular','SCORE2 risk prediction algorithms: new models to estimate 10-year risk of cardiovascular disease in Europe','SCORE2 working group and ESC Cardiovascular risk collaboration, Eur Heart J 42(25):2439–2454','2021','https://doi.org/10.1093/eurheartj/ehab309'],
  ['Risco cardiovascular','2021 ESC Guidelines on cardiovascular disease prevention in clinical practice (categorias de risco por idade)','Visseren et al., Eur Heart J 42(34):3227–3337','2021','https://doi.org/10.1093/eurheartj/ehab484'],
  ['Risco cardiovascular','SCORE2-OP: risco em pessoas com 70 ou mais anos (calculadora oficial HeartScore)','SCORE2-OP working group, Eur Heart J 42(25):2455–2467','2021','https://doi.org/10.1093/eurheartj/ehab312'],

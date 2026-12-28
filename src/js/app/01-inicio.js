@@ -363,6 +363,12 @@ const CATS=[
   {id:'walk',nome:'Andar 6 minutos',why:'Resistência aeróbia funcional.',
    como:['Percurso retangular de 45,7 m marcado de 4,57 em 4,57 m.','Andar o mais depressa possível (sem correr) durante 6 minutos.','Registar a distância total em metros.'],
    inp:[['t_walk','Distância','m',1]],f:(v,c)=>!(v.t_walk>0)?null:{val:f0(v.t_walk)+' m',...sftRes('walk',v.t_walk,c)}},
+  {id:'sts5',nome:'Levantar 5 vezes da cadeira (tempo)',why:'Força das pernas pelo critério europeu da sarcopenia (EWGSOP2): mais de 15 s indica força baixa. Alternativa à preensão quando o punho não deixa.',
+   como:['Cadeira de 43 cm sem braços, encostada à parede; braços cruzados no peito.','Ao sinal, levantar até ficar direito e sentar, 5 vezes, o mais depressa possível, sem usar os braços.','Parar o cronómetro quando fica de pé pela 5.ª vez (protocolo SPPB).'],
+   inp:[['t_sts5','Tempo','s',0.1]],f:(v,c)=>!(v.t_sts5>0)?null:(()=>{const low=v.t_sts5>15;return{val:f1(v.t_sts5)+' s',score:c.a>=60?(low?2:4):null,lab:c.a<60?'Limiar definido para 60+: compara contigo':low?'Força baixa (> 15 s, EWGSOP2)':'Normal (até 15 s)',exp:'Limiar EWGSOP2: 15 s para 5 repetições.'}})()},
+  {id:'marcha',nome:'Velocidade da marcha (4 m)',why:'Mede o desempenho físico: a 0,8 m/s ou menos, o critério europeu considera a sarcopenia grave.',
+   como:['Marcar 4 m no chão, com a partida parada na primeira linha.','Andar ao ritmo habitual (não o mais depressa possível) até passar a linha dos 4 m.','Cronometrar até o primeiro pé passar a linha final. 2 tentativas; registar a melhor (protocolo SPPB).'],
+   inp:[['t_marcha','Melhor tempo','s',0.1]],f:(v,c)=>!(v.t_marcha>0)?null:(()=>{const ms=4/v.t_marcha,low=ms<=0.8;return{val:ms.toFixed(2).replace('.',',')+' m/s',score:c.a>=60?(low?1:4):null,lab:c.a<60?'Limiar definido para 60+: compara contigo':low?'Desempenho baixo (≤ 0,8 m/s)':'Normal (> 0,8 m/s)',exp:`${f1(v.t_marcha)} s em 4 m. Limiar EWGSOP2: 0,8 m/s.`}})()},
   {id:'tug',nome:'Sentado, caminhar 2,44 m e voltar',why:'Agilidade e equilíbrio dinâmico.',
    como:['Sentado numa cadeira, com um cone a 2,44 m.','Ao sinal, levantar, contornar o cone e voltar a sentar o mais depressa possível.','2 tentativas; registar a melhor (menor tempo).'],
    inp:[['t_tug','Melhor tempo','s',0.1]],f:(v,c)=>!(v.t_tug>0)?null:{val:f1(v.t_tug)+' s',...sftRes('tug',v.t_tug,c,true)}}
@@ -398,12 +404,15 @@ function recomendar(c){
   set('sr',!sen,sen?'Opcional: obriga a sentar no chão.':'Flexibilidade da cadeia posterior.');
   set('bal',a>=40,a>=40?'O equilíbrio começa a diminuir a partir dos 40.':'Opcional: raramente é uma limitação nesta idade.');
   ['chair','arm','walk','tug'].forEach(id=>set(id,sen,sen?'Bateria de autonomia funcional para 60+.':'Bateria pensada para 60+.'));
+  {const z=typeof sarcPasso==='function'?sarcPasso():{},gp=$('t_grip')&&$('t_grip').value!=='';
+   set('sts5',sen&&(z.rastreio||z.forcaBaixa)&&!gp,!sen?'Opcional: o limiar só existe para 60+.':gp?'A preensão já mede a força: faz este só se quiseres confirmar nas pernas.':z.rastreio?'Rastreio SARC-F positivo: mede a força (este ou a preensão).':'Opcional: alternativa à preensão para medir a força.');
+   set('marcha',sen&&!!z.provavel,!sen?'Opcional: o limiar só existe para 60+.':z.provavel?'Força baixa: a velocidade da marcha diz se a sarcopenia é grave.':'Só é preciso se a força estiver baixa (EWGSOP2).')}
   /* v42: as dores mudam os testes. Regra prudente nossa (não é um protocolo publicado): não testar em esforço a zona que dói */
   const D=$('ad_dor')?$('ad_dor').value.split(',').filter(z=>AD_ZON[z]):[],forte=D.length&&$('ad_dorN').value==='for',tem=(...z)=>D.filter(q=>z.includes(q)).map(q=>AD_ZON[q].toLowerCase()).join(' e ');
   const tira=(ids,z,t)=>{if(z)ids.forEach(id=>{if(R[id].ok)R[id]={ok:false,why:`Dor (${z}): ${t}`}})},perna=tem('joe','tor','anc','lom');
   if(perna&&(R.cooper.ok||R.step.ok)&&!forte)R.rockport={ok:true,why:`Dor (${perna}): a caminhar em vez de correr. Para se a dor aumentar.`};
   tira(['cooper'],perna,'evita a corrida.');tira(['flex'],tem('omb','pun','cot','cer'),'não testar até ao máximo.');tira(['step','salto'],perna,'evita impacto e degrau.');tira(['mcg'],tem('omb','cot'),'a prancha lateral carrega o ombro.');tira(['grip'],tem('pun','cot'),'evita apertar com força máxima.');tira(['rm'],D.length?D.map(q=>AD_ZON[q].toLowerCase()).join(' e '):'','deixa as cargas altas para quando passar.');
-  if(forte){tira(['rockport','walk','chair','tug','dsq','bal'],perna,'é forte, não testar esta zona.');tira(['shm','arm'],tem('omb','cot','cer'),'é forte, não testar esta zona.');tira(['sr','sor','mcg'],tem('lom','anc'),'é forte, não testar esta zona.')}
+  if(forte){tira(['rockport','walk','chair','tug','dsq','bal','sts5','marcha'],perna,'é forte, não testar esta zona.');tira(['shm','arm'],tem('omb','cot','cer'),'é forte, não testar esta zona.');tira(['sr','sor','mcg'],tem('lom','anc'),'é forte, não testar esta zona.')}
   return R;
 }
 /* v50: YMCA 3 min step test. FC de recuperação [limite de "bom" ou melhor, início de "abaixo da média"] por idade 18–25, 26–35, 36–45, 46–55, 56–65, >65 */

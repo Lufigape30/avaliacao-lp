@@ -1442,13 +1442,26 @@ button.lk{background:none;border:0;color:var(--gold,#c9a96e);text-decoration:und
 .cmMd{margin:10px 0 0;padding:10px 12px;border-radius:12px;border:1px solid rgba(214,90,80,.45);font-size:13.5px}
 @media (max-width:640px){.cmG .cmW{grid-column:1/-1}}
 .cmL small,.cmV small{text-transform:none;letter-spacing:0;color:inherit;font-size:11.5px;opacity:.65}.cmV b{font-size:15px;font-weight:600}.cmV li{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.cmL li.ok{opacity:.8}
+/* ===== v55: sarcopenia (EWGSOP2) ===== */
+.sarc{margin:14px 0 4px;border:1px solid var(--line);border-radius:18px;padding:14px 16px;background:linear-gradient(180deg,rgba(201,169,110,.06),transparent 70%)}
+.srH{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.srH h4{margin:0;font-size:16px}.srH small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.srP{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;counter-reset:sp}
+.srP li{counter-increment:sp;border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;position:relative;min-width:0}
+.srP li b{font-size:12.5px;display:flex;align-items:center;gap:6px}.srP li b::before{content:counter(sp);width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;font-size:10.5px;background:rgba(255,255,255,.08)}
+.srP li span{font-size:12px;opacity:.8;overflow-wrap:anywhere}.srP li.g{border-color:rgba(76,187,127,.45)}.srP li.g b::before{background:#4cbb7f;color:#111}.srP li.n{border-color:rgba(214,170,74,.5)}.srP li.n b::before{background:#d6aa4a;color:#111}.srP li.r{border-color:rgba(214,90,80,.55)}.srP li.r b::before{background:#d65a50;color:#111}.srP li.na{opacity:.6}
+.srQ{border-top:1px solid var(--line);padding:6px 0}.srQ>summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0;display:flex;justify-content:space-between;gap:8px;list-style:none}.srQ>summary::-webkit-details-marker{display:none}.srQ>summary::after{content:"▾";opacity:.6}.srQ[open]>summary::after{content:"▴"}
+.srQ>summary span{font-weight:500;font-size:12.5px;opacity:.85;margin-left:auto}.srQ>summary span.g{color:#4cbb7f;opacity:1}.srQ>summary span.n{color:#d6aa4a;opacity:1}
+.sfR{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px 14px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}.sfR span{font-size:13.5px}
+.sfB{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.sfB button{min-height:44px;padding:4px 8px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;font:500 12.5px/1.25 Montserrat,sans-serif;cursor:pointer;text-align:center}.sfB button.on{background:var(--gold,#c9a96e);border-color:var(--gold,#c9a96e);color:#111;font-weight:600}
+.srR{border-radius:12px;padding:10px 12px;border:1px solid var(--line);display:flex;flex-direction:column;gap:3px;margin-top:8px}.srR b{font-size:14.5px}.srR span{font-size:13px;line-height:1.45;opacity:.9}.srR.g{border-color:rgba(76,187,127,.5)}.srR.g b{color:#4cbb7f}.srR.n{border-color:rgba(214,170,74,.5)}.srR.n b{color:#d6aa4a}.srR.r{border-color:rgba(214,90,80,.55)}.srR.r b{color:#d65a50}.srI{font-size:12px!important;color:var(--gold)}
+@media (max-width:760px){.srP{grid-template-columns:repeat(2,minmax(0,1fr))}.sfR{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gAur" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v54 · ONLINE</span><span id="gClk">--:--:--</span></div>
+<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v55 · ONLINE</span><span id="gClk">--:--:--</span></div>
 <div class="gTel tr"><span id="gDate" aria-hidden="true"></span><span aria-hidden="true">TORRES VEDRAS</span></div>
 <div class="gTel bl" aria-hidden="true"><span>PROTOCOLO</span><b>PAR-Q+ 2025 · ACSM 2026</b></div>
 <div class="gTel br" aria-hidden="true"><span>ENCRIPTAÇÃO</span><b>PBKDF2 · SHA-256</b></div>
@@ -2461,6 +2474,12 @@ const CATS=[
   {id:'walk',nome:'Andar 6 minutos',why:'Resistência aeróbia funcional.',
    como:['Percurso retangular de 45,7 m marcado de 4,57 em 4,57 m.','Andar o mais depressa possível (sem correr) durante 6 minutos.','Registar a distância total em metros.'],
    inp:[['t_walk','Distância','m',1]],f:(v,c)=>!(v.t_walk>0)?null:{val:f0(v.t_walk)+' m',...sftRes('walk',v.t_walk,c)}},
+  {id:'sts5',nome:'Levantar 5 vezes da cadeira (tempo)',why:'Força das pernas pelo critério europeu da sarcopenia (EWGSOP2): mais de 15 s indica força baixa. Alternativa à preensão quando o punho não deixa.',
+   como:['Cadeira de 43 cm sem braços, encostada à parede; braços cruzados no peito.','Ao sinal, levantar até ficar direito e sentar, 5 vezes, o mais depressa possível, sem usar os braços.','Parar o cronómetro quando fica de pé pela 5.ª vez (protocolo SPPB).'],
+   inp:[['t_sts5','Tempo','s',0.1]],f:(v,c)=>!(v.t_sts5>0)?null:(()=>{const low=v.t_sts5>15;return{val:f1(v.t_sts5)+' s',score:c.a>=60?(low?2:4):null,lab:c.a<60?'Limiar definido para 60+: compara contigo':low?'Força baixa (> 15 s, EWGSOP2)':'Normal (até 15 s)',exp:'Limiar EWGSOP2: 15 s para 5 repetições.'}})()},
+  {id:'marcha',nome:'Velocidade da marcha (4 m)',why:'Mede o desempenho físico: a 0,8 m/s ou menos, o critério europeu considera a sarcopenia grave.',
+   como:['Marcar 4 m no chão, com a partida parada na primeira linha.','Andar ao ritmo habitual (não o mais depressa possível) até passar a linha dos 4 m.','Cronometrar até o primeiro pé passar a linha final. 2 tentativas; registar a melhor (protocolo SPPB).'],
+   inp:[['t_marcha','Melhor tempo','s',0.1]],f:(v,c)=>!(v.t_marcha>0)?null:(()=>{const ms=4/v.t_marcha,low=ms<=0.8;return{val:ms.toFixed(2).replace('.',',')+' m/s',score:c.a>=60?(low?1:4):null,lab:c.a<60?'Limiar definido para 60+: compara contigo':low?'Desempenho baixo (≤ 0,8 m/s)':'Normal (> 0,8 m/s)',exp:`${f1(v.t_marcha)} s em 4 m. Limiar EWGSOP2: 0,8 m/s.`}})()},
   {id:'tug',nome:'Sentado, caminhar 2,44 m e voltar',why:'Agilidade e equilíbrio dinâmico.',
    como:['Sentado numa cadeira, com um cone a 2,44 m.','Ao sinal, levantar, contornar o cone e voltar a sentar o mais depressa possível.','2 tentativas; registar a melhor (menor tempo).'],
    inp:[['t_tug','Melhor tempo','s',0.1]],f:(v,c)=>!(v.t_tug>0)?null:{val:f1(v.t_tug)+' s',...sftRes('tug',v.t_tug,c,true)}}
@@ -2496,12 +2515,15 @@ function recomendar(c){
   set('sr',!sen,sen?'Opcional: obriga a sentar no chão.':'Flexibilidade da cadeia posterior.');
   set('bal',a>=40,a>=40?'O equilíbrio começa a diminuir a partir dos 40.':'Opcional: raramente é uma limitação nesta idade.');
   ['chair','arm','walk','tug'].forEach(id=>set(id,sen,sen?'Bateria de autonomia funcional para 60+.':'Bateria pensada para 60+.'));
+  {const z=typeof sarcPasso==='function'?sarcPasso():{},gp=$('t_grip')&&$('t_grip').value!=='';
+   set('sts5',sen&&(z.rastreio||z.forcaBaixa)&&!gp,!sen?'Opcional: o limiar só existe para 60+.':gp?'A preensão já mede a força: faz este só se quiseres confirmar nas pernas.':z.rastreio?'Rastreio SARC-F positivo: mede a força (este ou a preensão).':'Opcional: alternativa à preensão para medir a força.');
+   set('marcha',sen&&!!z.provavel,!sen?'Opcional: o limiar só existe para 60+.':z.provavel?'Força baixa: a velocidade da marcha diz se a sarcopenia é grave.':'Só é preciso se a força estiver baixa (EWGSOP2).')}
   /* v42: as dores mudam os testes. Regra prudente nossa (não é um protocolo publicado): não testar em esforço a zona que dói */
   const D=$('ad_dor')?$('ad_dor').value.split(',').filter(z=>AD_ZON[z]):[],forte=D.length&&$('ad_dorN').value==='for',tem=(...z)=>D.filter(q=>z.includes(q)).map(q=>AD_ZON[q].toLowerCase()).join(' e ');
   const tira=(ids,z,t)=>{if(z)ids.forEach(id=>{if(R[id].ok)R[id]={ok:false,why:`Dor (${z}): ${t}`}})},perna=tem('joe','tor','anc','lom');
   if(perna&&(R.cooper.ok||R.step.ok)&&!forte)R.rockport={ok:true,why:`Dor (${perna}): a caminhar em vez de correr. Para se a dor aumentar.`};
   tira(['cooper'],perna,'evita a corrida.');tira(['flex'],tem('omb','pun','cot','cer'),'não testar até ao máximo.');tira(['step','salto'],perna,'evita impacto e degrau.');tira(['mcg'],tem('omb','cot'),'a prancha lateral carrega o ombro.');tira(['grip'],tem('pun','cot'),'evita apertar com força máxima.');tira(['rm'],D.length?D.map(q=>AD_ZON[q].toLowerCase()).join(' e '):'','deixa as cargas altas para quando passar.');
-  if(forte){tira(['rockport','walk','chair','tug','dsq','bal'],perna,'é forte, não testar esta zona.');tira(['shm','arm'],tem('omb','cot','cer'),'é forte, não testar esta zona.');tira(['sr','sor','mcg'],tem('lom','anc'),'é forte, não testar esta zona.')}
+  if(forte){tira(['rockport','walk','chair','tug','dsq','bal','sts5','marcha'],perna,'é forte, não testar esta zona.');tira(['shm','arm'],tem('omb','cot','cer'),'é forte, não testar esta zona.');tira(['sr','sor','mcg'],tem('lom','anc'),'é forte, não testar esta zona.')}
   return R;
 }
 /* v50: YMCA 3 min step test. FC de recuperação [limite de "bom" ou melhor, início de "abaixo da média"] por idade 18–25, 26–35, 36–45, 46–55, 56–65, >65 */
@@ -3196,6 +3218,7 @@ async function gerarPDF(x,ret){
   try{posPDFTec(x,H,P,T)}catch(e){}
   try{ohsPDFTec(x,H,P,T)}catch(e){}
   try{cmPDFTec(x,H,P,T)}catch(e){}
+  try{sarcPDFTec(x,H,P,T)}catch(e){}
   if(x.fotos&&Object.keys(x.fotos).length)P(`Fotografias de progresso registadas (${Object.keys(x.fotos).length}), com autorização do cliente; não incluídas neste relatório por privacidade.`,{fs:8.5,c:[90,90,90]});
   if(x.obs){H('Observações do avaliador');P(x.obs);y+=2}
   const sp=supPDF(x);if(sp){H('Suplementação (orientação geral)');
@@ -3349,6 +3372,7 @@ async function gerarPDFCliente(x,ret){
   try{await posPDFCli(x,{doc,H,P,room,M,CW,get y(){return y},set y(v){y=v}})}catch(e){}
   try{ohsPDFCli(x,{doc,H,P,room,M,CW,get y(){return y},set y(v){y=v}})}catch(e){}
   try{cmPDFCli(x,{doc,H,P,room,M,CW,get y(){return y},set y(v){y=v}})}catch(e){}
+  try{sarcPDFCli(x,{doc,H,P,room,M,CW,get y(){return y},set y(v){y=v}})}catch(e){}
   // metas
   if(x.meta&&(x.meta.txt||x.meta.pct!=null||x.meta.hab)){const m=x.meta,fm=v=>Number(v).toLocaleString('pt-PT',{maximumFractionDigits:m.dec,minimumFractionDigits:m.dec});H('A tua meta pessoal');if(m.txt)P(`"${m.txt}"`);
     if(m.pct!=null)P(`${m.lab}: início ${fm(m.ini.v)} ${m.un} (${dPT(m.ini.d)}) · hoje ${fm(m.cur)} ${m.un} · meta ${fm(m.alvo)} ${m.un}${m.data?' até '+dPT(m.data):''}. Progresso: ${Math.max(0,m.pct)}%${m.estado?' · '+m.estado:''}.`);
@@ -6205,9 +6229,89 @@ function cmPDFCli(x,o){const c=x.cm,r=c&&c.res;if(!c||!r||c.pdf===false)return;c
   P('Estimativas com os critérios oficiais (ESC, ADA). Não são um diagnóstico: quem diagnostica é o médico.',{fs:8,c:[90,90,90]})}
 
 window.__lpCM={score2,score2Cat,calc:cmCalc,doc:cmDoDoc,carta:()=>cartaDados()};window.__lpAbrir=x=>abrirRegisto(x);window.__lpReav=x=>reavaliar(x);
+/* v55: sarcopenia pelo percurso do consenso europeu EWGSOP2 (Cruz-Jentoft et al., Age Ageing 2019;48:16–31), para 60+.
+   Encontrar (SARC-F ≥ 4; Malmstrom & Morley, JAMDA 2013) → avaliar a força (preensão < 27/16 kg ou 5 levantamentos da cadeira > 15 s:
+   sarcopenia provável) → confirmar com a massa muscular apendicular (ASM < 20/15 kg ou ASM/altura² < 7,0/5,5 kg/m²) → gravidade pelo
+   desempenho (marcha ≤ 0,8 m/s). Sem DXA nem bioimpedância que dê a ASM, o perímetro do gémeo < 31 cm é só um indicador indireto
+   (EWGSOP2), nunca confirmação. A força baixa já chega para começar a intervir: treino de força progressivo (ICFSR; Dent et al.,
+   J Nutr Health Aging 2018). O diagnóstico formal é médico. */
+const SF_Q=[['Levantar e carregar 4,5 kg (um saco de compras)',['Nenhuma','Alguma','Muita']],
+ ['Atravessar uma divisão a andar',['Nenhuma','Alguma','Muita']],
+ ['Passar da cadeira ou da cama para de pé',['Nenhuma','Alguma','Muita']],
+ ['Subir um lanço de 10 degraus',['Nenhuma','Alguma','Muita']],
+ ['Quedas no último ano',['Nenhuma','1 a 3','4 ou mais']]];
+const SF_IDS=SF_Q.map((_,i)=>'sf'+(i+1));
+VIDA.push(...SF_IDS,'sc_asm');
+
+{const cat=$('cat-senior');cat.insertAdjacentHTML('beforeend',`<section class="sarc" id="sarcW" hidden aria-labelledby="sarcT">
+ <div class="srH"><h4 id="sarcT">Sarcopenia</h4><small>percurso europeu EWGSOP2 · 60+</small></div>
+ <ol class="srP" id="srP"></ol>
+ <details class="srQ" id="srQ"><summary>Rastreio SARC-F <span id="sfS"></span></summary><p class="hint">Pergunta ao cliente que dificuldade tem em cada uma. «Muita» inclui não conseguir ou precisar de apoio ou de ajuda.</p>
+  ${SF_Q.map(([q,o],i)=>`<div class="sfR"><span>${q}</span><div class="sfB" role="radiogroup" aria-label="${q}">${o.map((t,k)=>`<button type="button" role="radio" aria-checked="false" data-sf="${i}" data-v="${k}">${t}</button>`).join('')}</div><input type="hidden" id="sf${i+1}"></div>`).join('')}</details>
+ <details class="srQ" id="srM"><summary>Massa muscular <span id="asS"></span></summary>
+  <div class="grid"><label class="f">Massa muscular apendicular (ASM)<span class="u"><input id="sc_asm" type="number" inputmode="decimal" min="0" step="0.1"><span>kg</span></span></label></div>
+  <p class="hint">Só de DXA ou de bioimpedância que indique a massa apendicular (braços e pernas). Não é a massa muscular esquelética total.</p></details>
+ <div class="srC" id="srC"></div></section>`);
+ $('sarcW').addEventListener('click',e=>{const b=e.target.closest('[data-sf]');if(!b)return;const i=+b.dataset.sf,el=$('sf'+(i+1));el.value=el.value===b.dataset.v?'':b.dataset.v;sujo=true;calc()})}
+
+function sarcSF(){const v=SF_IDS.map(i=>$(i)?$(i).value:'');const r=v.filter(x=>x!=='').map(Number);return {v,n:r.length,t:r.length===5?r.reduce((a,b)=>a+b,0):null}}
+/* estado do percurso: usado também para recomendar os testes */
+function sarcPasso(){const s=R&&R.sexo||sexo(),h=n('altura'),g=n('t_grip'),c5=n('t_sts5'),tm=n('t_marcha'),asm=n('sc_asm'),gem=R&&R.per?R.per.gemeo:n('per_gemeo'),F=sarcSF();
+  const fGrip=g>0?g<(s==='f'?16:27):null,fSts=c5>0?c5>15:null,forcaBaixa=fGrip===true||fSts===true,forcaNormal=!forcaBaixa&&(fGrip===false||fSts===false);
+  const smi=asm>0&&h?asm/((h/100)**2):null,mBaixa=asm>0?(asm<(s==='f'?15:20)||(smi!=null&&smi<(s==='f'?5.5:7.0))):null,gemB=!(asm>0)&&gem>0?gem<31:null;
+  const vm=tm>0?4/tm:null,dBaixo=vm!=null?vm<=0.8:null;
+  return {F,rastreio:F.t!=null&&F.t>=4,fGrip,fSts,forcaBaixa,forcaNormal,provavel:forcaBaixa,asm:asm>0?asm:null,smi,mBaixa,gem,gemB,vm,dBaixo,
+    confirmada:forcaBaixa&&mBaixa===true,grave:forcaBaixa&&mBaixa===true&&dBaixo===true}}
+function sarcConclusao(z){
+  if(z.grave)return ['r','Sarcopenia grave','Força, massa muscular e desempenho baixos. Encaminhar para o médico; treino de força supervisionado e progressivo.'];
+  if(z.confirmada)return ['r','Sarcopenia confirmada','Força e massa muscular baixas. O diagnóstico formal é médico: encaminhar. O treino de força progressivo é a primeira linha de intervenção.'];
+  if(z.provavel)return ['n','Sarcopenia provável','Força baixa. Pelo EWGSOP2 já justifica intervir: treino de força progressivo 2–3 vezes por semana e falar com o médico para avaliar as causas.'+(z.mBaixa==null?' Para confirmar, falta a massa muscular apendicular (DXA ou bioimpedância).':'')+(z.dBaixo==null?' A marcha de 4 m diz se é grave.':'')];
+  if(z.forcaNormal&&z.rastreio)return ['n','Rastreio positivo, força normal','O cliente sente limitações, mas a força está dentro do normal: sem sarcopenia provável. Repete o rastreio na próxima avaliação.'];
+  if(z.forcaNormal)return ['g','Sem sinais de sarcopenia','Força dentro do normal'+(z.F.t!=null?' e rastreio negativo':'')+'.'];
+  if(z.rastreio)return ['n','Rastreio positivo','Mede a força: preensão ou 5 levantamentos da cadeira.'];
+  return null}
+function sarcUI(){const w=$('sarcW');if(!w)return;const sen=R&&R.idade>=60;w.hidden=!sen;if(!sen){R.sarc=null;return}
+  const z=sarcPasso(),F=z.F,s=R.sexo,cc=sarcConclusao(z);
+  SF_IDS.forEach((id,i)=>w.querySelectorAll(`[data-sf="${i}"]`).forEach(b=>{const on=$(id).value===b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)}));
+  $('sfS').textContent=F.t!=null?`${F.t} de 10 · ${F.t>=4?'positivo':'negativo'}`:F.n?`${F.n} de 5 respondidas`:'por fazer';$('sfS').className=F.t!=null?(F.t>=4?'n':'g'):'';
+  $('asS').textContent=z.asm!=null?`${f1(z.asm)} kg${z.smi!=null?' · '+f1(z.smi)+' kg/m²':''}`:'opcional';
+  const st=(on,cl,t,d)=>`<li class="${on?cl:'na'}"><b>${t}</b><span>${d}</span></li>`;
+  $('srP').innerHTML=[
+    st(F.t!=null,F.t>=4?'n':'g','Rastreio',F.t!=null?`SARC-F ${F.t}/10`:'SARC-F por fazer'),
+    st(z.fGrip!=null||z.fSts!=null,z.forcaBaixa?'r':'g','Força',[z.fGrip!=null?`preensão ${f1(n('t_grip'))} kg`:'',z.fSts!=null?`cadeira ${f1(n('t_sts5'))} s`:''].filter(Boolean).join(' · ')||'por medir'),
+    st(z.mBaixa!=null||z.gemB!=null,z.mBaixa?'r':z.gemB?'n':'g','Músculo',z.mBaixa!=null?`ASM ${f1(z.asm)} kg${z.mBaixa?' · baixa':''}`:z.gemB!=null?`gémeo ${f1(z.gem)} cm${z.gemB?' · indicador baixo':''}`:'sem medida'),
+    st(z.dBaixo!=null,z.dBaixo?'r':'g','Desempenho',z.vm!=null?`marcha ${z.vm.toFixed(2).replace('.',',')} m/s`:'por medir')].join('');
+  $('srC').innerHTML=cc?`<div class="srR ${cc[0]}"><b>${cc[1]}</b><span>${cc[2]}</span>${z.gemB&&!z.confirmada?'<span class="srI">Gémeo abaixo de 31 cm: indicador indireto de massa muscular baixa, não confirma (EWGSOP2).</span>':''}</div>`:'<p class="hint">Responde ao SARC-F e mede a preensão para começar.</p>';
+  if(!$('srQ').dataset.t){$('srQ').open=F.n<5;$('srQ').dataset.t=1}
+  R.sarc=F.n||z.fGrip!=null||z.fSts!=null||z.asm!=null||z.vm!=null?{sf:F.v.map(x=>x===''?null:+x),sfT:F.t,asm:z.asm,smi:z.smi,vm:z.vm,gem:z.gem,gemB:z.gemB,fGrip:z.fGrip,fSts:z.fSts,mBaixa:z.mBaixa,dBaixo:z.dBaixo,res:cc}:null}
+{const _c=calc;calc=function(){const r=_c.apply(this,arguments);try{sarcUI()}catch(e){if(self.reportError)reportError(e)}return r}}
+LP.on('registo:aberto',()=>{$('srQ').dataset.t='';try{sarcUI()}catch(e){}});
+{const _lt=limparTudo;limparTudo=function(){SF_IDS.forEach(i=>$(i).value='');$('srQ').dataset.t='';return _lt.apply(this,arguments)}}
+
+/* ---------- relatórios ---------- */
+function sarcPDFTec(x,H,P,T){const z=x.sarc;if(!z||!z.res||!(x.idade>=60))return;H('Sarcopenia (percurso EWGSOP2)');
+  const ms=v=>v.toFixed(2).replace('.',','),fx=v=>v==null?'–':f1(v);
+  T(['Etapa','Medida','Resultado'],[
+    ['1. Rastreio','SARC-F (0–10)',z.sfT!=null?`${z.sfT} · ${z.sfT>=4?'positivo (≥ 4)':'negativo'}`:'não feito'],
+    ['2. Força','Preensão / 5 levantamentos da cadeira',[z.fGrip!=null?`preensão ${z.fGrip?'baixa':'normal'}`:'',z.fSts!=null?`cadeira ${z.fSts?'> 15 s':'≤ 15 s'}`:''].filter(Boolean).join(' · ')||'não medida'],
+    ['3. Massa muscular','ASM (DXA/bioimpedância)',z.asm!=null?`${fx(z.asm)} kg${z.smi!=null?' · '+fx(z.smi)+' kg/m²':''} · ${z.mBaixa?'baixa':'normal'}`:z.gemB!=null?`sem ASM; gémeo ${fx(z.gem)} cm (indicador ${z.gemB?'baixo':'normal'})`:'não medida'],
+    ['4. Desempenho','Velocidade da marcha (4 m)',z.vm!=null?`${ms(z.vm)} m/s · ${z.dBaixo?'baixo (≤ 0,8)':'normal'}`:'não medida']],{0:{cellWidth:34},1:{cellWidth:62}});
+  P(`${z.res[1]}. ${z.res[2]}`,{fs:9,c:z.res[0]==='r'?[150,40,30]:undefined});
+  P('Pontos de corte EWGSOP2 (2019): preensão < 27 kg (H) / < 16 kg (M); cadeira > 15 s; ASM < 20 / 15 kg ou < 7,0 / 5,5 kg/m²; marcha ≤ 0,8 m/s. Não é um diagnóstico médico.',{fs:8,c:[90,90,90]})}
+function sarcPDFCli(x,o){const z=x.sarc;if(!z||!z.res||!(x.idade>=60))return;const {H,P,room}=o;room(26);H('A tua força e o teu músculo');
+  const t=z.res[1];P(t==='Sem sinais de sarcopenia'?'A tua força está dentro do normal para manteres a autonomia. O treino de força 2 a 3 vezes por semana é o que melhor a protege com a idade.':
+    t==='Rastreio positivo, força normal'?'Sentes algumas limitações no dia a dia, mas a força está dentro do normal. Vamos repetir esta avaliação na próxima vez.':
+    t==='Rastreio positivo'?'Sentes algumas limitações no dia a dia: na próxima sessão medimos a tua força para perceber o que está por trás.':
+    'A tua força está abaixo do que protege a autonomia. A boa notícia: o treino de força progressivo é a forma mais eficaz de a recuperar. Fala também com o teu médico de família.');
+  P('Critérios do consenso europeu de sarcopenia (EWGSOP2). Não é um diagnóstico: quem diagnostica é o médico.',{fs:8,c:[90,90,90]})}
+window.__lpSarc={passo:sarcPasso,conclusao:sarcConclusao};
 /* v19: fontes e versões */
 var FONTES_REV='2026-12-28';
 var FONTES=[
+ ['Sarcopenia','Sarcopenia: revised European consensus on definition and diagnosis (EWGSOP2)','Cruz-Jentoft et al., Age Ageing 48(1):16–31','2019','https://doi.org/10.1093/ageing/afy169'],
+ ['Sarcopenia','SARC-F: a simple questionnaire to rapidly diagnose sarcopenia','Malmstrom & Morley, J Am Med Dir Assoc 14(8):531–532','2013','https://doi.org/10.1016/j.jamda.2013.05.018'],
+ ['Sarcopenia','International Clinical Practice Guidelines for Sarcopenia (ICFSR): treino de força como primeira linha','Dent et al., J Nutr Health Aging 22(10):1148–1161','2018','https://doi.org/10.1007/s12603-018-1139-9'],
+ ['Sarcopenia','Short Physical Performance Battery: protocolo da marcha de 4 m e dos 5 levantamentos da cadeira','Guralnik et al., J Gerontol 49(2):M85–M94','1994','https://doi.org/10.1093/geronj/49.2.M85'],
  ['Risco cardiovascular','SCORE2 risk prediction algorithms: new models to estimate 10-year risk of cardiovascular disease in Europe','SCORE2 working group and ESC Cardiovascular risk collaboration, Eur Heart J 42(25):2439–2454','2021','https://doi.org/10.1093/eurheartj/ehab309'],
  ['Risco cardiovascular','2021 ESC Guidelines on cardiovascular disease prevention in clinical practice (categorias de risco por idade)','Visseren et al., Eur Heart J 42(34):3227–3337','2021','https://doi.org/10.1093/eurheartj/ehab484'],
  ['Risco cardiovascular','SCORE2-OP: risco em pessoas com 70 ou mais anos (calculadora oficial HeartScore)','SCORE2-OP working group, Eur Heart J 42(25):2455–2467','2021','https://doi.org/10.1093/eurheartj/ehab312'],
