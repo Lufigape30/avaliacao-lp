@@ -24,6 +24,7 @@ def gerar(OUT):
     r('<body>\n','<body>\n'+PORTA+'\n<script>'+cof+'</script>\n<script>'+loc+'</script>\n')
     r('href="https://lufigape30.github.io/avaliacao-lp/"','href="../"');s=s.replace('Instalar no PC','Instalar')
     open(OUT+'/index.html','w',encoding='utf-8').write(s)
+    open(OUT+'/privacidade.html','w',encoding='utf-8').write(open(os.path.join(SRC,'privacidade.html'),encoding='utf-8').read())
     json.dump({"id":"./","name":"Agenda LP","short_name":"Agenda LP","description":"Agenda profissional – Luís Pereira","lang":"pt-PT","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#0b0b0c","theme_color":"#0d0d0e","icons":[{"src":f"icon-{z}.png","sizes":f"{z}x{z}","type":"image/png","purpose":"any"} for z in(192,512)]},open(OUT+'/manifest.webmanifest','w',encoding='utf-8'),ensure_ascii=False,indent=1)
     v=hashlib.sha256(s.encode()).hexdigest()[:10];F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png']+[f'../fonts/{f}.woff2' for f in FONTES]
     open(OUT+'/sw.js','w',encoding='utf-8').write("const C='agenda-lp-%s',FILES=%s;\n"%(v,json.dumps(F))+"""self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
