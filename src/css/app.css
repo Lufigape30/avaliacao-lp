@@ -1448,3 +1448,5 @@ label.f{position:relative}.gmB{position:absolute;top:-4px;right:0;width:24px;hei
 .smB,.smT{min-height:32px;padding:0 12px;border-radius:999px;border:1px dashed var(--line);background:transparent;color:var(--mute);font:500 12px Montserrat,sans-serif;cursor:pointer;position:relative}
 .smB::after,.smT::after{content:"";position:absolute;inset:-6px 0}.smB.on,.smT.on{border-style:solid;border-color:rgba(214,170,74,.6);color:#d6aa4a;background:rgba(214,170,74,.08)}
 .smT{margin-left:auto}label.smOff{opacity:.42}label.smOff input{pointer-events:none}details.test.smOff{opacity:.6;border-style:dashed}details.test.smOff>summary .why,details.test.smOff>summary .rwhy{display:none}
+/* ===== v58: ligação à Agenda LP ===== */
+.agB{text-decoration:none}@media (max-width:640px){.agB span{display:none}}
