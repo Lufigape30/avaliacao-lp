@@ -29,14 +29,14 @@ function ptCarga(p,sem=8){const out=[];for(let i=sem-1;i>=0;i--){const a=addDays
   out.push({a,n:S.length,c:S.reduce((t,s)=>t+(s.rpe!=null?s.rpe*(s.dur||60):0),0),semRpe:S.some(s=>s.rpe==null)})}return out}
 /* o que pede atenção: pacote a acabar, avaliação em atraso, sem sessões marcadas, faltas, salto de carga */
 function ptAlertas(p){const A=[],k=ptPacote(p),v=ptAval(p),pr=ptProx(p),as=ptAssid(p),C=ptCarga(p,5);if(p.estado==='pausa')return A;
-  if(!k)A.push(['w','Sem pacote ativo','Cria ou renova o pacote para contar as sessões.']);
-  else if(k.exp)A.push(['bad','Pacote expirado',`Terminou a ${dPT(k.validade)} com ${k.rest} sessões por usar.`]);
-  else if(k.rest<=2)A.push(['w',k.rest?`Faltam ${k.rest} sessões no pacote`:'Pacote terminado','Fala com o cliente sobre a renovação.']);
-  else if(k.validade&&k.validade<=addDays(ptHoje(),7))A.push(['w','Pacote a expirar',`Expira a ${dPT(k.validade)} com ${k.rest} sessões por usar.`]);
-  if(v.nunca)A.push(['w','Sem avaliação física','Faz a avaliação inicial para teres ponto de partida.']);else if(v.atraso)A.push(['bad','Reavaliação em atraso',`Era a ${dPT(v.prox)}.`]);else if(v.prox<=addDays(ptHoje(),14))A.push(['m','Reavaliação a chegar',dPT(v.prox)]);
-  if(!pr)A.push(['w','Sem sessões marcadas',(p.horario||[]).length?'Gera as próximas a partir do horário fixo.':'Marca a próxima sessão.']);
-  if(as&&as.f>=2)A.push(['w',`${as.f} faltas em 30 dias`,'Conversa sobre horários: o acompanhamento em casa pode ajudar.']);
-  const ult=(p.sessoes||[]).filter(s=>s.estado==='feita').sort((a,b)=>a.data<b.data?1:-1)[0];if(ult&&ult.data<addDays(ptHoje(),-10)&&!pr)A.push(['w','Há mais de 10 dias sem treinar',`Última sessão a ${dPT(ult.data)}.`]);
+  if(!k)A.push(['w','Sem pacote ativo','Cria ou renova o pacote para contar as sessões.','pac+','Criar pacote']);
+  else if(k.exp)A.push(['bad','Pacote expirado',`Terminou a ${dPT(k.validade)} com ${k.rest} sessões por usar.`,'pac+','Renovar']);
+  else if(k.rest<=2)A.push(['w',k.rest?`Faltam ${k.rest} sessões no pacote`:'Pacote terminado','Fala com o cliente sobre a renovação.','pac+','Renovar']);
+  else if(k.validade&&k.validade<=addDays(ptHoje(),7))A.push(['w','Pacote a expirar',`Expira a ${dPT(k.validade)} com ${k.rest} sessões por usar.`,'ses+k','Marcar sessão']);
+  if(v.nunca)A.push(['w','Sem avaliação física','Faz a avaliação inicial para teres ponto de partida.','aval-cal','Agendar']);else if(v.atraso)A.push(['bad','Reavaliação em atraso',`Era a ${dPT(v.prox)}.`,'aval-cal','Agendar']);else if(v.prox<=addDays(ptHoje(),14))A.push(['m','Reavaliação a chegar',dPT(v.prox),'aval-cal','Agendar']);
+  if(!pr)A.push(['w','Sem sessões marcadas',(p.horario||[]).length?'Gera as próximas a partir do horário fixo.':'Marca a próxima sessão.',(p.horario||[]).length?'gerar':'ses+k',(p.horario||[]).length?'Gerar 4 semanas':'Marcar sessão']);
+  if(as&&as.f>=2)A.push(['w',`${as.f} faltas em 30 dias`,'Conversa sobre horários: o acompanhamento em casa pode ajudar.','wa','WhatsApp']);
+  const ult=(p.sessoes||[]).filter(s=>s.estado==='feita').sort((a,b)=>a.data<b.data?1:-1)[0];if(ult&&ult.data<addDays(ptHoje(),-10)&&!pr)A.push(['w','Há mais de 10 dias sem treinar',`Última sessão a ${dPT(ult.data)}.`,'wa','WhatsApp']);
   const c4=C.slice(0,4).filter(z=>z.c),cA=C[4].c;if(c4.length>=3&&cA){const m=c4.reduce((s,z)=>s+z.c,0)/c4.length;if(cA>m*1.5)A.push(['w','Carga da semana muito acima do habitual',`${Math.round(cA)} UA contra ${Math.round(m)} de média: atenção à recuperação.`])}
   return A}
 
@@ -52,26 +52,33 @@ function ptUI(){const w=$('ptW');if(!w||!ENT)return;ENT.pt=ENT.pt||[];const L=pt
   const sem=todas.filter(s=>s.data>=seg&&s.data<=addDays(seg,6)),feitasS=sem.filter(s=>s.estado==='feita').length,totS=sem.filter(s=>['feita','marcada','falta'].includes(s.estado)).length;
   const ativos=L.filter(p=>p.estado!=='terminado'),alert=ativos.map(p=>({p,A:ptAlertas(p)})).filter(z=>z.A.length),pacAc=ativos.filter(p=>{const k=ptPacote(p);return k&&(k.rest<=2||k.exp)}).length,
     avP=ativos.filter(p=>{const v=ptAval(p);return v.atraso||v.prox<=addDays(H,14)}).length,falt=todas.filter(s=>s.estado==='falta'&&s.data>=addDays(H,-30)).length;
+  const pp=ativos.flatMap(p=>ptPorPagar(p).map(z=>({p,z})));
   $('tPTN').textContent=hoje.filter(s=>s.estado==='marcada').length||'';
   const locais=[...new Set(L.filter(p=>p.modo==='externo').map(p=>p.local||'Externo'))].sort((a,b)=>a.localeCompare(b,'pt'));
-  const F=L.filter(p=>(PTF.f==='todos'?p.estado!=='terminado':PTF.f==='pessoal'?p.modo!=='externo'&&p.estado!=='terminado':PTF.f==='pausa'?p.estado==='pausa':PTF.f==='terminado'?p.estado==='terminado':PTF.f==='atencao'?ptAlertas(p).length:ptLocal(p)===PTF.f&&p.estado!=='terminado')&&(!PTF.q||kNome(p.nome).includes(kNome(PTF.q))))
+  const F=L.filter(p=>(PTF.f==='todos'?p.estado!=='terminado':PTF.f==='pessoal'?p.modo!=='externo'&&p.estado!=='terminado':PTF.f==='pausa'?p.estado==='pausa':PTF.f==='terminado'?p.estado==='terminado':PTF.f==='atencao'?ptAlertas(p).length:PTF.f==='pacote'?p.estado!=='terminado'&&(k=>k&&(k.rest<=2||k.exp))(ptPacote(p)):PTF.f==='aval'?p.estado!=='terminado'&&(v=>v.atraso||v.prox<=addDays(H,14))(ptAval(p)):PTF.f==='faltas'?(p.sessoes||[]).some(s=>s.estado==='falta'&&s.data>=addDays(H,-30)):PTF.f==='pagar'?p.estado!=='terminado'&&ptPorPagar(p).length:ptLocal(p)===PTF.f&&p.estado!=='terminado')&&(!PTF.q||kNome(p.nome).includes(kNome(PTF.q))))
     .sort((a,b)=>{const x=ptProx(a),y=ptProx(b);return (x?x.data+x.h:'9')<(y?y.data+y.h:'9')?-1:1});
   w.innerHTML=`<header class="ptHd"><div><span class="ptEy">TREINO PERSONALIZADO</span><h2>Sala PT</h2><p>${ativos.length} cliente${ativos.length===1?'':'s'} ativo${ativos.length===1?'':'s'} · ${locais.length?locais.length+1+' locais':'pessoais'}</p></div>
     <div class="ptAc"><button type="button" class="pri" data-pt="novo">+ Cliente PT</button><button type="button" data-pt="imp">Importar do Excel</button><button type="button" data-pt="exp"${L.length?'':' disabled'}>Exportar Excel</button></div></header>
-   ${L.length?`<div class="ptK">
+   ${L.length?`<div class="ptK" style="--n:${pp.length?6:5}">
      <div><small>Hoje</small><b>${hoje.filter(s=>s.estado==='feita').length}<i>/${hoje.length}</i></b><em>sessões feitas</em></div>
      <div><small>Esta semana</small><b>${feitasS}<i>/${totS}</i></b><em>feitas de marcadas</em></div>
-     <div class="${pacAc?'w':''}"><small>Pacotes a acabar</small><b>${pacAc}</b><em>2 sessões ou menos</em></div>
-     <div class="${avP?'w':''}"><small>Avaliações</small><b>${avP}</b><em>em atraso ou em 14 dias</em></div>
-     <div class="${falt>=3?'w':''}"><small>Faltas</small><b>${falt}</b><em>últimos 30 dias</em></div></div>
-   <div class="ptG"><section class="ptAg"><div class="ptSh"><h3>Agenda</h3><span><button type="button" data-pt="sem" data-d="${addDays(PTF.seg||seg,-7)}" aria-label="Semana anterior">‹</button><button type="button" data-pt="sem" data-d="${seg}">Esta semana</button><button type="button" data-pt="sem" data-d="${addDays(PTF.seg||seg,7)}" aria-label="Semana seguinte">›</button></span></div>${ptAgenda(L,PTF.seg||seg)}</section>
-    <section class="ptAt"><h3>Precisa de atenção <small>${alert.length}</small></h3>${alert.length?alert.slice(0,8).map(({p,A})=>`<button type="button" class="ptAI" data-pt="ver" data-k="${esc(p.k)}"><b>${esc(p.nome)}</b>${A.slice(0,2).map(a=>`<span class="${a[0]}">${esc(a[1])}</span>`).join('')}</button>`).join(''):'<p class="ptVz">Tudo em dia.</p>'}</section></div>
+     <button type="button" data-pt="fil" data-v="pacote" class="${pacAc?'w':''}"><small>Pacotes a acabar</small><b>${pacAc}</b><em>2 sessões ou menos</em></button>
+     <button type="button" data-pt="fil" data-v="aval" class="${avP?'w':''}"><small>Avaliações</small><b>${avP}</b><em>em atraso ou em 14 dias</em></button>
+     <button type="button" data-pt="fil" data-v="faltas" class="${falt>=3?'w':''}"><small>Faltas</small><b>${falt}</b><em>últimos 30 dias</em></button>
+     ${pp.length?`<button type="button" data-pt="fil" data-v="pagar" class="w"><small>Por receber</small><b>${pp.reduce((t,z)=>t+z.z.preco,0).toLocaleString('pt-PT',{maximumFractionDigits:2})}<i> €</i></b><em>${pp.length} pacote${pp.length===1?'':'s'} por pagar</em></button>`:''}</div>
+   <section class="ptAg"><div class="ptSh"><h3>Agenda</h3><span><button type="button" data-pt="sem" data-d="${addDays(PTF.seg||seg,-7)}" aria-label="Semana anterior">‹</button><button type="button" data-pt="sem" data-d="${seg}">Esta semana</button><button type="button" data-pt="sem" data-d="${addDays(PTF.seg||seg,7)}" aria-label="Semana seguinte">›</button></span></div>${ptAgenda(L,PTF.seg||seg)}</section>
+   <div class="ptG"><section class="ptAt"><h3>Precisa de atenção <small>${alert.length}</small></h3>${alert.length?alert.slice(0,8).map(({p,A})=>`<div class="ptAI"><button type="button" class="ptAN" data-pt="ver" data-k="${esc(p.k)}"><b>${esc(p.nome)}</b><small>${esc(ptLocal(p))}</small></button>${A.slice(0,3).map(a=>`<div class="ptAL"><span class="${a[0]}">${esc(a[1])}</span>${ptAcBtn(p,a)}</div>`).join('')}</div>`).join('')+(alert.length>8?`<button type="button" class="lk" data-pt="fil" data-v="atencao">Ver os ${alert.length}</button>`:''):'<p class="ptVz">Tudo em dia.</p>'}</section>
+    ${ptPainelPac(ativos,pp)}</div>
    <section class="ptCl"><div class="ptSh"><h3>Clientes PT</h3><input type="search" id="ptQ" placeholder="Procurar" value="${esc(PTF.q)}" aria-label="Procurar cliente PT"></div>
-    <div class="ptFi" role="tablist">${[['todos','Todos'],['pessoal','Pessoais'],...locais.map(l=>[l,l]),['atencao','Atenção'],['pausa','Em pausa'],['terminado','Terminados']].map(([v,t])=>`<button type="button" role="tab" data-pt="fil" data-v="${esc(v)}" class="${PTF.f===v?'on':''}">${esc(t)}</button>`).join('')}</div>
+    <div class="ptFi" role="tablist">${[['todos','Todos'],['pessoal','Pessoais'],...locais.map(l=>[l,l]),['atencao','Atenção'],['pausa','Em pausa'],['terminado','Terminados'],...({pacote:[['pacote','Pacotes a acabar']],aval:[['aval','Avaliações']],faltas:[['faltas','Com faltas']],pagar:[['pagar','Por pagar']]}[PTF.f]||[])].map(([v,t])=>`<button type="button" role="tab" data-pt="fil" data-v="${esc(v)}" class="${PTF.f===v?'on':''}">${esc(t)}</button>`).join('')}</div>
     <div class="ptLi">${F.length?F.map(ptCartao).join(''):'<p class="ptVz">Nenhum cliente neste filtro.</p>'}</div></section>`
    :`<div class="ptVazio"><b>Começa a tua Sala PT</b><p>Junta aqui os clientes de treino personalizado: os teus e os dos ginásios, estúdios ou clínicas onde trabalhas. Pacotes de sessões, agenda, faltas, próximas avaliações e evolução, tudo no mesmo sítio.</p><div class="ptAc"><button type="button" class="pri" data-pt="novo">+ Cliente PT</button><button type="button" data-pt="imp">Importar do Excel</button></div></div>`}`;
   if(PTF.sel&&ptDe(PTF.sel)&&$('ptD')&&$('setModal').classList.contains('on'))ptDetalhe(PTF.sel);
   const q=$('ptQ');if(q)q.oninput=()=>{PTF.q=q.value;const s=q.selectionStart;ptUI();const n=$('ptQ');n.focus();n.setSelectionRange(s,s)}}
+function ptPainelPac(ativos,pp){const R=ativos.map(p=>({p,k:ptPacote(p)})).sort((a,b)=>(a.k?(a.k.exp?-1:a.k.rest):1e9)-(b.k?(b.k.exp?-1:b.k.rest):1e9)),tot=R.reduce((t,z)=>t+(z.k&&!z.k.exp?z.k.rest:0),0);
+  return `<section class="ptPP"><div class="ptSh"><h3>Pacotes e pagamentos</h3><small>${tot} sessões por usar</small></div>
+   ${R.length?R.slice(0,7).map(({p,k})=>{const pg=ptPorPagar(p).length,pc=k?Math.min(100,Math.round(k.usadas/k.total*100)):0;return `<button type="button" class="ptPR" data-pt="verpac" data-k="${esc(p.k)}"><span><b>${esc(p.nome)}</b><small>${k?`${k.exp?'expirado':k.rest+' por usar'}${k.validade&&!k.exp?' · até '+dPT(k.validade).slice(0,5):''}`:'sem pacote'}${pg?' · <em>por pagar</em>':''}</small></span><span class="ptBar${k&&(k.rest<=2||k.exp)?' w':''}"><i style="width:${pc}%"></i></span><em>${k?k.usadas+'/'+k.total:'–'}</em></button>`}).join('')+(R.length>7?`<p class="ptN">Mais ${R.length-7} na lista de clientes.</p>`:''):'<p class="ptVz">Sem clientes ativos.</p>'}
+   ${pp.length?`<p class="ptPT">Por receber: <b>${pp.reduce((t,z)=>t+z.z.preco,0).toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2})} €</b></p>`:''}</section>`}
 function ptAgenda(L,seg){const H=ptHoje();let h='<div class="ptWk">';for(let i=0;i<7;i++){const d=addDays(seg,i),S=L.flatMap(p=>(p.sessoes||[]).filter(s=>s.data===d).map(s=>({...s,p}))).sort((a,b)=>a.h<b.h?-1:1);
     h+=`<div class="ptDy${d===H?' hj':''}${d<H?' pas':''}"><div class="ptDh"><b>${PTWD[ptDia(d)]}</b><span>${+d.slice(8)}</span><button type="button" data-pt="ses+" data-d="${d}" aria-label="Marcar sessão a ${dPT(d)}">+</button></div>
      ${S.map(s=>`<div class="ptS e-${s.estado}"><button type="button" class="ptSn" data-pt="ses" data-k="${esc(s.p.k)}" data-id="${s.id}"><b>${esc(s.h||'')}</b> ${esc(s.p.nome.split(/\s+/)[0])}<small>${esc(ptLocal(s.p))}${s.tipo==='online'?' · online':''}</small></button>
@@ -82,13 +89,13 @@ function ptCartao(p){const k=ptPacote(p),v=ptAval(p),pr=ptProx(p),as=ptAssid(p),
   return `<button type="button" class="ptCa${A.some(a=>a[0]==='bad')?' bad':A.length?' w':''}" data-pt="ver" data-k="${esc(p.k)}">
    <span class="ptAv">${esc(p.nome.split(/\s+/).map(z=>z[0]).slice(0,2).join('').toUpperCase())}</span>
    <span class="ptCn"><b>${esc(p.nome)}</b><small><i class="ptLo ${p.modo==='externo'?'ex':''}">${esc(ptLocal(p))}</i>${p.estado==='pausa'?' · em pausa':p.estado==='terminado'?' · terminado':''}</small></span>
-   <span class="ptPk">${k?`<span class="ptBar"><i style="width:${pc}%"></i></span><small>${k.usadas} de ${k.total} sessões${k.exp?' · expirado':''}</small>`:'<small>sem pacote</small>'}</span>
+   <span class="ptPk">${k?`<span class="ptBar"><i style="width:${pc}%"></i></span><small>${k.usadas} de ${k.total} sessões${k.exp?' · expirado':''}${ptPorPagar(p).length?' · <em class="ptPg">por pagar</em>':''}</small>`:'<small>sem pacote</small>'}</span>
    <span class="ptNx"><small>Próxima</small>${pr?`${pr.data===ptHoje()?'hoje':PTWD[ptDia(pr.data)]+' '+dPT(pr.data).slice(0,5)} ${esc(pr.h||'')}`:'–'}</span>
    <span class="ptNx"><small>Avaliação</small><em class="${v.atraso?'bad':''}">${v.nunca?'por fazer':dPT(v.prox).slice(0,5)}</em></span>
    <span class="ptNx"><small>Assiduidade</small>${as?as.pct+'%':'–'}${sp}</span></button>`}
 
 /* ---------- detalhe do cliente PT ---------- */
-function ptDetalhe(k){const p=ptDe(k);if(!p)return;PTF.sel=k;const kk=ptPacote(p),v=ptAval(p),C=ptCarga(p,10),A=ptAlertas(p),c=clientesAtivos().find(z=>z.k===k),tel=String(p.tel||(v.ult&&v.ult.tel)||'').replace(/\D/g,'').replace(/^(9\d{8})$/,'351$1');
+function ptDetalhe(k){const p=ptDe(k);if(!p)return;PTF.sel=k;const kk=ptPacote(p),v=ptAval(p),C=ptCarga(p,10),A=ptAlertas(p),tel=ptTel(p);
   const S=[...(p.sessoes||[])].sort((a,b)=>(a.data+a.h)<(b.data+b.h)?1:-1),mx=Math.max(1,...C.map(z=>z.c)),mxN=Math.max(1,...C.map(z=>z.n));
   const T=PTF.tab;$('setBox').innerHTML=`<div id="ptD" class="ptD"><span class="lvl">SALA PT · ${esc(ptLocal(p))}</span><h3 id="setT">${esc(p.nome)}</h3>
    <p class="ptDs">${esc(p.obj||(v.ult&&v.ult.obj)||'Objetivo por definir')}${(p.horario||[]).length?' · '+p.horario.map(h=>`${PTWD[h.wd]} ${h.h}`).join(', '):''}</p>
@@ -99,11 +106,12 @@ function ptDetalhe(k){const p=ptDe(k);if(!p)return;PTF.sel=k;const kk=ptPacote(p
      <div><small>Próxima sessão</small><b>${(()=>{const pr=ptProx(p);return pr?`${PTWD[ptDia(pr.data)]} ${dPT(pr.data).slice(0,5)}`:'–'})()}</b><em>${(()=>{const pr=ptProx(p);return pr?`${pr.h} · ${ptDur(pr.dur||60)} · ${pr.tipo}`:'por marcar'})()}</em></div>
      <div><small>Avaliação</small><b class="${v.atraso?'bad':''}">${v.nunca?'Por fazer':dPT(v.prox)}</b><em>${v.ult?'última a '+dPT(v.ult.data):'sem avaliações'}</em></div>
      <div><small>Assiduidade 30 dias</small><b>${(()=>{const a=ptAssid(p);return a?a.pct+'%':'–'})()}</b><em>${(()=>{const a=ptAssid(p);return a?`${a.n} sessões, ${a.f} falta${a.f===1?'':'s'}`:'ainda sem dados'})()}</em></div></div>
-    <h4 class="ptH4">Agendar e acompanhar</h4><div class="ptBt">
-     <button type="button" data-pt="aval-cal">Avaliação presencial no calendário</button><button type="button" data-pt="aval-agora">Avaliar agora</button>
-     <button type="button" data-pt="dist">Avaliação à distância</button><button type="button" data-pt="acomp">Acompanhamento em casa</button>
-     ${tel?`<a class="btnL" target="_blank" rel="noopener" href="https://wa.me/${tel}?text=${encodeURIComponent(ptLembreteTxt(p))}">Lembrete por WhatsApp</a>`:''}
-     ${LIST.some(x=>kNome(x.nome)===k)?'<button type="button" data-pt="ficha">Ver ficha</button>':''}</div>
+    <div class="ptGr"><div><h4 class="ptH4">Avaliação</h4><div class="ptBt">
+     <button type="button" class="pri" data-pt="aval-cal">Agendar presencial</button><button type="button" data-pt="aval-agora">Avaliar agora</button>
+     <button type="button" data-pt="dist">À distância</button><button type="button" data-pt="acomp">Acompanhamento em casa</button></div></div>
+     <div><h4 class="ptH4">Sessões e contacto</h4><div class="ptBt"><button type="button" data-pt="ses+k" data-k="${esc(p.k)}">+ Sessão</button>
+     ${tel?`<a class="btnL" target="_blank" rel="noopener" href="${ptWa(p)}">Lembrete por WhatsApp</a>`:''}
+     ${LIST.some(x=>kNome(x.nome)===k)?'<button type="button" data-pt="ficha">Ver ficha</button>':''}</div></div></div>
     <h4 class="ptH4">Dados</h4><div class="ptFm">
      <label>Tipo<select id="ptMo"><option value="pessoal"${p.modo!=='externo'?' selected':''}>Pessoal (meu cliente)</option><option value="externo"${p.modo==='externo'?' selected':''}>Externo (ginásio, estúdio, clínica)</option></select></label>
      <label id="ptLoW"${p.modo==='externo'?'':' hidden'}>Local<input id="ptLo" list="ptLoL" value="${esc(p.local||'')}" placeholder="Ex.: Fitness Factory Torres Vedras"><datalist id="ptLoL">${[...new Set(ptL().map(z=>z.local).filter(Boolean))].map(l=>`<option value="${esc(l)}">`).join('')}</datalist></label>
@@ -116,10 +124,10 @@ function ptDetalhe(k){const p=ptDe(k);if(!p)return;PTF.sel=k;const kk=ptPacote(p
       ${(p.horario||[]).length?'<button type="button" class="lk" data-pt="gerar">Gerar sessões das próximas 4 semanas</button>':''}</div>
      <label class="ptNt">Notas<textarea id="ptNo" rows="2">${esc(p.notas||'')}</textarea></label></div>`
    :T==='ses'?`<div class="ptSs"><button type="button" class="pri" data-pt="ses+">+ Sessão</button>${(p.horario||[]).length?'<button type="button" data-pt="gerar">Gerar do horário (4 semanas)</button>':''}</div>
-    ${S.length?`<table class="ptTa"><thead><tr><th>Data</th><th>Hora</th><th>Estado</th><th>Esforço</th><th></th></tr></thead><tbody>${S.slice(0,60).map(s=>`<tr class="e-${s.estado}"><td>${PTWD[ptDia(s.data)]} ${dPT(s.data)}<small>${ptDur(s.dur||60)} · ${s.tipo}${s.nota?' · '+esc(s.nota):''}</small></td><td>${esc(s.h||'')}</td>
+    ${S.length?[['Próximas',S.filter(s=>s.estado==='marcada'&&s.data>=ptHoje()).reverse()],['Histórico',S.filter(s=>!(s.estado==='marcada'&&s.data>=ptHoje()))]].filter(z=>z[1].length).map(([tt,Z])=>`<h4 class="ptH4">${tt} <small>(${Z.length})</small></h4><table class="ptTa"><thead><tr><th>Data</th><th>Hora</th><th>Estado</th><th>Esforço</th><th></th></tr></thead><tbody>${Z.slice(0,60).map(s=>`<tr class="e-${s.estado}"><td>${PTWD[ptDia(s.data)]} ${dPT(s.data)}<small>${ptDur(s.dur||60)} · ${s.tipo}${s.nota?' · '+esc(s.nota):''}</small></td><td>${esc(s.h||'')}</td>
       <td><select data-pt="est-s" data-id="${s.id}" aria-label="Estado">${Object.entries(PTE).map(([e,[t]])=>`<option value="${e}"${s.estado===e?' selected':''}>${t}</option>`).join('')}</select></td>
       <td>${s.estado==='feita'?`<select data-pt="rpe" data-id="${s.id}" aria-label="Esforço da sessão (0 a 10)"><option value="">–</option>${[...Array(11).keys()].map(i=>`<option${s.rpe===i?' selected':''}>${i}</option>`).join('')}</select>`:''}</td>
-      <td><button type="button" class="lk" data-pt="ses" data-id="${s.id}">Editar</button></td></tr>`).join('')}</tbody></table>`:'<p class="ptVz">Ainda sem sessões. Marca a primeira ou gera a partir do horário fixo.</p>'}`
+      <td><button type="button" class="lk" data-pt="ses" data-id="${s.id}">Editar</button></td></tr>`).join('')}</tbody></table>`).join(''):'<p class="ptVz">Ainda sem sessões. Marca a primeira ou gera a partir do horário fixo.</p>'}`
    :T==='pac'?`<div class="ptSs"><button type="button" class="pri" data-pt="pac+">${kk?'Renovar ou novo pacote':'+ Pacote'}</button></div>
     ${(p.pacotes||[]).filter(z=>!z.del).length?[...(p.pacotes||[])].filter(z=>!z.del).reverse().map(z=>{const u=(z.usadas0||0)+(p.sessoes||[]).filter(s=>s.pac===z.id&&(s.estado==='feita'||(s.estado==='falta'&&p.faltaConta!==false))).length;return `<div class="ptPc${kk&&kk.id===z.id?' at':''}"><div><b>${esc(z.nome)}</b><small>início ${dPT(z.inicio)}${z.validade?' · validade '+dPT(z.validade):''}${z.preco?' · '+String(z.preco).replace('.',',')+' €':''}${z.preco?(z.pago?' · pago':' · por pagar'):''}</small></div><span class="ptBar"><i style="width:${Math.min(100,u/z.total*100)}%"></i></span><em>${u} de ${z.total}</em><button type="button" class="lk" data-pt="pac" data-id="${z.id}">Editar</button></div>`}).join(''):'<p class="ptVz">Sem pacotes. Cria um para a app contar as sessões dadas e as que faltam.</p>'}`
    :`<h4 class="ptH4">Sessões e carga de treino por semana <small>(últimas 10)</small></h4>
@@ -130,6 +138,10 @@ function ptDetalhe(k){const p=ptDe(k);if(!p)return;PTF.sel=k;const kk=ptPacote(p
   $('setModal').classList.add('on');
   const g=id=>$(id),grav=()=>{p.modo=g('ptMo').value;p.local=p.modo==='externo'?g('ptLo').value.trim():'';p.estado=g('ptEs').value;p.obj=g('ptOb').value.trim();p.tel=g('ptTe').value.trim();p.faltaConta=g('ptFc').checked;p.notas=g('ptNo').value;ptGrava(p)};
   if(T==='res'){['ptMo','ptLo','ptEs','ptOb','ptTe','ptFc','ptNo'].forEach(i=>g(i).addEventListener('change',()=>{if(i==='ptMo')g('ptLoW').hidden=g('ptMo').value!=='externo';grav()}))}}
+const ptTel=p=>{const v=ptAval(p);return String(p.tel||(v.ult&&v.ult.tel)||'').replace(/\D/g,'').replace(/^(9\d{8})$/,'351$1')};
+const ptWa=(p,txt)=>{const t=ptTel(p);return t?`https://wa.me/${t}?text=${encodeURIComponent(txt||ptLembreteTxt(p))}`:''};
+const ptPorPagar=p=>(p.pacotes||[]).filter(z=>!z.del&&z.preco&&!z.pago);
+const ptAcBtn=(p,a)=>{if(!a[3])return '';if(a[3]==='wa'){const u=ptWa(p);return u?`<a class="ptAB" target="_blank" rel="noopener" href="${u}">${a[4]}</a>`:''}return `<button type="button" class="ptAB" data-pt="${a[3]}" data-k="${esc(p.k)}">${a[4]}</button>`};
 const ptLembreteTxt=p=>{const pr=ptProx(p),pn=p.nome.split(/\s+/)[0];return pr?`Olá ${pn}! Lembrete do nosso treino ${pr.data===ptHoje()?'hoje':pr.data===addDays(ptHoje(),1)?'amanhã':PTWDL[ptDia(pr.data)]+' ('+dPT(pr.data).slice(0,5)+')'} às ${pr.h}${p.modo==='externo'&&p.local?' em '+p.local:''}. Até lá! 💪 — Luís`:`Olá ${pn}! Vamos marcar o próximo treino? Diz-me que dias e horas te dão jeito esta semana. — Luís`};
 
 /* ---------- formulários ---------- */
@@ -209,8 +221,9 @@ async function ptImportar(fl){try{await getXlsx()}catch(e){say('Sem ligação pa
 /* ---------- eventos ---------- */
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-pt]');if(!b||!b.closest('#vPT,#setModal'))return;const a=b.dataset.pt,k=b.dataset.k||PTF.sel,p=k&&ptDe(k);
   if(a==='novo')return ptNovo();if(a==='imp'){const i=document.createElement('input');i.type='file';i.accept='.xlsx,.xls,.csv';i.onchange=()=>i.files[0]&&ptImportar(i.files[0]);i.click();return}
-  if(a==='exp')return ptExportar();if(a==='fil'){PTF.f=b.dataset.v;return ptUI()}if(a==='sem'){PTF.seg=b.dataset.d;return ptUI()}
-  if(a==='ver'){PTF.tab='res';return ptDetalhe(b.dataset.k)}if(a==='tab'){PTF.tab=b.dataset.v;return ptDetalhe(PTF.sel)}
+  if(a==='exp')return ptExportar();if(a==='fil'){PTF.f=b.dataset.v;ptUI();if(b.closest('.ptK,.ptAt'))$('ptQ')&&document.querySelector('.ptCl').scrollIntoView({behavior:'smooth',block:'start'});return}if(a==='sem'){PTF.seg=b.dataset.d;return ptUI()}
+  if(a==='ver'){PTF.tab='res';return ptDetalhe(b.dataset.k)}if(a==='verpac'){PTF.tab='pac';return ptDetalhe(b.dataset.k)}
+  if(a==='ses+k'&&p){const dentro=!!b.closest('#ptD');PTF.sel=dentro?k:null;return ptSessao(k,null)}if(a==='tab'){PTF.tab=b.dataset.v;return ptDetalhe(PTF.sel)}
   if(a==='volta'){return PTF.sel&&ptDe(PTF.sel)?ptDetalhe(PTF.sel):$('setModal').classList.remove('on')}
   if(a==='ses+'){if(b.closest('#vPT'))PTF.sel=null;return ptSessao(PTF.sel,null,b.dataset.d)}
   if(a==='ses'){if(b.closest('#vPT'))PTF.sel=b.dataset.k;return ptSessao(k,b.dataset.id)}

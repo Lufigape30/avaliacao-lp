@@ -78,6 +78,12 @@ try:
   fc.value.set_files("/tmp/pt_import.xlsx");A.wait_for_timeout(1500);t=A.inner_text("#setBox");assert "Importar 3 clientes" in t and "já está na Sala PT" in t and "9 de 12" in t,t;A.screenshot(path="/tmp/pt_imp.png");A.click("#ptOk");A.wait_for_timeout(600)
   L=A.evaluate("__lpPT.L().map(p=>[p.nome,p.modo,p.local,(__lpPT.pacote(p)||{}).rest])");print(L);assert ["Joana Matos","externo","Fitness Factory Torres Vedras",3] in L and len(L)==4,L
   A.wait_for_timeout(300);A.screenshot(path="/tmp/pt1.png",full_page=True)
+  # v53.1: KPI filtra, ações diretas na atenção, painel de pacotes
+  A.click("#vPT .ptK [data-v=aval]");A.wait_for_timeout(300);assert A.locator("#vPT .ptFi button.on").inner_text()=="Avaliações";assert A.locator("#vPT .ptCa").count()==4
+  A.click("#vPT .ptFi [data-v=todos]");A.wait_for_timeout(200)
+  A.click("#vPT .ptAI:has-text('Carlos Dias') [data-pt='ses+k']");A.wait_for_timeout(300);assert A.locator("#psK").count()==0;A.fill("#psD",str(hoje+datetime.timedelta(days=2)));A.click("#ptOk");A.wait_for_timeout(400)
+  assert not A.evaluate("document.getElementById('setModal').classList.contains('on')");c=A.evaluate("__lpPT.L().find(p=>p.nome==='Carlos Dias').sessoes.length");assert c==1,c
+  A.click("#vPT .ptPR:has-text('Joana Matos')");A.wait_for_timeout(300);assert "Pacote 12 sessões" in A.inner_text("#setBox") and A.locator("#setBox .ptTb button.on").inner_text()=="Pacotes";fecha()
   # exportar
   with A.expect_download(timeout=20000) as d:A.click("#vPT [data-pt=exp]")
   d.value.save_as("/tmp/pt_exp.xlsx");x=openpyxl.load_workbook("/tmp/pt_exp.xlsx");assert x.sheetnames==["Clientes PT","Sessões","Pacotes"] and x["Clientes PT"].max_row==5,x.sheetnames
@@ -88,7 +94,7 @@ try:
   # marca PT na lista de clientes
   A.click("#tCl");A.wait_for_timeout(500);assert A.locator("#hist .ptTag").count()>=1
   A.wait_for_timeout(4500);assert '__entre' in DB,"Sala PT sincronizada com a nuvem"
-  B=cA.new_page();B.on("pageerror",lambda e:errs.append("B:"+str(e)));B.set_viewport_size({"width":390,"height":844});A.close();B.goto(BASE+"index.html");B.wait_for_timeout(1500)
+  B=cA.new_page();B.on("pageerror",lambda e:errs.append("B:"+str(e)));B.set_viewport_size({"width":int(os.environ.get("PTW","390")),"height":844});A.close();B.goto(BASE+"index.html");B.wait_for_timeout(1500)
   for _ in range(2):
     for k in "2580":B.keyboard.press(k)
     B.keyboard.press("Enter");B.wait_for_timeout(400)
