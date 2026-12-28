@@ -17,7 +17,7 @@ function cmdItens(){const I=[];
   return I}
 let CI=[],CS=0;
 function cmdRender(){const q=norm($('cmdQ').value).trim(),all=cmdItens();
-  CI=q?all.map(it=>{const t=norm(it.t);let sc=t.startsWith(q)?3:t.includes(q)?2:norm(it.d).includes(q)?1:0;if(!sc){const w=q.split(/\s+/);if(w.every(x=>t.includes(x)))sc=1}return[sc,it]}).filter(z=>z[0]).sort((a,b)=>b[0]-a[0]).map(z=>z[1]).slice(0,40):all.filter(it=>it.g!=='Clientes').concat(all.filter(it=>it.g==='Clientes').slice(0,6));
+  CI=q?all.map(it=>{const t=norm(it.t);const kw=norm(it.d+' '+(it.kw||''));let sc=t.startsWith(q)?3:t.includes(q)?2:kw.includes(q)?1:0;if(!sc){const w=q.split(/\s+/);if(w.every(x=>t.includes(x)||kw.includes(x)))sc=1}return[sc,it]}).filter(z=>z[0]).sort((a,b)=>b[0]-a[0]).map(z=>z[1]).slice(0,40):all.filter(it=>it.g!=='Clientes').concat(all.filter(it=>it.g==='Clientes').slice(0,6));
   CS=Math.min(CS,Math.max(0,CI.length-1));let g='';
   $('cmdL').innerHTML=CI.length?CI.map((it,i)=>{const hd=it.g!==g?`<div class="cmdG">${it.g}</div>`:'';g=it.g;return hd+`<button type="button" role="option" data-i="${i}" class="${i===CS?'on':''}" aria-selected="${i===CS}"><b>${esc(it.t)}</b>${it.d?`<small>${esc(it.d)}</small>`:''}${it.k?`<kbd>${it.k}</kbd>`:''}</button>`}).join(''):'<p class="cmdE">Sem resultados.</p>';
   const on=$('cmdL').querySelector('.on');on&&on.scrollIntoView({block:'nearest'})}

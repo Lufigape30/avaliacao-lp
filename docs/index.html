@@ -648,6 +648,8 @@ body.comp main>div:first-child{display:flex;flex-direction:column;padding-top:va
 .compTabs button small{font-weight:500;font-size:11.5px;color:#8f877b}.compTabs button.on{background:#f3ede2;color:#141210;border-color:#f3ede2}.compTabs button.on small{color:#6f6656}
 .compDock{position:fixed;left:0;right:0;bottom:0;z-index:70;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg,#f4f1ea) 70%,rgba(244,241,234,0))}
 .compDock button{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:608px;margin:0 auto;min-height:58px;border:0;border-radius:18px;background:linear-gradient(135deg,#e8d29e,#b48d52);color:#141210;font:700 16px Montserrat,sans-serif;box-shadow:0 10px 28px rgba(120,90,40,.28);cursor:pointer}
+.compDock{display:flex;gap:10px;padding-left:max(16px,calc((100% - 608px)/2));padding-right:max(16px,calc((100% - 608px)/2))}.compDock button{flex:1;margin:0}
+#compFimB{flex:0 0 auto;width:auto;padding:0 20px;background:var(--card,#fff);color:var(--ink,#141210);border:1px solid var(--line,#d9d2c4);box-shadow:none}#compFimB[hidden]{display:none}
 .compDock button small{font-weight:500;font-size:12px;opacity:.75;margin-top:2px}.compDock button:disabled{background:#d9d2c4;color:#6f6656;box-shadow:none}
 /* secções: sem moldura, largura toda */
 body.comp main section.card.compOn{background:none;border:0;box-shadow:none;padding:18px 14px 6px;margin:0;border-radius:0}
@@ -1474,20 +1476,25 @@ label.f{position:relative}.gmB{position:absolute;top:-4px;right:0;width:24px;hei
 .smBar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:2px 0 12px}.smBar>span{font-size:12.5px;color:var(--mute)}
 .smB,.smT{min-height:32px;padding:0 12px;border-radius:999px;border:1px dashed var(--line);background:transparent;color:var(--mute);font:500 12px Montserrat,sans-serif;cursor:pointer;position:relative}
 .smB::after,.smT::after{content:"";position:absolute;inset:-6px 0}.smB.on,.smT.on{border-style:solid;border-color:rgba(214,170,74,.6);color:#d6aa4a;background:rgba(214,170,74,.08)}
-.smT{margin-left:auto}label.smOff{opacity:.42}label.smOff input{pointer-events:none}details.test.smOff{opacity:.6;border-style:dashed}details.test.smOff>summary .why,details.test.smOff>summary .rwhy{display:none}
+.smOps{display:contents}.smOps[hidden]{display:none}.smAbre::before{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 8px 3px 0;transition:transform .2s}.smAbre[aria-expanded="true"]::before{transform:rotate(-135deg);margin-bottom:-1px}
+.smRow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 10px;font-size:12.5px;color:var(--mute)}.smRow .smT{flex:0 0 auto}details.test.smOff .smRow{color:#d6aa4a}label.smOff{opacity:.42}label.smOff input{pointer-events:none}details.test.smOff{opacity:.6;border-style:dashed}details.test.smOff>summary .why,details.test.smOff>summary .rwhy{display:none}
 /* ===== v58: saída no telemóvel, feito · próximo, atalho do vídeo ===== */
 .compSair{display:flex;flex-direction:column;gap:10px;width:min(320px,100%);margin-top:14px}.compSair button{min-height:52px;border-radius:14px;border:1px solid rgba(226,196,133,.45);background:transparent;color:#f3ede2;font:600 15px Montserrat,sans-serif}.compSair .pri{background:linear-gradient(135deg,#b8955e,#e2c485 55%,#b8955e);color:#111;border:0}.compXn{font-size:13px;opacity:.75;max-width:320px}
 .compFt{margin:12px 0 4px;display:flex;justify-content:flex-end}.compFt button{min-height:48px;padding:0 18px;border-radius:999px;border:0;background:linear-gradient(135deg,#b8955e,#e2c485 55%,#b8955e);color:#111;font:600 14px Montserrat,sans-serif}
 .ohsAt{min-height:40px;padding:0 14px;margin:0 0 10px;border-radius:999px;border:1px solid rgba(201,169,110,.45);background:transparent;color:var(--gold,#c9a96e);font:600 13px Montserrat,sans-serif;cursor:pointer}.ohsAt:hover{background:rgba(201,169,110,.1)}
 /* ===== v59: ligação à Agenda LP ===== */
 .agB{text-decoration:none}@media (max-width:640px){.agB span{display:none}}
+
+/* v60: selo de novidade */
+.nvSelo{display:inline-flex;align-items:center;height:17px;padding:0 7px;margin-left:8px;border-radius:999px;background:linear-gradient(135deg,#e8d29e,#b48d52);color:#141210;font:700 9.5px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;white-space:nowrap;pointer-events:none}
+.smFold>.nvSelo{margin-left:0}h3 .nvSelo,h4 .nvSelo{position:relative;top:-1px}
 </style>
 </head>
 <body>
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gAur" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v59 · ONLINE</span><span id="gClk">--:--:--</span></div>
+<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v60 · ONLINE</span><span id="gClk">--:--:--</span></div>
 <div class="gTel tr"><span id="gDate" aria-hidden="true"></span><span aria-hidden="true">TORRES VEDRAS</span></div>
 <div class="gTel bl" aria-hidden="true"><span>PROTOCOLO</span><b>PAR-Q+ 2025 · ACSM 2026</b></div>
 <div class="gTel br" aria-hidden="true"><span>ENCRIPTAÇÃO</span><b>PBKDF2 · SHA-256</b></div>
@@ -3687,7 +3694,10 @@ function demoUI(){$('demoB').hidden=!DEMO;$('demoP').hidden=DEMO||!!$('nome').va
 function barraUI(){const st=secEst(),fs={'ok':'✓ completo','warn':'atenção','bad':'por resolver','':'por preencher'};
   SECS.forEach(id=>{const f=$(id).querySelector('.fs');if(f){const c=st[id]||'';f.className='fs '+c;f.textContent='· '+fs[c]}});
   const F=faltas(),e=etapaDe(ATIVA),P=document.body.classList.contains('passo');
-  $('asum').innerHTML=`<span><small>${P?`Etapa ${e+1} de 5`:'Avaliação'}</small><b>${F.length?`${F.length} em falta`:'✓ Completa'}</b></span>`;demoUI();if(ATIVA==='sec-fim'||!P)fimUI();
+  /* v60: durante as etapas conta só o que falta na etapa atual; o total fica para Entregar */
+  const loc=P&&e>=0&&e<4,FE=loc?F.filter(f=>ETAPAS[e][1].includes(f[0])):F;
+  $('asum').innerHTML=`<span><small>${P?`Etapa ${e+1} de 5${loc?' · '+ETAPAS[e][0]:''}`:'Avaliação'}</small><b>${FE.length?`${FE.length} em falta`:loc?'✓ Etapa feita':'✓ Completa'}</b></span>`;
+  $('asum').title=F.length?`${F.length===1?'Falta 1 ponto essencial':`Faltam ${F.length} pontos essenciais`} na avaliação toda: vê a lista em Entregar.`:'Tudo o que é essencial está preenchido.';demoUI();if(ATIVA==='sec-fim'||!P)fimUI();
   const L=new Map();LIST.forEach(x=>{const k=String(x.nome).toLowerCase(),c=L.get(k);if(!c||x.data>c.data)L.set(k,x)});
   const hoje=today(),atr=[...L.values()].filter(x=>(x.reav||addDays(x.data,56))<hoje).length;$('tClN').textContent=atr;$('tClN').classList.toggle('on',atr>0);$('tClN').title=atr+' reavaliação(ões) em atraso';LP.emit('barra');
 }
@@ -4027,7 +4037,7 @@ function cmdItens(){const I=[];
   return I}
 let CI=[],CS=0;
 function cmdRender(){const q=norm($('cmdQ').value).trim(),all=cmdItens();
-  CI=q?all.map(it=>{const t=norm(it.t);let sc=t.startsWith(q)?3:t.includes(q)?2:norm(it.d).includes(q)?1:0;if(!sc){const w=q.split(/\s+/);if(w.every(x=>t.includes(x)))sc=1}return[sc,it]}).filter(z=>z[0]).sort((a,b)=>b[0]-a[0]).map(z=>z[1]).slice(0,40):all.filter(it=>it.g!=='Clientes').concat(all.filter(it=>it.g==='Clientes').slice(0,6));
+  CI=q?all.map(it=>{const t=norm(it.t);const kw=norm(it.d+' '+(it.kw||''));let sc=t.startsWith(q)?3:t.includes(q)?2:kw.includes(q)?1:0;if(!sc){const w=q.split(/\s+/);if(w.every(x=>t.includes(x)||kw.includes(x)))sc=1}return[sc,it]}).filter(z=>z[0]).sort((a,b)=>b[0]-a[0]).map(z=>z[1]).slice(0,40):all.filter(it=>it.g!=='Clientes').concat(all.filter(it=>it.g==='Clientes').slice(0,6));
   CS=Math.min(CS,Math.max(0,CI.length-1));let g='';
   $('cmdL').innerHTML=CI.length?CI.map((it,i)=>{const hd=it.g!==g?`<div class="cmdG">${it.g}</div>`:'';g=it.g;return hd+`<button type="button" role="option" data-i="${i}" class="${i===CS?'on':''}" aria-selected="${i===CS}"><b>${esc(it.t)}</b>${it.d?`<small>${esc(it.d)}</small>`:''}${it.k?`<kbd>${it.k}</kbd>`:''}</button>`}).join(''):'<p class="cmdE">Sem resultados.</p>';
   const on=$('cmdL').querySelector('.on');on&&on.scrollIntoView({block:'nearest'})}
@@ -5022,7 +5032,7 @@ function abrirDor(nome){const no=nome||String($('nome').value||'').trim(),meu=no
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dor]');if(b)abrirDor(b.dataset.dor)});
 /* v43: continuar no telemóvel. No PC, um código QR abre no telemóvel (ou tablet) só as secções escolhidas da avaliação em curso,
    com os mesmos cronómetros, contadores e câmara. Ao tocar em Enviar, os valores chegam ao PC encriptados e entram cada um no seu campo.
-   Usa os convites de uso único: o telemóvel não precisa de PIN nem guarda nada; o link vale 3 horas e uma só entrega. */
+   Usa os convites de uso único: o telemóvel não precisa de PIN nem guarda nada; o link vale 3 horas e (v60) aceita vários envios, até 30: cada um junta-se ao anterior no PC. */
 const COMP_SECS=[['testes','Testes físicos'],['sec-fotos','Fotos de progresso'],['sec-ant','Medidas e sinais vitais'],['sec-comp','Composição corporal']];
 const appBase=()=>location.href.split('#')[0].split('?')[0];
 if(/^#ses=/.test(location.hash))window.__lpComp=location.hash.slice(5);
@@ -5039,7 +5049,7 @@ function abrirComp(origem){if(precisaNuvem())return;if(!R.nome||R.nome==='Sem no
   if(SES&&Date.now()<SES.exp&&kNome(SES.nome)===kNome(R.nome)){compEspera();return}
   const pre=new Set(['testes','sec-fotos',origem]);
   $('setBox').innerHTML=`<span class="lvl">CONTINUAR NO TELEMÓVEL</span><h3 id="setT">${esc(R.nome)}</h3>
-  <p class="rgN">Lê o código com o telemóvel ou o tablet: abre só as partes que escolheres, com os cronómetros, o contador e a câmara. No fim tocas em <b>Enviar</b> e os valores aparecem aqui, cada um no seu sítio. O telemóvel não precisa de PIN e não guarda nada.</p>
+  <p class="rgN">Lê o código com o telemóvel ou o tablet: abre só as partes que escolheres, com os cronómetros, o contador e a câmara. Tocas em <b>Enviar</b> as vezes que quiseres (por exemplo, depois de cada teste) e os valores aparecem aqui, cada um no seu sítio. O telemóvel não precisa de PIN e não guarda nada.</p>
   <div class="compSel">${COMP_SECS.map(([id,t])=>`<label class="ck"><input type="checkbox" value="${id}"${pre.has(id)?' checked':''}><span>${t}</span></label>`).join('')}</div>
   <p class="mpA" id="compAv" hidden>Para tirar fotos falta a autorização de fotografias do cliente (secção 2, Consentimento).</p>
   <div class="mbtns"><button data-x>Cancelar</button><button class="pri" id="compOk">Criar código</button></div>`;
@@ -5052,18 +5062,18 @@ function abrirComp(origem){if(precisaNuvem())return;if(!R.nome||R.nome==='Sem no
 function compEspera(){if(!SES)return;const nomes=SES.secs.map(id=>(COMP_SECS.find(c=>c[0]===id)||[,id])[1]).join(', ');
   $('setBox').innerHTML=`<span class="lvl">CONTINUAR NO TELEMÓVEL</span><h3 id="setT">${esc(SES.nome)}</h3>
   <div class="compQR">${qrSVG(SES.link)}</div><input class="compLnk" readonly value="${esc(SES.link)}" aria-label="Link do código" onfocus="this.select()">
-  <p class="rgN" style="text-align:center">Aponta a câmara do telemóvel para o código. Abre: <b>${esc(nomes)}</b>.<br>Válido até às ${new Date(SES.exp).toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})}, para uma entrega.</p>
-  <p class="compEst" id="compEst"><i></i> À espera do telemóvel… podes fechar esta janela e continuar no PC.</p>
-  <div class="mbtns"><button id="compCancel">Cancelar o código</button><button id="compCopy">Copiar link</button><button class="pri" data-x>Continuar no PC</button></div>`;
+  <p class="rgN" style="text-align:center">Aponta a câmara do telemóvel para o código. Abre: <b>${esc(nomes)}</b>.<br>Válido até às ${new Date(SES.exp).toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})}: podes enviar do telemóvel as vezes que precisares.</p>
+  <p class="compEst" id="compEst"><i></i> ${SES.n?`${SES.n} envio${SES.n===1?'':'s'} recebido${SES.n===1?'':'s'}. O código continua aberto.`:'À espera do telemóvel… podes fechar esta janela e continuar no PC.'}</p>
+  <div class="mbtns"><button id="compCancel">${SES.n?'Fechar o código':'Cancelar o código'}</button><button id="compCopy">Copiar link</button><button class="pri" data-x>Continuar no PC</button></div>`;
   $('setModal').classList.add('on');
   $('compCopy').onclick=async()=>{try{await navigator.clipboard.writeText(SES.link);say('Link copiado.')}catch(e){say('Não foi possível copiar.')}};
   $('compCancel').onclick=async()=>{const t=SES&&SES.token;SES=null;compPill();$('setModal').classList.remove('on');if(t){try{await sbReq('/rest/v1/convites?token=eq.'+t,{method:'DELETE'})}catch(e){}}say('Código cancelado: já não abre no telemóvel.')};compPill()}
 function compPill(){let p=$('compPill');if(!SES||Date.now()>SES.exp){if(p)p.remove();return}
   if(!p){document.body.insertAdjacentHTML('beforeend','<button type="button" id="compPill" class="compPill"></button>');p=$('compPill');p.onclick=compEspera}
-  p.innerHTML=`<i></i>📱 À espera do telemóvel · ${esc(String(SES.nome).split(/\s+/)[0])}`}
+  p.innerHTML=SES.n?`<i></i>📱 Ligado ao telemóvel · ${SES.n} envio${SES.n===1?'':'s'}`:`<i></i>📱 À espera do telemóvel · ${esc(String(SES.nome).split(/\s+/)[0])}`}
 function compPoll(){clearInterval(SESPOLL);SESPOLL=setInterval(async()=>{if(!SES||Date.now()>SES.exp){clearInterval(SESPOLL);SES=null;compPill();return}
   if(document.hidden)return;try{const r=await sbReq('/rest/v1/pre_respostas?select=id&limit=1');if(r.ok&&(await r.json()).length)await preReceber()}catch(e){}},4000)}
-async function sesReceber(x){if(SES&&x.tok===SES.token){SES=null;clearInterval(SESPOLL);compPill()}
+async function sesReceber(x){if(SES&&x.tok===SES.token){SES.n=(SES.n||0)+1;compPill()}
   if(kNome(x.nome)===kNome(R.nome)){const r=await sesAplicar(x);compFeito(x,r);return}
   // outra avaliação aberta: pergunta antes de escrever
   $('setBox').innerHTML=`<span class="lvl">CHEGOU DO TELEMÓVEL</span><h3 id="setT">${esc(x.nome)}</h3><p class="rgN">Chegaram valores do telemóvel para <b>${esc(x.nome)}</b>, mas a avaliação aberta é de <b>${esc(R.nome||'outro cliente')}</b>. Abre a avaliação certa antes de aplicar, ou aplica aqui se for a mesma pessoa.</p>
@@ -5084,15 +5094,17 @@ function compFeito(x,r){const t=`Do telemóvel: ${r.n} valor${r.n===1?'':'es'}${
   const el=document.querySelector('.compNovo');if(el)el.scrollIntoView({behavior:'smooth',block:'center'})}
 addEventListener('lp-desbloqueado',()=>setTimeout(compBotoes,300));
 
+/* nova avaliação no PC: fecha o código do telemóvel, para nada chegar à avaliação errada */
+{const _lt=limparTudo;limparTudo=function(){if(SES&&!window.__lpComp){const t=SES.token;SES=null;clearInterval(SESPOLL);compPill();sbReq('/rest/v1/convites?token=eq.'+t,{method:'DELETE'}).catch(()=>{})}return _lt.apply(this,arguments)}}
 /* ---------- no telemóvel (modo companheiro) ---------- */
 if(window.__lpComp)(async()=>{const B=document.body;B.classList.add('comp');const strip=()=>{if(B.classList.contains('cockpit')||B.classList.contains('passo'))B.classList.remove('cockpit','passo')};strip();new MutationObserver(strip).observe(B,{attributes:true,attributeFilter:['class']});
-  B.insertAdjacentHTML('afterbegin','<div id="compBar" class="compBar"><div class="compT"><span>LP · no telemóvel</span><b>A abrir…</b></div><div class="compPr" id="compPr"><i style="width:0"></i></div><p class="compNum" id="compNum"></p><nav class="compTabs" id="compTabs"></nav></div><div class="compDock"><button type="button" id="compEnv" disabled>Enviar para o PC</button></div>');
+  B.insertAdjacentHTML('afterbegin','<div id="compBar" class="compBar"><div class="compT"><span>LP · no telemóvel</span><b>A abrir…</b></div><div class="compPr" id="compPr"><i style="width:0"></i></div><p class="compNum" id="compNum"></p><nav class="compTabs" id="compTabs"></nav></div><div class="compDock"><button type="button" id="compFimB" hidden>Terminar</button><button type="button" id="compEnv" disabled>Enviar para o PC</button></div>');
   const fim=(t,p)=>{$('compBar').remove();const dk=document.querySelector('.compDock');if(dk)dk.remove();document.querySelectorAll('main section.card').forEach(s=>s.classList.remove('compOn'));
     B.insertAdjacentHTML('beforeend',`<div class="compFim"><span>Avaliação · LP</span><h2>${t}</h2>${p?`<p>${p}</p>`:''}<div class="compSair"><button type="button" class="pri" id="compX">Fechar</button><button type="button" id="compApp">Abrir a app neste telemóvel</button></div><p class="compXn" id="compXn" hidden>O navegador não deixa a página fechar-se sozinha: fecha este separador (no ✕ ou no botão dos separadores).</p></div>`);
     $('compX').onclick=()=>{try{window.close()}catch(e){}setTimeout(()=>{if(!window.closed)$('compXn').hidden=false},250)};$('compApp').onclick=()=>location.replace(location.pathname)};
   const [token,key]=String(window.__lpComp).split('.');let c=null,I=null;
   try{const r=await fetch(SB.url+'/rest/v1/rpc/ler_convite',{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify({t:token})});c=r.ok?await r.json():null}catch(e){}
-  if(!c){fim('Código indisponível','Este código já foi usado, foi cancelado ou expirou. No PC, toca outra vez em “📱 Fazer no telemóvel” para criar um novo.');return}
+  if(!c){fim('Código indisponível','Este código foi cancelado, terminou ou expirou. No PC, toca outra vez em “📱 Fazer no telemóvel” para criar um novo.');return}
   try{const k=await crypto.subtle.importKey('raw',ubU(key),'AES-GCM',false,['decrypt']),[iv,ct]=String(c.info.c).split('.');I=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ubU(iv)},k,ubU(ct))))}
   catch(e){fim('Link incompleto','Abre o código outra vez com a câmara do telemóvel.');return}
   abrirRegisto(I.snap);DEMO=false;const SECS=(I.secs||[]).filter(id=>$(id));SECS.forEach((id,i)=>{const sc=$(id);sc.classList.add('compOn');sc.style.order=i});
@@ -5100,9 +5112,9 @@ if(window.__lpComp)(async()=>{const B=document.body;B.classList.add('comp');cons
   const CURTO={testes:'Testes','sec-fotos':'Fotos','sec-ant':'Medidas','sec-comp':'Composição'};
   $('compTabs').innerHTML=SECS.length>1?SECS.map(id=>`<button type="button" data-ir="${id}">${CURTO[id]||id}<small></small></button>`).join(''):'';
   $('compTabs').onclick=e=>{const b=e.target.closest('[data-ir]');if(!b)return;const sc=$(b.dataset.ir),h=$('compBar').offsetHeight+8;scrollTo({top:sc.getBoundingClientRect().top+scrollY-h,behavior:'smooth'})};
-  const ativo=()=>{const h=$('compBar').offsetHeight+40;let at=SECS[0];SECS.forEach(id=>{if($(id).getBoundingClientRect().top<=h)at=id});if(innerHeight+scrollY>=document.documentElement.scrollHeight-6)at=SECS[SECS.length-1];document.querySelectorAll('#compTabs [data-ir]').forEach(b=>b.classList.toggle('on',b.dataset.ir===at))};addEventListener('scroll',ativo,{passive:true});ativo();
-  const alt=()=>document.documentElement.style.setProperty('--compH',($('compBar').offsetHeight+6)+'px');alt();addEventListener('resize',alt);setTimeout(alt,300);
-  const MEM={},SK='lp-comp-'+I.tok;
+  const ativo=()=>{if(!$('compBar'))return;const h=$('compBar').offsetHeight+40;let at=SECS[0];SECS.forEach(id=>{if($(id).getBoundingClientRect().top<=h)at=id});if(innerHeight+scrollY>=document.documentElement.scrollHeight-6)at=SECS[SECS.length-1];document.querySelectorAll('#compTabs [data-ir]').forEach(b=>b.classList.toggle('on',b.dataset.ir===at))};addEventListener('scroll',ativo,{passive:true});ativo();
+  const alt=()=>{if($('compBar'))document.documentElement.style.setProperty('--compH',($('compBar').offsetHeight+6)+'px')};alt();addEventListener('resize',alt);setTimeout(alt,300);
+  const MEM={},SK='lp-comp-'+I.tok,ENV={n:0,v:0,f:0,o:false};
   const els=()=>(I.secs||[]).flatMap(id=>[...document.querySelectorAll(`#${id} input[id],#${id} select[id],#${id} textarea[id]`)]).filter(e=>e.type!=='file'&&e.type!=='range');
   const ler=e=>['checkbox','radio'].includes(e.type)?e.checked:e.value;
   await new Promise(r=>setTimeout(r,350));calc();const BASE={};els().forEach(e=>BASE[e.id]=ler(e));
@@ -5115,13 +5127,13 @@ if(window.__lpComp)(async()=>{const B=document.body;B.classList.add('comp');cons
     try{const b=await reduzir(inp.files[0]);MEM[inp.dataset.pose]=await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b)});FOTOS[inp.dataset.pose]='mem_'+inp.dataset.pose;fotosUI.k='';calc();memImgs();guardar();contar();say('Foto pronta. Segue para o PC quando tocares em Enviar.')}catch(x){say('Não foi possível usar a foto.')}},true);
   $('fotos').addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.rm;if(k){delete MEM[k];setTimeout(()=>{guardar();contar()},0)}});
   // nada fica gravado no telemóvel: só uma cópia temporária nesta sessão do navegador, para não perder o trabalho se a página recarregar
-  const guardar=()=>{clearTimeout(guardar.t);guardar.t=setTimeout(()=>{try{sessionStorage.setItem(SK,JSON.stringify({c:diff(),f:MEM,o:window.OHSR_COMP||null}))}catch(e){try{sessionStorage.setItem(SK,JSON.stringify({c:diff(),f:{},o:window.OHSR_COMP||null}))}catch(x){}}},400)};
+  const guardar=()=>{clearTimeout(guardar.t);guardar.t=setTimeout(()=>{try{sessionStorage.setItem(SK,JSON.stringify({c:diff(),f:MEM,o:window.OHSR_COMP||null,env:ENV}))}catch(e){try{sessionStorage.setItem(SK,JSON.stringify({c:diff(),f:{},o:window.OHSR_COMP||null,env:ENV}))}catch(x){}}},400)};
   const mn=document.querySelector('main');['input','change'].forEach(t=>mn.addEventListener(t,()=>{sujo=false;guardar();contar()}));
-  try{const S=JSON.parse(sessionStorage.getItem(SK)||'null');if(S){Object.entries(S.c||{}).forEach(([id,v])=>{const e=$(id);if(!e)return;if(['checkbox','radio'].includes(e.type))e.checked=!!v;else e.value=v});Object.assign(MEM,S.f||{});if(S.o&&S.o.A){window.OHSR_COMP=S.o;OHSR=S.o}Object.keys(MEM).forEach(k=>FOTOS[k]='mem_'+k);fotosUI.k='';calc();memImgs();sujo=false}}catch(e){}
+  try{const S=JSON.parse(sessionStorage.getItem(SK)||'null');if(S){Object.entries(S.c||{}).forEach(([id,v])=>{const e=$(id);if(!e)return;if(['checkbox','radio'].includes(e.type))e.checked=!!v;else e.value=v});Object.assign(MEM,S.f||{});if(S.env)Object.assign(ENV,S.env);if(S.o&&S.o.A){window.OHSR_COMP=S.o;OHSR=S.o}Object.keys(MEM).forEach(k=>FOTOS[k]='mem_'+k);fotosUI.k='';calc();memImgs();sujo=false}}catch(e){}
   const cheio=t=>[...t.querySelectorAll('input[id],select[id]')].some(e=>e.type!=='file'&&e.type!=='range'&&(e.tagName==='SELECT'?e.selectedIndex>0&&e.closest('.grid')&&!/^t_rm_ex$/.test(e.id):String(e.value).trim()!==''));
   const ohsN=()=>window.OHSR_COMP?1:0;
   const contar=()=>{const n=Object.keys(diff()).length+ohsN(),f=Object.keys(MEM).length,b=$('compEnv');if(!b)return;b.disabled=!(n||f);
-    b.innerHTML=n||f?`Enviar para o PC <small>${n} valor${n===1?'':'es'}${f?` · ${f} foto${f===1?'':'s'}`:''}</small>`:'Enviar para o PC <small>preenche um teste ou tira uma foto</small>';
+    b.innerHTML=n||f?`Enviar para o PC <small>${n} valor${n===1?'':'es'}${f?` · ${f} foto${f===1?'':'s'}`:''}</small>`:ENV.n?'Tudo enviado ✓ <small>muda ou acrescenta algo para enviar mais</small>':'Enviar para o PC <small>preenche um teste ou tira uma foto</small>';
     const P=[],tot=[0,0];
     if(SECS.includes('testes')){const T=[...document.querySelectorAll('#testes .test')].filter(t=>t.offsetParent),d=T.filter(cheio).length;T.forEach(t=>t.classList.toggle('compOk',cheio(t)));P.push(`${d} de ${T.length} testes`);tot[0]+=d;tot[1]+=T.length;const sm=document.querySelector('#compTabs [data-ir="testes"] small');if(sm)sm.textContent=`${d}/${T.length}`}
     if(SECS.includes('sec-fotos')){const fo=Object.keys(FOTOS).filter(k=>FOTOS[k]).length;P.push(`${fo} de 3 fotos`);tot[0]+=fo;tot[1]+=3;const sm=document.querySelector('#compTabs [data-ir="sec-fotos"] small');if(sm)sm.textContent=`${fo}/3`}
@@ -5135,15 +5147,21 @@ if(window.__lpComp)(async()=>{const B=document.body;B.classList.add('comp');cons
    const c2=()=>{_ct();mostra()};window.__compContar=c2;window.__compGuardar=guardar}
   const contar2=()=>window.__compContar&&window.__compContar();
   ['input','change'].forEach(t=>mn.addEventListener(t,()=>setTimeout(contar2,0)));
-  contar2();setTimeout(contar2,600);
+  contar2();setTimeout(contar2,600);if(ENV.n)$('compFimB').hidden=false;
+  $('compFimB').onclick=()=>{const pend=Object.keys(diff()).length+Object.keys(MEM).length+(window.OHSR_COMP?1:0);if(pend&&!confirm('Há valores por enviar. Terminar sem os enviar?'))return;
+    try{sessionStorage.removeItem(SK)}catch(e){}history.replaceState(null,'',location.pathname);scrollTo(0,0);
+    fim('Pronto ✓',`${ENV.n} envio${ENV.n===1?'':'s'} para o PC: ${[ENV.v?`${ENV.v} valor${ENV.v===1?'':'es'}`:'',ENV.f?`${ENV.f} foto${ENV.f===1?'':'s'}`:'',ENV.o?'a análise do agachamento em vídeo':''].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' e $1')||'nada novo'}. Já está tudo nos seus sítios.`)};
   $('compEnv').onclick=async()=>{const b=$('compEnv');b.disabled=true;b.textContent='A encriptar e enviar…';
     try{const rec={tipo:'ses',tok:I.tok,nome:I.nome,campos:diff(),fotos:{...MEM},ohs:window.OHSR_COMP||null,enviado:new Date().toISOString()};let txt=JSON.stringify(rec);
       if(txt.length>3.6e6){for(const k of Object.keys(rec.fotos)){const im=new Image();im.src=rec.fotos[k];await im.decode();const cv=document.createElement('canvas'),sc=Math.min(1,1000/Math.max(im.width,im.height));cv.width=im.width*sc;cv.height=im.height*sc;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);rec.fotos[k]=cv.toDataURL('image/jpeg',.7)}}
       const pub=await crypto.subtle.importKey('jwk',c.pub,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']),ak=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12));
       const d=await crypto.subtle.encrypt({name:'AES-GCM',iv},ak,new TextEncoder().encode(JSON.stringify(rec))),kk=await crypto.subtle.encrypt({name:'RSA-OAEP'},pub,await crypto.subtle.exportKey('raw',ak));
       const r=await fetch(SB.url+'/rest/v1/rpc/entregar_pre',{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify({t:token,c:JSON.stringify({v:1,k:b64u(kk),iv:b64u(iv),d:b64u(d)})})});
-      if(!r.ok||!(await r.json()))throw 0;try{sessionStorage.removeItem(SK)}catch(e){}history.replaceState(null,'',location.pathname);
-      const n=Object.keys(rec.campos).length,f=Object.keys(rec.fotos).length;scrollTo(0,0);fim('Enviado ✓',`${[n?`${n} valor${n===1?'':'es'}`:'',f?`${f} foto${f===1?'':'s'}`:'',rec.ohs?'a análise do agachamento em vídeo':''].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' e $1')} a caminho do PC: aparecem já nos seus sítios. Para fazer mais alguma coisa no telemóvel, cria um código novo no PC.`)}
+      if(!r.ok)throw 0;if(!(await r.json())){try{sessionStorage.removeItem(SK)}catch(e){}scrollTo(0,0);fim('Código terminado','O código expirou ou foi fechado no PC. O que já enviaste está no PC. Para continuar, cria um código novo no PC.');return}
+      const n=Object.keys(rec.campos).length,f=Object.keys(rec.fotos).length,o=!!rec.ohs;ENV.n++;ENV.v+=n;ENV.f+=f;ENV.o=ENV.o||o;
+      els().forEach(e=>BASE[e.id]=ler(e));Object.keys(MEM).forEach(k=>delete MEM[k]);window.OHSR_COMP=null;try{sessionStorage.setItem(SK,JSON.stringify({c:{},f:{},o:null,env:ENV}))}catch(e){}
+      b.textContent='Enviar para o PC';$('compFimB').hidden=false;contar2();
+      say(`Enviado ✓ ${[n?`${n} valor${n===1?'':'es'}`:'',f?`${f} foto${f===1?'':'s'}`:'',o?'o agachamento em vídeo':''].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' e $1')} já no PC. Podes continuar e enviar mais.`)}
     catch(e){b.disabled=false;contar();say('Não foi possível enviar. Verifica a internet e toca outra vez em Enviar: nada se perdeu.')}};
 })();
 /* v44: análise postural nas fotos (frente, lado, costas).
@@ -6419,16 +6437,21 @@ const smLembrar=()=>{try{localStorage.setItem(SM_K,JSON.stringify(SM))}catch(e){
 const smPadrao=()=>{try{const o=JSON.parse(localStorage.getItem(SM_K)||'null');if(o&&Array.isArray(o.g)&&Array.isArray(o.t))return {g:o.g.filter(k=>SM_G[k]),t:o.t.filter(id=>$('d_'+id))}}catch(e){}return {g:[],t:[]}};
 /* botões */
 {const chip=k=>`<button type="button" class="smB" data-smg="${k}" aria-pressed="false"><span>Sem ${SM_G[k].n}</span></button>`;
- $('sec-ant').querySelector('.hint').insertAdjacentHTML('afterend',`<div class="smBar"><span>Falta-te algum material?</span>${chip('balanca')}${chip('estadi')}${chip('fita')}</div>`);
+ /* v60: nas medidas, um só botão que abre as três opções (menos ruído no telemóvel) */
+ $('sec-ant').querySelector('.hint').insertAdjacentHTML('afterend',`<div class="smBar smFold"><button type="button" class="smB smAbre" aria-expanded="false">Falta material?</button><span class="smOps" hidden>${chip('balanca')}${chip('estadi')}${chip('fita')}</span></div>`);
+ $('sec-ant').querySelector('.smAbre').onclick=e=>{const b=e.currentTarget,o=b.nextElementSibling;o.hidden=!o.hidden;b.setAttribute('aria-expanded',!o.hidden)};
  $('pas').closest('.grid').insertAdjacentHTML('beforebegin',`<div class="smBar">${chip('tensio')}</div>`);
  $('metHint').insertAdjacentHTML('beforebegin',`<div class="smBar">${chip('adipo')}</div>`);
- ALLT.forEach(t=>{const th=$('d_'+t.id)&&$('d_'+t.id).querySelector('.th');if(th&&t.inp.length)th.insertAdjacentHTML('beforeend',`<button type="button" class="smT" data-smt="${t.id}" aria-pressed="false">Sem material</button>`)})}
+ ALLT.forEach(t=>{const th=$('d_'+t.id)&&$('d_'+t.id).querySelector('.th');if(!th||!t.inp.length)return;
+   /* v60: dentro do teste, junto às instruções, e não no título: o resumo fica limpo */
+   const d=$('d_'+t.id),ref=[...d.children].find(x=>x.tagName==='DETAILS')||d.querySelector('summary');ref.insertAdjacentHTML('afterend',`<div class="smRow"><span>Sem material?</span><button type="button" class="smT" data-smt="${t.id}" aria-pressed="false">Deixar em branco</button></div>`)})}
 function smAplicar(){
   for(const [k,G] of Object.entries(SM_G)){const on=SM.g.includes(k);document.querySelectorAll(`[data-smg="${k}"]`).forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.firstChild.textContent=on?`Sem ${G.n} · desfazer`:`Sem ${G.n}`});
     G.ids.forEach(id=>{const el=$(id),lb=el&&el.closest('label');if(!el)return;el.disabled=on;if(lb)lb.classList.toggle('smOff',on)})}
   const ad=SM.g.includes('adipo');document.querySelectorAll('#pregas [data-p]').forEach(l=>{if(l.dataset.p!=='bio')l.classList.toggle('smOff',ad)});
-  ALLT.forEach(t=>{const d=$('d_'+t.id),b=d&&d.querySelector('.smT');if(!b)return;const on=SM.t.includes(t.id);d.classList.toggle('smOff',on);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'Sem material · desfazer':'Sem material';
-    t.inp.forEach(([i])=>{const el=$(i);if(el)el.disabled=on});if(on){$('tag_'+t.id).textContent='Sem material';d.classList.remove('rec');d.open=false}})}
+  ALLT.forEach(t=>{const d=$('d_'+t.id),b=d&&d.querySelector('.smT');if(!b)return;const on=SM.t.includes(t.id);d.classList.toggle('smOff',on);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'Desfazer':'Deixar em branco';b.previousElementSibling.textContent=on?'Sem material: fica em branco.':'Sem material?';
+    t.inp.forEach(([i])=>{const el=$(i);if(el)el.disabled=on});if(on){$('tag_'+t.id).textContent='Sem material';d.classList.remove('rec');if(d.dataset.sm!=='1')d.open=false}d.dataset.sm=on?'1':''});
+  const fo=document.querySelector('#sec-ant .smFold');if(fo){const n=['balanca','estadi','fita'].filter(k=>SM.g.includes(k)).length,ab=fo.querySelector('.smAbre');ab.classList.toggle('on',n>0);ab.textContent=n?`Sem material · ${n}`:'Falta material?';if(n){fo.querySelector('.smOps').hidden=false;ab.setAttribute('aria-expanded',true)}}}
 function smLimparCampos(ids){let mud=false;ids.forEach(id=>{const el=$(id);if(el&&el.value!==''){el.value='';mud=true}});return mud}
 function smSeguinte(sec){setTimeout(()=>{try{const F=faltaEm(sec);if(F.length)irPara(F[0][0])}catch(e){}},80)}
 function smTesteSeguinte(id){const ord=[...document.querySelectorAll('#tests details.test')].filter(d=>!d.hidden&&d.offsetParent);const i=ord.findIndex(d=>d.id==='d_'+id);
@@ -6510,6 +6533,43 @@ async function agGrava(L){if(!L.length)return;ENT.pt=ENT.pt||[];for(const z of L
     if(o.t==='aval'&&(meio||rasc))agCaixa('Tens uma avaliação por terminar','<p>Se avançares para outro cliente, o que não guardaste perde-se.</p>',[['Voltar a essa',()=>{view('av');if(!meio)$('dRec').click()},1],[`Avançar para ${o.n}`,vai]]);else vai()};
   const espera=()=>{if(!P)return;const V=window.__lpV;if($('lpGate').hidden&&!cofreBloqueado()&&!(V&&V.temCofre()&&!V.aberto()))setTimeout(corre,1300);else setTimeout(espera,400)};
   if(P)setTimeout(espera,600);addEventListener('hashchange',()=>{const n=agLer();if(n){P=n;espera()}})})();
+/* v60: novidades à vista. Um selo "Novo" discreto nas funções recentes, que desaparece quando a função é usada
+   (ou ao fim de 4 sessões em que apareceu, ou 45 dias). Na paleta (Ctrl+K no PC, "⋯ › Procurar" no telemóvel) cada uma
+   encontra-se pelo nome comum: vídeo, sarcopenia, percentis, como medir, colesterol, material… e leva direto ao sítio. */
+const NV_K='lp-novo',NV_SES=(()=>{try{let s=sessionStorage.getItem('lp-nvs');if(!s){s=Math.random().toString(36).slice(2,8);sessionStorage.setItem('lp-nvs',s)}return s}catch(e){return 'x'}})();
+const NV=[
+ {k:'ohs',el:()=>$('ohsAt'),onde:'in',zona:'#ohsAt,#ohsW'},
+ {k:'cm',el:()=>$('cmH'),onde:'in',zona:'#cmH,[id^="cm_"],#cmImp,#cmRes'},
+ {k:'sarc',el:()=>$('sarcT'),onde:'in',zona:'#sarcW'},
+ {k:'pi',el:()=>document.querySelector('#fiPi h3'),onde:'in',zona:'#fiPi'},
+ {k:'sm',el:()=>document.querySelector('#sec-ant .smAbre'),onde:'after',zona:'.smFold,[data-smg],[data-smt]'}];
+let NVE={};try{NVE=JSON.parse(localStorage.getItem(NV_K)||'{}')||{}}catch(e){}
+const nvGuardar=()=>{try{localStorage.setItem(NV_K,JSON.stringify(NVE))}catch(e){}};
+const nvMostra=k=>{const s=NVE[k];return !s||!s.u&&(s.v||[]).length<4&&Date.now()-(s.d||Date.now())<45*864e5};
+function nvPinta(){if(window.__lpComp)return;let mud=false;
+  NV.forEach(N=>{const el=N.el();if(!el)return;const b=N.onde==='in'?el.querySelector(':scope>.nvSelo'):(el.nextElementSibling&&el.nextElementSibling.classList.contains('nvSelo')?el.nextElementSibling:null),ver=nvMostra(N.k);
+    if(ver&&!b){el.insertAdjacentHTML(N.onde==='in'?'beforeend':'afterend','<span class="nvSelo" title="Função nova: desaparece depois de a usares">Novo</span>')}else if(!ver&&b)b.remove();
+    if(ver&&el.offsetParent){const s=NVE[N.k]=NVE[N.k]||{d:Date.now(),v:[]};if(!s.v.includes(NV_SES)){s.v.push(NV_SES);mud=true}}});
+  if(mud)nvGuardar()}
+['click','input'].forEach(t=>document.addEventListener(t,e=>{const z=e.target.closest&&e.target;if(!z)return;let mud=false;
+  NV.forEach(N=>{if(nvMostra(N.k)&&z.closest(N.zona)){NVE[N.k]={...(NVE[N.k]||{d:Date.now(),v:[]}),u:1};mud=true}});if(mud){nvGuardar();nvPinta()}},true));
+{let f=0;new MutationObserver(()=>{if(f)return;f=requestAnimationFrame(()=>{f=0;nvPinta()})}).observe(document.body,{childList:true,subtree:true});setTimeout(nvPinta,0)}
+/* paleta: atalhos para as ferramentas, com as palavras que se usam no dia a dia */
+function nvIrA(sec,alvo,depois){irSec(sec);setTimeout(()=>{const a=typeof alvo==='function'?alvo():$(alvo);if(!a)return;if(!a.offsetParent)maisSec($(sec),true);if(depois)depois(a);setTimeout(()=>a.scrollIntoView({behavior:'smooth',block:'center'}),60)},260)}
+{const _ci=cmdItens;cmdItens=function(){const I=_ci(),F=[
+  ['Agachamento em vídeo','Análise do movimento pela câmara (FMS)','video camara agachamento ohs postura movimento filmar',()=>{irSec('testes');setTimeout(()=>$('ohsAt').onclick(),260)}],
+  ['Como medir','Figura com o local exato de cada perímetro e prega','medir medicao guia ajuda perimetro prega cintura anca fita adipometro estadiometro',()=>{irSec('sec-ant');setTimeout(()=>gmAbrir('cintura'),260)}],
+  ['Análises e risco cardiovascular','SCORE2, colesterol, glicemia, HbA1c, síndrome metabólica','score2 colesterol glicemia glicose hba1c analises sangue sindrome metabolica cardiovascular risco coracao',()=>{const h=$('cmH'),s=h&&h.closest('section.card');if(s)nvIrA(s.id,'cmH')}],
+  ['Sarcopenia (60+)','Percurso europeu EWGSOP2: SARC-F, força e massa muscular','sarcopenia sarc-f sarcf ewgsop2 idoso senior massa muscular forca perda',()=>{if(!(R&&R.idade>=60)){say('A sarcopenia aparece nos testes, em Sénior, quando o cliente tem 60 anos ou mais.');irSec('testes');return}nvIrA('testes','sarcW')}],
+  ['Posição para a idade','Percentis na ficha do cliente','percentil percentis idade normas comparar comparacao ficha',()=>{const nm=R&&String(R.nome||'').trim();if(nm&&LIST.some(y=>kNome(y.nome)===kNome(nm))){abrirFicha(nm);setTimeout(()=>{const p=$('fiPi');if(p)p.scrollIntoView({behavior:'smooth',block:'center'})},500)}else{view('cli');say('Abre a ficha de um cliente: a posição para a idade está lá.')}}],
+  ['Sem material','Balança, fita, tensiómetro, adipómetro ou um teste','material sem balanca fita estadiometro tensiometro adipometro falta aparelho',()=>nvIrA('sec-ant',()=>document.querySelector('#sec-ant .smFold'),f=>{const o=f.querySelector('.smOps');o.hidden=false;f.querySelector('.smAbre').setAttribute('aria-expanded',true)})],
+  ['Fazer no telemóvel','Testes, fotos ou medidas pelo telemóvel ou tablet, com código','telemovel tablet qr codigo continuar companheiro',()=>{irSec('testes');setTimeout(()=>{const b=document.querySelector('.compB[data-comp="testes"]');if(b)b.click()},260)}]
+ ].map(([t,d,kw,f])=>({g:'Ferramentas',t,d,kw,f}));
+ const i=I.findIndex(x=>x.g!=='Ações');I.splice(i<0?I.length:i,0,...F);return I}}
+/* telemóvel: a procura também está no menu ⋯ */
+{const m=document.querySelector('.more>div');if(m){m.insertAdjacentHTML('afterbegin','<button id="bProc">Procurar…</button>');$('bProc').onclick=()=>setTimeout(abrirCmd,30);
+  document.querySelector('.more').addEventListener('toggle',()=>{const r=$('bCmd').getBoundingClientRect();$('bProc').hidden=r.width>0&&r.left>=0&&r.right<=innerWidth&&!!$('bCmd').offsetParent})}}
+window.__lpNovo={estado:()=>NVE,pinta:nvPinta};
 /* v19: fontes e versões */
 var FONTES_REV='2026-12-28';
 var FONTES=[

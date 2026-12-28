@@ -8,16 +8,21 @@ const smLembrar=()=>{try{localStorage.setItem(SM_K,JSON.stringify(SM))}catch(e){
 const smPadrao=()=>{try{const o=JSON.parse(localStorage.getItem(SM_K)||'null');if(o&&Array.isArray(o.g)&&Array.isArray(o.t))return {g:o.g.filter(k=>SM_G[k]),t:o.t.filter(id=>$('d_'+id))}}catch(e){}return {g:[],t:[]}};
 /* botões */
 {const chip=k=>`<button type="button" class="smB" data-smg="${k}" aria-pressed="false"><span>Sem ${SM_G[k].n}</span></button>`;
- $('sec-ant').querySelector('.hint').insertAdjacentHTML('afterend',`<div class="smBar"><span>Falta-te algum material?</span>${chip('balanca')}${chip('estadi')}${chip('fita')}</div>`);
+ /* v60: nas medidas, um só botão que abre as três opções (menos ruído no telemóvel) */
+ $('sec-ant').querySelector('.hint').insertAdjacentHTML('afterend',`<div class="smBar smFold"><button type="button" class="smB smAbre" aria-expanded="false">Falta material?</button><span class="smOps" hidden>${chip('balanca')}${chip('estadi')}${chip('fita')}</span></div>`);
+ $('sec-ant').querySelector('.smAbre').onclick=e=>{const b=e.currentTarget,o=b.nextElementSibling;o.hidden=!o.hidden;b.setAttribute('aria-expanded',!o.hidden)};
  $('pas').closest('.grid').insertAdjacentHTML('beforebegin',`<div class="smBar">${chip('tensio')}</div>`);
  $('metHint').insertAdjacentHTML('beforebegin',`<div class="smBar">${chip('adipo')}</div>`);
- ALLT.forEach(t=>{const th=$('d_'+t.id)&&$('d_'+t.id).querySelector('.th');if(th&&t.inp.length)th.insertAdjacentHTML('beforeend',`<button type="button" class="smT" data-smt="${t.id}" aria-pressed="false">Sem material</button>`)})}
+ ALLT.forEach(t=>{const th=$('d_'+t.id)&&$('d_'+t.id).querySelector('.th');if(!th||!t.inp.length)return;
+   /* v60: dentro do teste, junto às instruções, e não no título: o resumo fica limpo */
+   const d=$('d_'+t.id),ref=[...d.children].find(x=>x.tagName==='DETAILS')||d.querySelector('summary');ref.insertAdjacentHTML('afterend',`<div class="smRow"><span>Sem material?</span><button type="button" class="smT" data-smt="${t.id}" aria-pressed="false">Deixar em branco</button></div>`)})}
 function smAplicar(){
   for(const [k,G] of Object.entries(SM_G)){const on=SM.g.includes(k);document.querySelectorAll(`[data-smg="${k}"]`).forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.firstChild.textContent=on?`Sem ${G.n} · desfazer`:`Sem ${G.n}`});
     G.ids.forEach(id=>{const el=$(id),lb=el&&el.closest('label');if(!el)return;el.disabled=on;if(lb)lb.classList.toggle('smOff',on)})}
   const ad=SM.g.includes('adipo');document.querySelectorAll('#pregas [data-p]').forEach(l=>{if(l.dataset.p!=='bio')l.classList.toggle('smOff',ad)});
-  ALLT.forEach(t=>{const d=$('d_'+t.id),b=d&&d.querySelector('.smT');if(!b)return;const on=SM.t.includes(t.id);d.classList.toggle('smOff',on);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'Sem material · desfazer':'Sem material';
-    t.inp.forEach(([i])=>{const el=$(i);if(el)el.disabled=on});if(on){$('tag_'+t.id).textContent='Sem material';d.classList.remove('rec');d.open=false}})}
+  ALLT.forEach(t=>{const d=$('d_'+t.id),b=d&&d.querySelector('.smT');if(!b)return;const on=SM.t.includes(t.id);d.classList.toggle('smOff',on);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'Desfazer':'Deixar em branco';b.previousElementSibling.textContent=on?'Sem material: fica em branco.':'Sem material?';
+    t.inp.forEach(([i])=>{const el=$(i);if(el)el.disabled=on});if(on){$('tag_'+t.id).textContent='Sem material';d.classList.remove('rec');if(d.dataset.sm!=='1')d.open=false}d.dataset.sm=on?'1':''});
+  const fo=document.querySelector('#sec-ant .smFold');if(fo){const n=['balanca','estadi','fita'].filter(k=>SM.g.includes(k)).length,ab=fo.querySelector('.smAbre');ab.classList.toggle('on',n>0);ab.textContent=n?`Sem material · ${n}`:'Falta material?';if(n){fo.querySelector('.smOps').hidden=false;ab.setAttribute('aria-expanded',true)}}}
 function smLimparCampos(ids){let mud=false;ids.forEach(id=>{const el=$(id);if(el&&el.value!==''){el.value='';mud=true}});return mud}
 function smSeguinte(sec){setTimeout(()=>{try{const F=faltaEm(sec);if(F.length)irPara(F[0][0])}catch(e){}},80)}
 function smTesteSeguinte(id){const ord=[...document.querySelectorAll('#tests details.test')].filter(d=>!d.hidden&&d.offsetParent);const i=ord.findIndex(d=>d.id==='d_'+id);

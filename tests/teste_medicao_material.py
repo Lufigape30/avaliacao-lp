@@ -23,10 +23,13 @@ try:
     t=A.inner_text("#setBox");assert "Vista de costas" in t and "omoplata" in t and "Técnica das pregas" in t,t;A.screenshot(path=f"/tmp/gm2_{W}.png");A.click("#setBox .gmN .pri")
     A.evaluate("document.getElementById('m_dw').click()");A.wait_for_timeout(200);A.evaluate("document.querySelector('.gmB[data-gm=p_suprailiaca]').click()");A.wait_for_timeout(250)
     assert "Durnin-Womersley" in A.inner_text("#setBox");A.click("#setBox .gmN .pri")
+    # v60: nas medidas um só botão, que abre as opções
+    assert A.evaluate("document.querySelector('#sec-ant .smOps').hidden");A.evaluate("document.querySelector('#sec-ant .smAbre').click()");assert A.evaluate("!document.querySelector('#sec-ant .smOps').hidden")
     # 2) sem fita métrica: cintura em branco, desativada, deixa de faltar
     A.evaluate("document.querySelector('[data-smg=fita]').click()");A.wait_for_timeout(300)
     assert A.input_value("#cintura")=="" and A.evaluate("document.getElementById('cintura').disabled")
     assert not any(f[1]=='cintura' for f in A.evaluate("__lpSM.falta('sec-ant')")),A.evaluate("__lpSM.falta('sec-ant')")
+    assert A.evaluate("!document.querySelector('#sec-ant .smOps').hidden") and "1" in A.inner_text("#sec-ant .smAbre")
     A.locator("#sec-ant .smBar").screenshot(path=f"/tmp/sm_{W}.png")
     # 3) sem adipómetro com pregas e sem fita → bioimpedância; desfazer a fita
     A.evaluate("document.getElementById('m_jp3').click()");A.evaluate("document.querySelector('[data-smg=adipo]').click()");A.wait_for_timeout(300);assert A.evaluate("document.getElementById('m_bio').checked")
@@ -39,6 +42,7 @@ try:
     A.evaluate("secAtiva('testes')");A.wait_for_timeout(200);A.evaluate("document.querySelector('[data-smt=grip]').click()");A.wait_for_timeout(300)
     assert A.evaluate("(()=>{const d=document.getElementById('d_grip');return d.classList.contains('smOff')&&!d.open&&document.getElementById('t_grip').disabled})()")
     assert "SEM MATERIAL" in A.inner_text("#tag_grip").upper(),(A.inner_text("#tag_grip"),A.evaluate("document.getElementById('d_grip').className"));x=A.evaluate("registo()");assert x['semMat']['t']==['grip'] and 'tensio' in x['semMat']['g'],x['semMat']
+    A.evaluate("document.getElementById('d_grip').open=true");A.wait_for_timeout(200);assert A.evaluate("document.getElementById('d_grip').open") and A.is_visible("[data-smt=grip]") and A.inner_text("[data-smt=grip]")=="Desfazer" 
     # 6) PDFs: massa magra explicada; material em falta no técnico
     if W==1280:
       with A.expect_download(timeout=30000) as d:A.evaluate("document.querySelector('#bPdfC').click()")
@@ -47,6 +51,7 @@ try:
       d.value.save_as("/tmp/mm_tec.pdf")
     # 7) nova avaliação: lembra o material
     A.evaluate("document.getElementById('bNew').click()");A.wait_for_timeout(400);assert A.evaluate("document.querySelector('[data-smg=tensio]').classList.contains('on')") and A.evaluate("document.getElementById('d_grip').classList.contains('smOff')")
+    assert A.evaluate("!document.querySelector('#d_grip summary .smT')"),"o botão saiu do título do teste"
     A.evaluate("document.querySelector('[data-smt=grip]').click()");A.wait_for_timeout(200);assert not A.evaluate("document.getElementById('t_grip').disabled")
     c.close()
   print("ERRS",errs);assert not errs

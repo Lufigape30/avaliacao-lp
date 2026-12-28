@@ -61,8 +61,9 @@ try:
   A.click("#tPT");A.wait_for_timeout(500);assert "Começa a tua Sala PT" in A.inner_text("#vPT");A.screenshot(path="/tmp/pt0.png")
   A.click("#vPT [data-pt=novo]");A.wait_for_timeout(300);A.fill("#pnN","Sofia Reis");A.fill("#pnS","10");A.click("#ptOk");A.wait_for_timeout(500)
   t=A.inner_text("#setBox");assert "Reavaliação em atraso" in t and "10 por usar" in t,t
-  A.select_option("#ptHw","2");A.fill("#ptHh","19:00");A.click("[data-pt='ho+']");A.wait_for_timeout(300);A.select_option("#ptHw","4");A.fill("#ptHh","19:00");A.click("[data-pt='ho+']");A.wait_for_timeout(300)
-  assert "Ter 19:00" in A.inner_text("#setBox") and "Qui 19:00" in A.inner_text("#setBox");A.click("#setBox [data-pt=gerar]");A.wait_for_timeout(400)
+  DS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];w1=((hoje+datetime.timedelta(days=1)).weekday()+1)%7;w2=(w1+2)%7  # um dos dias é amanhã: o aviso "Amanhã" não depende do dia da semana em que o teste corre
+  A.select_option("#ptHw",str(w1));A.fill("#ptHh","19:00");A.click("[data-pt='ho+']");A.wait_for_timeout(300);A.select_option("#ptHw",str(w2));A.fill("#ptHh","19:00");A.click("[data-pt='ho+']");A.wait_for_timeout(300)
+  assert f"{DS[w1]} 19:00" in A.inner_text("#setBox") and f"{DS[w2]} 19:00" in A.inner_text("#setBox");A.click("#setBox [data-pt=gerar]");A.wait_for_timeout(400)
   n=A.evaluate("__lpPT.L()[0].sessoes.length");assert 7<=n<=10,n
   A.screenshot(path="/tmp/pt_det.png");A.click("#setBox [data-pt=tab][data-v=ses]");A.wait_for_timeout(300);A.screenshot(path="/tmp/pt_ses.png");A.evaluate("document.querySelector(\"#setBox [data-pt='ses+']\").click()");A.wait_for_timeout(200);A.fill("#psD",str(hoje));A.fill("#psH","07:30");A.click("#ptOk");A.wait_for_timeout(400);fecha()
   A.evaluate("view('pt')");A.wait_for_timeout(300);assert A.inner_text("#tPTN")!="",A.inner_text("#tPTN")

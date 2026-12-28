@@ -621,6 +621,8 @@ body.comp main>div:first-child{display:flex;flex-direction:column;padding-top:va
 .compTabs button small{font-weight:500;font-size:11.5px;color:#8f877b}.compTabs button.on{background:#f3ede2;color:#141210;border-color:#f3ede2}.compTabs button.on small{color:#6f6656}
 .compDock{position:fixed;left:0;right:0;bottom:0;z-index:70;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg,#f4f1ea) 70%,rgba(244,241,234,0))}
 .compDock button{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:608px;margin:0 auto;min-height:58px;border:0;border-radius:18px;background:linear-gradient(135deg,#e8d29e,#b48d52);color:#141210;font:700 16px Montserrat,sans-serif;box-shadow:0 10px 28px rgba(120,90,40,.28);cursor:pointer}
+.compDock{display:flex;gap:10px;padding-left:max(16px,calc((100% - 608px)/2));padding-right:max(16px,calc((100% - 608px)/2))}.compDock button{flex:1;margin:0}
+#compFimB{flex:0 0 auto;width:auto;padding:0 20px;background:var(--card,#fff);color:var(--ink,#141210);border:1px solid var(--line,#d9d2c4);box-shadow:none}#compFimB[hidden]{display:none}
 .compDock button small{font-weight:500;font-size:12px;opacity:.75;margin-top:2px}.compDock button:disabled{background:#d9d2c4;color:#6f6656;box-shadow:none}
 /* secções: sem moldura, largura toda */
 body.comp main section.card.compOn{background:none;border:0;box-shadow:none;padding:18px 14px 6px;margin:0;border-radius:0}
@@ -1447,10 +1449,15 @@ label.f{position:relative}.gmB{position:absolute;top:-4px;right:0;width:24px;hei
 .smBar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:2px 0 12px}.smBar>span{font-size:12.5px;color:var(--mute)}
 .smB,.smT{min-height:32px;padding:0 12px;border-radius:999px;border:1px dashed var(--line);background:transparent;color:var(--mute);font:500 12px Montserrat,sans-serif;cursor:pointer;position:relative}
 .smB::after,.smT::after{content:"";position:absolute;inset:-6px 0}.smB.on,.smT.on{border-style:solid;border-color:rgba(214,170,74,.6);color:#d6aa4a;background:rgba(214,170,74,.08)}
-.smT{margin-left:auto}label.smOff{opacity:.42}label.smOff input{pointer-events:none}details.test.smOff{opacity:.6;border-style:dashed}details.test.smOff>summary .why,details.test.smOff>summary .rwhy{display:none}
+.smOps{display:contents}.smOps[hidden]{display:none}.smAbre::before{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 8px 3px 0;transition:transform .2s}.smAbre[aria-expanded="true"]::before{transform:rotate(-135deg);margin-bottom:-1px}
+.smRow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 10px;font-size:12.5px;color:var(--mute)}.smRow .smT{flex:0 0 auto}details.test.smOff .smRow{color:#d6aa4a}label.smOff{opacity:.42}label.smOff input{pointer-events:none}details.test.smOff{opacity:.6;border-style:dashed}details.test.smOff>summary .why,details.test.smOff>summary .rwhy{display:none}
 /* ===== v58: saída no telemóvel, feito · próximo, atalho do vídeo ===== */
 .compSair{display:flex;flex-direction:column;gap:10px;width:min(320px,100%);margin-top:14px}.compSair button{min-height:52px;border-radius:14px;border:1px solid rgba(226,196,133,.45);background:transparent;color:#f3ede2;font:600 15px Montserrat,sans-serif}.compSair .pri{background:linear-gradient(135deg,#b8955e,#e2c485 55%,#b8955e);color:#111;border:0}.compXn{font-size:13px;opacity:.75;max-width:320px}
 .compFt{margin:12px 0 4px;display:flex;justify-content:flex-end}.compFt button{min-height:48px;padding:0 18px;border-radius:999px;border:0;background:linear-gradient(135deg,#b8955e,#e2c485 55%,#b8955e);color:#111;font:600 14px Montserrat,sans-serif}
 .ohsAt{min-height:40px;padding:0 14px;margin:0 0 10px;border-radius:999px;border:1px solid rgba(201,169,110,.45);background:transparent;color:var(--gold,#c9a96e);font:600 13px Montserrat,sans-serif;cursor:pointer}.ohsAt:hover{background:rgba(201,169,110,.1)}
 /* ===== v59: ligação à Agenda LP ===== */
 .agB{text-decoration:none}@media (max-width:640px){.agB span{display:none}}
+
+/* v60: selo de novidade */
+.nvSelo{display:inline-flex;align-items:center;height:17px;padding:0 7px;margin-left:8px;border-radius:999px;background:linear-gradient(135deg,#e8d29e,#b48d52);color:#141210;font:700 9.5px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;white-space:nowrap;pointer-events:none}
+.smFold>.nvSelo{margin-left:0}h3 .nvSelo,h4 .nvSelo{position:relative;top:-1px}
