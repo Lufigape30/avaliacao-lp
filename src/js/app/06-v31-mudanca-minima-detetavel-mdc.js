@@ -277,6 +277,7 @@ async function gerarPDF(x,ret){
   try{ohsPDFTec(x,H,P,T)}catch(e){}
   try{cmPDFTec(x,H,P,T)}catch(e){}
   try{sarcPDFTec(x,H,P,T)}catch(e){}
+  try{smPDFTec(x,P)}catch(e){}
   if(x.fotos&&Object.keys(x.fotos).length)P(`Fotografias de progresso registadas (${Object.keys(x.fotos).length}), com autorização do cliente; não incluídas neste relatório por privacidade.`,{fs:8.5,c:[90,90,90]});
   if(x.obs){H('Observações do avaliador');P(x.obs);y+=2}
   const sp=supPDF(x);if(sp){H('Suplementação (orientação geral)');
@@ -382,7 +383,7 @@ async function gerarPDFCliente(x,ret){
   // resultados simples
   const lin=[];
   if(x.imc!=null)lin.push(['Índice de massa corporal',f1(x.imc),cls.imc(x.imc)[0],cls.imc(x.imc)[1]]);
-  if(x.mg!=null)lin.push(['Massa gorda / massa magra',`${f1(x.mgKg)} kg / ${f1(x.mm)} kg`,cls.mg(x.mg,x.sexo)[0],cls.mg(x.mg,x.sexo)[1]]);
+  if(x.mg!=null&&(x.mm==null||x.mgKg==null))lin.push(['Massa gorda / massa magra',`${f1(x.mgKg)} kg / ${f1(x.mm)} kg`,cls.mg(x.mg,x.sexo)[0],cls.mg(x.mg,x.sexo)[1]]);
   if(x.rca)lin.push(['Cintura em relação à altura',x.rca.toFixed(2).replace('.',','),cls.rca(x.rca)[0],x.rca<.5?'A cintura está abaixo de metade da altura':'A cintura está acima de metade da altura']);
   if(x.bp)lin.push(['Tensão arterial',`${x.pas??'–'}/${x.pad??'–'} mmHg`,x.bp.dot,x.bp.lab]);
   (x.testes&&x.testes.all||[]).filter(t=>t.score!=null).forEach(t=>lin.push([t.nome,t.val,dotC(t.score),t.lab]));
@@ -393,6 +394,7 @@ async function gerarPDFCliente(x,ret){
       bodyStyles:{lineWidth:{bottom:.1},lineColor:[230,224,212]},columnStyles:{0:{cellWidth:58},1:{cellWidth:32},2:{cellWidth:38,fontStyle:'bold'}},
       didParseCell:d=>{if(d.section==='body'&&d.column.index===2){const k=lin[d.row.index][2];if(k)d.cell.styles.textColor=AMIG[k][1]}}});
     y=doc.lastAutoTable.finalY+6}
+  try{compPDFCli(x,{doc,H,P,room,M,CW,get y(){return y},set y(v){y=v}})}catch(e){}
   // radar
   {const cs=x.testes&&x.testes.cats||[];if(cs.length>=3){H('O teu perfil de aptidão');room(70);const cx=M+38,cy=y+32,R0=26,nn=cs.length;
     const pt=(i,v)=>{const a=-Math.PI/2+2*Math.PI*i/nn,rr=R0*v/5;return[cx+rr*Math.cos(a),cy+rr*Math.sin(a)]};
