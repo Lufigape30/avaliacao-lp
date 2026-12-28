@@ -1,4 +1,4 @@
-"""v58: ligação à Agenda LP: avaliar e ver ficha a partir da agenda, nomes parecidos pedem confirmação, avaliação por terminar
+"""v59: ligação à Agenda LP: avaliar e ver ficha a partir da agenda, nomes parecidos pedem confirmação, avaliação por terminar
 não se perde, sessões entram na Sala PT só com confirmação e sem duplicar, pedidos estragados são ignorados."""
 from playwright.sync_api import sync_playwright
 import os,subprocess,time,json,base64

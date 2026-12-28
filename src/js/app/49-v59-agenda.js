@@ -1,4 +1,4 @@
-/* v58: ligação à Agenda LP. A agenda (app irmã, ligada ao Google Agenda) abre esta app com um pedido depois do "#",
+/* v59: ligação à Agenda LP. A agenda (app irmã, ligada ao Google Agenda) abre esta app com um pedido depois do "#",
    que nunca chega a nenhum servidor e sai logo do endereço. Três pedidos: avaliar um cliente, ver a ficha, receber sessões
    de PT na Sala PT. O pedido só avança com a app desbloqueada, e nada se grava sem confirmação. */
 const AGENDA_URL=/(^|\.)claude/.test(location.hostname)||!SB.disponivel()?'https://claude.ai/artifact/MDvZULce4GUoL9mZvr4a1i':'agenda/';

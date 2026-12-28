@@ -343,18 +343,7 @@ async function gerarPDFCliente(x,ret){
   const dl=ret?1:await prepPDF();if(!dl)return;
   const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'});
   const G=[184,149,94],K=[20,20,20],M=15,PW=210,CW=PW-2*M;let y=0;const fem=x.sexo==='f',nome1=String(x.nome).split(' ')[0];
-  {// capa
-   doc.setFillColor(11,11,12);doc.rect(0,0,PW,297,'F');const lg=LOGOPDF();
-   if(lg){try{doc.addImage(lg,'PNG',PW/2-27,62,54,54,undefined,'FAST')}catch(e){}}
-   doc.setDrawColor(...G);doc.setLineWidth(.25);doc.line(PW/2-30,132,PW/2+30,132);
-   doc.setFont('times','normal');doc.setFontSize(30);doc.setTextColor(242,238,230);doc.text(W('Relatório de'),PW/2,152,{align:'center'});
-   doc.setFont('times','italic');doc.setFontSize(30);doc.setTextColor(227,203,147);doc.text(W('Avaliação Física'),PW/2,166,{align:'center'});
-   doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(157,151,139);doc.setCharSpace(1.2);doc.text(W('PREPARADO PARA'),PW/2,188,{align:'center'});doc.setCharSpace(0);
-   doc.setFont('times','normal');doc.setFontSize(20);doc.setTextColor(242,238,230);doc.text(W(String(x.nome)),PW/2,198,{align:'center'});
-   doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...G);doc.text(W(dPT(x.data)),PW/2,206,{align:'center'});
-   doc.setDrawColor(...G);doc.line(PW/2-30,250,PW/2+30,250);doc.setFontSize(8);doc.setTextColor(157,151,139);doc.setCharSpace(.8);
-   doc.text(W('LUÍS PEREIRA · PERSONAL TRAINER'),PW/2,258,{align:'center'});doc.setCharSpace(0);doc.text(W('Torres Vedras'),PW/2,263,{align:'center'});
-   doc.addPage()}
+  // v58: sem capa de página inteira (pesada no telemóvel e na impressora); o cabeçalho da 1.ª página já leva a marca
   doc.setFillColor(...K);doc.rect(0,0,PW,44,'F');
   {const lg=LOGOPDF();if(lg){try{doc.addImage(lg,'PNG',M,9,14,14,undefined,'FAST')}catch(e){}}else{doc.setDrawColor(...G);doc.setLineWidth(.6);doc.rect(M,9,14,14);doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(...G);doc.text('LP',M+7,18.3,{align:'center'})}}
   doc.setDrawColor(...G);doc.setLineWidth(.3);doc.line(0,44,PW,44);doc.setFont('helvetica','bold');
@@ -396,7 +385,7 @@ async function gerarPDFCliente(x,ret){
     y=doc.lastAutoTable.finalY+6}
   try{compPDFCli(x,{doc,H,P,room,M,CW,get y(){return y},set y(v){y=v}})}catch(e){}
   // radar
-  {const cs=x.testes&&x.testes.cats||[];if(cs.length>=3){H('O teu perfil de aptidão');room(70);const cx=M+38,cy=y+32,R0=26,nn=cs.length;
+  {const cs=x.testes&&x.testes.cats||[];if(cs.length>=3){room(84);H('O teu perfil de aptidão');room(70);const cx=M+38,cy=y+32,R0=26,nn=cs.length;
     const pt=(i,v)=>{const a=-Math.PI/2+2*Math.PI*i/nn,rr=R0*v/5;return[cx+rr*Math.cos(a),cy+rr*Math.sin(a)]};
     for(let k=1;k<=5;k++){doc.setDrawColor(...(k===3?[200,185,150]:[228,222,210]));doc.setLineWidth(k===3?.35:.2);const ps=cs.map((_,i)=>pt(i,k));ps.forEach((q,i)=>{const w=ps[(i+1)%nn];doc.line(q[0],q[1],w[0],w[1])})}
     const pp=cs.map((q,i)=>pt(i,Math.max(0,Math.min(5,q.avg))));doc.setFillColor(240,229,205);doc.setDrawColor(...G);doc.setLineWidth(.7);
@@ -457,8 +446,8 @@ async function gerarPDFCliente(x,ret){
   room(26);y+=4;doc.setFillColor(...K);doc.roundedRect(M,y,CW,20,2,2,'F');doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(...G);
   doc.text(W('Consistência e estrutura: o próximo passo é contigo.'),M+6,y+8.5);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(230,226,218);
   doc.text(W(`Próxima reavaliação: ${dPT(x.reav||addDays(x.data,56))} · Luís Pereira · @luis_pereira.pt`),M+6,y+14.5);
-  const np=doc.getNumberOfPages();for(let i=2;i<=np;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(130,130,130);
-    doc.setDrawColor(221,214,200);doc.setLineWidth(.2);doc.line(M,286,PW-M,286);doc.text(W('Valores estimados por métodos de campo, para orientar o teu treino. Não substituem uma avaliação médica.'),M,291);doc.text(`${i-1}/${np-1}`,PW-M,291,{align:'right'})}
+  const np=doc.getNumberOfPages();for(let i=1;i<=np;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(130,130,130);
+    doc.setDrawColor(221,214,200);doc.setLineWidth(.2);doc.line(M,286,PW-M,286);doc.text(W('Valores estimados por métodos de campo, para orientar o teu treino. Não substituem uma avaliação médica.'),M,291);doc.text(`${i}/${np}`,PW-M,291,{align:'right'})}
   if(ret)return doc;
   await guardarPDF(dl,doc,nomeF('Relatorio',x));
 }

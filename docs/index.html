@@ -1475,7 +1475,11 @@ label.f{position:relative}.gmB{position:absolute;top:-4px;right:0;width:24px;hei
 .smB,.smT{min-height:32px;padding:0 12px;border-radius:999px;border:1px dashed var(--line);background:transparent;color:var(--mute);font:500 12px Montserrat,sans-serif;cursor:pointer;position:relative}
 .smB::after,.smT::after{content:"";position:absolute;inset:-6px 0}.smB.on,.smT.on{border-style:solid;border-color:rgba(214,170,74,.6);color:#d6aa4a;background:rgba(214,170,74,.08)}
 .smT{margin-left:auto}label.smOff{opacity:.42}label.smOff input{pointer-events:none}details.test.smOff{opacity:.6;border-style:dashed}details.test.smOff>summary .why,details.test.smOff>summary .rwhy{display:none}
-/* ===== v58: ligação à Agenda LP ===== */
+/* ===== v58: saída no telemóvel, feito · próximo, atalho do vídeo ===== */
+.compSair{display:flex;flex-direction:column;gap:10px;width:min(320px,100%);margin-top:14px}.compSair button{min-height:52px;border-radius:14px;border:1px solid rgba(226,196,133,.45);background:transparent;color:#f3ede2;font:600 15px Montserrat,sans-serif}.compSair .pri{background:linear-gradient(135deg,#b8955e,#e2c485 55%,#b8955e);color:#111;border:0}.compXn{font-size:13px;opacity:.75;max-width:320px}
+.compFt{margin:12px 0 4px;display:flex;justify-content:flex-end}.compFt button{min-height:48px;padding:0 18px;border-radius:999px;border:0;background:linear-gradient(135deg,#b8955e,#e2c485 55%,#b8955e);color:#111;font:600 14px Montserrat,sans-serif}
+.ohsAt{min-height:40px;padding:0 14px;margin:0 0 10px;border-radius:999px;border:1px solid rgba(201,169,110,.45);background:transparent;color:var(--gold,#c9a96e);font:600 13px Montserrat,sans-serif;cursor:pointer}.ohsAt:hover{background:rgba(201,169,110,.1)}
+/* ===== v59: ligação à Agenda LP ===== */
 .agB{text-decoration:none}@media (max-width:640px){.agB span{display:none}}
 </style>
 </head>
@@ -1483,7 +1487,7 @@ label.f{position:relative}.gmB{position:absolute;top:-4px;right:0;width:24px;hei
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gAur" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v58 · ONLINE</span><span id="gClk">--:--:--</span></div>
+<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v59 · ONLINE</span><span id="gClk">--:--:--</span></div>
 <div class="gTel tr"><span id="gDate" aria-hidden="true"></span><span aria-hidden="true">TORRES VEDRAS</span></div>
 <div class="gTel bl" aria-hidden="true"><span>PROTOCOLO</span><b>PAR-Q+ 2025 · ACSM 2026</b></div>
 <div class="gTel br" aria-hidden="true"><span>ENCRIPTAÇÃO</span><b>PBKDF2 · SHA-256</b></div>
@@ -3307,18 +3311,7 @@ async function gerarPDFCliente(x,ret){
   const dl=ret?1:await prepPDF();if(!dl)return;
   const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'});
   const G=[184,149,94],K=[20,20,20],M=15,PW=210,CW=PW-2*M;let y=0;const fem=x.sexo==='f',nome1=String(x.nome).split(' ')[0];
-  {// capa
-   doc.setFillColor(11,11,12);doc.rect(0,0,PW,297,'F');const lg=LOGOPDF();
-   if(lg){try{doc.addImage(lg,'PNG',PW/2-27,62,54,54,undefined,'FAST')}catch(e){}}
-   doc.setDrawColor(...G);doc.setLineWidth(.25);doc.line(PW/2-30,132,PW/2+30,132);
-   doc.setFont('times','normal');doc.setFontSize(30);doc.setTextColor(242,238,230);doc.text(W('Relatório de'),PW/2,152,{align:'center'});
-   doc.setFont('times','italic');doc.setFontSize(30);doc.setTextColor(227,203,147);doc.text(W('Avaliação Física'),PW/2,166,{align:'center'});
-   doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(157,151,139);doc.setCharSpace(1.2);doc.text(W('PREPARADO PARA'),PW/2,188,{align:'center'});doc.setCharSpace(0);
-   doc.setFont('times','normal');doc.setFontSize(20);doc.setTextColor(242,238,230);doc.text(W(String(x.nome)),PW/2,198,{align:'center'});
-   doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...G);doc.text(W(dPT(x.data)),PW/2,206,{align:'center'});
-   doc.setDrawColor(...G);doc.line(PW/2-30,250,PW/2+30,250);doc.setFontSize(8);doc.setTextColor(157,151,139);doc.setCharSpace(.8);
-   doc.text(W('LUÍS PEREIRA · PERSONAL TRAINER'),PW/2,258,{align:'center'});doc.setCharSpace(0);doc.text(W('Torres Vedras'),PW/2,263,{align:'center'});
-   doc.addPage()}
+  // v58: sem capa de página inteira (pesada no telemóvel e na impressora); o cabeçalho da 1.ª página já leva a marca
   doc.setFillColor(...K);doc.rect(0,0,PW,44,'F');
   {const lg=LOGOPDF();if(lg){try{doc.addImage(lg,'PNG',M,9,14,14,undefined,'FAST')}catch(e){}}else{doc.setDrawColor(...G);doc.setLineWidth(.6);doc.rect(M,9,14,14);doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(...G);doc.text('LP',M+7,18.3,{align:'center'})}}
   doc.setDrawColor(...G);doc.setLineWidth(.3);doc.line(0,44,PW,44);doc.setFont('helvetica','bold');
@@ -3360,7 +3353,7 @@ async function gerarPDFCliente(x,ret){
     y=doc.lastAutoTable.finalY+6}
   try{compPDFCli(x,{doc,H,P,room,M,CW,get y(){return y},set y(v){y=v}})}catch(e){}
   // radar
-  {const cs=x.testes&&x.testes.cats||[];if(cs.length>=3){H('O teu perfil de aptidão');room(70);const cx=M+38,cy=y+32,R0=26,nn=cs.length;
+  {const cs=x.testes&&x.testes.cats||[];if(cs.length>=3){room(84);H('O teu perfil de aptidão');room(70);const cx=M+38,cy=y+32,R0=26,nn=cs.length;
     const pt=(i,v)=>{const a=-Math.PI/2+2*Math.PI*i/nn,rr=R0*v/5;return[cx+rr*Math.cos(a),cy+rr*Math.sin(a)]};
     for(let k=1;k<=5;k++){doc.setDrawColor(...(k===3?[200,185,150]:[228,222,210]));doc.setLineWidth(k===3?.35:.2);const ps=cs.map((_,i)=>pt(i,k));ps.forEach((q,i)=>{const w=ps[(i+1)%nn];doc.line(q[0],q[1],w[0],w[1])})}
     const pp=cs.map((q,i)=>pt(i,Math.max(0,Math.min(5,q.avg))));doc.setFillColor(240,229,205);doc.setDrawColor(...G);doc.setLineWidth(.7);
@@ -3421,8 +3414,8 @@ async function gerarPDFCliente(x,ret){
   room(26);y+=4;doc.setFillColor(...K);doc.roundedRect(M,y,CW,20,2,2,'F');doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(...G);
   doc.text(W('Consistência e estrutura: o próximo passo é contigo.'),M+6,y+8.5);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(230,226,218);
   doc.text(W(`Próxima reavaliação: ${dPT(x.reav||addDays(x.data,56))} · Luís Pereira · @luis_pereira.pt`),M+6,y+14.5);
-  const np=doc.getNumberOfPages();for(let i=2;i<=np;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(130,130,130);
-    doc.setDrawColor(221,214,200);doc.setLineWidth(.2);doc.line(M,286,PW-M,286);doc.text(W('Valores estimados por métodos de campo, para orientar o teu treino. Não substituem uma avaliação médica.'),M,291);doc.text(`${i-1}/${np-1}`,PW-M,291,{align:'right'})}
+  const np=doc.getNumberOfPages();for(let i=1;i<=np;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(130,130,130);
+    doc.setDrawColor(221,214,200);doc.setLineWidth(.2);doc.line(M,286,PW-M,286);doc.text(W('Valores estimados por métodos de campo, para orientar o teu treino. Não substituem uma avaliação médica.'),M,291);doc.text(`${i}/${np}`,PW-M,291,{align:'right'})}
   if(ret)return doc;
   await guardarPDF(dl,doc,nomeF('Relatorio',x));
 }
@@ -5079,6 +5072,7 @@ async function sesReceber(x){if(SES&&x.tok===SES.token){SES=null;clearInterval(S
 async function sesAplicar(x){const F=Object.entries(x.campos||{}).filter(([id])=>{const el=$(id);return el&&el.type!=='file'&&el.closest('main')});
   const ck=([id])=>['checkbox','radio'].includes($(id).type);const ord=[...F.filter(ck),...F.filter(f=>!ck(f))],toques=[];
   for(const [id,v] of ord){const el=$(id);if(ck([id]))el.checked=!!v;else el.value=v??'';el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));toques.push(el)}
+  if(x.ohs&&x.ohs.A){if(!($('cs_fotos')&&$('cs_fotos').checked))Object.values(x.ohs.imgs||{}).forEach(k=>{if(k)k.src=null});OHSR=x.ohs;toques.push($('ohsW'))}
   let nf=0;const P=Object.entries(x.fotos||{});
   if(P.length){const as=await window.claude?.use?.('assets');if(as)for(const [k,d] of P){try{const b=await (await fetch(d)).blob();const u=await as.upload(b,{type:'image/jpeg'});FOTOS[k]=u.id;nf++}catch(e){}}}
   sujo=true;fotosUI.k='';calc();guardarRascunho();
@@ -5094,7 +5088,8 @@ addEventListener('lp-desbloqueado',()=>setTimeout(compBotoes,300));
 if(window.__lpComp)(async()=>{const B=document.body;B.classList.add('comp');const strip=()=>{if(B.classList.contains('cockpit')||B.classList.contains('passo'))B.classList.remove('cockpit','passo')};strip();new MutationObserver(strip).observe(B,{attributes:true,attributeFilter:['class']});
   B.insertAdjacentHTML('afterbegin','<div id="compBar" class="compBar"><div class="compT"><span>LP · no telemóvel</span><b>A abrir…</b></div><div class="compPr" id="compPr"><i style="width:0"></i></div><p class="compNum" id="compNum"></p><nav class="compTabs" id="compTabs"></nav></div><div class="compDock"><button type="button" id="compEnv" disabled>Enviar para o PC</button></div>');
   const fim=(t,p)=>{$('compBar').remove();const dk=document.querySelector('.compDock');if(dk)dk.remove();document.querySelectorAll('main section.card').forEach(s=>s.classList.remove('compOn'));
-    B.insertAdjacentHTML('beforeend',`<div class="compFim"><span>Avaliação · LP</span><h2>${t}</h2>${p?`<p>${p}</p>`:''}</div>`)};
+    B.insertAdjacentHTML('beforeend',`<div class="compFim"><span>Avaliação · LP</span><h2>${t}</h2>${p?`<p>${p}</p>`:''}<div class="compSair"><button type="button" class="pri" id="compX">Fechar</button><button type="button" id="compApp">Abrir a app neste telemóvel</button></div><p class="compXn" id="compXn" hidden>O navegador não deixa a página fechar-se sozinha: fecha este separador (no ✕ ou no botão dos separadores).</p></div>`);
+    $('compX').onclick=()=>{try{window.close()}catch(e){}setTimeout(()=>{if(!window.closed)$('compXn').hidden=false},250)};$('compApp').onclick=()=>location.replace(location.pathname)};
   const [token,key]=String(window.__lpComp).split('.');let c=null,I=null;
   try{const r=await fetch(SB.url+'/rest/v1/rpc/ler_convite',{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify({t:token})});c=r.ok?await r.json():null}catch(e){}
   if(!c){fim('Código indisponível','Este código já foi usado, foi cancelado ou expirou. No PC, toca outra vez em “📱 Fazer no telemóvel” para criar um novo.');return}
@@ -5120,25 +5115,35 @@ if(window.__lpComp)(async()=>{const B=document.body;B.classList.add('comp');cons
     try{const b=await reduzir(inp.files[0]);MEM[inp.dataset.pose]=await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b)});FOTOS[inp.dataset.pose]='mem_'+inp.dataset.pose;fotosUI.k='';calc();memImgs();guardar();contar();say('Foto pronta. Segue para o PC quando tocares em Enviar.')}catch(x){say('Não foi possível usar a foto.')}},true);
   $('fotos').addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.rm;if(k){delete MEM[k];setTimeout(()=>{guardar();contar()},0)}});
   // nada fica gravado no telemóvel: só uma cópia temporária nesta sessão do navegador, para não perder o trabalho se a página recarregar
-  const guardar=()=>{clearTimeout(guardar.t);guardar.t=setTimeout(()=>{try{sessionStorage.setItem(SK,JSON.stringify({c:diff(),f:MEM}))}catch(e){try{sessionStorage.setItem(SK,JSON.stringify({c:diff(),f:{}}))}catch(x){}}},400)};
+  const guardar=()=>{clearTimeout(guardar.t);guardar.t=setTimeout(()=>{try{sessionStorage.setItem(SK,JSON.stringify({c:diff(),f:MEM,o:window.OHSR_COMP||null}))}catch(e){try{sessionStorage.setItem(SK,JSON.stringify({c:diff(),f:{},o:window.OHSR_COMP||null}))}catch(x){}}},400)};
   const mn=document.querySelector('main');['input','change'].forEach(t=>mn.addEventListener(t,()=>{sujo=false;guardar();contar()}));
-  try{const S=JSON.parse(sessionStorage.getItem(SK)||'null');if(S){Object.entries(S.c||{}).forEach(([id,v])=>{const e=$(id);if(!e)return;if(['checkbox','radio'].includes(e.type))e.checked=!!v;else e.value=v});Object.assign(MEM,S.f||{});Object.keys(MEM).forEach(k=>FOTOS[k]='mem_'+k);fotosUI.k='';calc();memImgs();sujo=false}}catch(e){}
+  try{const S=JSON.parse(sessionStorage.getItem(SK)||'null');if(S){Object.entries(S.c||{}).forEach(([id,v])=>{const e=$(id);if(!e)return;if(['checkbox','radio'].includes(e.type))e.checked=!!v;else e.value=v});Object.assign(MEM,S.f||{});if(S.o&&S.o.A){window.OHSR_COMP=S.o;OHSR=S.o}Object.keys(MEM).forEach(k=>FOTOS[k]='mem_'+k);fotosUI.k='';calc();memImgs();sujo=false}}catch(e){}
   const cheio=t=>[...t.querySelectorAll('input[id],select[id]')].some(e=>e.type!=='file'&&e.type!=='range'&&(e.tagName==='SELECT'?e.selectedIndex>0&&e.closest('.grid')&&!/^t_rm_ex$/.test(e.id):String(e.value).trim()!==''));
-  const contar=()=>{const n=Object.keys(diff()).length,f=Object.keys(MEM).length,b=$('compEnv');if(!b)return;b.disabled=!(n||f);
+  const ohsN=()=>window.OHSR_COMP?1:0;
+  const contar=()=>{const n=Object.keys(diff()).length+ohsN(),f=Object.keys(MEM).length,b=$('compEnv');if(!b)return;b.disabled=!(n||f);
     b.innerHTML=n||f?`Enviar para o PC <small>${n} valor${n===1?'':'es'}${f?` · ${f} foto${f===1?'':'s'}`:''}</small>`:'Enviar para o PC <small>preenche um teste ou tira uma foto</small>';
     const P=[],tot=[0,0];
     if(SECS.includes('testes')){const T=[...document.querySelectorAll('#testes .test')].filter(t=>t.offsetParent),d=T.filter(cheio).length;T.forEach(t=>t.classList.toggle('compOk',cheio(t)));P.push(`${d} de ${T.length} testes`);tot[0]+=d;tot[1]+=T.length;const sm=document.querySelector('#compTabs [data-ir="testes"] small');if(sm)sm.textContent=`${d}/${T.length}`}
     if(SECS.includes('sec-fotos')){const fo=Object.keys(FOTOS).filter(k=>FOTOS[k]).length;P.push(`${fo} de 3 fotos`);tot[0]+=fo;tot[1]+=3;const sm=document.querySelector('#compTabs [data-ir="sec-fotos"] small');if(sm)sm.textContent=`${fo}/3`}
     $('compNum').textContent=P.join(' · ');$('compPr').firstElementChild.style.width=(tot[1]?Math.round(tot[0]/tot[1]*100):0)+'%'};
-  contar();setTimeout(contar,600);
+  if(SECS.includes('testes')){document.querySelectorAll('#testes details.test').forEach(t=>t.insertAdjacentHTML('beforeend','<div class="compFt" hidden><button type="button" data-feito>✓ Feito · próximo teste</button></div>'));
+    $('testes').addEventListener('click',e=>{const b=e.target.closest('[data-feito]');if(!b)return;const t=b.closest('details.test'),T=[...document.querySelectorAll('#testes details.test')].filter(z=>z.offsetParent),i=T.indexOf(t);
+      t.open=false;guardar();contar();const nx=T.slice(i+1).find(z=>!z.classList.contains('compOk')&&!z.classList.contains('smOff'))||T.find(z=>!z.classList.contains('compOk')&&!z.classList.contains('smOff'));
+      if(nx){nx.open=true;setTimeout(()=>{const h=$('compBar').offsetHeight+8;scrollTo({top:nx.getBoundingClientRect().top+scrollY-h,behavior:'smooth'})},60);say('Guardado neste telemóvel. No fim, toca em Enviar para o PC.')}
+      else{$('compEnv').scrollIntoView({behavior:'smooth',block:'end'});say('Testes feitos. Toca em Enviar para o PC.')}})}
+  {const _ct=contar;const mostra=()=>document.querySelectorAll('#testes details.test').forEach(t=>{const f=t.querySelector('.compFt');if(f)f.hidden=!t.classList.contains('compOk')});
+   const c2=()=>{_ct();mostra()};window.__compContar=c2;window.__compGuardar=guardar}
+  const contar2=()=>window.__compContar&&window.__compContar();
+  ['input','change'].forEach(t=>mn.addEventListener(t,()=>setTimeout(contar2,0)));
+  contar2();setTimeout(contar2,600);
   $('compEnv').onclick=async()=>{const b=$('compEnv');b.disabled=true;b.textContent='A encriptar e enviar…';
-    try{const rec={tipo:'ses',tok:I.tok,nome:I.nome,campos:diff(),fotos:{...MEM},enviado:new Date().toISOString()};let txt=JSON.stringify(rec);
+    try{const rec={tipo:'ses',tok:I.tok,nome:I.nome,campos:diff(),fotos:{...MEM},ohs:window.OHSR_COMP||null,enviado:new Date().toISOString()};let txt=JSON.stringify(rec);
       if(txt.length>3.6e6){for(const k of Object.keys(rec.fotos)){const im=new Image();im.src=rec.fotos[k];await im.decode();const cv=document.createElement('canvas'),sc=Math.min(1,1000/Math.max(im.width,im.height));cv.width=im.width*sc;cv.height=im.height*sc;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);rec.fotos[k]=cv.toDataURL('image/jpeg',.7)}}
       const pub=await crypto.subtle.importKey('jwk',c.pub,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']),ak=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12));
       const d=await crypto.subtle.encrypt({name:'AES-GCM',iv},ak,new TextEncoder().encode(JSON.stringify(rec))),kk=await crypto.subtle.encrypt({name:'RSA-OAEP'},pub,await crypto.subtle.exportKey('raw',ak));
       const r=await fetch(SB.url+'/rest/v1/rpc/entregar_pre',{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify({t:token,c:JSON.stringify({v:1,k:b64u(kk),iv:b64u(iv),d:b64u(d)})})});
       if(!r.ok||!(await r.json()))throw 0;try{sessionStorage.removeItem(SK)}catch(e){}history.replaceState(null,'',location.pathname);
-      const n=Object.keys(rec.campos).length,f=Object.keys(rec.fotos).length;scrollTo(0,0);fim('Enviado ✓',`${n} valor${n===1?'':'es'}${f?` e ${f} foto${f===1?'':'s'}`:''} a caminho do PC: aparecem já nos seus sítios. Podes fechar esta página.`)}
+      const n=Object.keys(rec.campos).length,f=Object.keys(rec.fotos).length;scrollTo(0,0);fim('Enviado ✓',`${[n?`${n} valor${n===1?'':'es'}`:'',f?`${f} foto${f===1?'':'s'}`:'',rec.ohs?'a análise do agachamento em vídeo':''].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' e $1')} a caminho do PC: aparecem já nos seus sítios. Para fazer mais alguma coisa no telemóvel, cria um código novo no PC.`)}
     catch(e){b.disabled=false;contar();say('Não foi possível enviar. Verifica a internet e toca outra vez em Enviar: nada se perdeu.')}};
 })();
 /* v44: análise postural nas fotos (frente, lado, costas).
@@ -5802,7 +5807,9 @@ const ohsAtivos=x=>{const O=x&&x.ohs;return O&&O.A?O.A.filter(a=>a.on&&a.lvl>=1)
 const ohsFoco=x=>ohsAtivos(x).map(a=>({a,...OHS.ACH[a.id]}));
 function ohsAnterior(x){return LIST.filter(y=>kNome(y.nome)===kNome(x.nome)&&y.data<x.data&&y.ohs&&y.ohs.A).sort((a,b)=>a.data<b.data?1:-1)[0]||null}
 {const d=$('d_dsq');if(d)d.insertAdjacentHTML('afterend',`<div class="posW ohsW" id="ohsW"><div class="posH"><div><b>Agachamento em vídeo <small class="ohsNv">análise ao vivo</small></b><small>Braços em cima, 5 repetições de frente e 5 de lado. A app conta, avisa e mede as compensações.</small></div><button type="button" class="posB ohsGo" id="ohsGo">Começar análise em vídeo</button></div><div id="ohsRes"></div></div>`)}
-function ohsUI(){const w=$('ohsW');if(!w)return;R.ohs=OHSR||null;$('ohsGo').textContent=OHSR?'Analisar de novo':'Começar análise em vídeo';
+{const h=$('testes').querySelector('h2');if(h)h.insertAdjacentHTML('afterend','<button type="button" class="ohsAt" id="ohsAt">🎥 Agachamento em vídeo</button>');
+ $('ohsAt').onclick=()=>{const w=$('ohsW');if(!w.offsetParent)$('testes').classList.add('mais');const d=$('d_dsq');if(d)d.open=true;setTimeout(()=>w.scrollIntoView({behavior:'smooth',block:'center'}),60)}}
+function ohsUI(){const w=$('ohsW');if(!w)return;{const rw=$('rw_dsq'),at=$('ohsAt');if(at)at.hidden=!!(rw&&/autoriza/.test(rw.textContent))}R.ohs=OHSR||null;$('ohsGo').textContent=OHSR?'Analisar de novo':'Começar análise em vídeo';
   if(!OHSR){ohsUI.h='';$('ohsRes').innerHTML='<p class="posN">Telemóvel ou tablet na vertical, à altura da anca, a cerca de 3 metros. Também podes escolher um vídeo já gravado. O vídeo não é gravado nem sai do aparelho.</p>';return}
   const O=OHSR,ant=ohsAnterior(R),va=a=>{const o=ant&&ant.ohs.A.find(z=>z.id===a.id);return o&&o.val!=null?`<small class="posAnt">antes ${String(o.val).replace('.',',')}${o.un}</small>`:''},F=ohsFoco(R);
   const html=`${O.casa?'<p class="ohsCasa">Feito em casa pelo cliente, com as instruções da app. Confirma na próxima sessão presencial.</p>':''}
@@ -5817,7 +5824,7 @@ function ohsUI(){const w=$('ohsW');if(!w)return;R.ohs=OHSR||null;$('ohsGo').text
 $('ohsGo').onclick=()=>{if(!OHS)return;OHS.abrir({carregar:()=>window.__ohsPose?Promise.resolve(window.__ohsPose):poseCarregar(),camara:'user',onFim:res=>{const ant=OHSR;
     res.A.forEach(a=>{const o=ant&&ant.A&&ant.A.find(z=>z.id===a.id);if(o&&!ant.casa&&o.lvl===a.lvl)a.on=o.on});
     if(!($('cs_fotos')&&$('cs_fotos').checked))Object.values(res.imgs||{}).forEach(k=>{if(k)k.src=null});
-    OHSR=res;sujo=true;calc();try{guardarRascunho()}catch(e){}acesso('Analisou o agachamento em vídeo',R.nome);
+    OHSR=res;if(window.__lpComp){window.OHSR_COMP=res;try{window.__compContar&&window.__compContar();window.__compGuardar&&window.__compGuardar()}catch(e){}}sujo=true;calc();try{guardarRascunho()}catch(e){}acesso('Analisou o agachamento em vídeo',R.nome);
     const n=res.A.filter(a=>a.lvl).length;say(n?`Agachamento analisado: ${n} compensaç${n>1?'ões':'ão'} por confirmar.`:'Agachamento analisado: sem compensações relevantes.');setTimeout(()=>$('ohsW').scrollIntoView({behavior:'smooth',block:'start'}),100)}})};
 $('ohsW').addEventListener('change',e=>{const i=e.target.dataset.oi;if(i==null||!OHSR)return;OHSR.A[+i].on=e.target.checked;sujo=true;calc();try{guardarRascunho()}catch(x){}});
 $('ohsW').addEventListener('click',e=>{if(e.target.id==='ohsOkAlta'&&OHSR){OHSR.A.forEach(a=>{if(a.lvl&&a.cert===2)a.on=true});sujo=true;calc();try{guardarRascunho()}catch(x){}}
@@ -6455,7 +6462,7 @@ function compPDFCli(x,o){if(x.mg==null||x.mm==null||x.mgKg==null||!x.peso)return
   room(46);H('Do que é feito o teu peso');let y=o.y;const w=CW,wm=w*x.mm/x.peso,h=11;
   doc.setFillColor(...K);doc.roundedRect(M,y,wm,h,2,2,'F');doc.setFillColor(...GO);doc.roundedRect(M+wm,y,w-wm,h,2,2,'F');if(wm>4&&w-wm>4){doc.setFillColor(...K);doc.rect(M+wm-2,y,2,h,'F');doc.setFillColor(...GO);doc.rect(M+wm,y,2,h,'F')}
   doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(255,255,255);if(wm>40)doc.text(W(`Massa magra ${f1(x.mm)} kg · ${pm}%`),M+3,y+7.2);
-  doc.setTextColor(...K);if(w-wm>34)doc.text(W(`Gordura ${f1(x.mgKg)} kg · ${pg}%`),M+w-3,y+7.2,{align:'right'});o.y=y+h+5;
+  doc.setTextColor(...K);if(w-wm>34){doc.text(W(`Gordura ${f1(x.mgKg)} kg · ${pg}%`),M+w-3,y+7.2,{align:'right'});o.y=y+h+5}else{doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(120,90,30);doc.text(W(`Gordura ${f1(x.mgKg)} kg · ${pg}%`),M+w,y+h+4.2,{align:'right'});if(wm<=40){doc.setTextColor(...K);doc.text(W(`Massa magra ${f1(x.mm)} kg · ${pm}%`),M,y+h+4.2)}o.y=y+h+8}
   P('A massa magra é tudo o que não é gordura: músculos, ossos, órgãos e água. O músculo é a maior parte, mas não é o mesmo número.',{fs:9});
   const E=x.externa;if(E&&(E.smm!=null||E.musc!=null)){const v=E.smm!=null?E.smm:E.musc;P(`${E.smm!=null?'Músculo esquelético':'Massa muscular'} medido${E.smm!=null?'':'a'} na bioimpedância${E.aparelho?' ('+E.aparelho+')':''}: ${f1(v)} kg (${Math.round(v/x.peso*100)}% do peso).`,{fs:9})}
   const ant=LIST.filter(z=>kNome(z.nome)===kNome(x.nome)&&z.data<x.data&&z.mm!=null&&z.mgKg!=null&&z.met===x.met).sort((a,b)=>a.data<b.data?1:-1)[0];
@@ -6463,7 +6470,7 @@ function compPDFCli(x,o){if(x.mg==null||x.mm==null||x.mgKg==null||!x.peso)return
     const real=Math.abs(dm)>=lim||Math.abs(dg)>=lim;P(`Desde ${dPT(ant.data)}: ${sg(dm)} kg de massa magra e ${sg(dg)} kg de gordura. ${real?'É uma mudança acima do erro de medição.':'Ainda está dentro do erro de medição: confirmamos na próxima avaliação.'}`,{fs:9,c:real&&dm>0?[30,110,70]:undefined})}
   else if(ant===undefined&&LIST.some(z=>kNome(z.nome)===kNome(x.nome)&&z.data<x.data&&z.mm!=null&&z.met!==x.met))P('A avaliação anterior usou outro método de medição: a massa magra só se compara entre avaliações feitas da mesma forma.',{fs:8.5,c:[90,90,90]})}
 window.__lpMassa={pdf:compPDFCli};
-/* v58: ligação à Agenda LP. A agenda (app irmã, ligada ao Google Agenda) abre esta app com um pedido depois do "#",
+/* v59: ligação à Agenda LP. A agenda (app irmã, ligada ao Google Agenda) abre esta app com um pedido depois do "#",
    que nunca chega a nenhum servidor e sai logo do endereço. Três pedidos: avaliar um cliente, ver a ficha, receber sessões
    de PT na Sala PT. O pedido só avança com a app desbloqueada, e nada se grava sem confirmação. */
 const AGENDA_URL=/(^|\.)claude/.test(location.hostname)||!SB.disponivel()?'https://claude.ai/artifact/MDvZULce4GUoL9mZvr4a1i':'agenda/';

@@ -47,6 +47,6 @@
 46-v57-guia-de-medicao.js
 47-v57-sem-material.js
 48-v57-massa-muscular-cliente.js
-49-v58-agenda.js
+49-v59-agenda.js
 20-v19-fontes-e-versoes.js
 21-v28-ecra-inteiro-ajustado.js

@@ -30,14 +30,16 @@ def gc(r):
     if q.method=='OPTIONS':return r.fulfill(status=204,headers=cors)
     if not st['rede']:return r.abort('internetdisconnected')
     if st['expira']:st['expira']-=1;return J(r,{'error':{'errors':[{'reason':'authError'}]}},401)
-    u=urllib.parse.urlparse(q.url);P=u.path.split('/calendars/')[1].split('/');b=json.loads(q.post_data) if q.post_data else None;qs=urllib.parse.parse_qs(u.query)
+    u=urllib.parse.urlparse(q.url);P=u.path.split('/calendars/')[-1].split('/');b=json.loads(q.post_data) if q.post_data else None;qs=urllib.parse.parse_qs(u.query)
+    if u.path.endswith('/users/me/calendarList'):return J(r,{'items':[{'id':'eu@x','summary':'eu@x','primary':True},{'id':'fam@group','summary':'Família'}]})
+    cal=urllib.parse.unquote(P[0])
     if q.method=='GET':
         if 'holiday' in P[0]:return J(r,{'items':[]})
-        a,z=qs['timeMin'][0][:16],qs['timeMax'][0][:16];return J(r,{'items':sorted([e for e in EV.values() if a[:10]<=(e['start'].get('dateTime') or e['start']['date'])[:10]<z[:10]],key=lambda e:str(e['start']))})
+        a,z=qs['timeMin'][0][:16],qs['timeMax'][0][:16];return J(r,{'accessRole':'owner','items':sorted([e for e in EV.values() if e.get('_cal','primary')==cal and a[:10]<=(e['start'].get('dateTime') or e['start']['date'])[:10]<z[:10]],key=lambda e:str(e['start']))})
     if q.method=='POST':
         assert set(b['id'])<=set('0123456789abcdefghijklmnopqrstuv');
         if b['id'] in EV:return J(r,{'error':{'errors':[{'reason':'duplicate'}]}},409)
-        EV[b['id']]={**b,'status':'confirmed','organizer':{'self':True}}
+        EV[b['id']]={**b,'status':'confirmed','organizer':{'self':True},'_cal':cal}
         for k in('start','end'):EV[b['id']][k]={x:y for x,y in b[k].items() if y}
         if st['perde']:st['perde']=False;return r.abort('connectionreset')
         return J(r,EV[b['id']])
@@ -86,6 +88,13 @@ try:
   A.click('.ad button');A.uncheck('#fG');A.fill('#fI','10:00');A.click('#fS');A.wait_for_timeout(800);assert 'dateTime' in x['start'] and 'date' not in x['start'] and '11:00' in x['end']['dateTime'],x
   # IA pela nuvem
   A.click('#bLer');A.wait_for_timeout(300);A.fill('#lT','sábado cycling às 11h');A.click('#lG');A.wait_for_timeout(900);A.click('#lS');A.wait_for_timeout(1200);assert ('Aula: Cycling','2027-01-09T11:00') in T();assert not any('imagens' in f and f['imagens'] for f in FN)
+  # agenda a dois: outra agenda do Google, com internet e sem ela, sem misturar com a profissional
+  A.click('#mDois');A.click('#bDef');A.wait_for_timeout(600);assert 'eu@x' not in A.inner_text('#kC');A.fill('#kN','Ana');A.click('#kG');A.wait_for_timeout(1200);D=lambda:[(e['summary'],e['start'].get('dateTime','')[:16]) for e in EV.values() if e.get('_cal')=='fam@group']
+  def par(h):A.click('#dNovo');A.click('[data-gq=par]');A.fill('#gD','2027-01-05');A.fill('#gI',h);A.click('#gS');A.wait_for_timeout(1500)
+  assert A.locator('.lv').count()==0;par('10:00');assert D()==[('Ana: Trabalho','2027-01-05T10:00')],D();assert A.locator('.lv').count()>0
+  A.click('.dv:has-text("Trabalho"):not(.ro)');A.fill('#gI','11:00');A.click('#gS');A.wait_for_timeout(1500);assert D()[0][1]=='2027-01-05T11:00'
+  st['rede']=False;A.click('.dv:has-text("Trabalho"):not(.ro)');A.fill('#gI','12:00');A.click('#gS');A.wait_for_timeout(1200);assert D()[0][1]=='2027-01-05T11:00';st['rede']=True;A.evaluate("dispatchEvent(new Event('online'))");A.wait_for_timeout(1500);assert D()[0][1]=='2027-01-05T12:00' and len(D())==1,D()
+  A.click('#mPro');A.click('#tb-semana');A.wait_for_timeout(300);assert 'Ana' not in A.inner_text('#cal')
   # dados próprios: só cifrados na nuvem
   A.wait_for_timeout(600);ag=[v for k,v in REG.items() if v['tipo']=='agenda'];assert ag and all(v['cifra'].startswith('v1.') and 'Carlos' not in json.dumps(v) for v in ag),REG.keys()
   assert not A.evaluate("Object.keys(localStorage).some(k=>/Carlos|Olga|rt1|rt2|sb1/.test(localStorage[k]))")

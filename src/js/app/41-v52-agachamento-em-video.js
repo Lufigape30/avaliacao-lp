@@ -7,7 +7,9 @@ const ohsAtivos=x=>{const O=x&&x.ohs;return O&&O.A?O.A.filter(a=>a.on&&a.lvl>=1)
 const ohsFoco=x=>ohsAtivos(x).map(a=>({a,...OHS.ACH[a.id]}));
 function ohsAnterior(x){return LIST.filter(y=>kNome(y.nome)===kNome(x.nome)&&y.data<x.data&&y.ohs&&y.ohs.A).sort((a,b)=>a.data<b.data?1:-1)[0]||null}
 {const d=$('d_dsq');if(d)d.insertAdjacentHTML('afterend',`<div class="posW ohsW" id="ohsW"><div class="posH"><div><b>Agachamento em vídeo <small class="ohsNv">análise ao vivo</small></b><small>Braços em cima, 5 repetições de frente e 5 de lado. A app conta, avisa e mede as compensações.</small></div><button type="button" class="posB ohsGo" id="ohsGo">Começar análise em vídeo</button></div><div id="ohsRes"></div></div>`)}
-function ohsUI(){const w=$('ohsW');if(!w)return;R.ohs=OHSR||null;$('ohsGo').textContent=OHSR?'Analisar de novo':'Começar análise em vídeo';
+{const h=$('testes').querySelector('h2');if(h)h.insertAdjacentHTML('afterend','<button type="button" class="ohsAt" id="ohsAt">🎥 Agachamento em vídeo</button>');
+ $('ohsAt').onclick=()=>{const w=$('ohsW');if(!w.offsetParent)$('testes').classList.add('mais');const d=$('d_dsq');if(d)d.open=true;setTimeout(()=>w.scrollIntoView({behavior:'smooth',block:'center'}),60)}}
+function ohsUI(){const w=$('ohsW');if(!w)return;{const rw=$('rw_dsq'),at=$('ohsAt');if(at)at.hidden=!!(rw&&/autoriza/.test(rw.textContent))}R.ohs=OHSR||null;$('ohsGo').textContent=OHSR?'Analisar de novo':'Começar análise em vídeo';
   if(!OHSR){ohsUI.h='';$('ohsRes').innerHTML='<p class="posN">Telemóvel ou tablet na vertical, à altura da anca, a cerca de 3 metros. Também podes escolher um vídeo já gravado. O vídeo não é gravado nem sai do aparelho.</p>';return}
   const O=OHSR,ant=ohsAnterior(R),va=a=>{const o=ant&&ant.ohs.A.find(z=>z.id===a.id);return o&&o.val!=null?`<small class="posAnt">antes ${String(o.val).replace('.',',')}${o.un}</small>`:''},F=ohsFoco(R);
   const html=`${O.casa?'<p class="ohsCasa">Feito em casa pelo cliente, com as instruções da app. Confirma na próxima sessão presencial.</p>':''}
@@ -22,7 +24,7 @@ function ohsUI(){const w=$('ohsW');if(!w)return;R.ohs=OHSR||null;$('ohsGo').text
 $('ohsGo').onclick=()=>{if(!OHS)return;OHS.abrir({carregar:()=>window.__ohsPose?Promise.resolve(window.__ohsPose):poseCarregar(),camara:'user',onFim:res=>{const ant=OHSR;
     res.A.forEach(a=>{const o=ant&&ant.A&&ant.A.find(z=>z.id===a.id);if(o&&!ant.casa&&o.lvl===a.lvl)a.on=o.on});
     if(!($('cs_fotos')&&$('cs_fotos').checked))Object.values(res.imgs||{}).forEach(k=>{if(k)k.src=null});
-    OHSR=res;sujo=true;calc();try{guardarRascunho()}catch(e){}acesso('Analisou o agachamento em vídeo',R.nome);
+    OHSR=res;if(window.__lpComp){window.OHSR_COMP=res;try{window.__compContar&&window.__compContar();window.__compGuardar&&window.__compGuardar()}catch(e){}}sujo=true;calc();try{guardarRascunho()}catch(e){}acesso('Analisou o agachamento em vídeo',R.nome);
     const n=res.A.filter(a=>a.lvl).length;say(n?`Agachamento analisado: ${n} compensaç${n>1?'ões':'ão'} por confirmar.`:'Agachamento analisado: sem compensações relevantes.');setTimeout(()=>$('ohsW').scrollIntoView({behavior:'smooth',block:'start'}),100)}})};
 $('ohsW').addEventListener('change',e=>{const i=e.target.dataset.oi;if(i==null||!OHSR)return;OHSR.A[+i].on=e.target.checked;sujo=true;calc();try{guardarRascunho()}catch(x){}});
 $('ohsW').addEventListener('click',e=>{if(e.target.id==='ohsOkAlta'&&OHSR){OHSR.A.forEach(a=>{if(a.lvl&&a.cert===2)a.on=true});sujo=true;calc();try{guardarRascunho()}catch(x){}}
