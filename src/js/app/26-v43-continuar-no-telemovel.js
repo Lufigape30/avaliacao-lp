@@ -50,6 +50,7 @@ async function sesReceber(x){if(SES&&x.tok===SES.token){SES=null;clearInterval(S
 async function sesAplicar(x){const F=Object.entries(x.campos||{}).filter(([id])=>{const el=$(id);return el&&el.type!=='file'&&el.closest('main')});
   const ck=([id])=>['checkbox','radio'].includes($(id).type);const ord=[...F.filter(ck),...F.filter(f=>!ck(f))],toques=[];
   for(const [id,v] of ord){const el=$(id);if(ck([id]))el.checked=!!v;else el.value=v??'';el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));toques.push(el)}
+  if(x.ohs&&x.ohs.A){if(!($('cs_fotos')&&$('cs_fotos').checked))Object.values(x.ohs.imgs||{}).forEach(k=>{if(k)k.src=null});OHSR=x.ohs;toques.push($('ohsW'))}
   let nf=0;const P=Object.entries(x.fotos||{});
   if(P.length){const as=await window.claude?.use?.('assets');if(as)for(const [k,d] of P){try{const b=await (await fetch(d)).blob();const u=await as.upload(b,{type:'image/jpeg'});FOTOS[k]=u.id;nf++}catch(e){}}}
   sujo=true;fotosUI.k='';calc();guardarRascunho();
@@ -65,7 +66,8 @@ addEventListener('lp-desbloqueado',()=>setTimeout(compBotoes,300));
 if(window.__lpComp)(async()=>{const B=document.body;B.classList.add('comp');const strip=()=>{if(B.classList.contains('cockpit')||B.classList.contains('passo'))B.classList.remove('cockpit','passo')};strip();new MutationObserver(strip).observe(B,{attributes:true,attributeFilter:['class']});
   B.insertAdjacentHTML('afterbegin','<div id="compBar" class="compBar"><div class="compT"><span>LP · no telemóvel</span><b>A abrir…</b></div><div class="compPr" id="compPr"><i style="width:0"></i></div><p class="compNum" id="compNum"></p><nav class="compTabs" id="compTabs"></nav></div><div class="compDock"><button type="button" id="compEnv" disabled>Enviar para o PC</button></div>');
   const fim=(t,p)=>{$('compBar').remove();const dk=document.querySelector('.compDock');if(dk)dk.remove();document.querySelectorAll('main section.card').forEach(s=>s.classList.remove('compOn'));
-    B.insertAdjacentHTML('beforeend',`<div class="compFim"><span>Avaliação · LP</span><h2>${t}</h2>${p?`<p>${p}</p>`:''}</div>`)};
+    B.insertAdjacentHTML('beforeend',`<div class="compFim"><span>Avaliação · LP</span><h2>${t}</h2>${p?`<p>${p}</p>`:''}<div class="compSair"><button type="button" class="pri" id="compX">Fechar</button><button type="button" id="compApp">Abrir a app neste telemóvel</button></div><p class="compXn" id="compXn" hidden>O navegador não deixa a página fechar-se sozinha: fecha este separador (no ✕ ou no botão dos separadores).</p></div>`);
+    $('compX').onclick=()=>{try{window.close()}catch(e){}setTimeout(()=>{if(!window.closed)$('compXn').hidden=false},250)};$('compApp').onclick=()=>location.replace(location.pathname)};
   const [token,key]=String(window.__lpComp).split('.');let c=null,I=null;
   try{const r=await fetch(SB.url+'/rest/v1/rpc/ler_convite',{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify({t:token})});c=r.ok?await r.json():null}catch(e){}
   if(!c){fim('Código indisponível','Este código já foi usado, foi cancelado ou expirou. No PC, toca outra vez em “📱 Fazer no telemóvel” para criar um novo.');return}
@@ -91,24 +93,34 @@ if(window.__lpComp)(async()=>{const B=document.body;B.classList.add('comp');cons
     try{const b=await reduzir(inp.files[0]);MEM[inp.dataset.pose]=await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b)});FOTOS[inp.dataset.pose]='mem_'+inp.dataset.pose;fotosUI.k='';calc();memImgs();guardar();contar();say('Foto pronta. Segue para o PC quando tocares em Enviar.')}catch(x){say('Não foi possível usar a foto.')}},true);
   $('fotos').addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.rm;if(k){delete MEM[k];setTimeout(()=>{guardar();contar()},0)}});
   // nada fica gravado no telemóvel: só uma cópia temporária nesta sessão do navegador, para não perder o trabalho se a página recarregar
-  const guardar=()=>{clearTimeout(guardar.t);guardar.t=setTimeout(()=>{try{sessionStorage.setItem(SK,JSON.stringify({c:diff(),f:MEM}))}catch(e){try{sessionStorage.setItem(SK,JSON.stringify({c:diff(),f:{}}))}catch(x){}}},400)};
+  const guardar=()=>{clearTimeout(guardar.t);guardar.t=setTimeout(()=>{try{sessionStorage.setItem(SK,JSON.stringify({c:diff(),f:MEM,o:window.OHSR_COMP||null}))}catch(e){try{sessionStorage.setItem(SK,JSON.stringify({c:diff(),f:{},o:window.OHSR_COMP||null}))}catch(x){}}},400)};
   const mn=document.querySelector('main');['input','change'].forEach(t=>mn.addEventListener(t,()=>{sujo=false;guardar();contar()}));
-  try{const S=JSON.parse(sessionStorage.getItem(SK)||'null');if(S){Object.entries(S.c||{}).forEach(([id,v])=>{const e=$(id);if(!e)return;if(['checkbox','radio'].includes(e.type))e.checked=!!v;else e.value=v});Object.assign(MEM,S.f||{});Object.keys(MEM).forEach(k=>FOTOS[k]='mem_'+k);fotosUI.k='';calc();memImgs();sujo=false}}catch(e){}
+  try{const S=JSON.parse(sessionStorage.getItem(SK)||'null');if(S){Object.entries(S.c||{}).forEach(([id,v])=>{const e=$(id);if(!e)return;if(['checkbox','radio'].includes(e.type))e.checked=!!v;else e.value=v});Object.assign(MEM,S.f||{});if(S.o&&S.o.A){window.OHSR_COMP=S.o;OHSR=S.o}Object.keys(MEM).forEach(k=>FOTOS[k]='mem_'+k);fotosUI.k='';calc();memImgs();sujo=false}}catch(e){}
   const cheio=t=>[...t.querySelectorAll('input[id],select[id]')].some(e=>e.type!=='file'&&e.type!=='range'&&(e.tagName==='SELECT'?e.selectedIndex>0&&e.closest('.grid')&&!/^t_rm_ex$/.test(e.id):String(e.value).trim()!==''));
-  const contar=()=>{const n=Object.keys(diff()).length,f=Object.keys(MEM).length,b=$('compEnv');if(!b)return;b.disabled=!(n||f);
+  const ohsN=()=>window.OHSR_COMP?1:0;
+  const contar=()=>{const n=Object.keys(diff()).length+ohsN(),f=Object.keys(MEM).length,b=$('compEnv');if(!b)return;b.disabled=!(n||f);
     b.innerHTML=n||f?`Enviar para o PC <small>${n} valor${n===1?'':'es'}${f?` · ${f} foto${f===1?'':'s'}`:''}</small>`:'Enviar para o PC <small>preenche um teste ou tira uma foto</small>';
     const P=[],tot=[0,0];
     if(SECS.includes('testes')){const T=[...document.querySelectorAll('#testes .test')].filter(t=>t.offsetParent),d=T.filter(cheio).length;T.forEach(t=>t.classList.toggle('compOk',cheio(t)));P.push(`${d} de ${T.length} testes`);tot[0]+=d;tot[1]+=T.length;const sm=document.querySelector('#compTabs [data-ir="testes"] small');if(sm)sm.textContent=`${d}/${T.length}`}
     if(SECS.includes('sec-fotos')){const fo=Object.keys(FOTOS).filter(k=>FOTOS[k]).length;P.push(`${fo} de 3 fotos`);tot[0]+=fo;tot[1]+=3;const sm=document.querySelector('#compTabs [data-ir="sec-fotos"] small');if(sm)sm.textContent=`${fo}/3`}
     $('compNum').textContent=P.join(' · ');$('compPr').firstElementChild.style.width=(tot[1]?Math.round(tot[0]/tot[1]*100):0)+'%'};
-  contar();setTimeout(contar,600);
+  if(SECS.includes('testes')){document.querySelectorAll('#testes details.test').forEach(t=>t.insertAdjacentHTML('beforeend','<div class="compFt" hidden><button type="button" data-feito>✓ Feito · próximo teste</button></div>'));
+    $('testes').addEventListener('click',e=>{const b=e.target.closest('[data-feito]');if(!b)return;const t=b.closest('details.test'),T=[...document.querySelectorAll('#testes details.test')].filter(z=>z.offsetParent),i=T.indexOf(t);
+      t.open=false;guardar();contar();const nx=T.slice(i+1).find(z=>!z.classList.contains('compOk')&&!z.classList.contains('smOff'))||T.find(z=>!z.classList.contains('compOk')&&!z.classList.contains('smOff'));
+      if(nx){nx.open=true;setTimeout(()=>{const h=$('compBar').offsetHeight+8;scrollTo({top:nx.getBoundingClientRect().top+scrollY-h,behavior:'smooth'})},60);say('Guardado neste telemóvel. No fim, toca em Enviar para o PC.')}
+      else{$('compEnv').scrollIntoView({behavior:'smooth',block:'end'});say('Testes feitos. Toca em Enviar para o PC.')}})}
+  {const _ct=contar;const mostra=()=>document.querySelectorAll('#testes details.test').forEach(t=>{const f=t.querySelector('.compFt');if(f)f.hidden=!t.classList.contains('compOk')});
+   const c2=()=>{_ct();mostra()};window.__compContar=c2;window.__compGuardar=guardar}
+  const contar2=()=>window.__compContar&&window.__compContar();
+  ['input','change'].forEach(t=>mn.addEventListener(t,()=>setTimeout(contar2,0)));
+  contar2();setTimeout(contar2,600);
   $('compEnv').onclick=async()=>{const b=$('compEnv');b.disabled=true;b.textContent='A encriptar e enviar…';
-    try{const rec={tipo:'ses',tok:I.tok,nome:I.nome,campos:diff(),fotos:{...MEM},enviado:new Date().toISOString()};let txt=JSON.stringify(rec);
+    try{const rec={tipo:'ses',tok:I.tok,nome:I.nome,campos:diff(),fotos:{...MEM},ohs:window.OHSR_COMP||null,enviado:new Date().toISOString()};let txt=JSON.stringify(rec);
       if(txt.length>3.6e6){for(const k of Object.keys(rec.fotos)){const im=new Image();im.src=rec.fotos[k];await im.decode();const cv=document.createElement('canvas'),sc=Math.min(1,1000/Math.max(im.width,im.height));cv.width=im.width*sc;cv.height=im.height*sc;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);rec.fotos[k]=cv.toDataURL('image/jpeg',.7)}}
       const pub=await crypto.subtle.importKey('jwk',c.pub,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']),ak=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12));
       const d=await crypto.subtle.encrypt({name:'AES-GCM',iv},ak,new TextEncoder().encode(JSON.stringify(rec))),kk=await crypto.subtle.encrypt({name:'RSA-OAEP'},pub,await crypto.subtle.exportKey('raw',ak));
       const r=await fetch(SB.url+'/rest/v1/rpc/entregar_pre',{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify({t:token,c:JSON.stringify({v:1,k:b64u(kk),iv:b64u(iv),d:b64u(d)})})});
       if(!r.ok||!(await r.json()))throw 0;try{sessionStorage.removeItem(SK)}catch(e){}history.replaceState(null,'',location.pathname);
-      const n=Object.keys(rec.campos).length,f=Object.keys(rec.fotos).length;scrollTo(0,0);fim('Enviado ✓',`${n} valor${n===1?'':'es'}${f?` e ${f} foto${f===1?'':'s'}`:''} a caminho do PC: aparecem já nos seus sítios. Podes fechar esta página.`)}
+      const n=Object.keys(rec.campos).length,f=Object.keys(rec.fotos).length;scrollTo(0,0);fim('Enviado ✓',`${[n?`${n} valor${n===1?'':'es'}`:'',f?`${f} foto${f===1?'':'s'}`:'',rec.ohs?'a análise do agachamento em vídeo':''].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' e $1')} a caminho do PC: aparecem já nos seus sítios. Para fazer mais alguma coisa no telemóvel, cria um código novo no PC.`)}
     catch(e){b.disabled=false;contar();say('Não foi possível enviar. Verifica a internet e toca outra vez em Enviar: nada se perdeu.')}};
 })();

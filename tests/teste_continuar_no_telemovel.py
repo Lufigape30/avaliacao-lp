@@ -73,10 +73,18 @@ try:
   T.screenshot(path="/tmp/comp_tel1.png")
   ids=T.evaluate("[...document.querySelectorAll('#testes input[type=number]')].filter(e=>e.offsetParent).map(e=>e.id)");print("campos de testes visíveis:",ids)
   T.fill("#"+ids[0],"2350");T.fill("#"+ids[1],"24");T.wait_for_timeout(300)
+  # v58: "Feito · próximo teste" aparece no teste preenchido, fecha-o e abre o seguinte
+  t0=T.evaluate("(i=>document.getElementById(i).closest('details.test').id)",ids[0]);T.evaluate("(i=>document.getElementById(i).closest('details.test').open=true)",ids[0])
+  assert T.is_visible(f"#{t0} [data-feito]"),"falta o botão Feito";T.click(f"#{t0} [data-feito]");T.wait_for_timeout(500)
+  assert not T.evaluate(f"document.getElementById('{t0}').open") and T.evaluate("[...document.querySelectorAll('#testes details.test')].filter(z=>z.offsetParent&&z.open).length")>=1
+  assert "Guardado neste telemóvel" in T.inner_text("#msg") or "Toca em Enviar" in T.inner_text("#msg"),T.inner_text("#msg")
+  # o agachamento em vídeo feito no telemóvel também segue para o PC
+  T.evaluate("window.OHSR_COMP={n:5,fms:2,imgs:{},A:[{id:'valgo',nome:'Joelhos para dentro',vista:'frente',freq:3,n:5,val:12,un:'%',lvl:1,cert:1,on:false}]};window.__compContar();window.__compGuardar()");T.wait_for_timeout(600)
   T.set_input_files("#fotos input[data-pose=frente][capture]","tests/ficheiros/pose.jpg");T.wait_for_timeout(1500);T.wait_for_timeout(800);print("img:",T.evaluate("[...document.querySelectorAll('#fotos img')].map(i=>[(i.getAttribute('src')||'').slice(0,30),i.naturalWidth])"))
   print("botão:",T.inner_text("#compEnv"));T.screenshot(path="/tmp/comp_tel2.png",full_page=True)
   T.reload();T.wait_for_timeout(2500);print("após recarregar:",T.input_value("#"+ids[0]),"|",T.inner_text("#compEnv"))
   T.click("#compEnv");T.wait_for_timeout(2500);print("fim:",T.inner_text(".compFim").replace("\n"," | "));T.screenshot(path="/tmp/comp_tel3.png")
+  assert T.is_visible("#compX") and T.is_visible("#compApp") and "e a análise do agachamento em vídeo" in T.inner_text(".compFim"),T.inner_text(".compFim")
   print("telemóvel intacto:",T.evaluate("localStorage.getItem('lp-rascunho-v1')"))
   assert T.evaluate("localStorage.getItem('lp-rascunho-v1')")=='{"meu":1}'
   A.wait_for_timeout(6000);print("msg PC:",A.inner_text("#msg"))
@@ -84,6 +92,8 @@ try:
   assert v==["2350","24"] and A.evaluate("[...document.querySelectorAll('#fotos .pv img')].some(i=>i.complete)") and A.evaluate("!!document.querySelector('#fotos .foto img')")
   A.wait_for_timeout(800);print("foto PC:",A.evaluate("[...document.querySelectorAll('#fotos .pv img')].map(i=>i.naturalWidth)"));A.locator("#sec-fotos").screenshot(path="/tmp/comp_pc2.png")
   print("pill depois:",A.is_visible("#compPill"))
+  assert A.inner_text("#ohsGo")=="Analisar de novo" and "Joelhos para dentro" in A.inner_text("#ohsRes"),A.inner_text("#ohsGo")
+  T.click("#compApp");T.wait_for_timeout(1500);assert "#" not in T.url and not T.evaluate("!!document.querySelector('.compFim')"),T.url
   # código já usado
   T2=cT.new_page();T2.goto(link.replace("http://localhost:8794/",BASE));T2.wait_for_timeout(2000);print("reusar:",T2.inner_text(".compFim h2"))
   print("ERRS",errs);assert not errs

@@ -6,7 +6,7 @@ function compPDFCli(x,o){if(x.mg==null||x.mm==null||x.mgKg==null||!x.peso)return
   room(46);H('Do que é feito o teu peso');let y=o.y;const w=CW,wm=w*x.mm/x.peso,h=11;
   doc.setFillColor(...K);doc.roundedRect(M,y,wm,h,2,2,'F');doc.setFillColor(...GO);doc.roundedRect(M+wm,y,w-wm,h,2,2,'F');if(wm>4&&w-wm>4){doc.setFillColor(...K);doc.rect(M+wm-2,y,2,h,'F');doc.setFillColor(...GO);doc.rect(M+wm,y,2,h,'F')}
   doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(255,255,255);if(wm>40)doc.text(W(`Massa magra ${f1(x.mm)} kg · ${pm}%`),M+3,y+7.2);
-  doc.setTextColor(...K);if(w-wm>34)doc.text(W(`Gordura ${f1(x.mgKg)} kg · ${pg}%`),M+w-3,y+7.2,{align:'right'});o.y=y+h+5;
+  doc.setTextColor(...K);if(w-wm>34){doc.text(W(`Gordura ${f1(x.mgKg)} kg · ${pg}%`),M+w-3,y+7.2,{align:'right'});o.y=y+h+5}else{doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(120,90,30);doc.text(W(`Gordura ${f1(x.mgKg)} kg · ${pg}%`),M+w,y+h+4.2,{align:'right'});if(wm<=40){doc.setTextColor(...K);doc.text(W(`Massa magra ${f1(x.mm)} kg · ${pm}%`),M,y+h+4.2)}o.y=y+h+8}
   P('A massa magra é tudo o que não é gordura: músculos, ossos, órgãos e água. O músculo é a maior parte, mas não é o mesmo número.',{fs:9});
   const E=x.externa;if(E&&(E.smm!=null||E.musc!=null)){const v=E.smm!=null?E.smm:E.musc;P(`${E.smm!=null?'Músculo esquelético':'Massa muscular'} medido${E.smm!=null?'':'a'} na bioimpedância${E.aparelho?' ('+E.aparelho+')':''}: ${f1(v)} kg (${Math.round(v/x.peso*100)}% do peso).`,{fs:9})}
   const ant=LIST.filter(z=>kNome(z.nome)===kNome(x.nome)&&z.data<x.data&&z.mm!=null&&z.mgKg!=null&&z.met===x.met).sort((a,b)=>a.data<b.data?1:-1)[0];
