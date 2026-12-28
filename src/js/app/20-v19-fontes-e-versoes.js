@@ -1,6 +1,12 @@
 /* v19: fontes e versões */
-var FONTES_REV='2026-12-27';
+var FONTES_REV='2026-12-28';
 var FONTES=[
+ ['Risco cardiovascular','SCORE2 risk prediction algorithms: new models to estimate 10-year risk of cardiovascular disease in Europe','SCORE2 working group and ESC Cardiovascular risk collaboration, Eur Heart J 42(25):2439–2454','2021','https://doi.org/10.1093/eurheartj/ehab309'],
+ ['Risco cardiovascular','2021 ESC Guidelines on cardiovascular disease prevention in clinical practice (categorias de risco por idade)','Visseren et al., Eur Heart J 42(34):3227–3337','2021','https://doi.org/10.1093/eurheartj/ehab484'],
+ ['Risco cardiovascular','SCORE2-OP: risco em pessoas com 70 ou mais anos (calculadora oficial HeartScore)','SCORE2-OP working group, Eur Heart J 42(25):2455–2467','2021','https://doi.org/10.1093/eurheartj/ehab312'],
+ ['Risco cardiovascular','Portugal na região de risco moderado do SCORE2','Pereira-Silva et al., Front Cardiovasc Med 11:1509240','2024','https://doi.org/10.3389/fcvm.2024.1509240'],
+ ['Síndrome metabólica','Harmonizing the metabolic syndrome (IDF, NHLBI, AHA, WHF, IAS, IASO)','Alberti et al., Circulation 120(16):1640–1645','2009','https://doi.org/10.1161/CIRCULATIONAHA.109.192644'],
+ ['Glicemia e HbA1c','Diagnosis and Classification of Diabetes: Standards of Care in Diabetes—2026','American Diabetes Association, Diabetes Care 49(Suppl 1):S27–S49','2026','https://doi.org/10.2337/dc26-S002'],
  ['Agachamento em vídeo','NASM Essentials of Corrective Exercise Training (overhead squat assessment)','Clark & Lucett, NASM / Lippincott Williams & Wilkins','2010','https://www.nasm.org'],
  ['Agachamento em vídeo','Validation of single-camera MediaPipe BlazePose for knee joint angle measurement across multiple functional tasks','Yue, Gu & Yu, JMIR Rehabil Assist Technol 13:e102399','2026','https://preprints.jmir.org/preprint/102399/accepted'],
  ['Agachamento em vídeo','Quantifying frontal plane knee motion during single limb squats: reliability and validity of 2-dimensional measures','Gwynne & Curran, Int J Sports Phys Ther 9(7):898–906','2014','https://pmc.ncbi.nlm.nih.gov/articles/PMC4275194'],

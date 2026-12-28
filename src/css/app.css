@@ -1404,3 +1404,14 @@ button.lk{background:none;border:0;color:var(--gold,#c9a96e);text-decoration:und
 .ptD .mbtns .ptRm{border:0!important;background:none!important;box-shadow:none!important}
 
 .ptSn small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ptSn{min-width:0;max-width:100%}.ptS{min-width:0}
+/* ===== v54: saúde cardiometabólica ===== */
+.cmG .cmW{grid-column:span 2}.cmCk{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 4px;font-size:13.5px}.cmCk label{display:flex;align-items:center;gap:8px;min-height:36px}
+#cmImp{margin:8px 0 0}.cmRes{margin-top:12px}.cmAv{margin:0 0 8px;padding:8px 12px;border-radius:10px;border:1px solid rgba(214,170,74,.5);font-size:13px}
+.cmGr{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.cmS{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}.cmS small{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.cmS b{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}.cmS b i{font-style:normal;font-size:14px;opacity:.7}.cmS em{font-style:normal;font-weight:600;font-size:13.5px}.cmS span{font-size:12px;line-height:1.45;opacity:.85}
+.cmS.g em{color:var(--ok,#4cbb7f)}.cmS.n em{color:#d6aa4a}.cmS.r em{color:#d65a50}.cmS.r{border-color:rgba(214,90,80,.45)}.cmS.n{border-color:rgba(214,170,74,.4)}
+.cmIf{display:block;margin-top:2px;color:var(--gold)}.cmA{font-weight:600}.cmL,.cmV{list-style:none;margin:2px 0;padding:0;font-size:13px;display:grid;gap:3px}.cmL small{opacity:.65;font-size:11.5px}.cmL li.s{color:#d65a50}.cmL li.na{opacity:.55}.cmV b{float:right;font-variant-numeric:tabular-nums}
+.cmMd{margin:10px 0 0;padding:10px 12px;border-radius:12px;border:1px solid rgba(214,90,80,.45);font-size:13.5px}
+@media (max-width:640px){.cmG .cmW{grid-column:1/-1}}
+.cmL small,.cmV small{text-transform:none;letter-spacing:0;color:inherit;font-size:11.5px;opacity:.65}.cmV b{font-size:15px;font-weight:600}.cmV li{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.cmL li.ok{opacity:.8}
