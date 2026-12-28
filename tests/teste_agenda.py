@@ -15,7 +15,7 @@ try:
     # cliente novo, com acentos, logo ao abrir
     A.goto("http://localhost:8857/index.html"+H({'t':'aval','n':'Inês Gonçalves'}));A.wait_for_timeout(4000)
     assert A.input_value('#nome')=='Inês Gonçalves' and 'agenda' not in A.url,(A.input_value('#nome'),A.url)
-    assert A.is_visible('#bAgenda') and 'claude.ai/artifact/' in A.get_attribute('#bAgenda','href')
+    assert A.is_visible('#bAgenda') and A.get_attribute('#bAgenda','href')=='agenda/'
     vai=lambda o:(A.evaluate("h=>{location.hash=h}",H(o)),A.wait_for_timeout(2300))
     # há uma avaliação a meio: pergunta antes de trocar
     A.click('#email');A.keyboard.type('ines@exemplo.pt');A.wait_for_timeout(300)

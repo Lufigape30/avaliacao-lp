@@ -156,10 +156,14 @@ VERSAO_SW=hashlib.sha256(open(OUT+'/index.html','rb').read()).hexdigest()[:10]
 open(OUT+'/sw.js','w').write('''const C='avaliacao-lp-'''+VERSAO_SW+'''';
 const FILES=['./','index.html','manifest.webmanifest','lib/jspdf.umd.min.js','lib/jspdf.plugin.autotable.min.js','lib/xlsx.full.min.js','lib/pdf.min.js','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','''+','.join("'fonts/"+f+"'" for f in sorted(os.listdir(FF)))+'''];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('avaliacao-lp-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 self.addEventListener('notificationclick',e=>{e.notification.close();const u=(e.notification.data&&e.notification.data.url)||'./';e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(L=>{for(const c of L){if(c.url.split('#')[0]===u&&'focus' in c)return c.focus()}return clients.openWindow(u)}))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
   // rede primeiro, sem a cache do navegador (apanha logo cada atualização); a cópia guardada só serve sem internet
   e.respondWith(fetch(new Request(e.request.url,{cache:'no-cache',credentials:'same-origin'})).then(r=>{const k=r.clone();caches.open(C).then(c=>c.put(e.request,k));return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('index.html'))))});
 ''')
 print('ok',len(s))
+
+# --- Agenda LP independente (docs/agenda/), com o mesmo cofre e PIN
+import sys;sys.path.insert(0,os.path.join(RAIZ,'tools'))
+import agenda;agenda.gerar(os.path.join(OUT,'agenda'))

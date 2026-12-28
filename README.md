@@ -16,6 +16,7 @@ App de avaliação física do Luís Pereira (personal trainer). Funciona no tabl
 | `supabase/` | Base de dados da Nuvem LP (tabelas, regras de acesso, funções) |
 | `tools/` | `montar.py` (junta os módulos) e `tablet.py` (gera a versão instalável) |
 | `docs/` | Versão publicada no GitHub Pages (gerada, não editar à mão) |
+| `src/agenda/` | Agenda LP independente (sai para `docs/agenda/`); `supabase/agenda.sql` e `supabase/functions/agenda-lp` são a parte da nuvem |
 | `tests/` | Testes automáticos (Playwright) |
 
 ## Publicar uma alteração

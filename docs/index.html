@@ -6466,7 +6466,7 @@ window.__lpMassa={pdf:compPDFCli};
 /* v58: ligação à Agenda LP. A agenda (app irmã, ligada ao Google Agenda) abre esta app com um pedido depois do "#",
    que nunca chega a nenhum servidor e sai logo do endereço. Três pedidos: avaliar um cliente, ver a ficha, receber sessões
    de PT na Sala PT. O pedido só avança com a app desbloqueada, e nada se grava sem confirmação. */
-const AGENDA_URL='https://claude.ai/artifact/MDvZULce4GUoL9mZvr4a1i';
+const AGENDA_URL=/(^|\.)claude/.test(location.hostname)||!SB.disponivel()?'https://claude.ai/artifact/MDvZULce4GUoL9mZvr4a1i':'agenda/';
 {const c=$('bNotif');if(c)c.insertAdjacentHTML('beforebegin',`<a class="lockBtn agB" id="bAgenda" href="${AGENDA_URL}" target="_blank" rel="noopener" title="Abrir a Agenda LP"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg><span>Agenda</span></a>`)}
 const agNorm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
 function agLer(){const h=location.hash||'';if(!h.startsWith('#agenda='))return null;history.replaceState(history.state,'',location.pathname+location.search);
