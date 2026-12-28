@@ -1433,3 +1433,5 @@ button.lk{background:none;border:0;color:var(--gold,#c9a96e);text-decoration:und
 .piB{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.07);margin:8px 0 6px}.piB i{position:absolute;top:-3px;bottom:-3px;width:1px;background:rgba(255,255,255,.28)}
 .piB span{position:absolute;top:0;bottom:0;border-radius:6px}.piB span.ok{background:linear-gradient(90deg,#3e9e69,#4cbb7f)}.piB span.mid{background:linear-gradient(90deg,#b8955e,#e2c485)}.piB span.bad{background:linear-gradient(90deg,#b4473f,#d65a50)}
 .piF{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px}.piF em{font-style:normal;font-weight:600}.piF em.ok{color:var(--ok)}.piF em.mid{color:var(--gold)}.piF em.bad{color:var(--bad)}.piF small{color:var(--mute)}.piF small.up{color:var(--ok)}.piF small.dn{color:var(--bad)}
+/* ===== v57: ligação à Agenda LP ===== */
+.agB{text-decoration:none}@media (max-width:640px){.agB span{display:none}}
