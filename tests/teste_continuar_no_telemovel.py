@@ -72,6 +72,9 @@ try:
   cT.add_init_script("if(!sessionStorage.getItem('x')){sessionStorage.setItem('x',1);localStorage.setItem('lp-rascunho-v1','{\"meu\":1}')}")
   T=cT.new_page();T.on("pageerror",lambda e:errs.append("T:"+str(e)))
   T.goto(link.replace("http://localhost:8794/",BASE));T.wait_for_timeout(2500);T.screenshot(path="/tmp/comp_dbg.png");print("dbg errs:",errs,T.evaluate("[window.__lpComp&&1,document.body.className,location.hash.slice(0,12)]"))
+  # v61: no telemóvel o botão "Agachamento em vídeo" mostra mesmo a análise (antes ficava escondida)
+  T.evaluate("document.getElementById('ohsAt').click()");T.wait_for_timeout(700);assert T.evaluate("!!document.getElementById('ohsW').offsetParent&&!!document.getElementById('ohsGo').offsetParent"),"análise em vídeo visível no telemóvel";T.locator("#ohsW").screenshot(path="/tmp/ohs_tel.png")
+  assert T.evaluate("!document.getElementById('posW')||!document.getElementById('posW').offsetParent"),"a grelha postural continua só no PC"
   print("telemóvel:",T.inner_text("#compBar").replace("\n"," | "),"| secções visíveis:",T.evaluate("[...document.querySelectorAll('main section.card')].filter(s=>s.offsetParent).map(s=>s.id).join(',')"),"| gate:",T.is_visible("#lpGate"))
   T.screenshot(path="/tmp/comp_tel1.png")
   ids=T.evaluate("[...document.querySelectorAll('#testes input[type=number]')].filter(e=>e.offsetParent).map(e=>e.id)");print("campos de testes visíveis:",ids)

@@ -12,11 +12,25 @@ try:
   pg.set_input_files("#fImp",FICH+"/inbody.pdf");pg.wait_for_timeout(4000)
   vals=pg.evaluate("['data','aparelho','peso','mg','mgKg','mm','smm','aguaL','visc','tmb'].map(k=>k+'='+(document.getElementById('ex_'+k)||{}).value).join(' ')");print("PDF:",vals)
   pg.locator("#setBox").screenshot(path="/tmp/exconf.png")
+  # v61: visor com zoom, ecrã inteiro e a imagem a ocupar a coluna maior
+  w0=pg.evaluate("document.querySelector('.exV img').getBoundingClientRect().width");wf=pg.evaluate("document.querySelector('.exF').getBoundingClientRect().width");assert w0>wf and w0>560,(w0,wf)
+  assert pg.evaluate("document.querySelector('.exV img').naturalWidth")>=1700,"pré-visualização do PDF em boa resolução"
+  pg.click(".exVb [data-vz='+']");pg.click(".exVb [data-vz='+']");pg.wait_for_timeout(200);assert pg.inner_text(".exVz")=="2×" and pg.evaluate("document.querySelector('.exV').scrollWidth>document.querySelector('.exV').clientWidth*1.9")
+  pg.locator(".exV").screenshot(path="/tmp/exconf_zoom.png")
+  pg.click(".exVb [data-vz='0']");pg.wait_for_timeout(100);assert pg.inner_text(".exVz")=="1×"
+  pg.locator(".exV").dblclick(position={"x":200,"y":150});pg.wait_for_timeout(100);assert pg.inner_text(".exVz")=="2,5×"
+  pg.click(".exVb [data-vz='f']");pg.wait_for_timeout(200);r=pg.evaluate("document.querySelector('.exP').getBoundingClientRect().width");assert r>1350,r
+  pg.keyboard.press("Escape");pg.wait_for_timeout(200);assert not pg.evaluate("document.querySelector('.exP').classList.contains('exFull')") and pg.evaluate("setModal.classList.contains('on')"),"Esc sai do ecrã inteiro sem fechar a janela"
   pg.check("#exc_jejum");pg.check("#exc_treino");pg.check("#exc_bexiga");pg.check("#ex_usar");pg.click("#exOk");pg.wait_for_timeout(800)
   print("form:",pg.evaluate("({peso:peso.value,bio:bio.value,met:m_bio.checked})"))
   print("análise:",pg.inner_text("#extRes").replace("\n"," | ")[:700]);pg.locator("#extRes").screenshot(path="/tmp/exres.png");pg.locator(".mpBox").screenshot(path="/tmp/mpboxL.png")
   # CSV
   pg.set_input_files("#fImp",FICH+"/tanita.csv");pg.wait_for_timeout(1500)
   print("CSV:",pg.evaluate("['data','aparelho','peso','mg','musc','agua','visc','osso','tmb','idMet'].map(k=>k+'='+(document.getElementById('ex_'+k)||{}).value).join(' ')"))
+  # telemóvel: o relatório fica preso em cima enquanto se desliza pelos campos
+  pg.evaluate("setModal.classList.remove('on')");pg.set_viewport_size({"width":390,"height":844});pg.set_input_files("#fImp",FICH+"/inbody.pdf");pg.wait_for_timeout(4000)
+  h=pg.evaluate("document.querySelector('.exP').getBoundingClientRect().height");assert 300<h<400,h
+  pg.evaluate("document.querySelector('.exG').scrollTop=600");pg.wait_for_timeout(200);top=pg.evaluate("document.querySelector('.exP').getBoundingClientRect().top-document.querySelector('.exG').getBoundingClientRect().top");assert abs(top)<3,top
+  pg.locator("#setBox").screenshot(path="/tmp/exconf_tel.png");pg.evaluate("setModal.classList.remove('on')")
   print(errs);assert not errs
 finally: srv.kill()

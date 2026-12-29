@@ -205,8 +205,8 @@ async function extPdf(f){const lib=await getPdf(),doc=await lib.getDocument({dat
   for(let p=1;p<=Math.min(doc.numPages,4);p++){const pg=await doc.getPage(p),tc=await pg.getTextContent(),L=new Map();
     tc.items.forEach(it=>{const y=Math.round(it.transform[5]/3);L.set(y,(L.get(y)||[]).concat([[it.transform[4],it.str]]))});
     txt+=[...L.entries()].sort((a,b)=>b[0]-a[0]).map(([,v])=>v.sort((a,b)=>a[0]-b[0]).map(z=>z[1]).join(' ')).join('\n')+'\n'}
-  const pg=await doc.getPage(1),vp=pg.getViewport({scale:2}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
-  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.85));return {txt,blob,prev:cv.toDataURL('image/jpeg',.6)}}
+  const pg=await doc.getPage(1),vp=pg.getViewport({scale:3}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.85));return {txt,blob,prev:cv.toDataURL('image/jpeg',.88)}}
 async function extIA(blob){let s=null;try{s=await window.claude?.use?.('sample')}catch(e){}if(!s)return null;try{const lim=await s.limits();if(!lim||!lim.images)return null}catch(e){return null}
   const chaves=EXF.map(([k,l,u])=>`"${k}": ${l}${u?' em '+u:''}`).join(', ');
   const v=await s.json(`És um assistente de um personal trainer. A imagem é um relatório de composição corporal (bioimpedância, DXA ou outro) feito por outro profissional. Extrai SÓ os valores que estão escritos no relatório, sem estimar nem calcular nada. Responde apenas com um objeto JSON com estas chaves (usa null quando o valor não aparece): ${chaves}, "data": data da medição em AAAA-MM-DD, "aparelho": marca e modelo do equipamento, "nome": nome da pessoa avaliada, "outros": lista curta de outros resultados relevantes no formato "nome: valor unidade". Números com ponto decimal, sem unidades.`,{images:[blob],modelTier:'default'});
@@ -224,8 +224,8 @@ async function importarPesagem(f){if(!f)return;say('A ler o ficheiro…');let fo
 function extConfirmar(F,prev,nome,via){const lidos=EXF.filter(([k])=>F[k]!=null).length,v=k=>F[k]??'';
   const nm=F.nome&&R.nome&&R.nome!=='Sem nome'&&!String(F.nome).toLowerCase().split(/\s+/).some(p=>p.length>2&&String(R.nome).toLowerCase().includes(p))?`<p class="mpA">O relatório parece ser de <b>${esc(F.nome)}</b>, não de ${esc(R.nome)}. Confirma antes de continuar.</p>`:'';
   $('setBox').innerHTML=`<span class="lvl">PESAGEM DE OUTRO PROFISSIONAL</span><h3 id="setT">Confirma os valores</h3>
-  <p class="rgN">${lidos?`${lidos} valor(es) lidos ${via?'('+esc(via)+')':''} de <b>${esc(nome)}</b>. Confirma cada um com o relatório ao lado: corrige ou apaga o que estiver errado.`:`Não encontrei valores automaticamente em <b>${esc(nome)}</b>. Escreve-os a partir do relatório ao lado.`}</p>${nm}
-  <div class="exG">${prev?`<div class="exP"><img src="${prev}" alt="Relatório importado"></div>`:''}<div class="exF">
+  <p class="rgN">${lidos?`${lidos} valor(es) lidos ${via?'('+esc(via)+')':''} de <b>${esc(nome)}</b>. Confirma cada um com o relatório: corrige ou apaga o que estiver errado.`:`Não encontrei valores automaticamente em <b>${esc(nome)}</b>. Escreve-os a partir do relatório.`}</p>${nm}
+  <div class="exG">${prev?exVisor(prev,'Relatório importado'):''}<div class="exF">
    <div class="exR"><label class="rgL">Data da pesagem<input type="date" id="ex_data" value="${esc(v('data')||today())}"></label><label class="rgL">Aparelho / método<input id="ex_aparelho" value="${esc(v('aparelho'))}" placeholder="Ex.: InBody 270, Tanita MC-780"></label></div>
    <label class="rgL">Profissional / local<input id="ex_origem" placeholder="Ex.: nutricionista, clínica, outro ginásio"></label>
    <div class="exR3">${EXF.map(([k,l,u])=>`<label class="rgL${F[k]!=null?' lido':''}">${l}${u?` (${u})`:''}<input id="ex_${k}" type="number" step="0.1" inputmode="decimal" value="${esc(v(k))}"></label>`).join('')}</div>
@@ -233,7 +233,7 @@ function extConfirmar(F,prev,nome,via){const lidos=EXF.filter(([k])=>F[k]!=null)
    <fieldset class="exC"><legend>Condições da pesagem (se souberes)</legend>${[['jejum','Sem comer nas 2–4 h anteriores'],['treino','Sem exercício intenso nas 12 h anteriores'],['bexiga','Bexiga vazia antes da medição'],['manha','De manhã, como nas pesagens anteriores']].map(([k,t])=>`<label><input type="checkbox" id="exc_${k}"> ${t}</label>`).join('')}</fieldset>
    <label class="exU"><input type="checkbox" id="ex_usar"> Usar também o peso e a % de massa gorda nesta avaliação (método: bioimpedância)</label></div></div>
   <div class="mbtns"><button data-x>Cancelar</button><button class="pri" id="exOk">Guardar e analisar</button></div>`;
-  $('setModal').classList.add('on');
+  $('setModal').classList.add('on');exVisorLiga();
   $('exOk').onclick=()=>{const g=id=>numPT($(id).value);const E={data:$('ex_data').value||today(),aparelho:$('ex_aparelho').value.trim(),origem:$('ex_origem').value.trim(),ficheiro:nome,via,cond:Object.fromEntries(['jejum','treino','bexiga','manha'].map(k=>[k,$('exc_'+k).checked]))};
     EXF.forEach(([k])=>{const x=g('ex_'+k);if(x!=null)E[k]=x});if(!EXF.some(([k])=>E[k]!=null)){say('Indica pelo menos um valor.');return}
     if(E.mg==null&&E.mgKg!=null&&E.peso)E.mg=Math.round(E.mgKg/E.peso*1000)/10;
@@ -323,7 +323,7 @@ function medConfirmar(D,det,nome,prev,txt,ia){const ta=(id,l,v,ph)=>`<label clas
   const nm=D.nome&&R.nome&&R.nome!=='Sem nome'&&!String(D.nome).toLowerCase().split(/\s+/).some(p=>p.length>2&&String(R.nome).toLowerCase().includes(p))?`<p class="mpA">O documento parece ser de <b>${esc(D.nome)}</b>, não de ${esc(R.nome)}. Confirma antes de guardar.</p>`:'';
   $('setBox').innerHTML=`<span class="lvl">DOCUMENTO MÉDICO</span><h3 id="setT">Confirma o que fica na ficha</h3>
   <p class="rgN">${ia?'O Claude leu o documento e extraiu só o que está escrito.':txt?'Encontrei texto, mas a extração automática não está disponível aqui: confirma e completa à mão.':'Preenche a partir do documento.'} Revê tudo: nada é interpretado nem diagnosticado pela app.</p>${nm}
-  <div class="exG">${prev?`<div class="exP"><img src="${prev}" alt="Documento"></div>`:txt?`<div class="exP"><pre class="mdTxt">${esc(txt.slice(0,6000))}</pre></div>`:''}<div class="exF">
+  <div class="exG">${prev?exVisor(prev,'Documento'):txt?`<div class="exP"><pre class="mdTxt">${esc(txt.slice(0,6000))}</pre></div>`:''}<div class="exF">
    <div class="exR"><label class="rgL">Tipo<select id="md_tipo">${['relatório médico','análises clínicas','declaração de aptidão','relatório de fisioterapia','prova de esforço','outro'].map(t=>`<option${D.tipo===t?' selected':''}>${t}</option>`).join('')}</select></label><label class="rgL">Data<input type="date" id="md_data" value="${esc(D.data||'')}"></label></div>
    <div class="exR"><label class="rgL">Médico / entidade<input id="md_autor" value="${esc(D.autor||'')}"></label><label class="rgL">Aptidão para exercício<select id="md_apt">${['','apto','apto com restrições','não apto'].map(t=>`<option value="${t}"${D.aptidao===t?' selected':''}>${t||'não indicada'}</option>`).join('')}</select></label></div>
    ${ta('md_diag','Diagnósticos / condições (como escritos)',linhas(D.diagnosticos))}${ta('md_med','Medicação (nome – dose)',linhas(D.medicacao))}
@@ -333,7 +333,7 @@ function medConfirmar(D,det,nome,prev,txt,ia){const ta=(id,l,v,ph)=>`<label clas
    <label class="rgL">Próxima consulta / revisão<input type="date" id="md_rev" value="${esc(/^\d{4}-\d{2}-\d{2}$/.test(D.revisao||'')?D.revisao:'')}"></label>
    <fieldset class="exC"><legend>Condições e medicação para as considerações de treino</legend><div class="mdChk">${SCOND.map(([k,l])=>`<label><input type="checkbox" data-sc="${k}"${det.cond.includes(k)?' checked':''}> ${l}</label>`).join('')}${SMED.map(([k,l])=>`<label><input type="checkbox" data-sm="${k}"${det.med.includes(k)?' checked':''}> ${l}</label>`).join('')}</div></fieldset></div></div>
   <div class="mbtns"><button data-x>Cancelar</button><button class="pri" id="mdOk">Guardar na ficha de saúde</button></div>`;
-  $('setModal').classList.add('on');
+  $('setModal').classList.add('on');exVisorLiga();
   $('mdOk').onclick=()=>{const L=id=>($(id).value||'').split('\n').map(x=>x.trim()).filter(Boolean);
     const doc={id:'d'+Date.now().toString(36),tipo:$('md_tipo').value,data:$('md_data').value,autor:$('md_autor').value.trim(),aptidao:$('md_apt').value,diag:L('md_diag'),med:L('md_med'),rest:L('md_rest'),rec:L('md_rec'),val:L('md_val'),alerg:L('md_alerg'),cir:L('md_cir'),rev:$('md_rev').value,
       cond:[...document.querySelectorAll('[data-sc]:checked')].map(x=>x.dataset.sc),meds:[...document.querySelectorAll('[data-sm]:checked')].map(x=>x.dataset.sm),ficheiro:nome,importado:today()};

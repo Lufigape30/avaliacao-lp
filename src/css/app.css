@@ -670,7 +670,7 @@ body.comp #testes .test.compOk .th h4::before{content:'✓';display:inline-grid;
 .posC{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute,#8a8478);white-space:nowrap;cursor:pointer}
 .posFo{padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.03);margin:8px 0}.posFo>b{display:block;margin-bottom:6px}.posFo p{margin:6px 0;font-size:13.5px;line-height:1.5}.posFo em{color:#b8433a;font-style:normal}
 .posN{font-size:12.5px;color:var(--mute,#8a8478);line-height:1.5;margin:8px 0 0}.posN.ok{color:#2f8f5c;font-size:13.5px}
-body.comp .posW{display:none}
+body.comp .posW:not(.ohsW){display:none}
 .posB{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--gold,#b8925a);background:none;color:var(--ink,#141210);font:600 13.5px Montserrat,sans-serif;cursor:pointer}
 .posB.on{border:0;background:linear-gradient(135deg,#e8d29e,#b48d52);color:#141210}.posB:disabled{opacity:.6;cursor:progress}
 
@@ -1209,8 +1209,18 @@ body.aprOn{overflow:hidden}
 .exA{list-style:none;margin:0;padding:0;display:grid;gap:8px}.exA li{padding:10px 12px;border-radius:12px;border-left:3px solid rgba(226,196,133,.6);background:light-dark(rgba(0,0,0,.035),rgba(0,0,0,.2));display:flex;flex-direction:column;gap:3px}
 .exA li.ok{border-left-color:var(--ok)}.exA li.warn{border-left-color:var(--warn)}.exA li.bad{border-left-color:var(--bad)}.exA b{font-size:13.5px;color:var(--ink)}.exA span{font-size:12.5px;color:var(--mute)}
 .exEv{margin:0 0 10px;font-size:13px}.exEv b{color:var(--ink);font-weight:600}.exEv div{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}.exEv .ok{color:var(--ok)}.exEv .bad{color:var(--bad)}
-#setBox:has(.exG){max-width:min(1100px,96vw)}.exG{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;max-height:62vh;overflow:auto;margin-bottom:12px}.exG:not(:has(.exP)){grid-template-columns:1fr}
+#setBox:has(.exG){max-width:min(1100px,96vw)}#setBox:has(.exV){max-width:min(1320px,97vw)}.exG{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;max-height:62vh;overflow:auto;margin-bottom:12px}.exG:not(:has(.exP)){grid-template-columns:1fr}
+.exG:has(.exV){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);max-height:72vh;align-items:start}.exG:has(.exV) .exR3{grid-template-columns:1fr 1fr}
 @media(max-width:800px){.exG{grid-template-columns:1fr}}.exP img{width:100%;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#fff}
+/* v61: visor do documento importado */
+.exP:has(.exV){position:sticky;top:0;z-index:3;display:flex;flex-direction:column;gap:8px;height:calc(72vh - 2px);background:#141414}
+.exV{display:block;flex:1;min-height:0;overflow:auto;touch-action:manipulation;border-radius:12px;background:#fff;border:1px solid rgba(255,255,255,.12);overscroll-behavior:contain;outline:none}.exV:focus-visible{box-shadow:0 0 0 2px var(--gold,#c9a96e)}
+.exV img{display:block;flex:none;width:100%;max-width:none;border:0;border-radius:0;user-select:none;-webkit-user-select:none}.exV.zoom{cursor:grab}.exV.arr{cursor:grabbing}
+.exVb{display:flex;align-items:center;gap:6px}.exVb button{min-width:40px;height:36px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#f3ede2;font:600 14px Montserrat,sans-serif;cursor:pointer}
+.exVb button:hover{border-color:var(--gold,#c9a96e)}.exVz{min-width:52px!important;font-variant-numeric:tabular-nums}.exVh{flex:1;font-size:11.5px;color:#a39d92;text-align:center}.exVf{margin-left:auto}
+.exP.exFull{position:fixed;inset:10px;z-index:2000;height:auto;padding:10px;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+@media(max-width:800px){.exG:has(.exV){grid-template-columns:1fr}.exP:has(.exV){height:40vh;margin:0 -2px;padding-bottom:8px}.exVh,.exVf span{display:none}.exP.exFull{inset:0;border-radius:0}}
+@media(hover:none){.exVh{display:none}}
 .exR{display:grid;grid-template-columns:1fr 1fr;gap:10px}.exR3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}@media(max-width:600px){.exR3{grid-template-columns:1fr 1fr}}
 .exF .rgL{margin-bottom:8px}.exF .rgL input{width:100%}.exF .rgL.lido input{border-color:rgba(110,200,140,.55)}.exF .rgL.lido{color:var(--ok)}
 .exC{border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:8px 12px;margin:8px 0;display:grid;gap:6px;font-size:13px;color:var(--ink)}.exC legend{font-size:12px;color:var(--mute);padding:0 6px}

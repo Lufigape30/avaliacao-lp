@@ -49,5 +49,6 @@
 48-v57-massa-muscular-cliente.js
 49-v59-agenda.js
 50-v60-novidades.js
+51-v61-visor-de-documentos.js
 20-v19-fontes-e-versoes.js
 21-v28-ecra-inteiro-ajustado.js

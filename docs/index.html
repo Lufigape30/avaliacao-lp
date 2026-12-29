@@ -697,7 +697,7 @@ body.comp #testes .test.compOk .th h4::before{content:'✓';display:inline-grid;
 .posC{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute,#8a8478);white-space:nowrap;cursor:pointer}
 .posFo{padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.03);margin:8px 0}.posFo>b{display:block;margin-bottom:6px}.posFo p{margin:6px 0;font-size:13.5px;line-height:1.5}.posFo em{color:#b8433a;font-style:normal}
 .posN{font-size:12.5px;color:var(--mute,#8a8478);line-height:1.5;margin:8px 0 0}.posN.ok{color:#2f8f5c;font-size:13.5px}
-body.comp .posW{display:none}
+body.comp .posW:not(.ohsW){display:none}
 .posB{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--gold,#b8925a);background:none;color:var(--ink,#141210);font:600 13.5px Montserrat,sans-serif;cursor:pointer}
 .posB.on{border:0;background:linear-gradient(135deg,#e8d29e,#b48d52);color:#141210}.posB:disabled{opacity:.6;cursor:progress}
 
@@ -1236,8 +1236,18 @@ body.aprOn{overflow:hidden}
 .exA{list-style:none;margin:0;padding:0;display:grid;gap:8px}.exA li{padding:10px 12px;border-radius:12px;border-left:3px solid rgba(226,196,133,.6);background:light-dark(rgba(0,0,0,.035),rgba(0,0,0,.2));display:flex;flex-direction:column;gap:3px}
 .exA li.ok{border-left-color:var(--ok)}.exA li.warn{border-left-color:var(--warn)}.exA li.bad{border-left-color:var(--bad)}.exA b{font-size:13.5px;color:var(--ink)}.exA span{font-size:12.5px;color:var(--mute)}
 .exEv{margin:0 0 10px;font-size:13px}.exEv b{color:var(--ink);font-weight:600}.exEv div{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}.exEv .ok{color:var(--ok)}.exEv .bad{color:var(--bad)}
-#setBox:has(.exG){max-width:min(1100px,96vw)}.exG{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;max-height:62vh;overflow:auto;margin-bottom:12px}.exG:not(:has(.exP)){grid-template-columns:1fr}
+#setBox:has(.exG){max-width:min(1100px,96vw)}#setBox:has(.exV){max-width:min(1320px,97vw)}.exG{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;max-height:62vh;overflow:auto;margin-bottom:12px}.exG:not(:has(.exP)){grid-template-columns:1fr}
+.exG:has(.exV){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);max-height:72vh;align-items:start}.exG:has(.exV) .exR3{grid-template-columns:1fr 1fr}
 @media(max-width:800px){.exG{grid-template-columns:1fr}}.exP img{width:100%;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#fff}
+/* v61: visor do documento importado */
+.exP:has(.exV){position:sticky;top:0;z-index:3;display:flex;flex-direction:column;gap:8px;height:calc(72vh - 2px);background:#141414}
+.exV{display:block;flex:1;min-height:0;overflow:auto;touch-action:manipulation;border-radius:12px;background:#fff;border:1px solid rgba(255,255,255,.12);overscroll-behavior:contain;outline:none}.exV:focus-visible{box-shadow:0 0 0 2px var(--gold,#c9a96e)}
+.exV img{display:block;flex:none;width:100%;max-width:none;border:0;border-radius:0;user-select:none;-webkit-user-select:none}.exV.zoom{cursor:grab}.exV.arr{cursor:grabbing}
+.exVb{display:flex;align-items:center;gap:6px}.exVb button{min-width:40px;height:36px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#f3ede2;font:600 14px Montserrat,sans-serif;cursor:pointer}
+.exVb button:hover{border-color:var(--gold,#c9a96e)}.exVz{min-width:52px!important;font-variant-numeric:tabular-nums}.exVh{flex:1;font-size:11.5px;color:#a39d92;text-align:center}.exVf{margin-left:auto}
+.exP.exFull{position:fixed;inset:10px;z-index:2000;height:auto;padding:10px;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+@media(max-width:800px){.exG:has(.exV){grid-template-columns:1fr}.exP:has(.exV){height:40vh;margin:0 -2px;padding-bottom:8px}.exVh,.exVf span{display:none}.exP.exFull{inset:0;border-radius:0}}
+@media(hover:none){.exVh{display:none}}
 .exR{display:grid;grid-template-columns:1fr 1fr;gap:10px}.exR3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}@media(max-width:600px){.exR3{grid-template-columns:1fr 1fr}}
 .exF .rgL{margin-bottom:8px}.exF .rgL input{width:100%}.exF .rgL.lido input{border-color:rgba(110,200,140,.55)}.exF .rgL.lido{color:var(--ok)}
 .exC{border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:8px 12px;margin:8px 0;display:grid;gap:6px;font-size:13px;color:var(--ink)}.exC legend{font-size:12px;color:var(--mute);padding:0 6px}
@@ -1494,7 +1504,7 @@ label.f{position:relative}.gmB{position:absolute;top:-4px;right:0;width:24px;hei
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gAur" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v60 · ONLINE</span><span id="gClk">--:--:--</span></div>
+<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v61 · ONLINE</span><span id="gClk">--:--:--</span></div>
 <div class="gTel tr"><span id="gDate" aria-hidden="true"></span><span aria-hidden="true">TORRES VEDRAS</span></div>
 <div class="gTel bl" aria-hidden="true"><span>PROTOCOLO</span><b>PAR-Q+ 2025 · ACSM 2026</b></div>
 <div class="gTel br" aria-hidden="true"><span>ENCRIPTAÇÃO</span><b>PBKDF2 · SHA-256</b></div>
@@ -4489,8 +4499,8 @@ async function extPdf(f){const lib=await getPdf(),doc=await lib.getDocument({dat
   for(let p=1;p<=Math.min(doc.numPages,4);p++){const pg=await doc.getPage(p),tc=await pg.getTextContent(),L=new Map();
     tc.items.forEach(it=>{const y=Math.round(it.transform[5]/3);L.set(y,(L.get(y)||[]).concat([[it.transform[4],it.str]]))});
     txt+=[...L.entries()].sort((a,b)=>b[0]-a[0]).map(([,v])=>v.sort((a,b)=>a[0]-b[0]).map(z=>z[1]).join(' ')).join('\n')+'\n'}
-  const pg=await doc.getPage(1),vp=pg.getViewport({scale:2}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
-  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.85));return {txt,blob,prev:cv.toDataURL('image/jpeg',.6)}}
+  const pg=await doc.getPage(1),vp=pg.getViewport({scale:3}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.85));return {txt,blob,prev:cv.toDataURL('image/jpeg',.88)}}
 async function extIA(blob){let s=null;try{s=await window.claude?.use?.('sample')}catch(e){}if(!s)return null;try{const lim=await s.limits();if(!lim||!lim.images)return null}catch(e){return null}
   const chaves=EXF.map(([k,l,u])=>`"${k}": ${l}${u?' em '+u:''}`).join(', ');
   const v=await s.json(`És um assistente de um personal trainer. A imagem é um relatório de composição corporal (bioimpedância, DXA ou outro) feito por outro profissional. Extrai SÓ os valores que estão escritos no relatório, sem estimar nem calcular nada. Responde apenas com um objeto JSON com estas chaves (usa null quando o valor não aparece): ${chaves}, "data": data da medição em AAAA-MM-DD, "aparelho": marca e modelo do equipamento, "nome": nome da pessoa avaliada, "outros": lista curta de outros resultados relevantes no formato "nome: valor unidade". Números com ponto decimal, sem unidades.`,{images:[blob],modelTier:'default'});
@@ -4508,8 +4518,8 @@ async function importarPesagem(f){if(!f)return;say('A ler o ficheiro…');let fo
 function extConfirmar(F,prev,nome,via){const lidos=EXF.filter(([k])=>F[k]!=null).length,v=k=>F[k]??'';
   const nm=F.nome&&R.nome&&R.nome!=='Sem nome'&&!String(F.nome).toLowerCase().split(/\s+/).some(p=>p.length>2&&String(R.nome).toLowerCase().includes(p))?`<p class="mpA">O relatório parece ser de <b>${esc(F.nome)}</b>, não de ${esc(R.nome)}. Confirma antes de continuar.</p>`:'';
   $('setBox').innerHTML=`<span class="lvl">PESAGEM DE OUTRO PROFISSIONAL</span><h3 id="setT">Confirma os valores</h3>
-  <p class="rgN">${lidos?`${lidos} valor(es) lidos ${via?'('+esc(via)+')':''} de <b>${esc(nome)}</b>. Confirma cada um com o relatório ao lado: corrige ou apaga o que estiver errado.`:`Não encontrei valores automaticamente em <b>${esc(nome)}</b>. Escreve-os a partir do relatório ao lado.`}</p>${nm}
-  <div class="exG">${prev?`<div class="exP"><img src="${prev}" alt="Relatório importado"></div>`:''}<div class="exF">
+  <p class="rgN">${lidos?`${lidos} valor(es) lidos ${via?'('+esc(via)+')':''} de <b>${esc(nome)}</b>. Confirma cada um com o relatório: corrige ou apaga o que estiver errado.`:`Não encontrei valores automaticamente em <b>${esc(nome)}</b>. Escreve-os a partir do relatório.`}</p>${nm}
+  <div class="exG">${prev?exVisor(prev,'Relatório importado'):''}<div class="exF">
    <div class="exR"><label class="rgL">Data da pesagem<input type="date" id="ex_data" value="${esc(v('data')||today())}"></label><label class="rgL">Aparelho / método<input id="ex_aparelho" value="${esc(v('aparelho'))}" placeholder="Ex.: InBody 270, Tanita MC-780"></label></div>
    <label class="rgL">Profissional / local<input id="ex_origem" placeholder="Ex.: nutricionista, clínica, outro ginásio"></label>
    <div class="exR3">${EXF.map(([k,l,u])=>`<label class="rgL${F[k]!=null?' lido':''}">${l}${u?` (${u})`:''}<input id="ex_${k}" type="number" step="0.1" inputmode="decimal" value="${esc(v(k))}"></label>`).join('')}</div>
@@ -4517,7 +4527,7 @@ function extConfirmar(F,prev,nome,via){const lidos=EXF.filter(([k])=>F[k]!=null)
    <fieldset class="exC"><legend>Condições da pesagem (se souberes)</legend>${[['jejum','Sem comer nas 2–4 h anteriores'],['treino','Sem exercício intenso nas 12 h anteriores'],['bexiga','Bexiga vazia antes da medição'],['manha','De manhã, como nas pesagens anteriores']].map(([k,t])=>`<label><input type="checkbox" id="exc_${k}"> ${t}</label>`).join('')}</fieldset>
    <label class="exU"><input type="checkbox" id="ex_usar"> Usar também o peso e a % de massa gorda nesta avaliação (método: bioimpedância)</label></div></div>
   <div class="mbtns"><button data-x>Cancelar</button><button class="pri" id="exOk">Guardar e analisar</button></div>`;
-  $('setModal').classList.add('on');
+  $('setModal').classList.add('on');exVisorLiga();
   $('exOk').onclick=()=>{const g=id=>numPT($(id).value);const E={data:$('ex_data').value||today(),aparelho:$('ex_aparelho').value.trim(),origem:$('ex_origem').value.trim(),ficheiro:nome,via,cond:Object.fromEntries(['jejum','treino','bexiga','manha'].map(k=>[k,$('exc_'+k).checked]))};
     EXF.forEach(([k])=>{const x=g('ex_'+k);if(x!=null)E[k]=x});if(!EXF.some(([k])=>E[k]!=null)){say('Indica pelo menos um valor.');return}
     if(E.mg==null&&E.mgKg!=null&&E.peso)E.mg=Math.round(E.mgKg/E.peso*1000)/10;
@@ -4607,7 +4617,7 @@ function medConfirmar(D,det,nome,prev,txt,ia){const ta=(id,l,v,ph)=>`<label clas
   const nm=D.nome&&R.nome&&R.nome!=='Sem nome'&&!String(D.nome).toLowerCase().split(/\s+/).some(p=>p.length>2&&String(R.nome).toLowerCase().includes(p))?`<p class="mpA">O documento parece ser de <b>${esc(D.nome)}</b>, não de ${esc(R.nome)}. Confirma antes de guardar.</p>`:'';
   $('setBox').innerHTML=`<span class="lvl">DOCUMENTO MÉDICO</span><h3 id="setT">Confirma o que fica na ficha</h3>
   <p class="rgN">${ia?'O Claude leu o documento e extraiu só o que está escrito.':txt?'Encontrei texto, mas a extração automática não está disponível aqui: confirma e completa à mão.':'Preenche a partir do documento.'} Revê tudo: nada é interpretado nem diagnosticado pela app.</p>${nm}
-  <div class="exG">${prev?`<div class="exP"><img src="${prev}" alt="Documento"></div>`:txt?`<div class="exP"><pre class="mdTxt">${esc(txt.slice(0,6000))}</pre></div>`:''}<div class="exF">
+  <div class="exG">${prev?exVisor(prev,'Documento'):txt?`<div class="exP"><pre class="mdTxt">${esc(txt.slice(0,6000))}</pre></div>`:''}<div class="exF">
    <div class="exR"><label class="rgL">Tipo<select id="md_tipo">${['relatório médico','análises clínicas','declaração de aptidão','relatório de fisioterapia','prova de esforço','outro'].map(t=>`<option${D.tipo===t?' selected':''}>${t}</option>`).join('')}</select></label><label class="rgL">Data<input type="date" id="md_data" value="${esc(D.data||'')}"></label></div>
    <div class="exR"><label class="rgL">Médico / entidade<input id="md_autor" value="${esc(D.autor||'')}"></label><label class="rgL">Aptidão para exercício<select id="md_apt">${['','apto','apto com restrições','não apto'].map(t=>`<option value="${t}"${D.aptidao===t?' selected':''}>${t||'não indicada'}</option>`).join('')}</select></label></div>
    ${ta('md_diag','Diagnósticos / condições (como escritos)',linhas(D.diagnosticos))}${ta('md_med','Medicação (nome – dose)',linhas(D.medicacao))}
@@ -4617,7 +4627,7 @@ function medConfirmar(D,det,nome,prev,txt,ia){const ta=(id,l,v,ph)=>`<label clas
    <label class="rgL">Próxima consulta / revisão<input type="date" id="md_rev" value="${esc(/^\d{4}-\d{2}-\d{2}$/.test(D.revisao||'')?D.revisao:'')}"></label>
    <fieldset class="exC"><legend>Condições e medicação para as considerações de treino</legend><div class="mdChk">${SCOND.map(([k,l])=>`<label><input type="checkbox" data-sc="${k}"${det.cond.includes(k)?' checked':''}> ${l}</label>`).join('')}${SMED.map(([k,l])=>`<label><input type="checkbox" data-sm="${k}"${det.med.includes(k)?' checked':''}> ${l}</label>`).join('')}</div></fieldset></div></div>
   <div class="mbtns"><button data-x>Cancelar</button><button class="pri" id="mdOk">Guardar na ficha de saúde</button></div>`;
-  $('setModal').classList.add('on');
+  $('setModal').classList.add('on');exVisorLiga();
   $('mdOk').onclick=()=>{const L=id=>($(id).value||'').split('\n').map(x=>x.trim()).filter(Boolean);
     const doc={id:'d'+Date.now().toString(36),tipo:$('md_tipo').value,data:$('md_data').value,autor:$('md_autor').value.trim(),aptidao:$('md_apt').value,diag:L('md_diag'),med:L('md_med'),rest:L('md_rest'),rec:L('md_rec'),val:L('md_val'),alerg:L('md_alerg'),cir:L('md_cir'),rev:$('md_rev').value,
       cond:[...document.querySelectorAll('[data-sc]:checked')].map(x=>x.dataset.sc),meds:[...document.querySelectorAll('[data-sm]:checked')].map(x=>x.dataset.sm),ficheiro:nome,importado:today()};
@@ -6570,6 +6580,28 @@ function nvIrA(sec,alvo,depois){irSec(sec);setTimeout(()=>{const a=typeof alvo==
 {const m=document.querySelector('.more>div');if(m){m.insertAdjacentHTML('afterbegin','<button id="bProc">Procurar…</button>');$('bProc').onclick=()=>setTimeout(abrirCmd,30);
   document.querySelector('.more').addEventListener('toggle',()=>{const r=$('bCmd').getBoundingClientRect();$('bProc').hidden=r.width>0&&r.left>=0&&r.right<=innerWidth&&!!$('bCmd').offsetParent})}}
 window.__lpNovo={estado:()=>NVE,pinta:nvPinta};
+/* v61: visor do documento importado (pesagem de outro profissional, documento médico). Antes era uma imagem pequena ao lado dos
+   campos; agora é um visor com zoom (botões, duplo clique, Ctrl+roda), arrastar para mover e ecrã inteiro. No PC o relatório
+   ocupa a coluna maior e fica fixo enquanto escreves; no telemóvel fica preso em cima e os campos deslizam por baixo. */
+const EXV_Z=[1,1.5,2,3,4];
+function exVisor(src,alt){return `<div class="exP"><div class="exV" tabindex="0" aria-label="${esc(alt)}: usa + e − para ampliar"><img src="${src}" alt="${esc(alt)}" draggable="false"></div>
+ <div class="exVb"><button type="button" data-vz="-" aria-label="Diminuir" title="Diminuir">−</button><button type="button" data-vz="0" class="exVz" title="Ajustar à largura">1×</button><button type="button" data-vz="+" aria-label="Ampliar" title="Ampliar">+</button><span class="exVh">Duplo clique para ampliar · arrasta para mover</span><button type="button" data-vz="f" class="exVf" title="Ecrã inteiro">⤢<span> Ecrã inteiro</span></button></div></div>`}
+function exVisorLiga(){const P=document.querySelector('#setBox .exP');if(!P||!P.querySelector('.exV img'))return;const V=P.querySelector('.exV'),I=V.querySelector('img'),zb=P.querySelector('.exVz');let z=1;
+  const por=(nz,cx,cy)=>{nz=Math.max(1,Math.min(4,nz));const r=V.getBoundingClientRect(),px=cx==null?V.clientWidth/2:cx-r.left,py=cy==null?V.clientHeight/2:cy-r.top,
+    fx=(V.scrollLeft+px)/V.scrollWidth,fy=(V.scrollTop+py)/V.scrollHeight;z=nz;I.style.width=z*100+'%';V.classList.toggle('zoom',z>1);
+    zb.textContent=String(z).replace('.',',')+'×';V.scrollLeft=fx*V.scrollWidth-px;V.scrollTop=fy*V.scrollHeight-py};
+  const passo=d=>{const i=EXV_Z.findIndex(x=>x>=z-1e-6);return EXV_Z[Math.max(0,Math.min(EXV_Z.length-1,(EXV_Z[i]===z?i:d>0?i-1:i)+d))]};
+  P.querySelector('.exVb').onclick=e=>{const b=e.target.closest('[data-vz]');if(!b)return;const a=b.dataset.vz;
+    if(a==='f'){const on=!P.classList.contains('exFull');P.classList.toggle('exFull',on);b.title=on?'Sair do ecrã inteiro':'Ecrã inteiro';b.querySelector('span').textContent=on?' Sair':' Ecrã inteiro';setTimeout(()=>por(z),0);return}
+    por(a==='0'?1:passo(a==='+'?1:-1))};
+  V.addEventListener('dblclick',e=>{e.preventDefault();por(z>1?1:2.5,e.clientX,e.clientY)});
+  V.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();por(z*(e.deltaY<0?1.15:1/1.15),e.clientX,e.clientY)},{passive:false});
+  V.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='='){e.preventDefault();por(passo(1))}else if(e.key==='-'){e.preventDefault();por(passo(-1))}else if(e.key==='0'){por(1)}});
+  let ar=null;V.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||z<=1||e.button)return;ar={x:e.clientX,y:e.clientY,l:V.scrollLeft,t:V.scrollTop};V.setPointerCapture(e.pointerId);V.classList.add('arr')});
+  V.addEventListener('pointermove',e=>{if(!ar)return;V.scrollLeft=ar.l-(e.clientX-ar.x);V.scrollTop=ar.t-(e.clientY-ar.y)});
+  const solta=()=>{ar=null;V.classList.remove('arr')};V.addEventListener('pointerup',solta);V.addEventListener('pointercancel',solta)}
+/* Esc sai primeiro do ecrã inteiro, sem fechar a janela */
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;const P=document.querySelector('#setBox .exP.exFull');if(!P)return;e.preventDefault();e.stopImmediatePropagation();P.querySelector('[data-vz=f]').click()},true);
 /* v19: fontes e versões */
 var FONTES_REV='2026-12-28';
 var FONTES=[
