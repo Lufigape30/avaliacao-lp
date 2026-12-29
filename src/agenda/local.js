@@ -49,7 +49,7 @@ const vig=new Set();
 const mcp={async callTool(s,t,q){if(t==='create_event')return{payload:await escreve({k:'cria',cal:q.calendarId,id:novoId(),b:corpo(q)})};if(t==='update_event')return{payload:await escreve({k:'muda',cal:q.calendarId,id:q.eventId,b:corpo(q)})};if(t==='delete_event')return{payload:await escreve({k:'del',cal:q.calendarId,id:q.eventId})};
     if(t==='list_calendars'){try{const j=await goo('GET','../users/me/calendarList?maxResults=250');return{payload:{calendars:(j.items||[]).map(c=>({id:c.id,summary:c.summaryOverride||c.summary,primary:!!c.primary}))}}}catch(e){throw semRede(e)?falha('offline'):e}}
     await memoria();const k=chave(q);try{await esvazia();const p=new URLSearchParams({timeMin:new Date(q.startTime).toISOString(),timeMax:new Date(q.endTime).toISOString(),singleEvents:'true',orderBy:'startTime',maxResults:String(q.pageSize||250)});if(q.pageToken)p.set('pageToken',q.pageToken);
-      const j=await goo('GET',encodeURIComponent(q.calendarId||'primary')+'/events?'+p),ev=(j.items||[]).map(limpa);cache[k]={ev,em:Date.now()};const ks=Object.keys(cache).sort((a,b)=>cache[b].em-cache[a].em);ks.slice(40).forEach(z=>delete cache[z]);guarda();return{payload:{events:ev,nextPageToken:j.nextPageToken,accessRole:j.accessRole}}}
+      const j=await goo('GET',encodeURIComponent(q.calendarId||'primary')+'/events?'+p),ev=(j.items||[]).map(limpa);if(Date.parse(q.endTime)-Date.parse(q.startTime)<45*864e5)cache[k]={ev,em:Date.now()};const ks=Object.keys(cache).sort((a,b)=>cache[b].em-cache[a].em);ks.slice(40).forEach(z=>delete cache[z]);guarda();return{payload:{events:ev,nextPageToken:j.nextPageToken,accessRole:j.accessRole}}}
     catch(e){if(semRede(e)){const c=daCopia(q);if(c)return{payload:{events:c.ev,semRede:new Date(c.em).toLocaleString('pt-PT',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}),porEnviar:fila.length}};throw falha('offline')}throw e}},
   watchTool(s,t,q,h,o){let vivo=true;const w=async()=>{try{const r=await mcp.callTool(s,t,q);vivo&&h({type:'data',result:r})}catch(e){vivo&&h({type:'error',error:e})}};vig.add(w);w();const i=setInterval(()=>{if(!document.hidden)w()},o&&o.refetchInterval||60000);return()=>{vivo=false;vig.delete(w);clearInterval(i)}},
   async invalidate(){}};
@@ -69,6 +69,10 @@ const menor=async b=>{const im=await createImageBitmap(b),k=Math.min(1,1500/Math
 const sample=async()=>{throw falha('not_declared')};sample.limits=async()=>({images:{maxCount:3}});
 sample.json=async(txt,o={})=>{const im=[];for(const b of o.images||[])im.push({t:'image/png',d:await b64(await menor(b))});let j;try{j=await fn({a:'ler',texto:txt,imagens:im},o.signal)}catch(e){if(['sem_nuvem','sem_ia','sem_funcao'].includes(e.code))throw falha('not_granted');throw semRede(e)?falha('upstream_error'):e}
   const m=String(j.texto||'').match(/\[[\s\S]*\]/);if(!m)throw falha('invalid_json');return JSON.parse(m[0])};
+/* ---------- ler texto neste aparelho (Tesseract): a imagem nunca sai daqui ---------- */
+async function ocr(L,passo,sinal){if(!window.Tesseract)await new Promise((ok,mal)=>{const s=document.createElement('script');s.src='ocr/tesseract.min.js';s.onload=ok;s.onerror=()=>{s.remove();mal(falha('ocr'))};document.head.append(s)});
+  const b=new URL('ocr/',location.href).href;passo(0,L.length);const w=await Tesseract.createWorker('por',1,{workerPath:b+'worker.min.js',corePath:b+'core.wasm.js',langPath:b.slice(0,-1),workerBlobURL:false,gzip:true});
+  try{await w.setParameters({tessedit_pageseg_mode:'6'});const o=[];for(let i=0;i<L.length;i++){if(sinal&&sinal.aborted)throw falha('parou');passo(i+1,L.length);o.push((await w.recognize(L[i])).data.text)}return o}finally{w.terminate()}}
 /* ---------- instalar e avisar ---------- */
 let conv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();conv=e});const instalada=matchMedia('(display-mode: standalone)').matches;let bloqueada=false;
 const desktop={install:{async state(){for(let i=0;i<20&&!conv&&!instalada;i++)await new Promise(r=>setTimeout(r,250));return conv&&!instalada?'available':'unavailable'},async request(){conv.prompt();const r=await conv.userChoice;return r.outcome==='accepted'?'installed':'cancelled'}},
@@ -100,7 +104,7 @@ async function dentroApp(){bloqueada=false;g('agPorta').hidden=true;let p={};try
 function bloquear(){V.fechar();S=null;tok=null;cache=null;fila=null;dados=null;CL=[];location.reload()}
 let ult=Date.now();const toca=()=>ult=Date.now();['pointerdown','keydown','wheel'].forEach(t=>addEventListener(t,toca,{passive:true}));
 setInterval(()=>{let m=15;try{m=+(localStorage.getItem('lp-idle')??15)}catch(e){}if(m>0&&!bloqueada&&V.aberto()&&Date.now()-ult>m*60e3){V.espera().then(()=>{V.fechar();porta()})}},20000);
-const LOCAL=window.AG_LOCAL={par:{estado:()=>fn({a:'par-estado'}),convida:cfg=>fn({a:'par-convite',cfg}),retira:()=>fn({a:'par-retira'}),atualiza:cfg=>{if(cfg.conj&&cfg.nome)fn({a:'par-atualiza',cfg}).catch(()=>{})}},ligacoes,bloquear,aberto,erros:ERROS,clientes:()=>CL,pronto:a=>app=a,avisar:t=>app&&app.aviso(t)};
+const LOCAL=window.AG_LOCAL={ocr,par:{estado:()=>fn({a:'par-estado'}),convida:cfg=>fn({a:'par-convite',cfg}),retira:()=>fn({a:'par-retira'}),atualiza:cfg=>{if(cfg.conj&&cfg.nome)fn({a:'par-atualiza',cfg}).catch(()=>{})}},ligacoes,bloquear,aberto,erros:ERROS,clientes:()=>CL,pronto:a=>app=a,avisar:t=>app&&app.aviso(t)};
 window.claude={use:async n=>({mcp,db,sample,desktop,user:{id:async()=>'eu'}})[n]||null};
 document.addEventListener('DOMContentLoaded',async()=>{g('agPf').onsubmit=entra;g('ligModal').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)acao(b.dataset.l,b);else if(e.target===g('ligModal'))acao('x')});
   if(await V.retomar().catch(()=>false))dentroApp();else porta();
