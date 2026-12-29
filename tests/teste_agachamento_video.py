@@ -15,7 +15,7 @@ try:
  with sync_playwright() as p:
   b=p.chromium.launch(args=["--use-fake-device-for-media-stream","--use-fake-ui-for-media-stream"]);errs=[]
   for vw in [(1280,860),(390,844)]:
-    c=b.new_context(viewport={"width":vw[0],"height":vw[1]},permissions=["camera"])
+    tel=vw[0]<500;c=b.new_context(viewport={"width":vw[0],"height":vw[1]},permissions=["camera"],is_mobile=tel,has_touch=tel)
     c.add_init_script("try{sessionStorage.setItem('lp-unlocked','1');localStorage.setItem('lp-intro-modo','nunca');localStorage.setItem('lp-fs','0');localStorage.setItem('lp-modo','full')}catch(e){}")
     A=c.new_page();A.on("pageerror",lambda e:errs.append(str(e)));A.goto("http://localhost:8823/index.html");A.wait_for_timeout(2500)
     A.click("#bDemo");A.wait_for_timeout(600);A.evaluate("()=>{const c=document.getElementById('cs_fotos');if(c&&!c.checked)c.click()}")
@@ -23,7 +23,17 @@ try:
     assert A.is_visible("#ohsW") or A.evaluate("!!document.getElementById('ohsW')")
     A.evaluate("document.getElementById('ohsGo').scrollIntoView()");A.evaluate("document.getElementById('ohsGo').click()");A.wait_for_timeout(400)
     assert "3 metros" in A.inner_text("#ohsV");A.screenshot(path=f"/tmp/oh_ins_{vw[0]}.png")
+    # v63: escolher a câmara (frontal: o cliente sozinho; traseira: o instrutor filma). No PC só há a frontal.
+    if tel:
+      assert A.is_visible("#ohCm") and A.get_attribute("[data-cam=user]","aria-pressed")=="true"
+      A.click("[data-cam=environment]");A.wait_for_timeout(150);assert "Seguras o telemóvel" in A.inner_text("#ohI") and A.evaluate("localStorage.getItem('lp-ohs-cam')")=="environment"
+      A.locator("#ohBt").screenshot(path="/tmp/oh_cam.png")
+    else: assert not A.query_selector("#ohCm")
     A.evaluate("window.__ohsPose.__reset()");A.click("#ohGo")
+    if tel:
+      A.wait_for_timeout(1200);assert A.is_visible("#ohCam") and not A.evaluate("document.querySelector('#ohsV video').classList.contains('esp')"),"traseira sem espelho"
+      A.click("#ohCam");A.wait_for_timeout(1200);assert A.evaluate("document.querySelector('#ohsV video').classList.contains('esp')") and A.evaluate("localStorage.getItem('lp-ohs-cam')")=="user","trocar para a frontal, com espelho"
+      A.evaluate("window.__ohsPose.__reset()")
     for i in range(80):
       A.wait_for_timeout(500)
       if A.inner_text("#ohN")=="3" and i<60:A.screenshot(path=f"/tmp/oh_live_{vw[0]}.png")
