@@ -1471,3 +1471,4 @@ label.f{position:relative}.gmB{position:absolute;top:-4px;right:0;width:24px;hei
 /* v60: selo de novidade */
 .nvSelo{display:inline-flex;align-items:center;height:17px;padding:0 7px;margin-left:8px;border-radius:999px;background:linear-gradient(135deg,#e8d29e,#b48d52);color:#141210;font:700 9.5px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;white-space:nowrap;pointer-events:none}
 .smFold>.nvSelo{margin-left:0}h3 .nvSelo,h4 .nvSelo{position:relative;top:-1px}
+#hist .hMais .hMn button[data-d][data-sure]{background:rgba(214,80,70,.14);font-weight:600}

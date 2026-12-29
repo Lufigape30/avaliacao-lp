@@ -1498,13 +1498,14 @@ label.f{position:relative}.gmB{position:absolute;top:-4px;right:0;width:24px;hei
 /* v60: selo de novidade */
 .nvSelo{display:inline-flex;align-items:center;height:17px;padding:0 7px;margin-left:8px;border-radius:999px;background:linear-gradient(135deg,#e8d29e,#b48d52);color:#141210;font:700 9.5px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;white-space:nowrap;pointer-events:none}
 .smFold>.nvSelo{margin-left:0}h3 .nvSelo,h4 .nvSelo{position:relative;top:-1px}
+#hist .hMais .hMn button[data-d][data-sure]{background:rgba(214,80,70,.14);font-weight:600}
 </style>
 </head>
 <body>
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gAur" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v61 · ONLINE</span><span id="gClk">--:--:--</span></div>
+<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v62 · ONLINE</span><span id="gClk">--:--:--</span></div>
 <div class="gTel tr"><span id="gDate" aria-hidden="true"></span><span aria-hidden="true">TORRES VEDRAS</span></div>
 <div class="gTel bl" aria-hidden="true"><span>PROTOCOLO</span><b>PAR-Q+ 2025 · ACSM 2026</b></div>
 <div class="gTel br" aria-hidden="true"><span>ENCRIPTAÇÃO</span><b>PBKDF2 · SHA-256</b></div>
@@ -3038,7 +3039,7 @@ $('hist').addEventListener('click',e=>{
   if(d!=null){
     if(e.target.dataset.sure){const x=a[d];LIST=a.filter((_,k)=>k!=d);putLocal();hist();compare();
       if(COL)COL.doc(docId(x)).delete().then(()=>say('Avaliação apagada (também da nuvem).')).catch(()=>say('Apagada neste aparelho; não foi possível apagar da nuvem.'));else say('Avaliação apagada.')}
-    else{e.target.dataset.sure=1;e.target.textContent='Confirmar';setTimeout(()=>{if(e.target.isConnected){delete e.target.dataset.sure;e.target.textContent='Apagar'}},3000)}
+    else{const b=e.target;b.dataset.sure=1;b.textContent='Confirmar: apagar';b.title='Toca outra vez para apagar esta avaliação';clearTimeout(b._t);b._t=setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Apagar';b.title=''}},8000)}
   }
 });
 /* abrir uma avaliação: os módulos ouvem registo:antes / registo:aberto (00-eventos.js) */
@@ -5659,7 +5660,7 @@ document.addEventListener('change',e=>{const s=e.target.closest&&e.target.closes
 const _hist47=hist;hist=function(){_hist47.apply(this,arguments);
   document.querySelectorAll('#hist section.hc>div').forEach(r=>{if(r.querySelector('.hMais'))return;const m=[...r.querySelectorAll('[data-sh],[data-p],[data-g],[data-em],[data-pc],[data-d]')];if(!m.length)return;
     const d=document.createElement('details');d.className='hMais';d.innerHTML='<summary aria-label="Mais ações">⋯</summary><div class="hMn"></div>';m.forEach(b=>d.lastChild.appendChild(b));r.appendChild(d)})};
-document.addEventListener('click',e=>{document.querySelectorAll('.hMais[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.hMn button'))d.open=false})});
+document.addEventListener('click',e=>{document.querySelectorAll('.hMais[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.hMn button:not([data-d])'))d.open=false})});
 /* Reavaliações: um só botão principal por linha */
 const _reavUI47=reavUI;reavUI=function(){_reavUI47.apply(this,arguments);document.querySelectorAll('#rv>div').forEach(d=>{const B=[...d.querySelectorAll('button:not(.rvTag):not(.fiNome)')];B.forEach(b=>b.classList.remove('rvPri'));
   const pri=B.find(b=>b.dataset.distNome&&!b.classList.contains('rvSec'))||B.find(b=>b.dataset.r!=null&&!b.classList.contains('rvSec'))||B.find(b=>b.dataset.r!=null);pri&&pri.classList.add('rvPri')})};
