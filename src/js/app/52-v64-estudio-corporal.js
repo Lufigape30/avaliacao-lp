@@ -85,7 +85,7 @@ const m4={per:(f,a,n,x)=>{const t=1/Math.tan(f/2);return [t/a,0,0,0,0,t,0,0,0,0,
 function ecGL(cv){const gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true,preserveDrawingBuffer:true});if(!gl)return null;
   const P=ecProg(gl,EC_VS,EC_FS),L=ecProg(gl,EC_LVS,EC_LFS);if(!P||!L)return null;
   return {gl,P,L,b:{ro:gl.createBuffer(),p:gl.createBuffer(),n:gl.createBuffer(),i:gl.createBuffer(),g:gl.createBuffer(),r:gl.createBuffer(),gA:gl.createBuffer()},nI:0,nG:0,nGA:0}}
-function ecCarregar(){const E=EC.gl;if(!E)return;const {gl,b}=E,mx=ecMix(EC.A,EC.B,EC.t);let M=EC3?ec3Corpo(mx):null;
+function ecCarregar(){const E=EC.gl;if(!E)return;const {gl,b}=E,mx=ecMix(EC.A,EC.B,EC.t);let M=null;try{M=EC3?ec3Corpo(mx):null}catch(e){console.warn('figura 3D',e);M=null}
   if(!M){const V=ecMalha(mx);M={...V,roupa:new Float32Array(V.pos.length/3),RG:Object.fromEntries(Object.entries(V.RG).map(([k,R])=>[k,R.map(r=>ecAnel(r,1.018))]))}}
   EC.M=M;gl.bindBuffer(gl.ARRAY_BUFFER,b.p);gl.bufferData(gl.ARRAY_BUFFER,M.pos,gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ARRAY_BUFFER,b.n);gl.bufferData(gl.ARRAY_BUFFER,M.nor,gl.DYNAMIC_DRAW);
   gl.bindBuffer(gl.ARRAY_BUFFER,b.ro);gl.bufferData(gl.ARRAY_BUFFER,M.roupa,gl.DYNAMIC_DRAW);
@@ -129,7 +129,9 @@ function ecRotulos(W,H){const c=$('ecLb');if(!c)return;const dpr=Math.min(2,devi
   col(EC_TRONCO,1);col(EC_MEMB,-1)}
 /* ---------- HTML da ficha ---------- */
 function ecLista(R){return R.filter(x=>ecMed(x))}
-function ecHTML(R,kpi){const L=ecLista(R);if(!L.length)return '';const u=L.at(-1),B=ecMed(u),A=L.length>1?ecMed(L[0]):null;
+function ecHTML(R,kpi){const L=ecLista(R);if(!L.length){/* v66: sem altura e peso não há figura; diz porquê em vez de a esconder */
+    const u=R.at(-1),fa=[!(u&&u.altura>100)&&'altura',!(u&&u.peso>25)&&'peso'].filter(Boolean);
+    return `<section class="ecS0" id="ecS0"><div><b>Figura 3D do corpo</b><p>Para a desenhar falta ${fa.length?fa.join(' e '):'a altura e o peso'} numa avaliação deste cliente.</p></div><button type="button" data-fi-a="abrir">Completar a última avaliação</button></section>${kpi?`<section class="fiKs" aria-label="Números principais">${kpi}</section>`:''}`}const u=L.at(-1),B=ecMed(u),A=L.length>1?ecMed(L[0]):null;
   const per=Object.keys(EC_NOME).map(k=>`<button type="button" class="ecP${B.est[k]?' est':''}" data-ec-k="${k}"><span>${EC_NOME[k]}</span><b data-ec-v="${k}">${f1(B.P[k])}<em> cm</em></b><i data-ec-d="${k}"></i></button>`).join('');
   const op=L.slice(0,-1).map((x,i)=>`<option value="${i}"${i===0?' selected':''}>${esc(dPT(x.data))}</option>`).join('');
   return `<section class="ecS" id="ecS" aria-label="Estúdio corporal">

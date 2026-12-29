@@ -1508,3 +1508,5 @@ label.f{position:relative}.gmB{position:absolute;top:-4px;right:0;width:24px;hei
  .ecP{padding:8px 10px}.ecP b{font-size:16px}.ecFM{grid-template-columns:1fr}.ecCmp{flex-wrap:wrap;justify-content:center}.ecCmp input[type=range]{width:100%;max-width:260px}}
 @media(max-width:420px){.ecSt{height:420px}.ecR{grid-template-columns:1fr 1fr}}
 .fiNext+.fiG,.fiAt+.fiG{margin-top:14px}
+.ecS0{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:6px 0 12px;padding:16px 18px;border-radius:18px;border:1px dashed rgba(201,169,110,.45);background:var(--card)}
+.ecS0 b{font-size:15px}.ecS0 p{margin:3px 0 0;color:var(--mute);font-size:13.5px}.ecS0 button{flex:0 0 auto}@media(max-width:520px){.ecS0{flex-direction:column;align-items:stretch}}

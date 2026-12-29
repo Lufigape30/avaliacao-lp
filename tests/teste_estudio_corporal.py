@@ -54,7 +54,7 @@ try:
     # 7) uma só avaliação: sem comparação; sem altura: números de sempre, sem figura
     A.locator("#hist [data-ficha='Eva Uma']").first.click();A.wait_for_timeout(1500);assert A.is_visible("#ecS") and not A.query_selector("#ecT")
     A.click("[data-fi-x]");A.wait_for_timeout(300)
-    A.locator("#hist [data-ficha='Ana Sem Altura']").first.click();A.wait_for_timeout(1500);assert not A.query_selector("#ecS") and A.is_visible(".fiKs")
+    A.locator("#hist [data-ficha='Ana Sem Altura']").first.click();A.wait_for_timeout(1500);assert not A.query_selector("#ecS") and A.is_visible(".fiKs") and "falta altura" in A.inner_text("#ecS0"),A.inner_text("#ficha")[:300]
     A.click("[data-fi-x]");c.close()
   print("ERRS",errs);assert not errs;print("ok")
 finally: srv.kill()

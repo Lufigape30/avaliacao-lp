@@ -1535,13 +1535,15 @@ label.f{position:relative}.gmB{position:absolute;top:-4px;right:0;width:24px;hei
  .ecP{padding:8px 10px}.ecP b{font-size:16px}.ecFM{grid-template-columns:1fr}.ecCmp{flex-wrap:wrap;justify-content:center}.ecCmp input[type=range]{width:100%;max-width:260px}}
 @media(max-width:420px){.ecSt{height:420px}.ecR{grid-template-columns:1fr 1fr}}
 .fiNext+.fiG,.fiAt+.fiG{margin-top:14px}
+.ecS0{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:6px 0 12px;padding:16px 18px;border-radius:18px;border:1px dashed rgba(201,169,110,.45);background:var(--card)}
+.ecS0 b{font-size:15px}.ecS0 p{margin:3px 0 0;color:var(--mute);font-size:13.5px}.ecS0 button{flex:0 0 auto}@media(max-width:520px){.ecS0{flex-direction:column;align-items:stretch}}
 </style>
 </head>
 <body>
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gAur" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v65 · ONLINE</span><span id="gClk">--:--:--</span></div>
+<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v66 · ONLINE</span><span id="gClk">--:--:--</span></div>
 <div class="gTel tr"><span id="gDate" aria-hidden="true"></span><span aria-hidden="true">TORRES VEDRAS</span></div>
 <div class="gTel bl" aria-hidden="true"><span>PROTOCOLO</span><b>PAR-Q+ 2025 · ACSM 2026</b></div>
 <div class="gTel br" aria-hidden="true"><span>ENCRIPTAÇÃO</span><b>PBKDF2 · SHA-256</b></div>
@@ -5593,7 +5595,7 @@ async function abrirFicha(nome){if(cofreBloqueado())return;const k=kNome(nome),R
     <div class="fiId"><h2 id="fiN">${esc(u.nome)}</h2><p>${[id!=null?id+' anos':'',u.sexo==='f'?'Mulher':u.sexo==='m'?'Homem':'',u.obj||''].filter(Boolean).map(esc).join(' · ')}</p>
      <div class="fiChips"><button type="button" class="fiChip ${on}" data-fi-a="modo" title="Tocar para mudar">${on==='online'?'Online':'Presencial'}</button><span class="fiChip">Cliente desde ${esc(fiMes(p0.data))}</span><span class="fiChip">${R.length} avaliaç${R.length>1?'ões':'ão'}</span><span class="fiChip st-${est}">${ESTT[est]}${u.reav?' · '+esc(dPT(u.reav)):''}</span></div></div>
     <div class="fiCt">${tel?`<a href="https://wa.me/${tel}" target="_blank" rel="noopener" class="fiWa">WhatsApp</a>`:''}${u.email?`<a href="mailto:${esc(u.email)}">Email</a>`:''}</div></header>
-   ${ecHTML(R,kpi)||(kpi?`<section class="fiKs" aria-label="Números principais">${kpi}</section>`:'')}${ecFortesHTML(u)}
+   ${(()=>{try{return ecHTML(R,kpi)}catch(e){console.warn('estúdio corporal',e);return ''}})()||(kpi?`<section class="fiKs" aria-label="Números principais">${kpi}</section>`:'')}${(()=>{try{return ecFortesHTML(u)}catch(e){console.warn('pontos fortes',e);return ''}})()}
    <section class="fiNext ${p1.lvl}"><div><small>Próximo passo</small><h3>${esc(p1.t)}</h3><p>${esc(p1.x)}</p></div>${p1.a?`<button type="button" class="pri" data-fi-a="${p1.a[0]}">${esc(p1.a[1])}</button>`:''}</section>
    ${resto.length?`<ul class="fiAt">${resto.map(a=>`<li class="${a.lvl}"><span><b>${esc(a.t)}</b>${a.x?' '+esc(a.x):''}</span>${a.a?`<button type="button" data-fi-a="${a.a[0]}">${esc(a.a[1])}</button>`:''}</li>`).join('')}</ul>`:''}
    <div class="fiG">
@@ -6742,7 +6744,7 @@ const m4={per:(f,a,n,x)=>{const t=1/Math.tan(f/2);return [t/a,0,0,0,0,t,0,0,0,0,
 function ecGL(cv){const gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true,preserveDrawingBuffer:true});if(!gl)return null;
   const P=ecProg(gl,EC_VS,EC_FS),L=ecProg(gl,EC_LVS,EC_LFS);if(!P||!L)return null;
   return {gl,P,L,b:{ro:gl.createBuffer(),p:gl.createBuffer(),n:gl.createBuffer(),i:gl.createBuffer(),g:gl.createBuffer(),r:gl.createBuffer(),gA:gl.createBuffer()},nI:0,nG:0,nGA:0}}
-function ecCarregar(){const E=EC.gl;if(!E)return;const {gl,b}=E,mx=ecMix(EC.A,EC.B,EC.t);let M=EC3?ec3Corpo(mx):null;
+function ecCarregar(){const E=EC.gl;if(!E)return;const {gl,b}=E,mx=ecMix(EC.A,EC.B,EC.t);let M=null;try{M=EC3?ec3Corpo(mx):null}catch(e){console.warn('figura 3D',e);M=null}
   if(!M){const V=ecMalha(mx);M={...V,roupa:new Float32Array(V.pos.length/3),RG:Object.fromEntries(Object.entries(V.RG).map(([k,R])=>[k,R.map(r=>ecAnel(r,1.018))]))}}
   EC.M=M;gl.bindBuffer(gl.ARRAY_BUFFER,b.p);gl.bufferData(gl.ARRAY_BUFFER,M.pos,gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ARRAY_BUFFER,b.n);gl.bufferData(gl.ARRAY_BUFFER,M.nor,gl.DYNAMIC_DRAW);
   gl.bindBuffer(gl.ARRAY_BUFFER,b.ro);gl.bufferData(gl.ARRAY_BUFFER,M.roupa,gl.DYNAMIC_DRAW);
@@ -6786,7 +6788,9 @@ function ecRotulos(W,H){const c=$('ecLb');if(!c)return;const dpr=Math.min(2,devi
   col(EC_TRONCO,1);col(EC_MEMB,-1)}
 /* ---------- HTML da ficha ---------- */
 function ecLista(R){return R.filter(x=>ecMed(x))}
-function ecHTML(R,kpi){const L=ecLista(R);if(!L.length)return '';const u=L.at(-1),B=ecMed(u),A=L.length>1?ecMed(L[0]):null;
+function ecHTML(R,kpi){const L=ecLista(R);if(!L.length){/* v66: sem altura e peso não há figura; diz porquê em vez de a esconder */
+    const u=R.at(-1),fa=[!(u&&u.altura>100)&&'altura',!(u&&u.peso>25)&&'peso'].filter(Boolean);
+    return `<section class="ecS0" id="ecS0"><div><b>Figura 3D do corpo</b><p>Para a desenhar falta ${fa.length?fa.join(' e '):'a altura e o peso'} numa avaliação deste cliente.</p></div><button type="button" data-fi-a="abrir">Completar a última avaliação</button></section>${kpi?`<section class="fiKs" aria-label="Números principais">${kpi}</section>`:''}`}const u=L.at(-1),B=ecMed(u),A=L.length>1?ecMed(L[0]):null;
   const per=Object.keys(EC_NOME).map(k=>`<button type="button" class="ecP${B.est[k]?' est':''}" data-ec-k="${k}"><span>${EC_NOME[k]}</span><b data-ec-v="${k}">${f1(B.P[k])}<em> cm</em></b><i data-ec-d="${k}"></i></button>`).join('');
   const op=L.slice(0,-1).map((x,i)=>`<option value="${i}"${i===0?' selected':''}>${esc(dPT(x.data))}</option>`).join('');
   return `<section class="ecS" id="ecS" aria-label="Estúdio corporal">
