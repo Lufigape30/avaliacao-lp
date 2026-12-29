@@ -53,7 +53,10 @@ function demoUI(){$('demoB').hidden=!DEMO;$('demoP').hidden=DEMO||!!$('nome').va
 function barraUI(){const st=secEst(),fs={'ok':'✓ completo','warn':'atenção','bad':'por resolver','':'por preencher'};
   SECS.forEach(id=>{const f=$(id).querySelector('.fs');if(f){const c=st[id]||'';f.className='fs '+c;f.textContent='· '+fs[c]}});
   const F=faltas(),e=etapaDe(ATIVA),P=document.body.classList.contains('passo');
-  $('asum').innerHTML=`<span><small>${P?`Etapa ${e+1} de 5`:'Avaliação'}</small><b>${F.length?`${F.length} em falta`:'✓ Completa'}</b></span>`;demoUI();if(ATIVA==='sec-fim'||!P)fimUI();
+  /* v60: durante as etapas conta só o que falta na etapa atual; o total fica para Entregar */
+  const loc=P&&e>=0&&e<4,FE=loc?F.filter(f=>ETAPAS[e][1].includes(f[0])):F;
+  $('asum').innerHTML=`<span><small>${P?`Etapa ${e+1} de 5${loc?' · '+ETAPAS[e][0]:''}`:'Avaliação'}</small><b>${FE.length?`${FE.length} em falta`:loc?'✓ Etapa feita':'✓ Completa'}</b></span>`;
+  $('asum').title=F.length?`${F.length===1?'Falta 1 ponto essencial':`Faltam ${F.length} pontos essenciais`} na avaliação toda: vê a lista em Entregar.`:'Tudo o que é essencial está preenchido.';demoUI();if(ATIVA==='sec-fim'||!P)fimUI();
   const L=new Map();LIST.forEach(x=>{const k=String(x.nome).toLowerCase(),c=L.get(k);if(!c||x.data>c.data)L.set(k,x)});
   const hoje=today(),atr=[...L.values()].filter(x=>(x.reav||addDays(x.data,56))<hoje).length;$('tClN').textContent=atr;$('tClN').classList.toggle('on',atr>0);$('tClN').title=atr+' reavaliação(ões) em atraso';LP.emit('barra');
 }

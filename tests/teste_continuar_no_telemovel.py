@@ -16,8 +16,11 @@ def sb(route):
     if P=='/rest/v1/rpc/entregar_pre':
         c=CONV.get(body['t'])
         if not c or c['usado']:return J(route,False)
-        c['usado']=True;PRE.append({'id':len(PRE)+1,'cifra':body['c'],'criado':now()});return J(route,True)
+        ses=(c.get('info') or {}).get('tipo')=='ses';c['ent']=c.get('ent',0)+1
+        if ses and c['ent']>30:return J(route,False)
+        c['usado']=not ses;PRE.append({'id':len(PRE)+1,'cifra':body['c'],'criado':now()});return J(route,True)
     if P=='/rest/v1/rpc/ler_partilha':p=PART.get(body['t']);return J(route,None if not p or p['revogado'] else {'cifra':p['cifra'],'expira':p['expira']})
+    if P=='/rest/v1/convites' and req.method=='DELETE':CONV.pop(q['token'][0][3:],None);return route.fulfill(status=204,body='')
     if P=='/rest/v1/convites' and req.method=='POST':
         for r in body:r['usado']=False;CONV[r['token']]=r
         return route.fulfill(status=201,body='')
@@ -83,8 +86,8 @@ try:
   T.set_input_files("#fotos input[data-pose=frente][capture]","tests/ficheiros/pose.jpg");T.wait_for_timeout(1500);T.wait_for_timeout(800);print("img:",T.evaluate("[...document.querySelectorAll('#fotos img')].map(i=>[(i.getAttribute('src')||'').slice(0,30),i.naturalWidth])"))
   print("botão:",T.inner_text("#compEnv"));T.screenshot(path="/tmp/comp_tel2.png",full_page=True)
   T.reload();T.wait_for_timeout(2500);print("após recarregar:",T.input_value("#"+ids[0]),"|",T.inner_text("#compEnv"))
-  T.click("#compEnv");T.wait_for_timeout(2500);print("fim:",T.inner_text(".compFim").replace("\n"," | "));T.screenshot(path="/tmp/comp_tel3.png")
-  assert T.is_visible("#compX") and T.is_visible("#compApp") and "e a análise do agachamento em vídeo" in T.inner_text(".compFim"),T.inner_text(".compFim")
+  T.click("#compEnv");T.wait_for_timeout(2500);print("1.º envio:",T.inner_text("#msg"))
+  assert "Enviado ✓" in T.inner_text("#msg") and "agachamento em vídeo" in T.inner_text("#msg") and T.is_visible("#compFimB") and T.evaluate("document.getElementById('compEnv').disabled"),T.inner_text("#msg")
   print("telemóvel intacto:",T.evaluate("localStorage.getItem('lp-rascunho-v1')"))
   assert T.evaluate("localStorage.getItem('lp-rascunho-v1')")=='{"meu":1}'
   A.wait_for_timeout(6000);print("msg PC:",A.inner_text("#msg"))
@@ -92,9 +95,17 @@ try:
   assert v==["2350","24"] and A.evaluate("[...document.querySelectorAll('#fotos .pv img')].some(i=>i.complete)") and A.evaluate("!!document.querySelector('#fotos .foto img')")
   A.wait_for_timeout(800);print("foto PC:",A.evaluate("[...document.querySelectorAll('#fotos .pv img')].map(i=>i.naturalWidth)"));A.locator("#sec-fotos").screenshot(path="/tmp/comp_pc2.png")
   print("pill depois:",A.is_visible("#compPill"))
+  assert "1 envio" in A.inner_text("#compPill"),A.inner_text("#compPill")
+  # v60: o mesmo código aceita mais envios; cada um junta-se ao anterior no PC
+  T.fill("#"+ids[2],"31");T.wait_for_timeout(300);assert not T.evaluate("document.getElementById('compEnv').disabled")
+  T.click("#compEnv");T.wait_for_timeout(2500);A.wait_for_timeout(6000);assert A.input_value("#"+ids[2])=="31" and A.input_value("#"+ids[0])=="2350","2.º envio"
+  assert "2 envios" in A.inner_text("#compPill"),A.inner_text("#compPill")
+  T.click("#compFimB");T.wait_for_timeout(800);print("fim:",T.inner_text(".compFim").replace("\n"," | "));T.screenshot(path="/tmp/comp_tel3.png")
+  assert "Pronto ✓" in T.inner_text(".compFim") and "2 envios" in T.inner_text(".compFim") and T.is_visible("#compX") and T.is_visible("#compApp"),T.inner_text(".compFim")
   assert A.inner_text("#ohsGo")=="Analisar de novo" and "Joelhos para dentro" in A.inner_text("#ohsRes"),A.inner_text("#ohsGo")
   T.click("#compApp");T.wait_for_timeout(1500);assert "#" not in T.url and not T.evaluate("!!document.querySelector('.compFim')"),T.url
-  # código já usado
-  T2=cT.new_page();T2.goto(link.replace("http://localhost:8794/",BASE));T2.wait_for_timeout(2000);print("reusar:",T2.inner_text(".compFim h2"))
+  # código fechado no PC (nova avaliação): deixa de abrir no telemóvel
+  A.evaluate("document.getElementById('bNew').click()");A.wait_for_timeout(800);assert not A.is_visible("#compPill")
+  T2=cT.new_page();T2.goto(link.replace("http://localhost:8794/",BASE));T2.wait_for_timeout(2000);print("reusar:",T2.inner_text(".compFim h2"));assert T2.inner_text(".compFim h2")=="Código indisponível" and not CONV
   print("ERRS",errs);assert not errs
 finally: srv.kill()
