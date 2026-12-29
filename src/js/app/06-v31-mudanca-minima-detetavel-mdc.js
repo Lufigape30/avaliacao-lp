@@ -60,7 +60,7 @@ $('hist').addEventListener('click',e=>{
   if(d!=null){
     if(e.target.dataset.sure){const x=a[d];LIST=a.filter((_,k)=>k!=d);putLocal();hist();compare();
       if(COL)COL.doc(docId(x)).delete().then(()=>say('Avaliação apagada (também da nuvem).')).catch(()=>say('Apagada neste aparelho; não foi possível apagar da nuvem.'));else say('Avaliação apagada.')}
-    else{e.target.dataset.sure=1;e.target.textContent='Confirmar';setTimeout(()=>{if(e.target.isConnected){delete e.target.dataset.sure;e.target.textContent='Apagar'}},3000)}
+    else{const b=e.target;b.dataset.sure=1;b.textContent='Confirmar: apagar';b.title='Toca outra vez para apagar esta avaliação';clearTimeout(b._t);b._t=setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Apagar';b.title=''}},8000)}
   }
 });
 /* abrir uma avaliação: os módulos ouvem registo:antes / registo:aberto (00-eventos.js) */

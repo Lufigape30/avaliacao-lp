@@ -16,7 +16,7 @@ document.addEventListener('change',e=>{const s=e.target.closest&&e.target.closes
 const _hist47=hist;hist=function(){_hist47.apply(this,arguments);
   document.querySelectorAll('#hist section.hc>div').forEach(r=>{if(r.querySelector('.hMais'))return;const m=[...r.querySelectorAll('[data-sh],[data-p],[data-g],[data-em],[data-pc],[data-d]')];if(!m.length)return;
     const d=document.createElement('details');d.className='hMais';d.innerHTML='<summary aria-label="Mais ações">⋯</summary><div class="hMn"></div>';m.forEach(b=>d.lastChild.appendChild(b));r.appendChild(d)})};
-document.addEventListener('click',e=>{document.querySelectorAll('.hMais[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.hMn button'))d.open=false})});
+document.addEventListener('click',e=>{document.querySelectorAll('.hMais[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.hMn button:not([data-d])'))d.open=false})});
 /* Reavaliações: um só botão principal por linha */
 const _reavUI47=reavUI;reavUI=function(){_reavUI47.apply(this,arguments);document.querySelectorAll('#rv>div').forEach(d=>{const B=[...d.querySelectorAll('button:not(.rvTag):not(.fiNome)')];B.forEach(b=>b.classList.remove('rvPri'));
   const pri=B.find(b=>b.dataset.distNome&&!b.classList.contains('rvSec'))||B.find(b=>b.dataset.r!=null&&!b.classList.contains('rvSec'))||B.find(b=>b.dataset.r!=null);pri&&pri.classList.add('rvPri')})};
