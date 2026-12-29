@@ -88,9 +88,9 @@ async function abrirFicha(nome){if(cofreBloqueado())return;const k=kNome(nome),R
     <div class="fiId"><h2 id="fiN">${esc(u.nome)}</h2><p>${[id!=null?id+' anos':'',u.sexo==='f'?'Mulher':u.sexo==='m'?'Homem':'',u.obj||''].filter(Boolean).map(esc).join(' · ')}</p>
      <div class="fiChips"><button type="button" class="fiChip ${on}" data-fi-a="modo" title="Tocar para mudar">${on==='online'?'Online':'Presencial'}</button><span class="fiChip">Cliente desde ${esc(fiMes(p0.data))}</span><span class="fiChip">${R.length} avaliaç${R.length>1?'ões':'ão'}</span><span class="fiChip st-${est}">${ESTT[est]}${u.reav?' · '+esc(dPT(u.reav)):''}</span></div></div>
     <div class="fiCt">${tel?`<a href="https://wa.me/${tel}" target="_blank" rel="noopener" class="fiWa">WhatsApp</a>`:''}${u.email?`<a href="mailto:${esc(u.email)}">Email</a>`:''}</div></header>
+   ${ecHTML(R,kpi)||(kpi?`<section class="fiKs" aria-label="Números principais">${kpi}</section>`:'')}${ecFortesHTML(u)}
    <section class="fiNext ${p1.lvl}"><div><small>Próximo passo</small><h3>${esc(p1.t)}</h3><p>${esc(p1.x)}</p></div>${p1.a?`<button type="button" class="pri" data-fi-a="${p1.a[0]}">${esc(p1.a[1])}</button>`:''}</section>
    ${resto.length?`<ul class="fiAt">${resto.map(a=>`<li class="${a.lvl}"><span><b>${esc(a.t)}</b>${a.x?' '+esc(a.x):''}</span>${a.a?`<button type="button" data-fi-a="${a.a[0]}">${esc(a.a[1])}</button>`:''}</li>`).join('')}</ul>`:''}
-   ${kpi?`<section class="fiKs" aria-label="Números principais">${kpi}</section>`:''}
    <div class="fiG">
     <section class="fiC fiW" id="fiEvo"><h3>Evolução</h3><div class="fiSs" role="tablist">${FIS.filter(s=>R.some(x=>s[3](x)!=null)).map(s=>`<button type="button" role="tab" data-fi-s="${s[0]}" aria-selected="${FI.ser===s[0]}">${esc(s[1])}</button>`).join('')}</div><div id="fiChW">${fiGrafico(FIS.find(s=>s[0]===FI.ser)||FIS[0],R)}</div></section>
     ${fiFotos(R)}
@@ -121,7 +121,7 @@ async function abrirFicha(nome){if(cofreBloqueado())return;const k=kNome(nome),R
    </div></div>
   <nav class="fiDock" aria-label="Ações"><button type="button" class="pri" data-fi-a="${on==='online'?'dist':'reav'}">${on==='online'?'À distância':'Reavaliar'}</button><button type="button" data-fi-a="${on==='online'?'reav':'dist'}">${on==='online'?'Reavaliar':'À distância'}</button><button type="button" data-fi-a="pdf">PDF cliente</button><button type="button" data-fi-a="link" class="fiDx">Link cliente</button><button type="button" data-fi-a="abrir" class="fiDx">Abrir</button><button type="button" data-fi-a="menu" class="fiDm" aria-label="Mais ações">⋯</button></nav>`;
   let w=$('ficha');if(!w){w=document.createElement('div');w.id='ficha';w.className='fi';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','fiN');w.hidden=true;document.body.appendChild(w);fiEventos(w)}
-  const novo=w.hidden;w.innerHTML=html;w.hidden=false;document.body.classList.add('fiOn');if(novo)w.scrollTop=0;acesso('Abriu a ficha do cliente',u.nome);
+  const novo=w.hidden;w.innerHTML=html;w.hidden=false;document.body.classList.add('fiOn');if(novo)w.scrollTop=0;try{ecMontar(R)}catch(e){console.warn(e)}acesso('Abriu a ficha do cliente',u.nome);
   if(novo)setTimeout(()=>{const b=w.querySelector('.fiX');b&&b.focus({preventScroll:true})},50)}
 function fecharFicha(){const w=$('ficha');if(w){w.hidden=true;w.innerHTML=''}document.body.classList.remove('fiOn');FI.k=null}
 function fiEventos(w){w.addEventListener('input',e=>{if(e.target.type==='range'&&e.target.closest('.sld')){e.target.closest('.sld').style.setProperty('--p',e.target.value+'%')}});
