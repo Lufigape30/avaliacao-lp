@@ -1537,13 +1537,20 @@ label.f{position:relative}.gmB{position:absolute;top:-4px;right:0;width:24px;hei
 .fiNext+.fiG,.fiAt+.fiG{margin-top:14px}
 .ecS0{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:6px 0 12px;padding:16px 18px;border-radius:18px;border:1px dashed rgba(201,169,110,.45);background:var(--card)}
 .ecS0 b{font-size:15px}.ecS0 p{margin:3px 0 0;color:var(--mute);font-size:13.5px}.ecS0 button{flex:0 0 auto}@media(max-width:520px){.ecS0{flex-direction:column;align-items:stretch}}
+/* v67: escolha de email */
+.emSel{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.55);animation:rise .2s ease}
+.emBox{width:min(380px,100%);padding:20px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.emBox>b{font:600 16px Montserrat,sans-serif}.emBox>p{margin:4px 0 14px;color:var(--mute);font-size:13px;word-break:break-all}
+.emOp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.emOp button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:none;color:inherit;font:600 14px Montserrat,sans-serif;cursor:pointer;text-align:left}
+.emOp button small{font-weight:500;font-size:11.5px;color:var(--mute)}.emOp button:hover,.emOp button:focus-visible{border-color:var(--gold)}.emOp button.ult{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.emX{display:block;margin:12px auto 0;border:0;background:none;color:var(--mute);font:600 13px Montserrat,sans-serif;cursor:pointer;padding:8px 14px}
 </style>
 </head>
 <body>
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gAur" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v66 · ONLINE</span><span id="gClk">--:--:--</span></div>
+<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v67 · ONLINE</span><span id="gClk">--:--:--</span></div>
 <div class="gTel tr"><span id="gDate" aria-hidden="true"></span><span aria-hidden="true">TORRES VEDRAS</span></div>
 <div class="gTel bl" aria-hidden="true"><span>PROTOCOLO</span><b>PAR-Q+ 2025 · ACSM 2026</b></div>
 <div class="gTel br" aria-hidden="true"><span>ENCRIPTAÇÃO</span><b>PBKDF2 · SHA-256</b></div>
@@ -3596,7 +3603,10 @@ async function agendar(nome,d,btn){
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cal-d]');if(b){e.preventDefault();e.stopPropagation();agendar(b.dataset.calNome,b.dataset.calD,b)}},true);
 const emailOK=t=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t||'');
 async function porEmail(x,btn){
-  const mcp=await MCP();if(!mcp){say('Ligação ao Gmail indisponível aqui. Abre a app no claude.ai com o Gmail ligado.');return}
+  const mcp=await MCP();if(!mcp){/* v67: fora do claude.ai, descarrega o PDF e abre o email já escrito para o anexares */
+    try{await getLibs();await gerarPDFCliente(x)}catch(e){say('Sem ligação para gerar o PDF.');return}const n1=String(x.nome).split(' ')[0];
+    const c=`Olá ${n1},\n\nEm anexo segue o relatório da tua avaliação física de ${dPT(x.data)}.\n\nA próxima reavaliação está prevista para ${dPT(x.reav||addDays(x.data,56))}.\n\nQualquer dúvida, fala comigo.\n\nBons treinos,\nLuís Pereira\nPersonal Trainer`;
+    emAbrir(`mailto:${emailOK(x.email)?x.email:''}?subject=${encodeURIComponent('O teu relatório de avaliação física – '+dPT(x.data))}&body=${encodeURIComponent(c)}`);say('PDF descarregado: anexa-o ao email antes de enviar.');return}
   try{await getLibs()}catch(e){say('Sem ligação para gerar o PDF.');return}
   const old=btn.textContent;btn.disabled=true;btn.textContent='A preparar…';
   try{
@@ -6896,6 +6906,25 @@ function ec3Silhueta(G){const P=G.pos,ix=G.idx,H=G.H,out=[];for(let y=H*.03;y<H*
     if((da>0&&db>0&&dc>0)||(da<0&&db<0&&dc<0))continue;const q=[];[[a,b,da,db],[b,c,db,dc],[c,a,dc,da]].forEach(([p,r,dp,dr])=>{if((dp<=0)!==(dr<=0)){const k=dp/(dp-dr);q.push(P[p*3]+(P[r*3]-P[p*3])*k,y,P[p*3+2]+(P[r*3+2]-P[p*3+2])*k)}});if(q.length===6)out.push(...q)}}
   return new Float32Array(out)}
 window.__lpEC3={pronto:ec3Pronto,corpo:ec3Corpo};
+/* v67: email que abre sempre. Um link "mailto:" não faz nada num PC sem programa de email configurado. Agora, em toda a
+   app, tocar num email abre uma escolha: Gmail ou Outlook no navegador, a app de email do aparelho, ou copiar o endereço
+   (e o texto, se houver). A última escolha aparece em primeiro. Nada é enviado sem ser pela tua mão. */
+const EM_K='lp-email-via';
+function emAbrir(href){let to='',su='',bo='';try{const u=new URL(href);to=decodeURIComponent(u.pathname||'');su=u.searchParams.get('subject')||'';bo=u.searchParams.get('body')||''}catch(e){to=String(href).replace(/^mailto:/,'').split('?')[0]}
+  const q=encodeURIComponent,V={gmail:`https://mail.google.com/mail/?view=cm&fs=1&to=${q(to)}${su?'&su='+q(su):''}${bo?'&body='+q(bo):''}`,
+    outlook:`https://outlook.live.com/mail/0/deeplink/compose?to=${q(to)}${su?'&subject='+q(su):''}${bo?'&body='+q(bo):''}`,app:href};
+  let ult='';try{ult=localStorage.getItem(EM_K)||''}catch(e){}
+  const OP=[['gmail','Gmail','no navegador'],['outlook','Outlook','no navegador'],['app','App de email','do aparelho'],['copiar',bo||su?'Copiar endereço e texto':'Copiar o endereço','para colar onde quiseres']].sort((a,b)=>(b[0]===ult)-(a[0]===ult));
+  let d=$('emSel');if(d)d.remove();document.body.insertAdjacentHTML('beforeend',`<div id="emSel" class="emSel" role="dialog" aria-modal="true" aria-labelledby="emT"><div class="emBox"><b id="emT">Enviar email</b><p>${esc(to||'sem endereço')}</p>
+    <div class="emOp">${OP.map(([k,t,s])=>`<button type="button" data-em="${k}"${k===ult?' class="ult"':''}><span>${esc(t)}</span><small>${esc(s)}</small></button>`).join('')}</div><button type="button" class="emX" data-em="x">Cancelar</button></div></div>`);
+  d=$('emSel');const fecha=()=>{d.remove();removeEventListener('keydown',esc_,true)},esc_=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();fecha()}};addEventListener('keydown',esc_,true);
+  d.addEventListener('click',async e=>{if(e.target===d)return fecha();const b=e.target.closest('[data-em]');if(!b)return;const k=b.dataset.em;if(k==='x')return fecha();
+    try{localStorage.setItem(EM_K,k)}catch(x){}
+    if(k==='copiar'){const t=[to,su&&('Assunto: '+su),bo].filter(Boolean).join('\n\n');try{await navigator.clipboard.writeText(t);say(bo||su?'Endereço e texto copiados.':'Endereço copiado.')}catch(x){say('Não foi possível copiar: '+to)}}
+    else if(k==='app')location.href=V.app;else open(V[k],'_blank','noopener');fecha()});
+  setTimeout(()=>{const f=d.querySelector('.emOp button');if(f)f.focus()},30)}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey)return;e.preventDefault();emAbrir(a.getAttribute('href'))},true);
+window.__lpEmail=emAbrir;
 /* v19: fontes e versões */
 var FONTES_REV='2026-12-28';
 var FONTES=[

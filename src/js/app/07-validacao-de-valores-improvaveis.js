@@ -50,7 +50,10 @@ async function agendar(nome,d,btn){
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cal-d]');if(b){e.preventDefault();e.stopPropagation();agendar(b.dataset.calNome,b.dataset.calD,b)}},true);
 const emailOK=t=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t||'');
 async function porEmail(x,btn){
-  const mcp=await MCP();if(!mcp){say('Ligação ao Gmail indisponível aqui. Abre a app no claude.ai com o Gmail ligado.');return}
+  const mcp=await MCP();if(!mcp){/* v67: fora do claude.ai, descarrega o PDF e abre o email já escrito para o anexares */
+    try{await getLibs();await gerarPDFCliente(x)}catch(e){say('Sem ligação para gerar o PDF.');return}const n1=String(x.nome).split(' ')[0];
+    const c=`Olá ${n1},\n\nEm anexo segue o relatório da tua avaliação física de ${dPT(x.data)}.\n\nA próxima reavaliação está prevista para ${dPT(x.reav||addDays(x.data,56))}.\n\nQualquer dúvida, fala comigo.\n\nBons treinos,\nLuís Pereira\nPersonal Trainer`;
+    emAbrir(`mailto:${emailOK(x.email)?x.email:''}?subject=${encodeURIComponent('O teu relatório de avaliação física – '+dPT(x.data))}&body=${encodeURIComponent(c)}`);say('PDF descarregado: anexa-o ao email antes de enviar.');return}
   try{await getLibs()}catch(e){say('Sem ligação para gerar o PDF.');return}
   const old=btn.textContent;btn.disabled=true;btn.textContent='A preparar…';
   try{

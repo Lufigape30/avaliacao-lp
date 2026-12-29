@@ -53,5 +53,6 @@
 52a-v65-corpo3d-dados.js
 52-v64-estudio-corporal.js
 52b-v65-corpo3d.js
+53-v67-email.js
 20-v19-fontes-e-versoes.js
 21-v28-ecra-inteiro-ajustado.js
