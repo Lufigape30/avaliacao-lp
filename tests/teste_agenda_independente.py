@@ -94,7 +94,13 @@ try:
   assert A.locator('.lv').count()==0;par('10:00');assert D()==[('Ana: Trabalho','2027-01-05T10:00')],D();assert A.locator('.lv').count()>0
   A.click('.dv:has-text("Trabalho"):not(.ro)');A.fill('#gI','11:00');A.click('#gS');A.wait_for_timeout(1500);assert D()[0][1]=='2027-01-05T11:00'
   st['rede']=False;A.click('.dv:has-text("Trabalho"):not(.ro)');A.fill('#gI','12:00');A.click('#gS');A.wait_for_timeout(1200);assert D()[0][1]=='2027-01-05T11:00';st['rede']=True;A.evaluate("dispatchEvent(new Event('online'))");A.wait_for_timeout(1500);assert D()[0][1]=='2027-01-05T12:00' and len(D())==1,D()
+  # sem internet também se marca na semana já vista, sem repetir quando a ligação volta
+  st['rede']=False;A.click('#dNovo');A.fill('#gZ','Ana trabalho sexta 9-18');A.keyboard.press('Enter');A.wait_for_timeout(1500);assert len(D())==1 and not A.is_visible('#gS'),A.inner_text('#box');st['rede']=True;A.evaluate("dispatchEvent(new Event('online'))");A.wait_for_timeout(1800);assert len(D())==2,D()
   A.click('#mPro');A.click('#tb-semana');A.wait_for_timeout(300);assert 'Ana' not in A.inner_text('#cal')
+  # um evento de vários dias aparece em todos e não se encurta na app; um compromisso de dia inteiro continua a sê-lo
+  EV['ferias']=dict(id='ferias',status='confirmed',summary='Férias',start={'date':'2027-01-05'},end={'date':'2027-01-08'},organizer={'self':True});EV['aniv1']=dict(id='aniv1',status='confirmed',summary='Aniversário',start={'date':'2027-01-09'},end={'date':'2027-01-10'},organizer={'self':True})
+  A.click('#sync');A.wait_for_timeout(1500);assert A.locator('[data-ev=ferias]').count()==3;A.click('[data-ev=ferias] >> nth=0');assert not A.locator('#fS').count();A.keyboard.press('Escape')
+  A.click('[data-ev=aniv1]');A.fill('#fO','prenda');A.click('#fS');A.wait_for_timeout(1200);assert EV['aniv1']['start'].get('date')=='2027-01-09',EV['aniv1']
   # dados próprios: só cifrados na nuvem
   A.wait_for_timeout(600);ag=[v for k,v in REG.items() if v['tipo']=='agenda'];assert ag and all(v['cifra'].startswith('v1.') and 'Carlos' not in json.dumps(v) for v in ag),REG.keys()
   assert not A.evaluate("Object.keys(localStorage).some(k=>/Carlos|Olga|rt1|rt2|sb1/.test(localStorage[k]))")
@@ -103,6 +109,7 @@ try:
   M=c.new_page();M.set_viewport_size({"width":390,"height":844});M.goto(B+'agenda/');M.wait_for_timeout(500);M.screenshot(path='/tmp/ind_m.png');assert M.evaluate("document.documentElement.scrollWidth<=innerWidth")
   # abre sem internet, depois de instalada
   c2=b.new_context(viewport={"width":1000,"height":800});W=c2.new_page();W.goto(B+'agenda/');W.wait_for_timeout(2500);W.reload();W.wait_for_timeout(1200);c2.set_offline(True);W.reload();W.wait_for_timeout(1000);assert 'Cria primeiro' in W.inner_text('#agPt')
-  assert not errs,errs
+  for q in b.contexts:q.unroute_all(behavior="ignoreErrors")
+  b.close();assert not errs,errs
   print("ok")
 finally:srv.terminate()

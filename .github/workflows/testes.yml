@@ -12,7 +12,9 @@ jobs:
           python-version: '3.12'
       - name: Instalar dependências
         run: |
-          pip install playwright pillow
+          sudo apt-get update && sudo apt-get install -y poppler-utils
+          pip install playwright pillow openpyxl
+          npm install --no-save esbuild
           python -m playwright install --with-deps chromium
       - name: Montar a app a partir dos módulos
         run: |
