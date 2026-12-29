@@ -19,10 +19,13 @@ try:
     A.goto("http://localhost:8833/index.html");A.wait_for_timeout(2500);A.click("#bDemo");A.wait_for_timeout(500);A.evaluate(DADOS);A.wait_for_timeout(800)
     # 1) a malha respeita os perímetros: cada anel tem exatamente o perímetro medido
     if not T:
-      r=A.evaluate("""(()=>{const x=__lpList().find(y=>y.nome==='Rui Teste'&&y.data==='2026-12-20'),M=__lpEC.ecMed(x),G=__lpEC.ecMalha(M),o={};
-        const per=(a,b)=>Math.PI*(3*(a+b)-Math.sqrt((3*a+b)*(a+3*b)));for(const k in G.RG)o[k]=per(G.RG[k][0].a,G.RG[k][0].b);return {o,P:M.P,est:M.est,nv:G.pos.length/3}})()""")
-      for k,v in r["o"].items(): assert abs(v-r["P"][k])/r["P"][k]<.002,(k,v,r["P"][k])
-      assert r["P"]["cintura"]==92 and r["P"]["peito"]==102 and r["est"]=={"gemeo":1} and r["nv"]<65000,r
+      r=A.evaluate("""(async()=>{await __lpEC3.pronto();const o={};for(const [n,d] of [['Rui Teste','2026-12-20'],['Rui Teste','2026-06-10'],['Eva Uma','2026-12-20']]){const x=__lpList().find(y=>y.nome===n&&y.data===d),M=__lpEC.ecMed(x),G=__lpEC3.corpo(M);
+        o[n+d]={med:G.medido,P:M.P,est:M.est,nv:G.pos.length/3,H:Math.max(...G.pos.filter((_,i)=>i%3===1))}}return o})()""")
+      for k,v in r.items():
+        for m,val in v["med"].items(): assert abs(val-v["P"][m])/v["P"][m]<.01,(k,m,val,v["P"][m])
+        assert v["nv"]<65000 and abs(v["H"]-(178 if "Rui" in k else 166))<1.5,(k,v["H"])
+      x=r["Rui Teste2026-12-20"];assert x["P"]["cintura"]==92 and x["P"]["peito"]==102 and x["est"]=={"gemeo":1},x
+      print("perímetros da figura (Rui, agora):",{k:round(v,1) for k,v in x["med"].items()})
     A.locator("#hist [data-ficha='Rui Teste']").first.click();A.wait_for_timeout(2500)
     assert A.is_visible("#ecS") and A.evaluate("!!__lpEC.EC.gl&&__lpEC.EC.on")
     px=A.evaluate("(()=>{const E=__lpEC.EC.gl,g=E.gl,cv=document.getElementById('ecCv'),d=new Uint8Array(4);let n=0;for(let i=0;i<9;i++){g.readPixels(Math.round(cv.width/2),Math.round(cv.height*(.15+i*.08)),1,1,g.RGBA,g.UNSIGNED_BYTE,d);if(d[3]>0)n++}return n})()")

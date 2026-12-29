@@ -14,7 +14,14 @@ const ecRam=(P,k)=>{const f=Math.PI*(3*(1+k)-Math.sqrt((3+k)*(1+3*k)));return [P
 function ecMed(x){if(!x||!(x.altura>100)||!(x.peso>25))return null;const s=x.sexo==='f'?'f':'m',H=+x.altura,p=x.per||{},B=EC_BASE[s];
   const real={peito:p.torax,cintura:x.cintura,anca:x.anca,braco:p.braco,coxa:p.coxa,gemeo:p.gemeo},ks=Object.keys(B).filter(k=>+real[k]>0);
   const bmi=x.peso/(H/100)**2,f=ks.length?ks.reduce((t,k)=>t+real[k]/(B[k]*H),0)/ks.length:Math.sqrt(bmi/22.5);
-  const P={},est={};for(const k in B){const v=+real[k];if(v>0)P[k]=Math.max(B[k]*H*.55,Math.min(B[k]*H*2.1,v));else{P[k]=B[k]*H*Math.max(.75,Math.min(1.6,f));est[k]=1}}
+  /* medida em falta: perímetro do corpo base à altura do cliente × fator das medidas conhecidas da mesma família
+     (membros pelos membros, tronco pelo tronco), atenuado; sem nenhuma, pelo IMC */
+  const P={},est={},S3=typeof EC3!=='undefined'&&EC3&&EC3.s[s],FAM={braco:'m',coxa:'m',gemeo:'m',peito:'t',cintura:'t',anca:'t'};
+  const fk=k=>S3?real[k]/(S3.D.E[k].P*H/S3.D.H):real[k]/(B[k]*H),med=L=>L.length?L.reduce((a,b)=>a+b,0)/L.length:null;
+  for(const k in B){const v=+real[k];if(v>0)P[k]=Math.max(B[k]*H*.55,Math.min(B[k]*H*2.1,v));else{const q=med(ks.filter(j=>FAM[j]===FAM[k]).map(fk))??med(ks.map(fk))??Math.sqrt(bmi/22.5),fe=Math.max(.75,Math.min(1.6,1+(q-1)*.85));
+    P[k]=(S3?S3.D.E[k].P*(H/S3.D.H):B[k]*H)*fe;est[k]=1}}
+  /* gémeo e coxa estimam-se melhor um pelo outro (razões médias de adultos, NHANES: gémeo ≈ 0,72 × coxa média nos homens, 0,69 nas mulheres) */
+  const rg=s==='f'?.69:.72;if(est.gemeo&&real.coxa>0)P.gemeo=real.coxa*rg;else if(est.coxa&&real.gemeo>0)P.coxa=real.gemeo/rg;
   return {s,H,peso:+x.peso,bmi,P,est,data:x.data,real}}
 const ecMix=(A,B,t)=>{if(!A||t>=1)return B;const P={};for(const k in B.P)P[k]=A.P[k]+(B.P[k]-A.P[k])*t;return {...B,H:A.H+(B.H-A.H)*t,bmi:A.bmi+(B.bmi-A.bmi)*t,P}};
 /* ---------- malha ---------- */
@@ -63,10 +70,10 @@ function ecNormais(p,ix){const n=new Float32Array(p.length);for(let i=0;i<ix.len
   for(let i=0;i<n.length;i+=3){const l=Math.hypot(n[i],n[i+1],n[i+2])||1;n[i]/=l;n[i+1]/=l;n[i+2]/=l}return n}
 const ecAnel=(r,e,n=64)=>{const L=[];for(let k=0;k<=n;k++){const th=k/n*Math.PI*2;L.push(r.c.map((q,z)=>q+(r.u[z]*r.a*Math.cos(th)+r.v[z]*r.b*Math.sin(th))*(e||1)))}return L};
 /* ---------- WebGL ---------- */
-const EC_VS='attribute vec3 p;attribute vec3 n;uniform mat4 M,V;varying vec3 vN,vW;void main(){vec4 w=M*vec4(p,1.);vW=w.xyz;vN=mat3(M)*n;gl_Position=V*w;}';
-const EC_FS='precision mediump float;varying vec3 vN,vW;uniform vec3 cam,ouro;uniform float H,scan,claro;void main(){vec3 N=normalize(vN),Vd=normalize(cam-vW);float fr=pow(1.-abs(dot(N,Vd)),2.3);'+
+const EC_VS='attribute vec3 p;attribute vec3 n;attribute float r;uniform mat4 M,V;varying vec3 vN,vW;varying float vR;void main(){vec4 w=M*vec4(p,1.);vW=w.xyz;vN=mat3(M)*n;vR=r;gl_Position=V*w;}';
+const EC_FS='precision mediump float;varying vec3 vN,vW;varying float vR;uniform vec3 cam,ouro;uniform float H,scan,claro;void main(){vec3 N=normalize(vN),Vd=normalize(cam-vW);float fr=pow(1.-abs(dot(N,Vd)),2.3);'+
  'float di=abs(dot(N,normalize(vec3(-.35,.6,.75))));float st=H*.024;float d=abs(fract(vW.y/st)-.5)*st;float ln=1.-smoothstep(.09,.2,d);float sc=exp(-pow((vW.y-scan)/(H*.012),2.));'+
- 'vec3 base=mix(vec3(.07,.062,.052),vec3(.16,.14,.12),claro)+vec3(.11,.092,.066)*di;gl_FragColor=vec4(base+ouro*(fr*1.1+ln*.06+sc*.5),1.);}';
+ 'vec3 base=mix(vec3(.07,.062,.052),vec3(.16,.14,.12),claro)+vec3(.11,.092,.066)*di;vec3 pele=base+ouro*(fr*1.1+ln*.035+sc*.5);vec3 tec=vec3(.05,.045,.04)+vec3(.075,.066,.056)*di+ouro*(fr*.7+sc*.3);gl_FragColor=vec4(mix(pele,tec,clamp(vR,0.,1.)),1.);}';
 const EC_LVS='attribute vec3 p;uniform mat4 M,V;void main(){gl_Position=V*(M*vec4(p,1.));}',EC_LFS='precision mediump float;uniform vec4 cor;void main(){gl_FragColor=cor;}';
 function ecProg(gl,vs,fs){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,vs));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(P);return gl.getProgramParameter(P,gl.LINK_STATUS)?P:null}
 const m4={per:(f,a,n,x)=>{const t=1/Math.tan(f/2);return [t/a,0,0,0,0,t,0,0,0,0,(x+n)/(n-x),-1,0,0,2*x*n/(n-x),0]},
@@ -77,16 +84,19 @@ const m4={per:(f,a,n,x)=>{const t=1/Math.tan(f/2);return [t/a,0,0,0,0,t,0,0,0,0,
   ap:(m,v)=>{const x=v[0],y=v[1],z=v[2],w=m[3]*x+m[7]*y+m[11]*z+m[15];return [(m[0]*x+m[4]*y+m[8]*z+m[12])/w,(m[1]*x+m[5]*y+m[9]*z+m[13])/w,w]}};
 function ecGL(cv){const gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true,preserveDrawingBuffer:true});if(!gl)return null;
   const P=ecProg(gl,EC_VS,EC_FS),L=ecProg(gl,EC_LVS,EC_LFS);if(!P||!L)return null;
-  return {gl,P,L,b:{p:gl.createBuffer(),n:gl.createBuffer(),i:gl.createBuffer(),g:gl.createBuffer(),r:gl.createBuffer(),gA:gl.createBuffer()},nI:0,nG:0,nGA:0}}
-function ecCarregar(){const E=EC.gl;if(!E)return;const {gl,b}=E,M=EC.M=ecMalha(ecMix(EC.A,EC.B,EC.t));
-  gl.bindBuffer(gl.ARRAY_BUFFER,b.p);gl.bufferData(gl.ARRAY_BUFFER,M.pos,gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ARRAY_BUFFER,b.n);gl.bufferData(gl.ARRAY_BUFFER,M.nor,gl.DYNAMIC_DRAW);
+  return {gl,P,L,b:{ro:gl.createBuffer(),p:gl.createBuffer(),n:gl.createBuffer(),i:gl.createBuffer(),g:gl.createBuffer(),r:gl.createBuffer(),gA:gl.createBuffer()},nI:0,nG:0,nGA:0}}
+function ecCarregar(){const E=EC.gl;if(!E)return;const {gl,b}=E,mx=ecMix(EC.A,EC.B,EC.t);let M=EC3?ec3Corpo(mx):null;
+  if(!M){const V=ecMalha(mx);M={...V,roupa:new Float32Array(V.pos.length/3),RG:Object.fromEntries(Object.entries(V.RG).map(([k,R])=>[k,R.map(r=>ecAnel(r,1.018))]))}}
+  EC.M=M;gl.bindBuffer(gl.ARRAY_BUFFER,b.p);gl.bufferData(gl.ARRAY_BUFFER,M.pos,gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ARRAY_BUFFER,b.n);gl.bufferData(gl.ARRAY_BUFFER,M.nor,gl.DYNAMIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER,b.ro);gl.bufferData(gl.ARRAY_BUFFER,M.roupa,gl.DYNAMIC_DRAW);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,M.idx,gl.DYNAMIC_DRAW);E.nI=M.idx.length;
   const seg=L=>{const o=[];for(let i=0;i<L.length-1;i++)o.push(...L[i],...L[i+1]);return o};
-  const rg=[];EC.ordem=[];for(const k in M.RG)M.RG[k].forEach(r=>{EC.ordem.push(k);rg.push(seg(ecAnel(r,1.018)))});E.anS=rg.map(a=>a.length/3);
+  const rg=[];EC.ordem=[];for(const k in M.RG)M.RG[k].forEach(L=>{EC.ordem.push(k);rg.push(seg(L))});E.anS=rg.map(a=>a.length/3);
   gl.bindBuffer(gl.ARRAY_BUFFER,b.r);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(rg.flat()),gl.DYNAMIC_DRAW);
-  /* "antes": silhueta em linhas finas da primeira avaliação escolhida */
-  if(EC.A&&EC.MA!==EC.A){EC.MA=EC.A;const G=ecMalha(EC.A),f=G.fan.filter((_,i)=>i%2===0).flatMap(seg);gl.bindBuffer(gl.ARRAY_BUFFER,b.gA);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(f),gl.STATIC_DRAW);E.nGA=f.length/3}}
-function ecFrame(ts){EC.raf=0;const cv=$('ecCv'),E=EC.gl;if(!cv||!E||!EC.on)return;const {gl,P,L,b}=E,dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,Hc=cv.clientHeight;
+  /* "antes": silhueta em linhas finas da avaliação escolhida para comparar */
+  if(EC.A&&EC.MA!==EC.A){EC.MA=EC.A;let f;if(EC3){const G=ec3Corpo(EC.A);f=G?ec3Silhueta(G):new Float32Array(0)}else{const G=ecMalha(EC.A);f=new Float32Array(G.fan.filter((_,i)=>i%2===0).flatMap(seg))}
+    gl.bindBuffer(gl.ARRAY_BUFFER,b.gA);gl.bufferData(gl.ARRAY_BUFFER,f,gl.STATIC_DRAW);E.nGA=f.length/3}}
+function ecFrame(ts){EC.raf=0;const cv=$('ecCv'),E=EC.gl;if(!cv||!E||!EC.on||!EC.M)return;const {gl,P,L,b}=E,dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,Hc=cv.clientHeight;
   if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(Hc*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(Hc*dpr)}
   const dt=Math.min(.05,(ts-(EC.ult||ts))/1000);EC.ult=ts;
   if(EC.alvo!=null){let d=EC.alvo-EC.ang;d=Math.atan2(Math.sin(d),Math.cos(d));EC.ang+=d*Math.min(1,dt*6);if(Math.abs(d)<.002){EC.ang=EC.alvo;EC.alvo=null}}else if(EC.auto&&!EC.arr)EC.ang+=dt*.42;
@@ -96,7 +106,7 @@ function ecFrame(ts){EC.raf=0;const cv=$('ecCv'),E=EC.gl;if(!cv||!E||!EC.on)retu
   gl.useProgram(P);const u=n=>gl.getUniformLocation(P,n);gl.uniformMatrix4fv(u('M'),false,Mm);gl.uniformMatrix4fv(u('V'),false,V);gl.uniform3fv(u('cam'),cam);gl.uniform3fv(u('ouro'),[.86,.68,.4]);
   gl.uniform1f(u('H'),H);gl.uniform1f(u('scan'),EC.mov?((ts/1000)%6)/6*H*1.25-H*.1:-999);gl.uniform1f(u('claro'),claro);
   const at=(prog,nm,buf,sz)=>{const l=gl.getAttribLocation(prog,nm);if(l<0)return;gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,sz,gl.FLOAT,false,0,0)};
-  at(P,'p',b.p,3);at(P,'n',b.n,3);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.i);gl.drawElements(gl.TRIANGLES,E.nI,gl.UNSIGNED_SHORT,0);gl.disableVertexAttribArray(gl.getAttribLocation(P,'n'));
+  at(P,'p',b.p,3);at(P,'n',b.n,3);at(P,'r',b.ro,1);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.i);gl.drawElements(gl.TRIANGLES,E.nI,gl.UNSIGNED_SHORT,0);gl.disableVertexAttribArray(gl.getAttribLocation(P,'n'));gl.disableVertexAttribArray(gl.getAttribLocation(P,'r'));
   gl.useProgram(L);const ul=n=>gl.getUniformLocation(L,n);gl.uniformMatrix4fv(ul('M'),false,Mm);gl.uniformMatrix4fv(ul('V'),false,V);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
   if(EC.A&&E.nGA&&EC.t>.02){gl.disable(gl.DEPTH_TEST);gl.uniform4fv(ul('cor'),[.92,.9,.86,.11*Math.min(1,EC.t*1.5)]);at(L,'p',b.gA,3);gl.drawArrays(gl.LINES,0,E.nGA);gl.enable(gl.DEPTH_TEST)}
   at(L,'p',b.r,3);let o=0;E.anS.forEach((n,i)=>{const k=EC.ordem[i],h=EC.hi===k,es=EC.estAtual&&EC.estAtual[k];gl.uniform4fv(ul('cor'),es?[.75,.73,.7,h?.9:.55]:[1,.84,.52,h?1:.85]);gl.drawArrays(gl.LINES,o,n);o+=n});
@@ -105,10 +115,10 @@ const ecPedir=()=>{if(!EC.raf&&EC.on)EC.raf=requestAnimationFrame(ecFrame)};
 /* etiquetas que acompanham a rotação: tronco à direita, membros (o do lado esquerdo do ecrã) à esquerda */
 function ecRotulos(W,H){const c=$('ecLb');if(!c)return;const dpr=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
   const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);if(W<300)return;const MV=m4.mul(EC.V,EC.Mm),sc=p=>{const q=m4.ap(MV,p);return [(q[0]+1)/2*W,(1-q[1])/2*H]};
-  const ponto=(r,lado)=>{let best=null;const cw=[...EC.cam];for(let k=0;k<48;k++){const th=k/48*Math.PI*2,p=r.c.map((q,z)=>q+(r.u[z]*r.a*Math.cos(th)+r.v[z]*r.b*Math.sin(th))*1.02);
-      const nw=r.u.map((q,z)=>q*Math.cos(th)/r.a+r.v[z]*Math.sin(th)/r.b),rx=m4.rotY(EC.ang),nr=[rx[0]*nw[0]+rx[8]*nw[2],nw[1],rx[2]*nw[0]+rx[10]*nw[2]],pr=[rx[0]*p[0]+rx[8]*p[2],p[1],rx[2]*p[0]+rx[10]*p[2]];
-      if(nr[0]*(cw[0]-pr[0])+nr[1]*(cw[1]-pr[1])+nr[2]*(cw[2]-pr[2])<0)continue;const s=sc(p);if(!best||(lado<0?s[0]<best[0]:s[0]>best[0]))best=s}return best};
-  const col=(ks,lado)=>{const L=[];ks.forEach(k=>{const rr=EC.M.RG[k];if(!rr)return;let r=rr[0];if(rr.length>1){const a=sc(rr[0].c),b=sc(rr[1].c);r=(lado<0?a[0]<=b[0]:a[0]>=b[0])?rr[0]:rr[1]}const p=ponto(r,lado);if(p)L.push({k,p,y:p[1]})});
+  const rx=m4.rotY(EC.ang),rot=p=>[rx[0]*p[0]+rx[8]*p[2],p[1],rx[2]*p[0]+rx[10]*p[2]],cen=L=>{const c=[0,0,0];L.forEach(p=>{c[0]+=p[0];c[1]+=p[1];c[2]+=p[2]});return c.map(q=>q/L.length)};
+  const ponto=(L,lado)=>{let best=null;const c=cen(L),cw=EC.cam;for(let k=0;k<L.length;k++){const p=L[k],nr=rot([p[0]-c[0],p[1]-c[1],p[2]-c[2]]),pr=rot(p);
+      if(nr[0]*(cw[0]-pr[0])+nr[1]*(cw[1]-pr[1])+nr[2]*(cw[2]-pr[2])<0)continue;const s2=sc(p);if(!best||(lado<0?s2[0]<best[0]:s2[0]>best[0]))best=s2}return best};
+  const col=(ks,lado)=>{const L=[];ks.forEach(k=>{const rr=EC.M.RG[k];if(!rr)return;let r=rr[0];if(rr.length>1){const a=sc(cen(rr[0])),b=sc(cen(rr[1]));r=(lado<0?a[0]<=b[0]:a[0]>=b[0])?rr[0]:rr[1]}const p=ponto(r,lado);if(p)L.push({k,p,y:p[1]})});
     L.sort((a,b)=>a.y-b.y);for(let i=1;i<L.length;i++)L[i].y=Math.max(L[i].y,L[i-1].y+40);for(let i=L.length-2;i>=0;i--)L[i].y=Math.min(L[i].y,L[i+1].y-40);
     const bx=lado<0?14:W-14;L.forEach(l=>{const h=EC.hi===l.k,es=EC.estAtual&&EC.estAtual[l.k],g=es?'rgba(200,195,186,':'rgba(231,206,151,';
       x.strokeStyle=g+(h?'.95)':'.55)');x.lineWidth=1;x.beginPath();x.moveTo(l.p[0],l.p[1]);const mx=bx+(lado<0?118:-118);x.lineTo(mx,l.y);x.lineTo(bx+(lado<0?0:0),l.y);x.stroke();
@@ -134,12 +144,13 @@ function ecValores(){const B=EC.B,A=EC.A,M=ecMix(A,B,EC.t);EC.vals=M.P;EC.estAtu
     if(v)v.innerHTML=`${f1(M.P[k])}<em> cm</em>`;if(i)i.textContent=B.est[k]?'estimada':d!=null&&EC.t>.98?(Math.abs(d)<.05?'igual':`${d>0?'+':'−'}${f1(Math.abs(d))} cm`):'';}}
 function ecMontar(R){ecParar();const L=ecLista(R),cv=$('ecCv');if(!L.length||!cv)return;EC.L=L;EC.B=ecMed(L.at(-1));EC.A=L.length>1?ecMed(L[0]):null;EC.MA=null;EC.t=1;EC.hi=null;
   EC.mov=!matchMedia('(prefers-reduced-motion: reduce)').matches;EC.auto=EC.mov;EC.ang=.35;EC.alvo=null;
-  EC.gl=ecGL(cv);if(!EC.gl){$('ecNo').hidden=false;cv.hidden=true;return}EC.on=true;ecValores();ecCarregar();
+  EC.gl=ecGL(cv);if(!EC.gl){$('ecNo').hidden=false;cv.hidden=true;return}EC.on=true;ecValores();
+  const gl0=EC.gl;ec3Pronto().then(()=>{if(EC.gl!==gl0)return;EC.B=ecMed(L.at(-1));const sel=$('ecDe');EC.A=L.length>1?ecMed(L[sel?+sel.value:0]):null;EC.MA=null;ecValores();ecCarregar();ecPedir()});
   const S=$('ecS');S.querySelector('[data-ec-vw=r]').setAttribute('aria-pressed',EC.auto);
   S.addEventListener('click',e=>{const v=e.target.closest('[data-ec-vw]');if(v){const m=v.dataset.ecVw;S.querySelectorAll('[data-ec-vw]').forEach(b=>b.setAttribute('aria-pressed',b===v&&m==='r'?!EC.auto:false));
       if(m==='r'){EC.auto=!EC.auto;v.setAttribute('aria-pressed',EC.auto);EC.alvo=null}else{EC.auto=false;EC.alvo=m==='f'?0:Math.PI/2}EC.ult=0;ecPedir();return}
     const p=e.target.closest('[data-ec-k]');if(p){EC.hi=EC.hi===p.dataset.ecK?null:p.dataset.ecK;S.querySelectorAll('[data-ec-k]').forEach(b=>b.classList.toggle('on',b.dataset.ecK===EC.hi));ecPedir()}});
-  const T=$('ecT');if(T){const pinta=()=>T.style.setProperty('--p',T.value+'%');pinta();T.oninput=()=>{EC.t=T.value/100;pinta();ecValores();ecCarregar();ecPedir()};
+  const T=$('ecT');if(T){const pinta=()=>T.style.setProperty('--p',T.value+'%');pinta();T.oninput=()=>{EC.t=T.value/100;pinta();ecValores();if(!EC.pend){EC.pend=1;requestAnimationFrame(()=>{EC.pend=0;ecCarregar();ecPedir()})}};
     $('ecDe').onchange=e=>{EC.A=ecMed(EC.L[+e.target.value]);EC.MA=null;ecValores();ecCarregar();ecPedir()}}
   const st=$('ecSt');st.addEventListener('pointerdown',e=>{EC.arr={x:e.clientX,a:EC.ang};EC.alvo=null;st.setPointerCapture(e.pointerId);ecPedir()});
   st.addEventListener('pointermove',e=>{if(EC.arr){EC.ang=EC.arr.a+(e.clientX-EC.arr.x)*.012;ecPedir()}});
