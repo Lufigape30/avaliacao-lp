@@ -43,4 +43,16 @@ const ruido=gen=>(q,o)=>gen(q,o).map(p=>({...p,x:p.x+rnd()*4/W,y:p.y+rnd()*4/H})
 let fp=0,fn=0;for(let k=0;k<sd;k++){const a=O.resultado(correr('frente',ruido(frente),{}).s,correr('lado',ruido(lado),{}).s);if(a.A.some(z=>z.lvl>0)){fp++;console.log("  FP:",a.A.filter(z=>z.lvl>0).map(z=>z.id+"="+z.val+" cert"+z.cert).join(" "))}
   const b=O.resultado(correr('frente',ruido(frente),{valgo:25}).s,correr('lado',ruido(lado),{tronco:22}).s);if(g(b,'valgo').lvl<1||g(b,'tronco').lvl<1)fn++}
 ok(fp===0&&fn===0,`com ruído: ${fp} falsos positivos e ${fn} falhas em ${sd} sessões`);
+// 8) v69: agachamento real a 2–3 m: a cabeça e os ombros descem com a anca, de frente as coxas tapam a anca (confiança baixa),
+//    de lado o tronco inclina e os ombros afastam-se (parece outra vista). Tem de contar as 5, sem "perdi-te de vista".
+const longe=(lm,f=.72)=>lm.map(p=>({...p,x:.5+(p.x-.5)*f,y:.62+(p.y-.62)*f}));
+const frReal=(q,o)=>{const lm=frente(q,o),dy=q*0.42*460;[0,11,12,13,14,15,16].forEach(i=>lm[i]={...lm[i],y:lm[i].y+dy*.95/H});if(q>.6){[23,24].forEach(i=>lm[i]={...lm[i],visibility:.2});[11,12].forEach(i=>lm[i]={...lm[i],visibility:.3})}return longe(lm)};
+const ldReal=(q,o)=>{const lm=lado(q,o);lm[12]={...lm[12],x:lm[11].x-60/W*(1+q),visibility:.35};return longe(lm,.75)};
+F=correr('frente',frReal,{});L=correr('lado',ldReal,{tronco:24});
+ok(F.s.reps.length===5&&!F.ev.includes('perdida'),`real de frente: ${F.s.reps.length} repetições, eventos ${F.ev.join(',')}`);
+ok(L.s.reps.length===5&&!L.ev.includes('perdida'),`real de lado: ${L.s.reps.length} repetições, eventos ${L.ev.join(',')}`);
+// e se sair mesmo do ecrã a meio, perde-se (não inventa repetições)
+const s5=new O.Sessao('frente');let ev5=[],t5=0;const f5=q=>{const o=s5.passo(frente(q,{}),W,H,t5);t5+=33;if(o.evt)ev5.push(o.evt)};for(let i=0;i<60;i++)f5(0);for(let i=0;i<40;i++)f5(Math.sin(Math.PI*i/90)**2);
+for(let i=0;i<60;i++){const lm=frente(.5,{});[25,26,27,28].forEach(k=>lm[k]={...lm[k],visibility:.05});const o=s5.passo(lm,W,H,t5);t5+=33;if(o.evt)ev5.push(o.evt)}
+ok(ev5.includes('perdida')&&s5.reps.length===0,'sai do ecrã a meio: perde a repetição ('+ev5.join(',')+')');
 console.log(falhas?`${falhas} falha(s)`:'tudo certo');process.exit(falhas?1:0)

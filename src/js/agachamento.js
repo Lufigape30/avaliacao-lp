@@ -47,7 +47,13 @@ const ang=(a,b,c)=>{const u=[a.x-b.x,a.y-b.y],v=[c.x-b.x,c.y-b.y],d=Math.hypot(.
 const vert=(a,b)=>Math.atan2(Math.abs(b.x-a.x),Math.abs(b.y-a.y))*R2D;   // ângulo de a→b com a vertical
 const VIS_F=[11,12,23,24,25,26,27,28],VIS_L={E:[11,23,25,27,29,31],D:[12,24,26,28,30,32]};
 /* qualidade do enquadramento, e que vista é */
-function qualidade(lm,w,h){if(!lm)return {ok:false,msg:'Não te vejo: põe o corpo inteiro no ecrã.'};const P=mk(lm,w,h);
+function qualidade(lm,w,h,B){if(!lm)return {ok:false,msg:'Não te vejo: põe o corpo inteiro no ecrã.'};const P=mk(lm,w,h);
+  /* v69: depois de calibrar, durante as repetições, a regra é outra. Em baixo no agachamento a cabeça desce (a pessoa parece
+     "mais pequena"), o tronco inclina (de lado parece mudar de vista) e, de frente, as coxas tapam a anca (a confiança do
+     detetor nesses pontos cai). Nada disso é perder a pessoa: só conta como perdida se deixar de ver joelhos e tornozelos
+     do lado que interessa, ou se os pés saírem do ecrã. A vista fica a da calibração. */
+  if(B){const ks=B.vista==='lado'?(B.ladoS==='E'?[25,27]:[26,28]):[25,26,27,28],fora=[27,28].some(i=>lm[i].y>.995||lm[i].x<.005||lm[i].x>.995),mv=Math.min(...ks.map(i=>lm[i].visibility==null?1:lm[i].visibility));
+    return fora||mv<.25?{ok:false,vista:B.vista,ladoS:B.ladoS,msg:fora?'Mostra o corpo todo, da cabeça aos pés.':'Não vejo bem as pernas.'}:{ok:true,vista:B.vista,ladoS:B.ladoS}}
   const fora=[0,27,28].some(i=>lm[i].y<.01||lm[i].y>.99||lm[i].x<.01||lm[i].x>.99),alt=(Math.max(lm[27].y,lm[28].y)-lm[0].y);
   const sW=Math.abs(P(11).x-P(12).x),tr=Math.abs((P(23).y+P(24).y)/2-(P(11).y+P(12).y)/2)||1,r=sW/tr;
   const vista=r>.42?'frente':r<.28?'lado':'?';
@@ -77,16 +83,16 @@ function medir(lm,w,h,vista,ladoS,B){const P=mk(lm,w,h),M={};
 
 /* ---------- sessão: repetições a partir da descida da anca ---------- */
 function Sessao(vista){this.vista=vista;this.st='prep';this.okDesde=0;this.buf=[];this.B=null;this.reps=[];this.cur=null;this.ultMsg='';this.rasas=0}
-Sessao.prototype.passo=function(lm,w,h,t){const Q=qualidade(lm,w,h),out={Q,evt:null,msg:Q.msg||'',d:0,M:null};
+Sessao.prototype.passo=function(lm,w,h,t){const Q=qualidade(lm,w,h,this.st==='reps'?this.B:null),out={Q,evt:null,msg:Q.msg||'',d:0,M:null};
   if(Q.ok&&Q.vista!==this.vista&&Q.vista!=='?'){out.msg=this.vista==='frente'?'Vira-te de frente para a câmara.':'Vira-te de lado para a câmara.';if(this.cur){this.cur=null;out.evt='perdida'}return out}
-  if(!Q.ok){if(this.cur&&t-this.cur.ult>600){this.cur=null;out.evt='perdida'}if(this.st==='prep')this.okDesde=0;return out}
+  if(!Q.ok){if(this.cur&&t-this.cur.ult>1500){this.cur=null;out.evt='perdida'}if(this.st==='prep')this.okDesde=0;return out}
   const ladoS=this.B?this.B.ladoS:Q.ladoS,M=medir(lm,w,h,this.vista,ladoS,this.B);out.M=M;
   if(this.st==='prep'){if(!M.bracos){this.okDesde=0;out.msg='Estica os braços por cima da cabeça.';this.buf=[];return out}
     if(!this.okDesde)this.okDesde=t;this.buf.push({t,M,lm});this.buf=this.buf.filter(b=>t-b.t<1500);
     const ys=this.buf.map(b=>b.M.hipY),leg=lm=>(Math.max(lm[27].y,lm[28].y)-((lm[23].y+lm[24].y)/2))*h;
     const my=ys.reduce((a,b)=>a+b,0)/ys.length,sdv=Math.sqrt(ys.reduce((a,b)=>a+(b-my)**2,0)/ys.length);
     if(t-this.okDesde>=1200&&ys.length>=6&&sdv<.015*leg(lm)){
-      this.B={fE:med(this.buf.map(b=>b.M.fE)),fD:med(this.buf.map(b=>b.M.fD)),hipY:med(ys),leg:med(this.buf.map(b=>leg(b.lm))),ladoS:Q.ladoS,s:med(this.buf.map(b=>b.M.s)),pE:med(this.buf.map(b=>b.M.pE)),pD:med(this.buf.map(b=>b.M.pD)),calc:med(this.buf.map(b=>b.M.calc)),braco:med(this.buf.map(b=>b.M.braco))};
+      this.B={vista:this.vista,fE:med(this.buf.map(b=>b.M.fE)),fD:med(this.buf.map(b=>b.M.fD)),hipY:med(ys),leg:med(this.buf.map(b=>leg(b.lm))),ladoS:Q.ladoS,s:med(this.buf.map(b=>b.M.s)),pE:med(this.buf.map(b=>b.M.pE)),pD:med(this.buf.map(b=>b.M.pD)),calc:med(this.buf.map(b=>b.M.calc)),braco:med(this.buf.map(b=>b.M.braco))};
       this.st='reps';out.evt='pronto';out.msg='Pronto. Faz 5 agachamentos, devagar.'}
     else out.msg='Fica quieto um instante, com os braços em cima…';return out}
   if(this.st!=='reps')return out;
