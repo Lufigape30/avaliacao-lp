@@ -75,8 +75,8 @@ $('vCli').addEventListener('click',async e=>{const b=e.target.closest('[data-ent
 // “Tratado”: esconde os mesmos sinais até mudarem
 {const _ps=pulsoSinais;pulsoSinais=function(c){const Z=_ps(c),h=ENT.ok&&ENT.ok[c.k];if(h&&h===Z.S.map(s=>s.t+s.txt).join('|'))Z.S=[];return Z}}
 
-async function pulsoEnviar(c){if(precisaNuvem())return;const hab=c.x.meta&&c.x.meta.hab||'';
-  const L=await novoConvite('pulso',{nome:c.pn,k:c.k,hab},7);if(!L)return;
+async function pulsoEnviar(c){if(precisaNuvem())return;const hab=c.x.meta&&c.x.meta.hab||'',mm=c.x.sexo==='f'&&c.x.cons&&c.x.cons.mul&&c.x.mul,mul=mm?(mm.fase==='reg'||mm.fase==='irr'&&!mm.meno?'ciclo':mm.meno?'meno':''):'';
+  const L=await novoConvite('pulso',{nome:c.pn,k:c.k,hab,mul},7);if(!L)return;
   ENT.env.push({id:L.token,k:c.k,nome:c.nome,enviado:Date.now(),expira:L.exp,upd:Date.now()});await entGravar(true);acesso('Enviou pulso',c.nome);
   painelLink('Pulso · '+c.nome,'Seis perguntas rápidas no telemóvel do cliente (cerca de 20 segundos): energia, sono, stress, dores, o hábito combinado e a confiança para continuar. Válido 7 dias, uso único e encriptado.',L.link,
     `Olá ${c.pn}! Como estão a correr estas semanas? Responde a 6 perguntas rápidas (20 segundos) para eu ajustar o teu treino. — Luís`,c.x.tel)}
@@ -89,7 +89,7 @@ function pulsoHist(c){const P=ENT.resp.filter(z=>z.k===c.k&&!z.del).sort((a,b)=>
   <p class="rgN">Escala de 1 a 5 em que 5 é sempre o melhor (mais energia, melhor sono, menos stress, menos dores). Inspirado no índice de Hooper (Hooper &amp; Mackinnon, 1995).</p><div class="mbtns"><button class="pri" data-x>Fechar</button></div>`;$('setModal').classList.add('on')}
 function pulsoReceber(x,quando){const e=ENT.env.find(z=>z.id===x.tok),k=x.k||(e&&e.k);if(!k)return null;const c=clientesAtivos().find(z=>z.k===k),nome=(c&&c.nome)||(e&&e.nome)||x.nome;
   const ok=v=>{v=+v;return isFinite(v)?v:null};
-  ENT.resp.push({id:'p'+rndU(6),k,nome,data:new Date(quando).toISOString().slice(0,10),en:ok(x.en),so:ok(x.so),st:ok(x.st),dor:ok(x.dor),dorTxt:String(x.dorTxt||'').slice(0,200),hab:x.hab==null||x.hab===''?null:ok(x.hab),conf:ok(x.conf),nota:String(x.nota||'').slice(0,500),tok:x.tok,upd:Date.now()});
+  ENT.resp.push({id:'p'+rndU(6),k,nome,data:new Date(quando).toISOString().slice(0,10),en:ok(x.en),so:ok(x.so),st:ok(x.st),dor:ok(x.dor),dorTxt:String(x.dorTxt||'').slice(0,200),hab:x.hab==null||x.hab===''?null:ok(x.hab),conf:ok(x.conf),nota:String(x.nota||'').slice(0,500),msin:x.msin==null?null:ok(x.msin),mvaso:x.mvaso==null?null:ok(x.mvaso),mdum:/^\d{4}-\d{2}-\d{2}$/.test(x.mdum||'')?x.mdum:null,tok:x.tok,upd:Date.now()});
   if(e){e.resp=quando;e.upd=Date.now()}acesso('Recebeu pulso',nome);return nome}
 
 /* ---------- receber tudo o que chega pelos convites ---------- */

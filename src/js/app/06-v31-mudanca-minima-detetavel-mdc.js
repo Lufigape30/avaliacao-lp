@@ -277,6 +277,7 @@ async function gerarPDF(x,ret){
   try{ohsPDFTec(x,H,P,T)}catch(e){}
   try{cmPDFTec(x,H,P,T)}catch(e){}
   try{sarcPDFTec(x,H,P,T)}catch(e){}
+  try{mulPDFTec(x,H,P,T)}catch(e){}
   try{smPDFTec(x,P)}catch(e){}
   if(x.fotos&&Object.keys(x.fotos).length)P(`Fotografias de progresso registadas (${Object.keys(x.fotos).length}), com autorização do cliente; não incluídas neste relatório por privacidade.`,{fs:8.5,c:[90,90,90]});
   if(x.obs){H('Observações do avaliador');P(x.obs);y+=2}
@@ -384,6 +385,7 @@ async function gerarPDFCliente(x,ret){
       didParseCell:d=>{if(d.section==='body'&&d.column.index===2){const k=lin[d.row.index][2];if(k)d.cell.styles.textColor=AMIG[k][1]}}});
     y=doc.lastAutoTable.finalY+6}
   try{compPDFCli(x,{doc,H,P,room,M,CW,get y(){return y},set y(v){y=v}})}catch(e){}
+  try{mulPDFCli(x,{doc,H,P,room,M,CW,get y(){return y},set y(v){y=v}})}catch(e){}
   // radar
   {const cs=x.testes&&x.testes.cats||[];if(cs.length>=3){room(84);H('O teu perfil de aptidão');room(70);const cx=M+38,cy=y+32,R0=26,nn=cs.length;
     const pt=(i,v)=>{const a=-Math.PI/2+2*Math.PI*i/nn,rr=R0*v/5;return[cx+rr*Math.cos(a),cy+rr*Math.sin(a)]};

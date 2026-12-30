@@ -84,6 +84,8 @@ try:
   # ---------- pulso ----------
   A.click("#tCl");A.wait_for_timeout(600);print("entre:",A.inner_text("#entWrap")[:300].replace("\n"," | "))
   A.locator("#entWrap").screenshot(path="/tmp/ent0.png")
+  # v68: cliente com dados do ciclo autorizados → o pulso pergunta pelo ciclo
+  A.evaluate("(()=>{const x=__lpList().filter(x=>x.nome==='Rui Costa').at(-1);x.sexo='f';x.cons=Object.assign(x.cons||{},{mul:true});x.mul={fase:'reg',lab:'Ciclos regulares',al:[],tr:[],sint:{dor:1}}})()")
   A.click("[data-ent=env]");A.wait_for_timeout(1500);plink=A.input_value(".lnkT");print("pulso link:",plink[:70],"| wa:",A.get_attribute(".lnkA a.btnL","href")[:45])
   cC=b.new_context(viewport={"width":390,"height":844},has_touch=True);cC.route("https://muhrztjesbjvwcnhidcy.supabase.co/**",sb)
   C=cC.new_page();C.on("pageerror",lambda e:errs.append("C:"+str(e)))
@@ -91,12 +93,17 @@ try:
   C.click("#bNext");print("valida:",C.inner_text("#err"))
   for k,v in [("en",2),("so",2),("st",3),("dor",2)]:C.click(f"input[name={k}][value='{v}'] >> xpath=..")
   print("onde visível:",C.is_visible("#dorW"));C.fill("#dorTxt","joelho direito")
+  assert C.is_visible("#mdum") and C.query_selector("input[name=msin]"),"pergunta do ciclo no pulso"
+  C.click("input[name=msin][value='2'] >> xpath=..");C.fill("#mdum","2026-12-10")
   C.click("input[name=hab][value='0'] >> xpath=..");C.click("input[name=conf][value='4'] >> xpath=..");C.fill("#nota","Semana difícil no trabalho")
   C.screenshot(path="/tmp/pulso2.png",full_page=True);C.click("#bNext");C.wait_for_timeout(2500);print("cliente fim:",C.inner_text("#app")[-140:].replace("\n"," "))
   A.evaluate("document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'))");A.evaluate("sincronizar()");A.wait_for_timeout(3500)
   print("msg:",A.inner_text("#msg"));t=A.inner_text("#entWrap");print("atenção:",t[:600].replace("\n"," | "))
   assert "Confiança para continuar: 4/10" in t and "joelho direito" in t
   A.locator("#entWrap").screenshot(path="/tmp/ent1.png")
+  A.locator("#hist [data-ficha='Rui Costa']").first.click();A.wait_for_timeout(1500);mc=A.inner_text(".mulC");print("ciclo na ficha:",mc[:200].replace("\n"," | "))
+  assert "Ciclos regulares" in mc and "pulso" in mc.lower() and "Sintomas do ciclo" in mc,mc
+  A.click("[data-fi-x]");A.wait_for_timeout(300)
   A.click("[data-ent=hist]");A.wait_for_timeout(400);print("hist:",A.inner_text("#setBox")[:200].replace("\n"," | "));A.locator("#setBox").screenshot(path="/tmp/ent_hist.png")
   A.evaluate("document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'))")
   print("__entre encriptado:","Rui" not in json.dumps(DB.get('__entre',{})) and bool(DB.get('__entre')))

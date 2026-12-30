@@ -1,6 +1,10 @@
 /* v19: fontes e versões */
 var FONTES_REV='2026-12-28';
 var FONTES=[
+ ['Ciclo e menopausa','Fases da vida reprodutiva (STRAW+10): transição precoce, tardia e pós-menopausa','Harlow SD et al. · Menopause / J Clin Endocrinol Metab','2012','https://doi.org/10.1097/gme.0b013e31824d8f40'],
+ ['Ciclo e menopausa','Desempenho ao longo do ciclo menstrual: efeito trivial e individual','McNulty KL et al. · Sports Medicine','2020','https://doi.org/10.1007/s40279-020-01319-3'],
+ ['Ciclo e menopausa','Consenso do COI sobre défice energético relativo no desporto (REDs)','Mountjoy M et al. · Br J Sports Med','2023','https://doi.org/10.1136/bjsports-2023-106994'],
+ ['Ciclo e menopausa','Treino de força intenso e impacto na pós-menopausa com massa óssea baixa (LIFTMOR)','Watson SL et al. · J Bone Miner Res','2018','https://doi.org/10.1002/jbmr.3284'],
  ['Figura 3D','Corpo humano base, alvos de género e pesos do esqueleto (MakeHuman), domínio público (CC0); deformado na app pelas medidas do cliente','MakeHuman Community · Data Collection AB','2020','https://github.com/makehumancommunity/makehuman'],
  ['Sarcopenia','Sarcopenia: revised European consensus on definition and diagnosis (EWGSOP2)','Cruz-Jentoft et al., Age Ageing 48(1):16–31','2019','https://doi.org/10.1093/ageing/afy169'],
  ['Sarcopenia','SARC-F: a simple questionnaire to rapidly diagnose sarcopenia','Malmstrom & Morley, J Am Med Dir Assoc 14(8):531–532','2013','https://doi.org/10.1016/j.jamda.2013.05.018'],
