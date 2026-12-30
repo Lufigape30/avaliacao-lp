@@ -29,7 +29,7 @@ function gmSVG(id){const g=GM[id],d=g.d,f=sexo()==='f',G='var(--gold,#c9a96e)';l
 function gmGrupo(id){const per=['altura','cintura','anca','per_braco','per_torax','per_coxa','per_gemeo'];if(per.includes(id))return per;return sites().map(p=>'p_'+p).filter(k=>GM[k])}
 function gmAbrir(id){const g=GM[id];if(!g)return;const L=gmGrupo(id),i=L.indexOf(id),pr=g.d.t==='prega',dw=pr&&met()==='dw'&&g.dw;
   $('setBox').innerHTML=`<div class="gm"><span class="lvl">COMO MEDIR</span><h3 id="setT">${esc(g.nome)}</h3>
-   <div class="gmG"><div class="gmV">${gmSVG(id)}<small>${g.v==='c'?'Vista de costas':g.d.lat?'De frente · o local fica de lado':'Vista de frente'}${g.d.t!=='alt'?' · lado direito do cliente':''}</small></div>
+   <div class="gmG"><div class="gmV">${gmSVG(id)}<small>${g.v==='c'?'Vista de costas':g.d.lat?'Vista de lado · linha axilar média':'Vista de frente'}${g.d.t!=='alt'?' · lado direito do cliente':''}</small></div>
     <div class="gmT"><p class="gmI">${esc(g.ins)}</p><ol>${g.p.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${dw?`<p class="gmDw">${esc(g.dw)}</p>`:''}
      <p class="gmE"><b>Erro comum:</b> ${esc(g.e)}</p>${pr?`<details class="gmTec"><summary>Técnica das pregas</summary><ol>${GM_TEC.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></details>`:''}<p class="gmS">Protocolo: ${esc(g.s)}</p></div></div>
    <div class="mbtns gmN">${L.length>1?`<button type="button" data-gmv="${L[(i-1+L.length)%L.length]}" aria-label="Anterior">‹ ${esc(GM[L[(i-1+L.length)%L.length]].nome)}</button>`:''}<button type="button" class="pri" data-x>Medir</button>${L.length>1?`<button type="button" data-gmv="${L[(i+1)%L.length]}" aria-label="Seguinte">${esc(GM[L[(i+1)%L.length]].nome)} ›</button>`:''}</div></div>`;

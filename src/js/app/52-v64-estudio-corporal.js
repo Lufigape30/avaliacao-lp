@@ -71,9 +71,13 @@ function ecNormais(p,ix){const n=new Float32Array(p.length);for(let i=0;i<ix.len
 const ecAnel=(r,e,n=64)=>{const L=[];for(let k=0;k<=n;k++){const th=k/n*Math.PI*2;L.push(r.c.map((q,z)=>q+(r.u[z]*r.a*Math.cos(th)+r.v[z]*r.b*Math.sin(th))*(e||1)))}return L};
 /* ---------- WebGL ---------- */
 const EC_VS='attribute vec3 p;attribute vec3 n;attribute float r;uniform mat4 M,V;varying vec3 vN,vW;varying float vR;void main(){vec4 w=M*vec4(p,1.);vW=w.xyz;vN=mat3(M)*n;vR=r;gl_Position=V*w;}';
-const EC_FS='precision mediump float;varying vec3 vN,vW;varying float vR;uniform vec3 cam,ouro;uniform float H,scan,claro;void main(){vec3 N=normalize(vN),Vd=normalize(cam-vW);float fr=pow(1.-abs(dot(N,Vd)),2.3);'+
+const EC_FS='precision mediump float;varying vec3 vN,vW;varying float vR;uniform vec3 cam,ouro;uniform float H,scan,claro;uniform vec4 faixa;void main(){vec3 N=normalize(vN),Vd=normalize(cam-vW);float fr=pow(1.-abs(dot(N,Vd)),2.3);'+
  'float di=abs(dot(N,normalize(vec3(-.35,.6,.75))));float st=H*.024;float d=abs(fract(vW.y/st)-.5)*st;float ln=1.-smoothstep(.09,.2,d);float sc=exp(-pow((vW.y-scan)/(H*.012),2.));'+
- 'vec3 base=mix(vec3(.07,.062,.052),vec3(.16,.14,.12),claro)+vec3(.11,.092,.066)*di;vec3 pele=base+ouro*(fr*1.1+ln*.035+sc*.5);vec3 tec=vec3(.05,.045,.04)+vec3(.075,.066,.056)*di+ouro*(fr*.7+sc*.3);gl_FragColor=vec4(mix(pele,tec,clamp(vR,0.,1.)),1.);}';
+ /* v71: roupa por altura (orlas direitas) com costura; claro>1 = versão porcelana para fundos claros */
+ 'float pc=clamp(claro-1.,0.,1.),e=H*.0025,y=vW.y,el=clamp(vR,0.,1.);float b1=smoothstep(faixa.x-e,faixa.x+e,y)*(1.-smoothstep(faixa.y-e,faixa.y+e,y)),b2=smoothstep(faixa.z-e,faixa.z+e,y)*(1.-smoothstep(faixa.w-e,faixa.w+e,y));float rp=el*max(b1,b2);'+
+ 'float w=H*.0022;float cs=el*(exp(-pow((y-faixa.x)/w,2.))+exp(-pow((y-faixa.y)/w,2.))+exp(-pow((y-faixa.z)/w,2.))+exp(-pow((y-faixa.w)/w,2.)));'+
+ 'vec3 base=mix(mix(vec3(.07,.062,.052),vec3(.16,.14,.12),min(claro,1.)),vec3(.72,.67,.6),pc)+vec3(.11,.092,.066)*di*(1.+pc);vec3 pele=base+ouro*(fr*mix(1.1,.5,pc)+ln*.035+sc*.5);'+
+ 'vec3 tec=mix(vec3(.05,.045,.04),vec3(.3,.27,.23),pc)+vec3(.075,.066,.056)*di*(1.+pc)+ouro*(fr*.7+sc*.3);gl_FragColor=vec4(mix(pele,tec,rp)+ouro*min(cs,1.)*.35,1.);}';
 const EC_LVS='attribute vec3 p;uniform mat4 M,V;void main(){gl_Position=V*(M*vec4(p,1.));}',EC_LFS='precision mediump float;uniform vec4 cor;void main(){gl_FragColor=cor;}';
 function ecProg(gl,vs,fs){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,vs));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(P);return gl.getProgramParameter(P,gl.LINK_STATUS)?P:null}
 const m4={per:(f,a,n,x)=>{const t=1/Math.tan(f/2);return [t/a,0,0,0,0,t,0,0,0,0,(x+n)/(n-x),-1,0,0,2*x*n/(n-x),0]},
@@ -88,7 +92,7 @@ function ecGL(cv){const gl=cv.getContext('webgl',{antialias:true,alpha:true,prem
 function ecCarregar(){const E=EC.gl;if(!E)return;const {gl,b}=E,mx=ecMix(EC.A,EC.B,EC.t);let M=null;try{M=EC3?ec3Corpo(mx):null}catch(e){console.warn('figura 3D',e);M=null}
   if(!M){const V=ecMalha(mx);M={...V,roupa:new Float32Array(V.pos.length/3),RG:Object.fromEntries(Object.entries(V.RG).map(([k,R])=>[k,R.map(r=>ecAnel(r,1.018))]))}}
   EC.M=M;gl.bindBuffer(gl.ARRAY_BUFFER,b.p);gl.bufferData(gl.ARRAY_BUFFER,M.pos,gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ARRAY_BUFFER,b.n);gl.bufferData(gl.ARRAY_BUFFER,M.nor,gl.DYNAMIC_DRAW);
-  gl.bindBuffer(gl.ARRAY_BUFFER,b.ro);gl.bufferData(gl.ARRAY_BUFFER,M.roupa,gl.DYNAMIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER,b.ro);gl.bufferData(gl.ARRAY_BUFFER,M.roupa,gl.DYNAMIC_DRAW);EC.faixa=M.faixa||[0,0,0,0];
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,M.idx,gl.DYNAMIC_DRAW);E.nI=M.idx.length;
   const seg=L=>{const o=[];for(let i=0;i<L.length-1;i++)o.push(...L[i],...L[i+1]);return o};
   const rg=[];EC.ordem=[];for(const k in M.RG)M.RG[k].forEach(L=>{EC.ordem.push(k);rg.push(seg(L))});E.anS=rg.map(a=>a.length/3);
@@ -104,7 +108,7 @@ function ecFrame(ts){EC.raf=0;const cv=$('ecCv'),E=EC.gl;if(!cv||!E||!EC.on||!EC
   EC.V=V;EC.Mm=Mm;EC.cam=cam;const claro=document.documentElement.dataset.tema==='claro'?1:0;
   gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);
   gl.useProgram(P);const u=n=>gl.getUniformLocation(P,n);gl.uniformMatrix4fv(u('M'),false,Mm);gl.uniformMatrix4fv(u('V'),false,V);gl.uniform3fv(u('cam'),cam);gl.uniform3fv(u('ouro'),[.86,.68,.4]);
-  gl.uniform1f(u('H'),H);gl.uniform1f(u('scan'),EC.mov?((ts/1000)%6)/6*H*1.25-H*.1:-999);gl.uniform1f(u('claro'),claro);
+  gl.uniform1f(u('H'),H);gl.uniform1f(u('scan'),EC.mov?((ts/1000)%6)/6*H*1.25-H*.1:-999);gl.uniform1f(u('claro'),claro);gl.uniform4fv(u('faixa'),EC.faixa||[0,0,0,0]);
   const at=(prog,nm,buf,sz)=>{const l=gl.getAttribLocation(prog,nm);if(l<0)return;gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,sz,gl.FLOAT,false,0,0)};
   at(P,'p',b.p,3);at(P,'n',b.n,3);at(P,'r',b.ro,1);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.i);gl.drawElements(gl.TRIANGLES,E.nI,gl.UNSIGNED_SHORT,0);gl.disableVertexAttribArray(gl.getAttribLocation(P,'n'));gl.disableVertexAttribArray(gl.getAttribLocation(P,'r'));
   gl.useProgram(L);const ul=n=>gl.getUniformLocation(L,n);gl.uniformMatrix4fv(ul('M'),false,Mm);gl.uniformMatrix4fv(ul('V'),false,V);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
@@ -178,4 +182,4 @@ function ecFortesHTML(u){const {F,M}=ecFortes(u);if(!F.length&&!M.length)return 
    <p class="fiNota">Comparado com as tabelas de referência que a avaliação usa (ACSM, OMS, ESH…). Nada aqui é diagnóstico.</p></section>`}
 /* fechar a ficha liberta o 3D */
 {const _ff=fecharFicha;fecharFicha=function(){ecParar();return _ff.apply(this,arguments)}}
-window.__lpEC={EC,ecMed,ecMalha,ecRam,ecFortes};
+window.__lpEC={EC,ecMed,ecMalha,ecRam,ecFortes,sh:{EC_VS,EC_FS,EC_LVS,EC_LFS}};

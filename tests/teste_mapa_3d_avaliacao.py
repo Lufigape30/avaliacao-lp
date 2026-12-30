@@ -32,7 +32,8 @@ try:
     else:
       A.locator("#bodyWrap").screenshot(path=f"/tmp/bm3_{W}.png");assert A.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),"transbordo"
     # sem altura: mapa de sempre
-    pinta(A,{"altura":None});A.wait_for_timeout(500);assert A.query_selector("#bodyMap svg.body") and not A.query_selector("#bodyMap .bm3"),"sem altura volta ao mapa 2D"
+    pinta(A,{"altura":None});A.wait_for_timeout(700);assert A.query_selector("#bodyMap .bm3C") and not A.query_selector("#bodyMap svg.body"),"sem altura continua 3D"
+    assert "proporções de referência" in A.inner_text("#bm3N"),A.inner_text("#bm3N")
     pinta(A,{"altura":176});A.wait_for_timeout(900);assert A.query_selector("#bodyMap .bm3C"),"volta à figura"
     # tema claro: o palco continua escuro e legível
     A.evaluate("document.documentElement.dataset.tema='claro'");A.wait_for_timeout(200)

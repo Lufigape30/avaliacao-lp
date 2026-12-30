@@ -15,7 +15,7 @@ try:
     # 1) guia: cintura → anca, com figura e passos
     A.evaluate("document.querySelector('.gmB[data-gm=cintura]').click()");A.wait_for_timeout(300)
     t=A.inner_text("#setBox");assert "COMO MEDIR" in t.upper() and "Cintura" in t and "última costela" in t and "Erro comum" in t,t
-    assert A.locator("#setBox svg.gmF path").count()>=2;A.screenshot(path=f"/tmp/gm_{W}.png")
+    A.wait_for_selector("#setBox img.gmF3, #setBox svg.gmF");assert A.locator("#setBox img.gmF3").count()==1 or A.locator("#setBox svg.gmF path").count()>=2;A.screenshot(path=f"/tmp/gm_{W}.png")
     A.click("#setBox [data-gmv=anca]");A.wait_for_timeout(200);assert "maior circunferência dos glúteos" in A.inner_text("#setBox")
     A.click("#setBox .gmN .pri");A.wait_for_timeout(200);assert not A.evaluate("setModal.classList.contains('on')")
     # pregas: subescapular de costas; suprailíaca com a nota de Durnin-Womersley
