@@ -7,7 +7,7 @@
    duas avaliações. Por baixo: pontos fortes e pontos a melhorar, a partir das mesmas tabelas que a avaliação usa. */
 const EC={on:false,raf:0,ang:.35,alvo:null,auto:true,t:1,hi:null,A:null,B:null,M:null,gl:null,arr:null,vis:true,io:null,ul:0};
 const EC_BASE={m:{peito:.56,cintura:.48,anca:.56,braco:.175,coxa:.31,gemeo:.21},f:{peito:.535,cintura:.43,anca:.58,braco:.165,coxa:.325,gemeo:.205}};
-const EC_NOME={peito:'Peito',cintura:'Cintura',anca:'Anca',braco:'Braço',coxa:'Coxa',gemeo:'Gémeo'};
+const EC_NOME={peito:'Tórax',cintura:'Cintura',anca:'Anca',braco:'Braço',coxa:'Coxa',gemeo:'Gémeo'};
 const EC_TRONCO=['peito','cintura','anca'],EC_MEMB=['braco','coxa','gemeo'];
 /* perímetro → semi-eixos (a lateral, b profundidade = k·a), pela inversa exata da fórmula de Ramanujan */
 const ecRam=(P,k)=>{const f=Math.PI*(3*(1+k)-Math.sqrt((3+k)*(1+3*k)));return [P/f,P/f*k]};
