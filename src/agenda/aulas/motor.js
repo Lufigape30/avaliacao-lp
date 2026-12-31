@@ -84,10 +84,12 @@ function conferir(p,h){const A=[],s=total(p),D=p.dur*60,P=p.blocos.filter(b=>b.t
   if(p.modo!=='bike'&&p.modo!=='core'){const L=P.flatMap(b=>b.ex.map(i=>({x:X[i],q:b.voltas}))).filter(z=>z.x),c=f=>L.filter(z=>f(z.x)).reduce((n,z)=>n+z.q,0),e=c(x=>x.p==='em'||x.p==='ho'),u=c(x=>x.p==='pu');if(e>=4&&u*3<=e)A.push({n:'warn',t:'Muito mais empurrar do que puxar. Junta uma remada para equilibrar os ombros.'});
     const j=c(x=>x.imp===2),t=c(()=>1);if(t&&j/t>.4)A.push({n:'warn',t:'Mais de 4 em cada 10 exercícios têm saltos. Tem as versões sem salto prontas.'});
     P.forEach(b=>{let n=0;b.ex.forEach((i,k)=>{if(k&&X[i]&&X[b.ex[k-1]]&&X[i].chao!==X[b.ex[k-1]].chao)n++});if(n>=3&&b.t!=='est')A.push({n:'warn',t:`${b.n}: muito sobe e desce do chão. Junta os exercícios de chão no fim.`,ac:'chao',b:p.blocos.indexOf(b)})})}
-  if(h&&h.length){const u=h[0],a=new Set(P.flatMap(b=>b.ex)),n=[...a].filter(i=>u.ex.includes(i)).length;if(p.modo!=='bike'&&a.size&&n/a.size>=.5)A.push({n:'warn',t:`${n} dos ${a.size} exercícios são iguais aos da última vez (${u.d.slice(8)}/${u.d.slice(5,7)}).`,ac:'outra'});if(u.rpe>=9)A.push({n:'warn',t:'Da última vez marcaste esta aula como demasiado pesada. Pondera baixar o esforço.'})}
+  if(h&&h.length){const u=h[0],a=new Set(P.flatMap(b=>b.ex)),n=[...a].filter(i=>u.ex.includes(i)).length;if(p.modo!=='bike'&&a.size&&n/a.size>=.5)A.push({n:'warn',t:`${n} dos ${a.size} exercícios são iguais aos da última vez (${u.d.slice(8)}/${u.d.slice(5,7)}).`,ac:'outra'});}
   return A}
 /* recência: 1 = ontem, a desaparecer em 4 semanas; só conta a mesma aula */
 function recencia(H,aula,hoje){const r={};H.filter(h=>h.a===aula).forEach(h=>{const d=(new Date(hoje+'T12:00')-new Date(h.d+'T12:00'))/864e5;if(d<0||d>28)return;h.ex.forEach(i=>r[i]=Math.max(r[i]||0,1-d/28))});return r}
+/* esforço da próxima aula a partir do que registou: baixa logo à primeira aula pesada demais; só sobe depois de duas leves seguidas ao mesmo nível */
+function sugere(H,aula,hoje){const O=['suave','media','forte'],L=H.filter(h=>h.a===aula&&h.rpe&&(new Date(hoje+'T12:00')-new Date(h.d+'T12:00'))/864e5<=42).sort((a,b)=>b.em-a.em),u=L[0],v=L[1];if(!u)return null;const k=O.indexOf(u.e),b={de:u.e||'',d:u.d,em:u.em,rpe:u.rpe};if(u.rpe>=9)return{...b,para:k>0?O[k-1]:''};if(u.rpe<=4&&v&&v.rpe<=4&&v.e===u.e&&k>=0&&k<2)return{...b,para:O[k+1]};return null}
 /* ---------- coreografias ----------
    Lê as linhas (texto com posição) do documento do lançamento. Nada disto sai do aparelho. */
 const TT=/^\d{1,2}:\d{2}$/,seg=t=>{const[a,b]=t.split(':');return +a*60+ +b},NOTA=/^(op[cç][oõ]es|t[eé]cnica|considera|indica[cç]|nota|usa esta|release|deixar sempre|o desafio|✓)/i;
@@ -121,5 +123,5 @@ function texto(s){const F=[];let f=null;String(s||'').split(/\r?\n/).forEach(l=>
 /* a música certa para cada faixa, pelo nome do ficheiro */
 const pal=s=>norm(s).replace(/\.(mp3|m4a|aac|wav|ogg|flac)$/,'').replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(w=>w.length>1&&!['feat','ft','remix','version','radio','edit','the','copia','tabata'].includes(w));
 function casar(F,nomes){const o={};const S=[];F.forEach((f,i)=>nomes.forEach((n,j)=>{const a=new Set(pal(n)),mu=pal(f.mus),ti=pal(f.tipo),q=mu.length?mu.filter(w=>a.has(w)).length/mu.length:0,k=ti.length?ti.filter(w=>a.has(w)).length/ti.length:0,num=norm(n).match(/^\s*(\d{1,2}\s?[a-d]?)\b/),z=num&&num[1].replace(' ','')===norm(f.n)?.35:0,p=q*1.2+k*.5+z;if(p>=.6&&(!mu.length||q>=.34))S.push([p,i,j])}));S.sort((a,b)=>b[0]-a[0]);S.forEach(([,i,j])=>{if(o[i]===undefined)o[i]=j});return o}
-window.AG_MOTOR={AULAS,FOCO,ESF,MODO,qual,ehCoreo,durDe,gerar,ajustar,total,segB,nVolta,linha,encurtar,trocas,serve,material,conferir,recencia,musDe,paginas,formatos,texto,tempos,rever,casar,norm};
+window.AG_MOTOR={AULAS,FOCO,ESF,MODO,qual,ehCoreo,durDe,gerar,ajustar,total,segB,nVolta,linha,encurtar,trocas,serve,material,conferir,recencia,sugere,musDe,paginas,formatos,texto,tempos,rever,casar,norm};
 })();
