@@ -19,7 +19,11 @@ PORTA='''<div id="agPorta" hidden><canvas id="agAro" aria-hidden="true"></canvas
 @media (orientation:landscape) and (max-height:600px){#agPorta{grid-template-columns:minmax(0,1fr) 230px;align-content:center;padding:10px 6vw}#agAro{left:50%;right:auto;top:50%;width:36vw;height:92vh;transform:translate(-50%,-50%)}.apT{display:none}.apO{font-size:40px}.apX{font-size:14px}.apK{gap:4px 16px;grid-template-columns:repeat(3,48px)}.apK button{width:48px;height:48px;font-size:20px}#agPf{gap:6px}#agPin{height:38px}}
 </style>'''
 PORTA2='''<div id="dPorta"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#cdb07a" stroke-width="3.2"><path d="M14 10V90H48M28 10V76H48"/><path d="M54 50V10H72a28 28 0 0 1 0 56H66V90M66 50V24h6a13 13 0 0 1 0 26H54V90"/></g></svg><h1 id="dPt">A abrir…</h1><p id="dPs" role="status"></p><button class="b pri" id="dPb" hidden>Tentar outra vez</button></div><style>#dPorta[hidden]{display:none}#dPorta{position:fixed;inset:0;z-index:90;background:radial-gradient(90% 70% at 50% 0,#24201a,#0b0b0c 70%);color:#f2eee6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}#dPorta h1{font-family:var(--serif);font-weight:500;font-size:36px}#dPorta p{color:#b9b2a5;max-width:380px}#dPorta svg{width:76px}</style>'''
-CSP="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://muhrztjesbjvwcnhidcy.supabase.co https://www.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"
+CSP="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://muhrztjesbjvwcnhidcy.supabase.co https://www.googleapis.com; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
+def AULAS():
+    # preparador de aulas: só na versão instalável
+    L=lambda f:open(os.path.join(SRC,'aulas',f),encoding='utf-8').read()
+    return '<style>'+L('aulas.css')+'</style>\n'+''.join('<script>'+L(f)+'</script>\n' for f in('exercicios.js','motor.js','aulas.js'))
 def gerar(OUT,par=False):
     if not par:gerar(os.path.join(OUT,'dois'),True)
     os.makedirs(OUT,exist_ok=True);s=open(os.path.join(SRC,'index.html'),encoding='utf-8').read()
@@ -35,7 +39,7 @@ def gerar(OUT,par=False):
     r('<title>Agenda LP</title>',f'<title>Agenda LP</title>\n<meta http-equiv="Content-Security-Policy" content="{CSP.replace(' https://www.googleapis.com','') if par else CSP}">\n<meta name="referrer" content="no-referrer">\n<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#0d0d0e">\n<link rel="apple-touch-icon" href="icon-192.png">\n<style>{ff.replace('FTS','../../fonts' if par else '../fonts')}</style>')
     cof=open(os.path.join(RAIZ,'src','js','cofre.js'),encoding='utf-8').read();loc=open(os.path.join(SRC,'local.js'),encoding='utf-8').read()+'</script>\n<script>'+open(os.path.join(SRC,'entrada.js'),encoding='utf-8').read()
     if par:s=s.replace('<title>Agenda LP</title>','<title>A dois</title>');r('<body>\n','<body class="dois so2">\n'+PORTA2+'\n<script>'+open(os.path.join(SRC,'par.js'),encoding='utf-8').read()+'</script>\n')
-    else:r('<body>\n','<body>\n'+PORTA+'\n<script>'+cof+'</script>\n<script>'+loc+'</script>\n')
+    else:r('<body>\n','<body>\n'+PORTA+'\n<script>'+cof+'</script>\n<script>'+loc+'</script>\n'+AULAS())
     r('href="https://lufigape30.github.io/avaliacao-lp/"','href="../"');s=s.replace('Instalar no PC','Instalar')
     open(OUT+'/index.html','w',encoding='utf-8').write(s)
     if not par:shutil.copytree(os.path.join(SRC,'ocr'),OUT+'/ocr',dirs_exist_ok=True)
