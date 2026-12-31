@@ -81,7 +81,7 @@ try:
   C.locator("#sig").scroll_into_view_if_needed();C.wait_for_timeout(300);bx=C.locator("#sig").bounding_box();C.mouse.move(bx["x"]+30,bx["y"]+60);C.mouse.down();C.mouse.move(bx["x"]+250,bx["y"]+90,steps=8);C.mouse.up()
   C.screenshot(path="/tmp/cli5.png",full_page=True)
   C.click("#bNext");C.wait_for_timeout(2500);print("cliente:",C.inner_text("#app")[-120:].replace("\n"," "));C.screenshot(path="/tmp/cli6.png")
-  assert "Marta" not in json.dumps(PRE)
+  assert "Marta" not in json.dumps(PRE);CIF=PRE[-1]["cifra"]
   C.goto("about:blank");C.goto(link.replace("http://localhost:8792/",BASE));C.wait_for_timeout(1200);print("reutilizar link:",C.inner_text("h1"))
   # ---- Luís recebe ----
   A.evaluate("document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'))");A.evaluate("sincronizar()");A.wait_for_timeout(3000)
@@ -99,5 +99,9 @@ try:
   C.goto("about:blank");C.goto(rlink.replace("http://localhost:8792/",BASE));C.wait_for_timeout(1500);rev_h1=C.inner_text("h1");print("após revogar:",rev_h1)
   # lembrete
   A.evaluate("document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'))");A.click("[data-lemb]");A.wait_for_timeout(400);print("lembrete wa:",A.get_attribute("#lbWa","href")[:60]);A.locator("#setBox").screenshot(path="/tmp/lembrete.png")
+  # v75: QR no início da avaliação: chega, avisa e, se já é cliente, completa com os dados fixos
+  A.evaluate("document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'))");A.click("#tHj");A.wait_for_timeout(300);A.click("[data-hj=nova]");A.wait_for_timeout(500);A.fill("#nome","Marta");A.click("[data-fxc=qr]");A.wait_for_timeout(1200);assert A.locator("#setBox svg.qr").count()==1 and "À espera" in A.inner_text("#fxEs");A.click("#setBox [data-x]")
+  PRE.append({'id':99,'cifra':CIF,'criado':datetime.datetime.now(datetime.timezone.utc).isoformat()});A.wait_for_timeout(5500);assert "já respondeu" in A.inner_text("#setBox"),A.inner_text("#setBox");A.click("#setBox .pri");A.wait_for_timeout(1200)
+  assert A.input_value("#nome")=="Marta Sousa" and A.input_value("#altura")=="165" and A.is_checked("#q6") and "Respondido pelo cliente" in A.inner_text("#fxQ") and not PRE
   print("ERRS",errs);assert not errs;assert "resultados" in rel_h1 and "indisponível" in rev_h1
 finally: srv.kill()

@@ -7,7 +7,7 @@ try:
   b=p.chromium.launch();pg=b.new_page(viewport={"width":1440,"height":900});errs=[];pg.on("pageerror",lambda e:errs.append(str(e)))
   pg.add_init_script("sessionStorage.setItem('lp-unlocked','1');localStorage.setItem('lp-cockpit','0');localStorage.setItem('lp-intro-modo','nunca');localStorage.setItem('lp-modo','full')")
   pg.goto("http://localhost:8795/index.html");pg.wait_for_timeout(2000)
-  pg.fill("#nome","Ana Silva");pg.check("#sx_f",force=True);pg.fill("#altura","165");pg.fill("#peso","70");pg.wait_for_timeout(300)
+  pg.fill("#nome","Ana Silva");pg.click("label:has(#sx_f)");assert pg.is_checked("#sx_f");pg.fill("#altura","165");pg.fill("#peso","70");pg.wait_for_timeout(300)
   # PDF
   pg.set_input_files("#fImp",FICH+"/inbody.pdf");pg.wait_for_function("setModal.classList.contains('on')&&(document.getElementById('ex_peso')||{}).value&&(document.querySelector('.exV img')||{}).naturalWidth>100",timeout=60000);pg.wait_for_timeout(700)
   vals=pg.evaluate("['data','aparelho','peso','mg','mgKg','mm','smm','aguaL','visc','tmb'].map(k=>k+'='+(document.getElementById('ex_'+k)||{}).value).join(' ')");print("PDF:",vals)

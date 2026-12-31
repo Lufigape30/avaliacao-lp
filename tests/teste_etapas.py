@@ -36,7 +36,7 @@ try:
     seg();assert at()=="sec-ant";ok();A.fill("#peso","60");A.fill("#altura","165");A.fill("#cintura","70");seg();assert at()=="sec-comp";ok()
     v=A.evaluate("[...document.querySelectorAll('#pregas [data-p]')].filter(e=>e.offsetParent).map(e=>e.dataset.p)");assert v==['tricipite','suprailiaca','coxa'],v     # só as pregas do protocolo
     for k in v:A.fill("#p_"+k,"15")
-    seg();assert at()=="testes";ok();assert A.is_visible("#t_flex") and not A.is_visible("#t_tug");A.click("#testes .maisB");assert A.is_visible("#d_tug");A.fill("#t_flex","12");seg();assert at()=="sec-fim",(at(),msg());ok()
+    seg();assert at()=="testes";ok();assert A.locator("#tests details.test:visible").count()==1 and not A.is_visible("#t_tug");A.click("[data-fx=flex]");assert A.is_visible("#t_flex");A.click("#testes .maisB");assert A.is_visible("#d_tug");A.fill("#t_flex","12");seg();assert at()=="sec-fim",(at(),msg());ok()
     f=A.inner_text("#fimF");assert "consentimento" in f and "PAR-Q" not in f and not A.is_visible("#bSeg")
     A.click("#fimF [data-irs=consent]");A.wait_for_timeout(300);assert at()=="consent"
     A.click("label:has(#cs_dados)");A.click("label:has(#cs_verdade)");(A.click("#cpcAlt") if A.is_visible("#cpcAlt") else None);A.locator("#sig").scroll_into_view_if_needed();bx=A.locator("#sig").bounding_box();A.mouse.move(bx["x"]+30,bx["y"]+60);A.mouse.down();A.mouse.move(bx["x"]+200,bx["y"]+80,steps=6);A.mouse.up();seg();assert at()=="sec-vida",msg();ok()

@@ -7,7 +7,7 @@ setInterval(()=>{const g=$('lpGate');if(!TPsec||document.hidden||(g&&!g.hidden)|
 const tpZero=()=>{TPO={};TPsec='';TPult=0};
 {const a=limparTudo;limparTudo=function(){const r=a();tpZero();return r}}
 LP.on('registo:aberto',()=>tpZero());
-addEventListener('lp-saved',()=>{const t=Object.values(TPO).reduce((a,b)=>a+b,0);if(t>=120)try{localStorage.setItem(TPK,JSON.stringify([...tpLer(),{d:today(),s:TPO}].slice(-60)))}catch(e){}tpZero()});
+addEventListener('lp-saved',()=>{const t=Object.values(TPO).reduce((a,b)=>a+b,0);if(t>=120)try{localStorage.setItem(TPK,JSON.stringify([...tpLer(),{d:today(),s:TPO}].slice(-60)))}catch(e){}if(t>=120)try{FX.tp={...TPO}}catch(e){}tpZero()});
 const persistir=async()=>{try{if(!navigator.storage||!navigator.storage.persist)return null;return await navigator.storage.persisted()||await navigator.storage.persist()}catch(e){return null}};
 addEventListener('lp-desbloqueado',()=>{persistir()});
 const mediana=L=>{const s=[...L].sort((a,b)=>a-b),m=s.length>>1;return s.length?s.length%2?s[m]:(s[m-1]+s[m])/2:0},minS=s=>s<60?`${Math.round(s)} s`:`${Math.floor(s/60)} min${Math.round(s%60)?` ${Math.round(s%60)} s`:''}`;

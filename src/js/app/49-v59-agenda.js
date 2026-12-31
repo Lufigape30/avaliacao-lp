@@ -6,7 +6,7 @@ const AGENDA_URL=/(^|\.)claude/.test(location.hostname)||!SB.disponivel()?'https
 const agNorm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
 function agLer(){const h=location.hash||'';if(!h.startsWith('#agenda='))return null;history.replaceState(history.state,'',location.pathname+location.search);
   try{const b=h.slice(8,60000).replace(/-/g,'+').replace(/_/g,'/'),o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))));
-    if(!o||!['aval','ficha','sessoes'].includes(o.t))return null;const nome=v=>typeof v==='string'?v.trim().slice(0,80):'';
+    if(!o||!['aval','ficha','sessoes','pre'].includes(o.t))return null;const nome=v=>typeof v==='string'?v.trim().slice(0,80):'';
     if(o.t!=='sessoes')return nome(o.n)?{t:o.t,n:nome(o.n)}:null;
     const s=(Array.isArray(o.s)?o.s:[]).slice(0,120).filter(z=>Array.isArray(z)&&nome(z[0])&&/^\d{4}-\d\d-\d\d$/.test(z[1])&&/^([01]\d|2[0-3]):[0-5]\d$/.test(z[2])).map(z=>({n:nome(z[0]),d:z[1],h:z[2],m:Math.min(300,Math.max(10,Math.round(+z[3])||60)),e:['feita','falta','desmarcou'].includes(z[4])?z[4]:'marcada'}));
     return s.length?{t:'sessoes',s}:null}catch(e){return null}}
@@ -16,7 +16,7 @@ function agNomes(n){const k=agNorm(n),N=[...new Map([...LIST.filter(x=>x.origem!
 const agUlt=n=>LIST.filter(x=>x.origem!=='pc'&&agNorm(x.nome)===agNorm(n)).sort((a,b)=>a.data<b.data?1:-1)[0];
 function agCaixa(tit,txt,bts){$('setBox').innerHTML=`<span class="lvl">AGENDA LP</span><h3 id="setT">${esc(tit)}</h3>${txt}<div class="mbtns">${bts.map((b,i)=>`<button type="button" data-ag="${i}"${b[2]?' class="pri"':''}>${esc(b[0])}</button>`).join('')}</div>`;$('setModal').classList.add('on');
   $('setBox').querySelectorAll('[data-ag]').forEach(b=>b.onclick=()=>{$('setModal').classList.remove('on');bts[+b.dataset.ag][1]()})}
-function agAbre(t,n){const u=agUlt(n);if(t==='ficha'){if(u){view('cli');abrirFicha(u.nome);return}const p=ptL().find(p=>agNorm(p.nome)===agNorm(n));if(p){view('pt');setTimeout(()=>{PTF.tab='res';ptDetalhe(p.k)},300);return}
+function agAbre(t,n){const u=agUlt(n);if(t==='pre'){abrirPreNovo(u?u.nome:n,u&&u.tel||'');return}if(t==='ficha'){if(u){view('cli');abrirFicha(u.nome);return}const p=ptL().find(p=>agNorm(p.nome)===agNorm(n));if(p){view('pt');setTimeout(()=>{PTF.tab='res';ptDetalhe(p.k)},300);return}
     agCaixa(`${n} ainda não está nesta app`,'<p>Não há avaliações nem Sala PT com este nome.</p>',[['Fechar',()=>{}],['Fazer a 1.ª avaliação',()=>agAbre('aval',n),1]]);return}
   if(u)reavaliar(u);else{limparTudo();view('av');$('nome').value=n;$('nome').dispatchEvent(new Event('input',{bubbles:true}));say(`Primeira avaliação de ${n}.`)}scrollTo(0,0)}
 function agPessoa(t,n){const q=agNomes(n);if(q.igual||!q.perto.length)return agAbre(t,q.igual||n);

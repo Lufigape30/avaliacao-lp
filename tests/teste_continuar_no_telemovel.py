@@ -77,7 +77,7 @@ try:
   assert T.evaluate("!document.getElementById('posW')||!document.getElementById('posW').offsetParent"),"a grelha postural continua só no PC"
   print("telemóvel:",T.inner_text("#compBar").replace("\n"," | "),"| secções visíveis:",T.evaluate("[...document.querySelectorAll('main section.card')].filter(s=>s.offsetParent).map(s=>s.id).join(',')"),"| gate:",T.is_visible("#lpGate"))
   T.screenshot(path="/tmp/comp_tel1.png")
-  ids=T.evaluate("[...document.querySelectorAll('#testes input[type=number]')].filter(e=>e.offsetParent).map(e=>e.id)");print("campos de testes visíveis:",ids)
+  ids=T.evaluate("[...document.querySelectorAll('#testes input[type=number]')].filter(e=>e.offsetParent).map(e=>e.id)");print("campos de testes visíveis:",ids);assert ids.index("t_grip")<ids.index("t_step")<ids.index("t_flex")<ids.index("t_cooper"),"mesma ordem do PC";ids=T.evaluate("[...document.querySelectorAll('#testes details.test.rec input[type=number]')].filter(e=>e.offsetParent).map(e=>e.id)");print("recomendados:",ids)
   T.fill("#"+ids[0],"2350");T.fill("#"+ids[1],"24");T.wait_for_timeout(300)
   # v58: "Feito · próximo teste" aparece no teste preenchido, fecha-o e abre o seguinte
   t0=T.evaluate("(i=>document.getElementById(i).closest('details.test').id)",ids[0]);T.evaluate("(i=>document.getElementById(i).closest('details.test').open=true)",ids[0])

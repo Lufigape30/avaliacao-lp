@@ -10,7 +10,7 @@ try:
   b=p.chromium.launch();pg=b.new_page(viewport={"width":1440,"height":900});errs=[];pg.on("pageerror",lambda e:errs.append(str(e)))
   pg.add_init_script("sessionStorage.setItem('lp-unlocked','1');localStorage.setItem('lp-cockpit','0');localStorage.setItem('lp-intro-modo','nunca');localStorage.setItem('lp-modo','full');"+(MOCK if IA else ""))
   pg.goto("http://localhost:8796/index.html");pg.wait_for_timeout(2500)
-  pg.fill("#nome","Ana Silva");pg.check("#sx_f",force=True);pg.fill("#altura","165");pg.fill("#peso","70")
+  pg.fill("#nome","Ana Silva");pg.click("label:has(#sx_f)");assert pg.is_checked("#sx_f");pg.fill("#altura","165");pg.fill("#peso","70")
   pg.set_input_files("#fMed",FICH+"/medico.jpg" if IA else FICH+"/medico.pdf");pg.wait_for_timeout(4000)
   print("diag:",repr(pg.input_value("#md_diag")),"| med:",repr(pg.input_value("#md_med")),"| apt:",pg.input_value("#md_apt"))
   print("checks:",pg.evaluate("[...document.querySelectorAll('[data-sc]:checked,[data-sm]:checked')].map(x=>x.dataset.sc||x.dataset.sm)"))

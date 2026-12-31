@@ -12,9 +12,10 @@ try:
   A=c.new_page();A.on("pageerror",lambda e:errs.append(str(e)));A.goto("http://localhost:8817/index.html");A.wait_for_timeout(2500)
   A.click("#bDemo");A.wait_for_timeout(700)
   # perfil ativo, 38 anos, sem objetivo de corrida: degrau prioritário, Cooper escondido
+  vf=lambda i:A.locator(f"[data-fx={i}]").count()==1
   A.evaluate("()=>{const o=document.getElementById('obj');o.value='Hipertrofia';o.dispatchEvent(new Event('change',{bubbles:true}));document.querySelectorAll('#tests input[type=number]').forEach(i=>i.value='');calc()}");A.wait_for_timeout(400)
-  assert vis(A,"#d_step") and not vis(A,"#d_cooper"),"degrau/cooper"
-  assert not vis(A,"#cat-tronco") and not vis(A,"#d_salto"),"tronco/salto deviam estar escondidos"
+  assert vf("step") and not vf("cooper"),"degrau/cooper"
+  assert not vf("sor") and not vf("mcg") and not vf("salto"),"tronco/salto deviam estar escondidos"
   A.evaluate("secAtiva('testes')");A.wait_for_timeout(300);assert "testes opcionais" in A.inner_text("#testes .maisB")
   A.click("#testes .maisB");A.wait_for_timeout(200);assert vis(A,"#d_cooper") and vis(A,"#cat-tronco");A.click("#testes .maisB");A.wait_for_timeout(200);assert not vis(A,"#d_cooper")
   # degrau: H 38 anos, 88 bpm => bom (≤90)
@@ -22,7 +23,7 @@ try:
   assert "Bom a excelente" in A.inner_text("#o_step"),A.inner_text("#o_step")
   # dor lombar => tronco aparece
   A.evaluate("()=>{const d=document.getElementById('ad_dor');d.value='lom';d.dispatchEvent(new Event('change',{bubbles:true}));calc()}");A.wait_for_timeout(300)
-  assert vis(A,"#d_sor") and vis(A,"#d_mcg")
+  assert vf("sor") and vf("mcg")
   A.evaluate("()=>{for(const [k,v] of [['t_sor','150'],['t_mg_flex','160'],['t_mg_ld','100'],['t_mg_le','80']]){const i=document.getElementById(k);i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}))}}");A.wait_for_timeout(300)
   t=A.inner_text("#o_mcg");assert "flexores fortes demais" in t and "esquerdo mais fraco" in t,t
   assert "176" in A.inner_text("#o_sor")
@@ -42,7 +43,7 @@ try:
   r=A.evaluate("registo()");assert r["met"]=="rfm" and "p_bicipite" in r["campos"]
   # 60+: potência STS
   A.evaluate("()=>{const n=document.getElementById('nasc');n.value='1956-02-01';n.dispatchEvent(new Event('input',{bubbles:true}));const i=document.getElementById('t_chair');i.value='14';i.dispatchEvent(new Event('input',{bubbles:true}));calc()}");A.wait_for_timeout(400)
-  assert vis(A,"#d_pot") and "W/kg" in A.inner_text("#o_pot"),A.inner_text("#o_pot")
+  A.evaluate("secAtiva('testes')");A.click("[data-fx=chair]");A.wait_for_timeout(200);assert vis(A,"#d_pot") and "W/kg" in A.inner_text("#o_pot"),A.inner_text("#o_pot")
   pe=A.evaluate("registo().peso");h=A.evaluate("registo().altura");P=pe*0.9*9.81*(h/200-0.43)/((30/14)*0.5)
   assert f"{P/pe:.2f}".replace('.',',') in A.inner_text("#o_pot")
   assert A.inner_text("#tag_step")=="Opcional" and "60+" in A.inner_text("#rw_step")

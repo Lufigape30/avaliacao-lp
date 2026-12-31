@@ -39,10 +39,10 @@ function adUI(){adCh();const el=$('adOut'),A=adesao();R.adesao=A?{nivel:A.nivel,
 /* v40: as cinco etapas da avaliação. Ordem: repouso antes de esforço, segurança antes dos testes (ACSM) */
 var ATIVA='sec-cli',DEMO=false;
 var ETAPAS=[
- ['Conhecer',['sec-cli','consent','sec-vida'],['Conversa curta: quem é, o que quer e o que consegue cumprir.','O cliente lê e assina o consentimento antes de falares de saúde.','Se enviaste a pré-avaliação, abre-a em Clientes: isto já vem preenchido, só confirmas.']],
- ['Segurança',['sec-pq'],['Lê as sete perguntas em voz alta e toca na resposta. Não respondas pelo cliente.','Um “Sim” não reprova ninguém: a app diz o que fazer e o que lhe dizer.','Mede a tensão depois de 5 minutos sentado e em silêncio. Com tensão muito alta ou dor no peito, não há testes.']],
+ ['Conhecer',['sec-cli','consent','sec-vida'],['Conversa curta: quem é, o que quer e o que consegue cumprir.','O cliente lê e assina o consentimento antes de falares de saúde.','O cliente pode responder no telemóvel dele, por link ou QR: isto fica preenchido e só confirmas.']],
+ ['Segurança',['sec-pq'],['Lê as sete perguntas em voz alta e toca na resposta. Não respondas pelo cliente.','Um “Sim” não reprova ninguém: a app diz o que fazer e o que lhe dizer.','Toca em “Começar os 5 minutos de repouso” e aproveita para rever as respostas. Com tensão muito alta ou dor no peito, não há testes.']],
  ['Medir',['sec-ant','sec-comp','sec-fotos'],['Mede antes de qualquer esforço: o exercício altera os valores.','Usa sempre o mesmo lado, a mesma fita e a mesma ordem.','Sem prática com pregas? Usa bioimpedância e repete sempre nas mesmas condições.']],
- ['Testar',['testes'],['Aquecimento de 5 a 10 minutos. Faz só os testes recomendados para esta pessoa.','Ordem: cárdio, força, e no fim mobilidade e flexibilidade.','Para logo com dor, tonturas ou falta de ar fora do normal. Dor no peito ou desmaio: 112.']],
+ ['Testar',['testes'],['Aquecimento de 5 a 10 minutos. Faz só os testes recomendados para esta pessoa.','A app mostra um teste de cada vez: primeiro o que não cansa, depois o cárdio e a força. A corrida de 12 minutos fica para o fim.','Para logo com dor, tonturas ou falta de ar fora do normal. Dor no peito ou desmaio: 112.']],
  ['Entregar',['sec-obs','sec-sup','sec-fim'],['Guarda primeiro. Depois mostra os resultados e combina o plano com o cliente.','Fala de uma ou duas prioridades, não de todos os números.','Sai daqui com a próxima avaliação combinada.']]];
 var SECN={'sec-cli':'Cliente','consent':'Consentimento','sec-vida':'Rotina','sec-pq':'Segurança','sec-ant':'Medidas','sec-comp':'Composição','sec-fotos':'Fotos','testes':'Testes','sec-obs':'Notas','sec-sup':'Suplementos','sec-fim':'Entregar'};
 var OPCS=['sec-fotos','sec-obs','sec-sup'];
