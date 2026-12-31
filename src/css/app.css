@@ -1629,3 +1629,7 @@ body.hoje #secnav,body.hoje main,body.hoje .abar,body.hoje #vCli,body.hoje #vPT,
 .fxB h3,.fxF h3{font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:600!important;font-size:24px!important;line-height:1.15}.fxF h3{font-size:29px!important}
 @media(max-width:640px){.asum{min-width:0;overflow:hidden}.asum small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 #testes.fxOn:not(.fxFim) #tests:has(#d_chair.fxAt) #d_pot{display:block!important;margin-top:12px;order:1}
+
+/* ===== v76: app do cliente ===== */
+.cliV{display:grid;gap:2px;margin:12px 0 4px}.cliV label{display:flex;gap:14px;align-items:center;min-height:56px;padding:6px 2px;border-top:1px solid var(--line);cursor:pointer}.cliV label:first-child{border-top:0}.cliV input{width:22px;height:22px;flex:none;accent-color:var(--gold)}.cliV b{display:block;font-size:15px;font-weight:600}.cliV small,.cliI small{display:block;font-size:13px;color:var(--mut,#a39d92);margin-top:2px}
+.cliI{display:flex;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--line)}.cliI p{flex:1;margin:0;font-size:15px}

@@ -22,7 +22,7 @@ try:
  with sync_playwright() as p:
   b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required']);z=b.new_page();z.set_content(PDF);z.pdf(path='/tmp/Lancamento 12.pdf',width='600px',height='700px',print_background=True);z.close()
   A=abre(b,1280,752,True);cx=lambda q,t=250:(A.click(q),A.wait_for_timeout(t));T=lambda q:A.inner_text(q)
-  assert A.locator('.hx:has-text("Localizada") .hxA').inner_text()=='Preparar';cx('#tb-aulas',900);assert A.locator('.auP').count()>=4 and 'Core' in T('.auG')
+  assert A.locator('.hx:has-text("Localizada") .hxA').inner_text()=='Preparar';cx('#tb-aulas',900);assert A.is_hidden('#dk') and A.locator('.auP').count()>=4 and 'Core' in T('.auG')
   # localizada: gera, troca, muda o tempo e guarda-se sozinha
   cx('.auP:has-text("Localizada") [data-au=ev]');assert 'Cabe no tempo' in T('.auV') and '45 min' in T('.auT') and A.locator('.auBl').count()>=8
   a=T('.auBl >> nth=1');cx('.auBl >> nth=1 >> [data-au=trocar] >> nth=0');cx('.auX button >> nth=2');assert T('.auBl >> nth=1')!=a
