@@ -105,6 +105,7 @@ async function abrirFicha(nome){if(cofreBloqueado())return;const k=kNome(nome),R
     <section class="fiC" id="fiPul"><h3>Entre avaliações <small>pulso</small></h3>
      ${up?`<p class="fiSub">Última resposta: ${esc(dPT(up.data))}</p>${barra('Energia',up.en,5)}${barra('Sono',up.so,5)}${barra('Stress (5 = calmo)',up.st,5)}${barra('Sem dores',up.dor,5)}${up.hab!=null?barra('Hábito combinado',up.hab,3):''}${barra('Confiança',up.conf,10)}${up.nota?`<q class="fiQ">${esc(up.nota)}</q>`:''}`:'<p class="fiVz">Ainda sem respostas ao pulso. Seis perguntas no telemóvel, cerca de 20 segundos.</p>'}
      ${sin.length?`<ul class="fiSin">${sin.map(s=>`<li class="${s.lvl}">${esc(s.txt)}</li>`).join('')}</ul>`:''}
+     ${cliHabFi(FI.k)}
      ${u.adesao&&u.adesao.nivel?`<p class="fiSub">Perfil de adesão: <b>${esc(u.adesao.nivel)}</b>${u.adesao.M&&u.adesao.M.length?' · '+u.adesao.M.map(esc).join(', '):''}</p>`:''}
      ${(()=>{const z=(ENT&&ENT.acomp||[]).filter(q=>q.k===FI.k&&!q.del).sort((a,b)=>a.data<b.data?1:-1)[0];return z?`<p class="fiSub">Último acompanhamento em casa: <button type="button" class="fiLnk" data-fi-ac="${z.id}">${esc(dPT(z.data))}</button></p>`:''})()}
      <button type="button" class="fiLnk" data-fi-a="pulso">Enviar pulso agora</button><button type="button" class="fiLnk" data-fi-a="acomp">Enviar acompanhamento em casa (5 min)</button></section>
