@@ -33,6 +33,11 @@ try:
    # ao reabrir já desbloqueada, a entrada passa sozinha, sem pedir o PIN; e uma tecla salta-a
    A.goto('about:blank');A.goto(B+"agenda/");A.wait_for_timeout(700);assert A.is_visible('#agPorta') and A.is_hidden('#agPin') and A.is_visible('#agOla');A.wait_for_timeout(4000);assert A.is_hidden('#agPorta') and A.is_visible('#hjT')
    A.goto('about:blank');A.goto(B+"agenda/");A.wait_for_timeout(700);A.keyboard.press('Enter');A.wait_for_timeout(1700);assert A.is_hidden('#agPorta')
+   # ecrã inteiro ao primeiro toque ou tecla; quem o desliga no botão fica sem ele também ao reabrir
+   fs=lambda:A.evaluate('!!document.fullscreenElement');assert fs()
+   if not tel:
+    A.click('#bFs');A.wait_for_timeout(400);assert not fs();A.click('#tb-agenda');A.wait_for_timeout(200);assert not fs()
+    A.goto('about:blank');A.goto(B+"agenda/");A.wait_for_timeout(600);A.keyboard.press('Enter');A.wait_for_timeout(1700);assert not fs();A.click('#bFs');A.wait_for_timeout(400);assert fs()
    A.click('#tb-clientes');A.locator('#clN button').first.click();assert A.input_value('#cN');A.keyboard.press('Escape');assert A.evaluate('document.documentElement.scrollWidth<=innerWidth')
    for q,t in(('2027-01-05T16:40:00','A seguir, João Faria'),('2027-01-05T21:30:00','O dia está feito'),('2027-01-10T09:00:00','Hoje, nada marcado')):
     A.clock.set_fixed_time(q);A.click('#tb-clientes');A.click('#tb-hoje');A.wait_for_timeout(900);assert A.inner_text('#hjT')==t,A.inner_text('#hjT')
