@@ -53,7 +53,9 @@ const mcp={async callTool(s,t,q){if(t==='create_event')return{payload:await escr
     catch(e){if(semRede(e)){const c=daCopia(q);if(c)return{payload:{events:c.ev,semRede:new Date(c.em).toLocaleString('pt-PT',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}),porEnviar:fila.length}};throw falha('offline')}throw e}},
   watchTool(s,t,q,h,o){let vivo=true;const w=async()=>{try{const r=await mcp.callTool(s,t,q);vivo&&h({type:'data',result:r})}catch(e){vivo&&h({type:'error',error:e})}};vig.add(w);w();const i=setInterval(()=>{if(!document.hidden)w()},o&&o.refetchInterval||60000);return()=>{vivo=false;vig.delete(w);clearInterval(i)}},
   async invalidate(){}};
-addEventListener('online',()=>vig.forEach(w=>w()));document.addEventListener('visibilitychange',()=>{if(!document.hidden)vig.forEach(w=>w())});
+addEventListener('online',()=>{vig.forEach(w=>w());sincroniza()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){vig.forEach(w=>w());sincroniza()}});
+/* dois aparelhos abertos ao mesmo tempo: cada um vai buscar o que mudou no outro */
+setInterval(()=>{if(!document.hidden&&V.aberto())sincroniza()},45000);
 /* ---------- clientes de agenda e regras ---------- */
 const emite=()=>snap&&snap({docs:Object.entries(dados).filter(([,d])=>d.v).map(([id,d])=>({id,data:()=>d.v}))});
 const db={collection:()=>({onSnapshot(f){snap=f;(async()=>{dados=dados||await V.ler('ag-dados')||{};emite();sincroniza()})()},doc:id=>({async set(v){dados=dados||await V.ler('ag-dados')||{};dados[id]={v:JSON.parse(JSON.stringify(v)),upd:Date.now(),env:0};await V.gravar('ag-dados',dados);emite();sincroniza()}})})};
@@ -77,7 +79,7 @@ async function ocr(L,passo,sinal){if(!window.Tesseract)await new Promise((ok,mal
 let conv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();conv=e});const instalada=matchMedia('(display-mode: standalone)').matches;let bloqueada=false;
 const desktop={install:{async state(){for(let i=0;i<20&&!conv&&!instalada;i++)await new Promise(r=>setTimeout(r,250));return conv&&!instalada?'available':'unavailable'},async request(){conv.prompt();const r=await conv.userChoice;return r.outcome==='accepted'?'installed':'cancelled'}},
   permissions:{state:async()=>!('Notification'in window)?'unavailable':Notification.permission==='default'?'prompt':Notification.permission,request:async()=>'Notification'in window&&Notification.requestPermission()},
-  notification:'Notification'in window?{async show({body}){if(Notification.permission!=='granted')return;const o={body:bloqueada?'Tens um compromisso daqui a pouco.':body,icon:'icon-192.png',tag:body,data:{url:AQUI}},r=await navigator.serviceWorker?.getRegistration();if(r)await r.showNotification('Agenda LP',o);else new Notification('Agenda LP',o)}}:null};
+  notification:'Notification'in window?{async show({body}){if(Notification.permission!=='granted')return;const o={body:bloqueada?'Tens um compromisso daqui a pouco.':body,icon:'icone-192.png',tag:body,data:{url:AQUI}},r=await navigator.serviceWorker?.getRegistration();if(r)await r.showNotification('Agenda LP',o);else new Notification('Agenda LP',o)}}:null};
 /* ---------- janela "Ligações" ---------- */
 const ERROS={needs_reauth:'Falta ligar o Google Agenda.',google_desligado:'Falta ligar o Google Agenda.',sem_nuvem:'Falta entrar na nuvem.',sem_funcao:'A nuvem ainda não tem a ligação ao Google instalada.',sem_config:'Faltam as chaves da Google na nuvem.',sem_permissao:'O Google não deixa alterar esta marcação. Confirma se tens permissão nessa agenda.',offline:'Sem internet, e esta semana ainda não foi vista neste aparelho.',nao_autorizado:'Esta conta não está autorizada.',ia:'A IA ainda não está ligada. Vê em Regras, Ligações.',limite:'Chegaste ao limite diário de leituras com IA.'};
 const cx=()=>g('ligBox');
@@ -104,7 +106,7 @@ async function dentroApp(){bloqueada=false;const anel=window.AG_ENTRADA&&AG_ENTR
 function bloquear(){V.fechar();S=null;tok=null;cache=null;fila=null;dados=null;CL=[];location.reload()}
 let ult=Date.now();const toca=()=>ult=Date.now();['pointerdown','keydown','wheel'].forEach(t=>addEventListener(t,toca,{passive:true}));
 setInterval(()=>{let m=15;try{m=+(localStorage.getItem('lp-idle')??15)}catch(e){}if(m>0&&!bloqueada&&V.aberto()&&Date.now()-ult>m*60e3){V.espera().then(()=>{V.fechar();porta()})}},20000);
-const LOCAL=window.AG_LOCAL={ocr,par:{estado:()=>fn({a:'par-estado'}),convida:cfg=>fn({a:'par-convite',cfg}),retira:()=>fn({a:'par-retira'}),atualiza:cfg=>{if(cfg.conj&&cfg.nome)fn({a:'par-atualiza',cfg}).catch(()=>{})}},ligacoes,bloquear,aberto,erros:ERROS,clientes:()=>CL,pronto:a=>app=a,avisar:t=>app&&app.aviso(t)};
+const LOCAL=window.AG_LOCAL={ocr,toca,par:{estado:()=>fn({a:'par-estado'}),convida:cfg=>fn({a:'par-convite',cfg}),retira:()=>fn({a:'par-retira'}),atualiza:cfg=>{if(cfg.conj&&cfg.nome)fn({a:'par-atualiza',cfg}).catch(()=>{})}},ligacoes,bloquear,aberto,erros:ERROS,clientes:()=>CL,pronto:a=>app=a,avisar:t=>app&&app.aviso(t)};
 window.claude={use:async n=>({mcp,db,sample,desktop,user:{id:async()=>'eu'}})[n]||null};
 document.addEventListener('DOMContentLoaded',async()=>{g('agPf').onsubmit=entra;g('ligModal').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)acao(b.dataset.l,b);else if(e.target===g('ligModal'))acao('x')});
   if(await V.retomar().catch(()=>false))dentroApp();else porta();
