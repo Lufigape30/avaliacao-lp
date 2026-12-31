@@ -30,13 +30,17 @@ def gerar(OUT,par=False):
     def r(a,b):
         nonlocal s
         assert s.count(a)==1,(s.count(a),a[:80]);s=s.replace(a,b)
-    im=Image.open(os.path.join(RAIZ,'assets','agenda512.png')).convert('RGB')
-    for z in(192,512):im.resize((z,z),Image.LANCZOS).save(f'{OUT}/icon-{z}.png')
-    s=s.replace('href="@@ICON@@"','href="icon-192.png"').replace("'@@ICON@@'","'icon-192.png'")
+    im=Image.open(os.path.join(RAIZ,'assets','agenda512.png')).convert('RGBA')
+    # nome novo para as apps já instaladas darem pela mudança; o desenho vem de tools/icone_agenda.py
+    for z in(192,512):im.resize((z,z),Image.LANCZOS).save(f'{OUT}/icone-{z}.png',optimize=True)
+    for a,b in(('agenda-maskable512.png','icone-maskable-512.png'),('agenda-apple180.png','icone-apple-180.png')):Image.open(os.path.join(RAIZ,'assets',a)).convert('RGB').save(f'{OUT}/{b}',optimize=True)
+    for z in(192,512):
+        if os.path.exists(f'{OUT}/icon-{z}.png'):os.remove(f'{OUT}/icon-{z}.png')
+    s=s.replace('href="@@ICON@@"','href="icone-192.png"').replace("'@@ICON@@'","'icone-192.png'")
     s=re.sub(r'<script type="application/json" id="claude-artifacts-manifest">.*?</script>\n','',s);s=re.sub(r'<meta name="claude:search"[^>]*>\n','',s)
     s=re.sub(r'<link rel="preconnect"[^>]*>\n<link href="https://fonts.googleapis[^>]*>\n','',s)
     ff=''.join("@font-face{font-family:'%s';font-style:%s;font-weight:%s;font-display:swap;src:url(FTS/%s.woff2) format('woff2')}"%('Montserrat' if f.startswith('mont') else 'Cormorant Garamond',f.split('-')[-1],f.split('-')[-2],f) for f in FONTES)
-    r('<title>Agenda LP</title>',f'<title>Agenda LP</title>\n<meta http-equiv="Content-Security-Policy" content="{CSP.replace(' https://www.googleapis.com','') if par else CSP}">\n<meta name="referrer" content="no-referrer">\n<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#0d0d0e">\n<link rel="apple-touch-icon" href="icon-192.png">\n<style>{ff.replace('FTS','../../fonts' if par else '../fonts')}</style>')
+    r('<title>Agenda LP</title>',f'<title>Agenda LP</title>\n<meta http-equiv="Content-Security-Policy" content="{CSP.replace(' https://www.googleapis.com','') if par else CSP}">\n<meta name="referrer" content="no-referrer">\n<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#0d0d0e">\n<link rel="apple-touch-icon" href="icone-apple-180.png">\n<style>{ff.replace('FTS','../../fonts' if par else '../fonts')}</style>')
     cof=open(os.path.join(RAIZ,'src','js','cofre.js'),encoding='utf-8').read();loc=open(os.path.join(SRC,'local.js'),encoding='utf-8').read()+'</script>\n<script>'+open(os.path.join(SRC,'entrada.js'),encoding='utf-8').read()
     if par:s=s.replace('<title>Agenda LP</title>','<title>A dois</title>');r('<body>\n','<body class="dois so2">\n'+PORTA2+'\n<script>'+open(os.path.join(SRC,'par.js'),encoding='utf-8').read()+'</script>\n')
     else:r('<body>\n','<body>\n'+PORTA+'\n<script>'+cof+'</script>\n<script>'+loc+'</script>\n'+AULAS())
@@ -44,8 +48,8 @@ def gerar(OUT,par=False):
     open(OUT+'/index.html','w',encoding='utf-8').write(s)
     if not par:shutil.copytree(os.path.join(SRC,'ocr'),OUT+'/ocr',dirs_exist_ok=True)
     if not par:open(OUT+'/privacidade.html','w',encoding='utf-8').write(open(os.path.join(SRC,'privacidade.html'),encoding='utf-8').read())
-    json.dump({"id":"./","name":"A dois" if par else "Agenda LP","short_name":"A dois" if par else "Agenda LP","description":"A nossa agenda" if par else "Agenda profissional – Luís Pereira","lang":"pt-PT","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#0b0b0c","theme_color":"#0d0d0e","icons":[{"src":f"icon-{z}.png","sizes":f"{z}x{z}","type":"image/png","purpose":"any"} for z in(192,512)],**({} if par else {"share_target":{"action":"./partilha","method":"POST","enctype":"multipart/form-data","params":{"files":[{"name":"captura","accept":["image/*"]}]}}})},open(OUT+'/manifest.webmanifest','w',encoding='utf-8'),ensure_ascii=False,indent=1)
-    v=hashlib.sha256(s.encode()).hexdigest()[:10];F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png']+[f'{"../../fonts" if par else "../fonts"}/{f}.woff2' for f in FONTES]
+    json.dump({"id":"./","name":"A dois" if par else "Agenda LP","short_name":"A dois" if par else "Agenda LP","description":"A nossa agenda" if par else "Agenda profissional – Luís Pereira","lang":"pt-PT","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#0b0b0c","theme_color":"#0d0d0e","icons":[{"src":f"icone-{z}.png","sizes":f"{z}x{z}","type":"image/png","purpose":"any"} for z in(192,512)]+[{"src":"icone-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}],**({} if par else {"share_target":{"action":"./partilha","method":"POST","enctype":"multipart/form-data","params":{"files":[{"name":"captura","accept":["image/*"]}]}}})},open(OUT+'/manifest.webmanifest','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+    v=hashlib.sha256(s.encode()).hexdigest()[:10];F=['./','index.html','manifest.webmanifest','icone-192.png','icone-512.png','icone-maskable-512.png']+[f'{"../../fonts" if par else "../fonts"}/{f}.woff2' for f in FONTES]
     open(OUT+'/sw.js','w',encoding='utf-8').write("const C='%s-%s',FILES=%s;\n"%('agenda-dois' if par else 'agenda-lp',v,json.dumps(F))+"""self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith(C.slice(0,-10))&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 self.addEventListener('notificationclick',e=>{e.notification.close();const u=self.registration.scope;e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(L=>{for(const c of L)if(c.url.startsWith(u))return c.focus();return clients.openWindow(u)}))});
