@@ -23,10 +23,10 @@ function ec3Prep(P,roupa,D,X){const N=X.N,ax=D.ax,o=ax.bracoO,n=ax.bracoN,C=[0,1
     [[2,1],[3,-1]].forEach(([k,sx])=>{const oo=[sx*o[0],o[1],o[2]],nn=[sx*n[0],n[1],n[2]],t=(x-oo[0])*nn[0]+(y-oo[1])*nn[1]+(z-oo[2])*nn[2],c=ec3Tab(ax.braco,t);C[k].set([sx*c[0],c[1],c[2]],i*3);A[k][i]=t})}
   /* v71: roupa de treino desenhada no shader, por altura, com orlas direitas e uma costura dourada. Aqui fica só onde ela
      pode existir (tronco e pernas, pelos pesos do esqueleto: mãos encostadas às coxas e braços ficam de fora) e as alturas
-     das orlas: calções do meio da coxa até acima da anca e, na mulher, um top à volta do peito. Por baixo da roupa a malha
+     das orlas: calções do meio da coxa até logo abaixo da cintura (tapam os glúteos por inteiro) e, na mulher, um top à volta do peito. Por baixo da roupa a malha
      é alisada, como um tecido justo faria (sem mamilos nem relevo genital). */
   const R=new Float32Array(N),Hb=D.H,yy=D.y,f=D===EC3D_META.f,sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)},nit=v=>Math.min(1,Math.max(0,(v-.6)*5+.5));
-  const fb=[yy.virilha-.085*Hb,yy.anca+.045*Hb,f?yy.peito-.07*Hb:-1e4,f?yy.peito+.045*Hb:-1e4],dentro=y=>{const g=.02*Hb,a=sm(fb[0]-g,fb[0],y)*(1-sm(fb[1],fb[1]+g,y)),b=f?sm(fb[2]-g,fb[2],y)*(1-sm(fb[3],fb[3]+g,y)):0;return Math.max(a,b)};
+  const fb=[yy.virilha-.085*Hb,Math.min(yy.anca+(f?.088:.118)*Hb,(yy.cintura||1e9)-.012*Hb),f?yy.peito-.07*Hb:-1e4,f?yy.peito+.045*Hb:-1e4],dentro=y=>{const g=.02*Hb,a=sm(fb[0]-g,fb[0],y)*(1-sm(fb[1],fb[1]+g,y)),b=f?sm(fb[2]-g,fb[2],y)*(1-sm(fb[3],fb[3]+g,y)):0;return Math.max(a,b)};
   for(let i=0;i<N;i++){const w=X.W.subarray(i*6,i*6+6);R[i]=nit(w[0]+w[4]+w[5])}
   if(!X.viz){const nb=Array.from({length:N},()=>new Set()),ix=X.idx;for(let t=0;t<ix.length;t+=3){const a=ix[t],b=ix[t+1],c=ix[t+2];nb[a].add(b).add(c);nb[b].add(a).add(c);nb[c].add(a).add(b)}X.viz=nb.map(q=>Uint16Array.from(q))}
   const wl=new Float32Array(N);for(let i=0;i<N;i++)wl[i]=R[i]*dentro(P[i*3+1]);
