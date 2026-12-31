@@ -11,7 +11,7 @@ const notifPorLer=()=>(NOTIF||[]).filter(n=>!n.lida).length;
 function notifQuando(ms){const m=Math.round((Date.now()-ms)/6e4);return m<1?'agora mesmo':m<60?`há ${m} min`:m<1440?`há ${Math.round(m/60)} h`:new Date(ms).toLocaleDateString('pt-PT',{day:'numeric',month:'short'})}
 /* aviso do aparelho: só quando não estás a olhar para a app (com ela à frente, chega o sino e a mensagem) */
 async function notifSistema(tit,txt,tag){try{if(!('Notification' in window)||Notification.permission!=='granted'||PREF('lp-notif','1')==='0')return;if(!document.hidden&&document.hasFocus())return;
-  const o={body:txt,tag,icon:'icons/icon-192.png',badge:'icons/icon-192.png',data:{url:location.href.split('#')[0]}};
+  const o={body:txt,tag,icon:'icones/icon-192.png',badge:'icones/icon-192.png',data:{url:location.href.split('#')[0]}};
   const r=navigator.serviceWorker&&await Promise.race([navigator.serviceWorker.getRegistration(),new Promise(ok=>setTimeout(()=>ok(null),800))]);
   if(r&&r.showNotification)await r.showNotification(tit,o);else new Notification(tit,o)}catch(e){}}
 function notifUI(){const b=$('bNotif');if(!b)return;const n=notifPorLer();b.querySelector('b').textContent=n?(n>9?'9+':n):'';b.classList.toggle('tem',!!n);b.setAttribute('aria-label',n?`Notificações: ${n} por ler`:'Notificações');

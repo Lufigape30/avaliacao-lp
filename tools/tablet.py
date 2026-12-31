@@ -5,7 +5,7 @@ RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import os, shutil, io, base64
 from PIL import Image
 SRC=os.path.join(RAIZ,'dist','avaliacao-lp.html'); OUT=os.path.join(RAIZ,'docs')
-shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT+'/lib'); os.makedirs(OUT+'/icons')
+shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT+'/lib'); os.makedirs(OUT+'/icones')
 s=open(SRC).read()
 def r(a,b,n=1):
     global s
@@ -14,8 +14,8 @@ def r(a,b,n=1):
 # --- ícones
 # desenhados por tools/icone_avaliacao.py
 AS=os.path.join(RAIZ,'assets','');im=Image.open(AS+'avaliacao512.png')
-for z in (192,512): im.resize((z,z),Image.LANCZOS).save(f'{OUT}/icons/icon-{z}.png')
-shutil.copy(AS+'avaliacao-maskable512.png',OUT+'/icons/maskable-512.png');shutil.copy(AS+'avaliacao-apple180.png',OUT+'/icons/apple-touch-icon.png')
+for z in (192,512): im.resize((z,z),Image.LANCZOS).save(f'{OUT}/icones/icon-{z}.png')
+shutil.copy(AS+'avaliacao-maskable512.png',OUT+'/icones/maskable-512.png');shutil.copy(AS+'avaliacao-apple180.png',OUT+'/icones/apple-touch-icon.png')
 
 # --- bibliotecas PDF locais (funciona sem internet)
 shutil.copy(os.path.join(RAIZ,'assets','lib','jspdf.umd.min.js'),OUT+'/lib/')
@@ -30,7 +30,7 @@ r('<title>Avaliação física LP</title>','''<title>Avaliação LP</title>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">''')
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">''')
 
 # --- camada local: guarda fotos no tablet (IndexedDB) e ficheiros por descarga/partilha
 SHIM=r'''<script>
@@ -114,7 +114,7 @@ for f in sorted(os.listdir(FF)):
     w=f.split('-')[-2];st=f.split('-')[-1].split('.')[0]
     css+=f"@font-face{{font-family:'{fam}';font-style:{st};font-weight:{w};font-display:swap;src:url(fonts/{f}) format('woff2')}}\n"
 import re as _re
-s,_n=_re.subn(r'<link rel="icon" type="image/png" href="data:[^"]+">','<link rel="icon" type="image/png" href="icons/icon-192.png">',s);assert _n==1
+s,_n=_re.subn(r'<link rel="icon" type="image/png" href="data:[^"]+">','<link rel="icon" type="image/png" href="icones/icon-192.png">',s);assert _n==1
 s=s.replace('<link rel="preconnect" href="https://fonts.googleapis.com">\n','')
 s,n=_re.subn(r'<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet">','<style>'+css.replace('\\','\\\\')+'</style>',s);assert n==1
 assert 'cdn.jsdelivr' not in s and 'googleapis' not in s and "use?.('mcp')" in s
@@ -145,16 +145,16 @@ open(OUT+'/manifest.webmanifest','w').write('''{
   "background_color": "#111111",
   "theme_color": "#111111",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {"src": "icones/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icones/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icones/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
 ''')
 import hashlib
 VERSAO_SW=hashlib.sha256(open(OUT+'/index.html','rb').read()).hexdigest()[:10]
 open(OUT+'/sw.js','w').write('''const C='avaliacao-lp-'''+VERSAO_SW+'''';
-const FILES=['./','index.html','manifest.webmanifest','lib/jspdf.umd.min.js','lib/jspdf.plugin.autotable.min.js','lib/xlsx.full.min.js','lib/pdf.min.js','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','''+','.join("'fonts/"+f+"'" for f in sorted(os.listdir(FF)))+'''];
+const FILES=['./','index.html','manifest.webmanifest','lib/jspdf.umd.min.js','lib/jspdf.plugin.autotable.min.js','lib/xlsx.full.min.js','lib/pdf.min.js','icones/icon-192.png','icones/icon-512.png','icones/maskable-512.png','icones/apple-touch-icon.png','''+','.join("'fonts/"+f+"'" for f in sorted(os.listdir(FF)))+'''];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('avaliacao-lp-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 self.addEventListener('notificationclick',e=>{e.notification.close();const u=(e.notification.data&&e.notification.data.url)||'./';e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(L=>{for(const c of L){if(c.url.split('#')[0]===u&&'focus' in c)return c.focus()}return clients.openWindow(u)}))});
