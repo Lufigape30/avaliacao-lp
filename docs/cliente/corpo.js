@@ -12,15 +12,20 @@ const EC_FS='precision mediump float;varying vec3 vN,vW;varying float vR;uniform
  'vec3 base=mix(mix(vec3(.07,.062,.052),vec3(.16,.14,.12),min(claro,1.)),vec3(.72,.67,.6),pc)+vec3(.11,.092,.066)*di*(1.+pc);vec3 pele=base+ouro*(fr*mix(1.1,.5,pc)+ln*.035+sc*.5);'+
  'vec3 tec=mix(vec3(.05,.045,.04),vec3(.3,.27,.23),pc)+vec3(.075,.066,.056)*di*(1.+pc)+ouro*(fr*.7+sc*.3);'+
  /* v82: acabamento único em toda a app — corpo sólido com luz de estúdio (principal à esquerda, enchimento à direita, contraluz) */
- 'if(pc>.5){vec3 n2=dot(N,Vd)<0.?-N:N;float k=dot(n2,normalize(vec3(-.5,.55,.75)))*.5+.5,f2=max(dot(n2,normalize(vec3(.8,.1,.35))),0.),lz=.2+.74*k*k+.16*f2,r2=pow(1.-max(dot(n2,Vd),0.),3.);pele=vec3(.93,.84,.73)*lz+vec3(1.,.86,.62)*(r2*.28+sc*.4);tec=vec3(.27,.235,.195)*(.35+.9*k*k+.2*f2)+vec3(1.,.86,.62)*(r2*.3+sc*.25);}'+
+ 'if(pc>.5){vec3 n2=dot(N,Vd)<0.?-N:N;float k=dot(n2,normalize(vec3(-.5,.55,.75)))*.5+.5,f2=max(dot(n2,normalize(vec3(.8,.1,.35))),0.),lz=.2+.74*k*k+.16*f2,r2=pow(1.-max(dot(n2,Vd),0.),3.);float r3=pow(1.-max(dot(n2,Vd),0.),2.2),lg=step(2.5,claro);vec3 lu=vec3(1.,.86,.62);'+
+ /* v83: contraste afinado por fundo. Escuro (claro=2): calções médios e luz de recorte nas orlas. Claro (3): pele mais funda, orlas sombreadas, calções escuros */
+ 'pele=mix(vec3(.88,.79,.68)*lz+lu*(r2*.45+sc*.4),vec3(.87,.775,.67)*lz*(1.-.34*r3),lg);tec=mix(vec3(.385,.385,.39)*(.62+.5*k*k+.15*f2)+lu*(r2*.4+sc*.25),vec3(.25,.215,.175)*(.35+.9*k*k+.2*f2),lg);}'+
  'gl_FragColor=vec4(mix(pele,tec,rp)+ouro*min(cs,1.)*.35,1.);}';
 const EC_LVS='attribute vec3 p;uniform mat4 M,V;void main(){gl_Position=V*(M*vec4(p,1.));}',EC_LFS='precision mediump float;uniform vec4 cor;void main(){gl_FragColor=cor;}';
 /* v82: o mesmo acabamento e a mesma nitidez em todos os sítios onde a figura aparece */
-const EC_CLARO=2,ecDpr=()=>Math.max(2,Math.min(2.5,devicePixelRatio||1)),EC_FITA=[.72,.47,.13,1];
+const EC_CLARO=2,ecDpr=()=>Math.max(2,Math.min(2.5,devicePixelRatio||1)),EC_FITA=[.9,.66,.27,1],EC_REB=[.13,.085,.035,1];
 /* fita métrica: faixa com altura h à volta de um anel, ligeiramente afastada da pele, em triângulos */
 function ecFita(A,h,f=1.016){const n0=A.length,q=A[0],z=A[n0-1],L=Math.hypot(q[0]-z[0],q[1]-z[1],q[2]-z[2])>1e-3?A.concat([q]):A,c=[0,1,2].map(j=>A.reduce((s,p)=>s+p[j],0)/n0);let nx=0,ny=0,nz=0;
   for(let i=0;i<L.length-1;i++){const a=L[i],b=L[i+1];nx+=(a[1]-b[1])*(a[2]+b[2]);ny+=(a[2]-b[2])*(a[0]+b[0]);nz+=(a[0]-b[0])*(a[1]+b[1])}const l=Math.hypot(nx,ny,nz)||1,u=[nx/l*h/2,ny/l*h/2,nz/l*h/2];
   const P=L.map(p=>p.map((v,j)=>c[j]+(v-c[j])*f)),o=[],s=(p,k)=>[p[0]+u[0]*k,p[1]+u[1]*k,p[2]+u[2]*k];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1];o.push(...s(a,-1),...s(b,-1),...s(b,1),...s(a,-1),...s(b,1),...s(a,1))}return o}
+/* a fita leva um rebordo escuro: primeira metade dos vértices = rebordo, segunda = dourado */
+const ecFitas=(A,H)=>ecFita(A,H*.0165,1.012).concat(ecFita(A,H*.0098,1.021));
+function ecPintaFita(gl,cor,o,n,ouro){gl.uniform4fv(cor,EC_REB);gl.drawArrays(gl.TRIANGLES,o,n/2);gl.uniform4fv(cor,ouro||EC_FITA);gl.drawArrays(gl.TRIANGLES,o+n/2,n/2)}
 function ecProg(gl,vs,fs){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,vs));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(P);return gl.getProgramParameter(P,gl.LINK_STATUS)?P:null}
 const m4={per:(f,a,n,x)=>{const t=1/Math.tan(f/2);return [t/a,0,0,0,0,t,0,0,0,0,(x+n)/(n-x),-1,0,0,2*x*n/(n-x),0]},
   mul:(a,b)=>{const o=new Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o},

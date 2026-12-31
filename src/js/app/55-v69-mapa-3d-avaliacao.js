@@ -18,7 +18,7 @@ function bm3Desenha(){BM3.pend=0;const cv=BM3.cv,E=BM3.E,G=BM3.M;if(!cv||!E||!G|
   const ln=at(P,'n',b.n,3),lr=at(P,'r',b.ro,1);at(P,'p',b.p,3);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.i);gl.drawElements(gl.TRIANGLES,E.nI,gl.UNSIGNED_SHORT,0);
   if(ln>=0)gl.disableVertexAttribArray(ln);if(lr>=0)gl.disableVertexAttribArray(lr);
   gl.useProgram(L);const ul=k=>gl.getUniformLocation(L,k);gl.uniformMatrix4fv(ul('M'),false,Mm);gl.uniformMatrix4fv(ul('V'),false,V);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-  at(L,'p',b.r,3);let o=0;E.anS.forEach(q=>{gl.uniform4fv(ul('cor'),EC_FITA);gl.drawArrays(gl.TRIANGLES,o,q);o+=q});
+  at(L,'p',b.r,3);let o=0;E.anS.forEach(q=>{ecPintaFita(gl,ul('cor'),o,q);o+=q});
   /* etiquetas: tronco à direita, membros à esquerda (o membro do lado esquerdo do ecrã), afastadas para não se tocarem */
   const c=BM3.lb,x=c.getContext('2d');if(c.width!==Math.round(W*dpr)||c.height!==Math.round(Hc*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(Hc*dpr)}
   x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,Hc);const MV=m4.mul(V,Mm),sc=p=>{const q=m4.ap(MV,p);return [(q[0]+1)/2*W,(1-q[1])/2*Hc]};
@@ -41,7 +41,7 @@ function bm3Carregar(M){const E=BM3.E,{gl,b}=E;let G=null;try{G=ec3Corpo(M)}catc
   gl.bindBuffer(gl.ARRAY_BUFFER,b.p);gl.bufferData(gl.ARRAY_BUFFER,G.pos,gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ARRAY_BUFFER,b.n);gl.bufferData(gl.ARRAY_BUFFER,G.nor,gl.DYNAMIC_DRAW);
   gl.bindBuffer(gl.ARRAY_BUFFER,b.ro);gl.bufferData(gl.ARRAY_BUFFER,G.roupa,gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,G.idx,gl.DYNAMIC_DRAW);E.nI=G.idx.length;
   /* anéis só nas medidas escritas: as estimadas dão forma ao corpo mas não se marcam como medidas */
-  const rg=[];for(const k in G.RG)if(BM3.lst[k])G.RG[k].forEach(A=>rg.push(ecFita(A,G.H*.0095)));E.anS=rg.map(a=>a.length/3);
+  const rg=[];for(const k in G.RG)if(BM3.lst[k])G.RG[k].forEach(A=>rg.push(ecFitas(A,G.H)));E.anS=rg.map(a=>a.length/3);
   gl.bindBuffer(gl.ARRAY_BUFFER,b.r);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(rg.flat()),gl.DYNAMIC_DRAW);return true}
 function bm3Montar(){const m=$('bodyMap');let st=m.querySelector('.bm3');if(st&&BM3.E&&BM3.cv===st.querySelector('.bm3C'))return true;
   m.innerHTML=`<div class="bm3"><canvas class="bm3C" role="img"></canvas><canvas class="bm3L" aria-hidden="true"></canvas></div><p class="rdL" id="bm3N"></p>`;

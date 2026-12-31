@@ -65,6 +65,7 @@ try:
   cC=b.new_context(viewport={"width":390,"height":844},has_touch=True,is_mobile=True,device_scale_factor=2);cC.route(SBU,sb);C=cC.new_page();C.on("pageerror",lambda e:errs.append("C:"+str(e)));C.on("console",lambda m:m.type=="error" and "ERR_FAILED" not in m.text and errs.append("C:"+m.text[:200]))
   C.goto(link);C.wait_for_timeout(1500);C.screenshot(path="/tmp/k1.png");C.click("#bC");pin(C,"1234");assert "fácil" in C.inner_text("#kS");pin(C,"2580");pin(C,"2581");assert "iguais" in C.inner_text("#kS");pin(C,"2580");pin(C,"2580")
   C.wait_for_timeout(3000);C.screenshot(path="/tmp/k2.png");T=C.inner_text("#app");assert "Olá, Cliente" in T and "−6" in T,T
+  assert C.locator("#cv").count()==1,"a figura 3D do cliente desenha"
   ls=C.evaluate("localStorage.getItem('lp-cli')");assert "Exemplo" not in ls and link.split('=')[1].split('.')[1] not in ls;assert "#k=" not in C.url
   C.click(".nav [data-v=evo]");C.wait_for_timeout(1500);T=C.inner_text("#app");assert "Cintura" in T and "Peso" not in T and "Massa gorda" not in T,T
   C.fill("#rg","0");C.wait_for_timeout(300);C.click("[data-m=cintura]");C.wait_for_timeout(300);assert C.locator(".m svg").count()==1

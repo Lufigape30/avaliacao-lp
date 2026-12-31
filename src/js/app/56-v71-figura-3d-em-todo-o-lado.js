@@ -21,7 +21,7 @@ function g3Frame(G,ang,aneis,foco){const E=g3GL();if(!E)return null;const {gl,P,
   const ln=at(P,'n',b.n,3),lr=at(P,'r',b.ro,1);at(P,'p',b.p,3);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.i);gl.drawElements(gl.TRIANGLES,G.idx.length,gl.UNSIGNED_SHORT,0);
   if(ln>=0)gl.disableVertexAttribArray(ln);if(lr>=0)gl.disableVertexAttribArray(lr);
   gl.useProgram(L);const ul=k=>gl.getUniformLocation(L,k);gl.uniformMatrix4fv(ul('M'),false,Mm);gl.uniformMatrix4fv(ul('V'),false,V);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthFunc(gl.LEQUAL);
-  aneis.forEach(a=>{const v=ecFita(a.pts,H*.0095);gl.bindBuffer(gl.ARRAY_BUFFER,b.r);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STREAM_DRAW);at(L,'p',b.r,3);gl.uniform4fv(ul('cor'),EC_FITA);gl.drawArrays(gl.TRIANGLES,0,v.length/3)});
+  aneis.forEach(a=>{const v=ecFitas(a.pts,H);gl.bindBuffer(gl.ARRAY_BUFFER,b.r);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STREAM_DRAW);at(L,'p',b.r,3);ecPintaFita(gl,ul('cor'),0,v.length/3)});
   gl.depthFunc(gl.LESS);const MV=m4.mul(V,Mm);return {W,Hc,sc:p=>{const q=m4.ap(MV,p);return [(q[0]+1)/2*W,(1-q[1])/2*Hc]}}}
 /* locais de medida na malha. Lado direito do cliente = x negativo (o corpo olha para +z). */
 const g3Cen=A=>[0,1,2].map(j=>A.reduce((q,p)=>q+p[j],0)/A.length);
