@@ -34,6 +34,21 @@
    "purpose": "maskable"
   }
  ],
+ "shortcuts": [
+  {
+   "name": "Aulas",
+   "short_name": "Aulas",
+   "description": "Preparar e dar as aulas de grupo",
+   "url": "./#aulas",
+   "icons": [
+    {
+     "src": "icone-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
  "share_target": {
   "action": "./partilha",
   "method": "POST",
