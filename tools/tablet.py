@@ -167,3 +167,6 @@ print('ok',len(s))
 # --- Agenda LP independente (docs/agenda/), com o mesmo cofre e PIN
 import sys;sys.path.insert(0,os.path.join(RAIZ,'tools'))
 import agenda;agenda.gerar(os.path.join(OUT,'agenda'))
+
+# --- app do cliente (docs/cliente/)
+import cliente;cliente.gerar(os.path.join(OUT,'cliente'),css)
