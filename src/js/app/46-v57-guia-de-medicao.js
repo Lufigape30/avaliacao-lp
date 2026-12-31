@@ -19,13 +19,8 @@ const GM={
  p_abdominal:{nome:'Prega abdominal',ins:'Adipómetro',v:'f',d:{t:'prega',x:121,y:142,a:90},p:['Prega vertical.','2 cm à direita do umbigo.'],e:'Medir no umbigo ou com o abdómen contraído.',s:'ACSM'},
  p_suprailiaca:{nome:'Prega suprailíaca',ins:'Adipómetro',v:'f',d:{t:'prega',x:103,y:151,a:-40},p:['Prega diagonal, a seguir a linha natural do osso da anca.','Na linha da frente da axila, logo acima da crista ilíaca.'],e:'Prega na vertical.',s:'ACSM',dw:'Nas 4 pregas (Durnin-Womersley) mede-se logo acima da crista ilíaca, na linha média da axila (de lado).'},
  p_coxa:{nome:'Prega da coxa',ins:'Adipómetro',v:'f',d:{t:'prega',x:110.5,y:200,a:90},p:['Prega vertical na linha média da frente da coxa.','A meio entre a prega da virilha e o bordo de cima da rótula, com o peso na outra perna.'],e:'Joelho fletido ou peso na perna medida.',s:'ACSM'}};
-function gmSVG(id){const g=GM[id],d=g.d,f=sexo()==='f',G='var(--gold,#c9a96e)';let o='';
-  if(d.t==='fita')o=`<ellipse cx="${d.x}" cy="${d.y}" rx="${d.r}" ry="${(d.r*.17+1.6).toFixed(1)}" fill="none" stroke="${G}" stroke-width="1.6" stroke-dasharray="3 3" opacity=".7"/><path d="M${d.x-d.r},${d.y}A${d.r},${(d.r*.17+1.6).toFixed(1)} 0 0 0 ${d.x+d.r},${d.y}" fill="none" stroke="${G}" stroke-width="3.2" stroke-linecap="round"/>`;
-  else if(d.t==='prega'){const r=d.a*Math.PI/180,ux=Math.cos(r),uy=Math.sin(r),px=-uy,py=ux,L=9,s=2.6;
-    o=`<g stroke="${G}" stroke-width="2.4" stroke-linecap="round">${[-1,1].map(k=>`<line x1="${(d.x-ux*L+px*s*k).toFixed(1)}" y1="${(d.y-uy*L+py*s*k).toFixed(1)}" x2="${(d.x+ux*L+px*s*k).toFixed(1)}" y2="${(d.y+uy*L+py*s*k).toFixed(1)}"/>`).join('')}</g><circle cx="${d.x}" cy="${d.y}" r="14" fill="none" stroke="${G}" stroke-width="1" opacity=".55"/>`}
-  else o=`<g stroke="${G}" stroke-width="2" stroke-linecap="round"><line x1="196" y1="12" x2="196" y2="328"/><line x1="112" y1="11" x2="206" y2="11" stroke-width="3"/>${[...Array(11).keys()].map(i=>`<line x1="191" y1="${28+i*30}" x2="201" y2="${28+i*30}" stroke-width="1"/>`).join('')}</g>`;
-  const costas=g.v==='c'?`<g stroke="currentColor" stroke-width="1" fill="none" opacity=".35"><path d="M130 52V172"/><path d="M110 82q-8 14 0 30M150 82q8 14 0 30"/></g>`:'';
-  return `<svg class="gmF" viewBox="44 0 172 340" role="img" aria-label="${esc(g.nome)}: local de medição${g.v==='c'?', vista de costas':''}"><ellipse cx="130" cy="28" rx="13" ry="16" class="gmC"/><path d="${bodyPath(f)}" class="gmC"/>${costas}${o}</svg>`}
+/* o local aparece na figura 3D (56); até lá, o espaço dela */
+function gmSVG(id){const g=GM[id];return `<div class="gmF gmEsp" role="img" aria-label="${esc(g.nome)}: local de medição${g.v==='c'?', vista de costas':''}"></div>`}
 function gmGrupo(id){const per=['altura','cintura','anca','per_braco','per_torax','per_coxa','per_gemeo'];if(per.includes(id))return per;return sites().map(p=>'p_'+p).filter(k=>GM[k])}
 function gmAbrir(id){const g=GM[id];if(!g)return;const L=gmGrupo(id),i=L.indexOf(id),pr=g.d.t==='prega',dw=pr&&met()==='dw'&&g.dw;
   $('setBox').innerHTML=`<div class="gm"><span class="lvl">COMO MEDIR</span><h3 id="setT">${esc(g.nome)}</h3>
