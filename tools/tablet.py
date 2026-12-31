@@ -12,11 +12,10 @@ def r(a,b,n=1):
     c=s.count(a); assert c==n,(c,a[:80]); s=s.replace(a,b)
 
 # --- ícones
-im=Image.open(os.path.join(RAIZ,'assets','icon512.png')).convert('RGB')
+# desenhados por tools/icone_avaliacao.py
+AS=os.path.join(RAIZ,'assets','');im=Image.open(AS+'avaliacao512.png')
 for z in (192,512): im.resize((z,z),Image.LANCZOS).save(f'{OUT}/icons/icon-{z}.png')
-# maskable: monograma reduzido com margem segura
-bg=Image.new('RGB',(512,512),im.getpixel((5,5))); bg.paste(im.resize((380,380),Image.LANCZOS),(66,66)); bg.save(f'{OUT}/icons/maskable-512.png')
-im.resize((180,180),Image.LANCZOS).save(f'{OUT}/icons/apple-touch-icon.png')
+shutil.copy(AS+'avaliacao-maskable512.png',OUT+'/icons/maskable-512.png');shutil.copy(AS+'avaliacao-apple180.png',OUT+'/icons/apple-touch-icon.png')
 
 # --- bibliotecas PDF locais (funciona sem internet)
 shutil.copy(os.path.join(RAIZ,'assets','lib','jspdf.umd.min.js'),OUT+'/lib/')
@@ -115,6 +114,7 @@ for f in sorted(os.listdir(FF)):
     w=f.split('-')[-2];st=f.split('-')[-1].split('.')[0]
     css+=f"@font-face{{font-family:'{fam}';font-style:{st};font-weight:{w};font-display:swap;src:url(fonts/{f}) format('woff2')}}\n"
 import re as _re
+s,_n=_re.subn(r'<link rel="icon" type="image/png" href="data:[^"]+">','<link rel="icon" type="image/png" href="icons/icon-192.png">',s);assert _n==1
 s=s.replace('<link rel="preconnect" href="https://fonts.googleapis.com">\n','')
 s,n=_re.subn(r'<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet">','<style>'+css.replace('\\','\\\\')+'</style>',s);assert n==1
 assert 'cdn.jsdelivr' not in s and 'googleapis' not in s and "use?.('mcp')" in s

@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f8f3eb">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Luís Pereira PT">
-<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="icone-apple-180.png"><link rel="icon" href="icone-192.png">
 <title>Luís Pereira · A minha app</title>
 <style>
 @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(../fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2')}
@@ -31,7 +31,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;-webkit-t
 h1{font:500 40px/1.04 var(--se);letter-spacing:-.005em;overflow-wrap:anywhere}h1 i{color:var(--g)}h2{font:600 26px/1.15 var(--se)}h3{font-weight:600;font-size:16px}p{line-height:1.55}.mu{color:var(--mu);font-size:14px}
 .c{background:var(--card);border-radius:24px;padding:20px;margin-top:14px}.b{min-height:50px;border-radius:999px;border:1px solid var(--line);background:none;padding:0 22px;font-weight:600;font-size:15px}.b.p{background:var(--tx);color:#f6efe3;border:0}.b.l{border:0;color:var(--g);padding:0 6px}.b:disabled{opacity:.5}.full{width:100%}
 /* entrada */
-.ent{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:22px;padding-block:40px}.lg{width:52px;height:52px;border-radius:50%}
+.ent{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:22px;padding-block:40px}.lg{width:60px;height:60px}
 .pt{display:flex;gap:16px;justify-content:center;height:20px;align-items:center}.pt i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--g)}.pt i.on{background:var(--g)}.pt.er{animation:er .35s}@keyframes er{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .kp{display:grid;grid-template-columns:repeat(3,72px);gap:12px 24px;justify-content:center}.kp button{height:72px;border-radius:50%;border:0;background:var(--card);font-size:25px;font-weight:500}.kp button:active{background:var(--gl)}.kp .t{background:none;font-size:14px;font-weight:600;color:var(--mu)}
 ol.ps{padding:0;list-style:none;display:grid;gap:14px;counter-reset:a}ol.ps li{counter-increment:a;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;font-size:15.5px}ol.ps li::before{content:counter(a);width:32px;height:32px;border-radius:50%;background:var(--gl);display:grid;place-items:center;font-weight:600;font-size:14px}ol.ps svg{width:19px;height:19px;vertical-align:-4px}
@@ -82,7 +82,7 @@ async function envia(sub,d){if(VER){avisa('Pré-visualização: nada é enviado.
   const pk=await crypto.subtle.importKey('jwk',PUB,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']),ak=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12)),x=await crypto.subtle.encrypt({name:'AES-GCM',iv},ak,te(JSON.stringify({tipo:'cli',h,sub,d}))),k=await crypto.subtle.encrypt({name:'RSA-OAEP'},pk,await crypto.subtle.exportKey('raw',ak));
   const r=await rpc('cli_enviar',{t:T,c:JSON.stringify({k:b64(k),iv:b64(iv),d:b64(x)})});return r.ok&&await r.json()===true}catch(e){return false}}
 /* ---------- entrada ---------- */
-const LG='<img class="lg" src="../icons/icon-192.png" alt="Luís Pereira">';
+const LG='<img class="lg" src="icone-192.png" alt="Luís Pereira">';
 function msg(t,p,b){corpoPara();A.innerHTML=`<main class="w ent">${LG}<h1>${t}</h1><p>${p}</p>${b||''}</main>`}
 function teclado(tit,sub,feito,extra){let v='';A.innerHTML=`<main class="w ent" style="text-align:center;align-items:center">${LG}<div><h1 style="font-size:34px">${tit}</h1><p class="mu" id="kS" role="status" style="margin-top:8px;min-height:3em">${sub}</p></div><div class="pt" id="kD" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="kp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('')}<button type="button" class="t" data-n="e">${extra||''}</button><button type="button" data-n="0">0</button><button type="button" class="t" data-n="x">Apagar</button></div></main>`;

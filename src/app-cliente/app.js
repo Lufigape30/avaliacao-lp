@@ -25,7 +25,7 @@ async function envia(sub,d){if(VER){avisa('Pré-visualização: nada é enviado.
   const pk=await crypto.subtle.importKey('jwk',PUB,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']),ak=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12)),x=await crypto.subtle.encrypt({name:'AES-GCM',iv},ak,te(JSON.stringify({tipo:'cli',h,sub,d}))),k=await crypto.subtle.encrypt({name:'RSA-OAEP'},pk,await crypto.subtle.exportKey('raw',ak));
   const r=await rpc('cli_enviar',{t:T,c:JSON.stringify({k:b64(k),iv:b64(iv),d:b64(x)})});return r.ok&&await r.json()===true}catch(e){return false}}
 /* ---------- entrada ---------- */
-const LG='<img class="lg" src="../icons/icon-192.png" alt="Luís Pereira">';
+const LG='<img class="lg" src="icone-192.png" alt="Luís Pereira">';
 function msg(t,p,b){corpoPara();A.innerHTML=`<main class="w ent">${LG}<h1>${t}</h1><p>${p}</p>${b||''}</main>`}
 function teclado(tit,sub,feito,extra){let v='';A.innerHTML=`<main class="w ent" style="text-align:center;align-items:center">${LG}<div><h1 style="font-size:34px">${tit}</h1><p class="mu" id="kS" role="status" style="margin-top:8px;min-height:3em">${sub}</p></div><div class="pt" id="kD" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="kp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('')}<button type="button" class="t" data-n="e">${extra||''}</button><button type="button" data-n="0">0</button><button type="button" class="t" data-n="x">Apagar</button></div></main>`;
