@@ -36,6 +36,7 @@ try:
   x=pl(q1=True);assert any('PAR-Q+' in q for q in x['cuid']) and x['P'][4]=='4–5' and not x['par']
   x=pl(ad_bar1="turnos",ad_dias="2");assert 'diasAtribuidos' not in x['pay']['sessoes'][0]
   # campos no formulário do treinador
+  A.click("#tAv")
   A.evaluate(SET,BASE);A.select_option("#ad_loc","casa");A.click("[data-ch=ad_mat] [data-v=halt]");A.click("[data-ch=ad_dor] [data-v=joe]");assert A.is_visible("#ad_dorN") and A.input_value("#ad_dor")=="joe";A.select_option("#ad_dorN","for");A.click("[data-ch=ad_dor] [data-v=nada]");assert A.input_value("#ad_dor")=="nada" and A.input_value("#ad_dorN")=="" and not A.is_visible("#ad_dorN")
   A.locator("#adG").screenshot(path="/tmp/p_campos.png");A.evaluate("document.querySelector('#bPlano').click()");A.wait_for_timeout(300);A.evaluate("document.getElementById('plBox').scrollTop=0");A.wait_for_timeout(300);A.screenshot(path="/tmp/p_plano.png")
   A.set_viewport_size({"width":390,"height":800});A.wait_for_timeout(300);A.screenshot(path="/tmp/p_plano_tel.png");assert A.evaluate("(()=>{const b=document.getElementById('plBox');return b.scrollWidth<=b.clientWidth+1})()");A.set_viewport_size({"width":1280,"height":860});A.evaluate("document.getElementById('plBox').scrollTop=700");A.wait_for_timeout(200);A.screenshot(path="/tmp/p_plano2.png");c.grant_permissions(["clipboard-read","clipboard-write"]);A.click("#plCopy");A.wait_for_timeout(300);t=A.evaluate("navigator.clipboard.readText()");print(t[:1500]);assert "por semana: " in t and "| 2 ×" in t.replace("\u2060","");A.click("#plX")

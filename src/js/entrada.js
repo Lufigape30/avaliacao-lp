@@ -20,10 +20,9 @@
    const cl=new Map();L.forEach(x=>{const k=String(x.nome||'').toLowerCase();if(!cl.has(k)||x.data>cl.get(k).data)cl.set(k,x)});
    const hoje=new Date().toISOString().slice(0,10),lim=new Date(Date.now()+7*864e5).toISOString().slice(0,10);
    const due=[...cl.values()].filter(x=>x.reav&&x.reav<=lim).sort((a,b)=>a.reav<b.reav?-1:1),atr=due.filter(x=>x.reav<hoje);
-   const dd=d=>d.split('-').reverse().slice(0,2).join('/'),nm=x=>String(x.nome).split(' ')[0];
    let t=`${sau}. Acompanhas <b>${cl.size}</b> ${cl.size===1?'cliente':'clientes'} e tens <b>${L.length}</b> ${L.length===1?'avaliação':'avaliações'} registadas.`;
-   if(atr.length)t+=` ${atr.length===1?`A reavaliação de <b>${nm(atr[0])}</b> já passou do prazo`:`<b>${atr.length}</b> reavaliações já passaram do prazo`}.`;
-   const prox=due.filter(x=>x.reav>=hoje);if(prox.length)t+=` Esta semana: ${prox.slice(0,3).map(x=>`<b>${nm(x)}</b> a ${dd(x.reav)}`).join(', ')}${prox.length>3?` e mais ${prox.length-3}`:''}.`;
+   if(atr.length)t+=` ${atr.length===1?`<b>1</b> reavaliação já passou do prazo`:`<b>${atr.length}</b> reavaliações já passaram do prazo`}.`;
+   const prox=due.filter(x=>x.reav>=hoje);if(prox.length)t+=` Esta semana: <b>${prox.length}</b> ${prox.length===1?'reavaliação':'reavaliações'}.`;
    else if(!atr.length)t+=' Sem reavaliações nos próximos 7 dias.';
    return t}
  function typeHTML(el,html,speed,id){return new Promise(res=>{const tmp=document.createElement('div');tmp.innerHTML=html;
@@ -36,18 +35,10 @@
      if(j>=sg.t.length){i++;j=0;node=null}
      setTimeout(step,speed*(/[.,:]/.test(ch)?7:1)*(.6+Math.random()*.8))})()})}
  function skipIntro(){if(!G.classList.contains('intro'))return;talkId++;const first=!st.get();$g('gT1').innerHTML=first?'Bem-vindo, <em>Luís</em>.':'Bem-vindo de volta, <em>Luís</em>.';$g('gBrief').innerHTML=brief();G.classList.remove('intro','talk');G.classList.add('said')}
- let DEST='cont';
- function atalhos(){let L=[];try{L=(window.__lpList&&window.__lpList())||[]}catch(e){}const hoje=new Date().toISOString().slice(0,10),lim=new Date(Date.now()+7*864e5).toISOString().slice(0,10);
-   const cl=new Map();L.forEach(x=>{const k=String(x.nome||'').toLowerCase();if(!cl.has(k)||x.data>cl.get(k).data)cl.set(k,x)});
-   const z=!L.length&&window.__lpV&&window.__lpV.temCofre()&&window.__lpV.resumo();
-   const due=z?z.r.filter(d=>d<=lim).length:[...cl.values()].filter(x=>x.reav&&x.reav<=lim).length,ult=L.slice().sort((a,b)=>a.data<b.data?1:-1)[0];
-   const O=[['cont','Continuar',''],['nova','Nova avaliação',''],...(due?[['reav','Reavaliações',due]]:[]),...(ult?[['ult',String(ult.nome).split(' ')[0],'último']]:z&&z.n?[['ult','Último cliente','']]:[])];
-   if(!O.find(o=>o[0]===DEST))DEST='cont';
-   $g('gGoW').innerHTML=`<small>Ao entrar, abrir</small><div>${O.map(([k,t,b])=>`<button type="button" role="radio" aria-checked="${k===DEST}" data-go="${k}">${t}${b!==''?`<i>${b}</i>`:''}</button>`).join('')}</div>`}
- $g('gGoW').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;e.stopPropagation();DEST=b.dataset.go;atalhos();try{document.activeElement.blur()}catch(x){}});
+ const DEST='hoje';
  const diaHoje=()=>new Date().toISOString().slice(0,10);
  function introFeita(){try{const m=localStorage.getItem('lp-intro-modo')||'dia';if(m==='nunca')return true;if(m==='sempre')return false;return localStorage.getItem('lp-intro-dia')===diaHoje()}catch(e){return false}}
- async function hi(){const id=++talkId,first=!st.get();atalhos();setTimeout(atalhos,1500);
+ async function hi(){const id=++talkId,first=!st.get();
    if(introFeita()&&!first){$g('gT1').innerHTML='Bem-vindo de volta, <em>Luís</em>.';$g('gBrief').innerHTML=brief();G.classList.remove('intro','talk');G.classList.add('said','quick');return}
    try{localStorage.setItem('lp-intro-dia',diaHoje())}catch(e){}G.classList.remove('quick','said');G.classList.add('intro','talk');$g('gBrief').innerHTML='';$g('gT1').innerHTML='';
    await new Promise(r=>setTimeout(r,700));
@@ -110,7 +101,7 @@
   const need=grid?I.offsetHeight:[...I.children].reduce((a,c)=>a+c.offsetHeight,0)+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+24,w=I.offsetWidth,sc=Math.min(1,(vh-12)/need,(vw-12)/w);
   if(sc<1){I.style.minHeight='0';const h=I.offsetHeight;I.style.transform=`scale(${sc.toFixed(3)})`;const dy=h*(1-sc)/2;I.style.margin=`${-dy}px auto`;I.style.alignSelf='center';I.style.justifySelf='center'}}
  addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));if(window.visualViewport)visualViewport.addEventListener('resize',fit);new ResizeObserver(fit).observe(G.querySelector('.gIn'));
- function lock(){DEST='cont';try{window.dispatchEvent(new Event('lp-lock'));document.activeElement&&document.activeElement.blur()}catch(e){};try{window.__lpV&&window.__lpV.fechar()}catch(e){}scrollTo(0,0);setSes(false);pin='';G.hidden=false;document.body.style.overflow='hidden';$g('gPad').style.display='';$g('gRec').hidden=true;hi();stats();setMode(st.get()?'enter':'new');fx()}
+ function lock(){try{window.dispatchEvent(new Event('lp-lock'));document.activeElement&&document.activeElement.blur()}catch(e){};try{window.__lpV&&window.__lpV.fechar()}catch(e){}scrollTo(0,0);setSes(false);pin='';G.hidden=false;document.body.style.overflow='hidden';$g('gPad').style.display='';$g('gRec').hidden=true;hi();stats();setMode(st.get()?'enter':'new');fx()}
  window.lpLock=lock;
  // v43.4: Sair — fecha a janela da app (instalada); se o navegador não deixar, mostra a despedida
  $g('gSair').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen()}catch(e){}pin='';try{window.close()}catch(e){}

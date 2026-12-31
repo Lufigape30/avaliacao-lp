@@ -219,7 +219,7 @@ async function ptImportar(fl){try{await getXlsx()}catch(e){say('Sem ligação pa
     await entGravar();ptSyncLogo();acesso('Importou clientes para a Sala PT',`${n} clientes`);$('setModal').classList.remove('on');ptUI();say(`${n} clientes importados para a Sala PT.`)})}
 
 /* ---------- eventos ---------- */
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-pt]');if(!b||!b.closest('#vPT,#setModal'))return;const a=b.dataset.pt,k=b.dataset.k||PTF.sel,p=k&&ptDe(k);
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-pt]');if(!b||!b.closest('#vPT,#setModal,#vHoje'))return;const a=b.dataset.pt,k=b.dataset.k||PTF.sel,p=k&&ptDe(k);
   if(a==='novo')return ptNovo();if(a==='imp'){const i=document.createElement('input');i.type='file';i.accept='.xlsx,.xls,.csv';i.onchange=()=>i.files[0]&&ptImportar(i.files[0]);i.click();return}
   if(a==='exp')return ptExportar();if(a==='fil'){PTF.f=b.dataset.v;ptUI();if(b.closest('.ptK,.ptAt'))$('ptQ')&&document.querySelector('.ptCl').scrollIntoView({behavior:'smooth',block:'start'});return}if(a==='sem'){PTF.seg=b.dataset.d;return ptUI()}
   if(a==='ver'){PTF.tab='res';return ptDetalhe(b.dataset.k)}if(a==='verpac'){PTF.tab='pac';return ptDetalhe(b.dataset.k)}

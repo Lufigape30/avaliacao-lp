@@ -5,7 +5,7 @@ function irSec(id){view('av');if(cockPref()){cockpit();secAtiva(id)}else{ATIVA=i
 function cmdItens(){const I=[];
   const A=[['Nova avaliação','Limpa o formulário e começa do zero','N',()=>{limparTudo();view('av');setTimeout(()=>$('nome').focus(),80)}],
    ['Guardar avaliação','Ctrl+S','S',()=>$('bSave').click()],['PDF médico','Relatório técnico','',()=>$('bPdf').click()],['PDF do cliente','Relatório com capa','',()=>$('bPdfC').click()],
-   ['Ir para Clientes','Histórico e reavaliações','',()=>view('cli')],['Ir para Avaliação','','',()=>view('av')],
+   ['Hoje','Agenda do dia e quem precisa de ti','',()=>view('hoje')],['Pessoas','Clientes, histórico e reavaliações','',()=>view('cli')],['Sala PT','Sessões, pacotes e agenda da semana','',()=>view('pt')],['Estúdio','A avaliação aberta','',()=>view('av')],
    ['Apresentar ao cliente','Modo apresentação em ecrã inteiro','P',()=>aprAbrir()],
    ['Rascunho do plano inicial','ACSM 2026 · Premium Coach','',()=>$('bPlano').click()],
    ['Ecrã inteiro','Entrar ou sair','',()=>$('bFS').click()],['Definições','Vista, bloqueio, intro, PIN','',()=>abrirDef()],

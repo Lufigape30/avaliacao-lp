@@ -58,7 +58,7 @@ try:
   cA,A=login((1280,860));fecha=lambda:A.evaluate("document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'))")
   hoje=datetime.date.today()
   A.evaluate("""(d)=>{const r=registo();const x=Object.assign(JSON.parse(JSON.stringify(r)),{nome:'Sofia Reis',sexo:'f',nasc:'1988-05-10',data:d,peso:64,altura:166,tel:'912000111',cons:{dados:true,verdade:true},consPC:true});delete x.reav;delete x.agendada;__lpList().push(x)}""",str(hoje-datetime.timedelta(days=70)))
-  A.click("#tPT");A.wait_for_timeout(500);assert "Começa a tua Sala PT" in A.inner_text("#vPT");A.screenshot(path="/tmp/pt0.png")
+  (A.click("#tCl"),A.click("#tPT"));A.wait_for_timeout(500);assert "Começa a tua Sala PT" in A.inner_text("#vPT");A.screenshot(path="/tmp/pt0.png")
   A.click("#vPT [data-pt=novo]");A.wait_for_timeout(300);A.fill("#pnN","Sofia Reis");A.fill("#pnS","10");A.click("#ptOk");A.wait_for_timeout(500)
   t=A.inner_text("#setBox");assert "Reavaliação em atraso" in t and "10 por usar" in t,t
   DS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];w1=((hoje+datetime.timedelta(days=1)).weekday()+1)%7;w2=(w1+2)%7  # um dos dias é amanhã: o aviso "Amanhã" não depende do dia da semana em que o teste corre
@@ -99,7 +99,7 @@ try:
   for _ in range(2):
     for k in "2580":B.keyboard.press(k)
     B.keyboard.press("Enter");B.wait_for_timeout(400)
-  B.wait_for_timeout(2500);B.click("#tPT");B.wait_for_timeout(900);assert len(B.evaluate("__lpPT.L()"))==4,B.evaluate("__lpPT.L().length");B.screenshot(path="/tmp/pt_tel.png",full_page=True)
+  B.wait_for_timeout(2500);(B.click("#tCl"),B.click("#tPT"));B.wait_for_timeout(900);assert len(B.evaluate("__lpPT.L()"))==4,B.evaluate("__lpPT.L().length");B.screenshot(path="/tmp/pt_tel.png",full_page=True)
   B.click("#bNotif");B.wait_for_timeout(300);t=B.inner_text("#ntP");assert "Sala PT" in t,t;B.screenshot(path="/tmp/pt_nt.png");cA.close()
   print("ERRS",errs);assert not errs
   print("ok")

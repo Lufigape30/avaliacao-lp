@@ -57,5 +57,6 @@
 54-v68-saude-da-mulher.js
 55-v69-mapa-3d-avaliacao.js
 56-v71-figura-3d-em-todo-o-lado.js
+57-v72-hoje.js
 20-v19-fontes-e-versoes.js
 21-v28-ecra-inteiro-ajustado.js
