@@ -30,6 +30,9 @@ try:
    A.click('#tb-agenda');A.click('#tb-semana');A.wait_for_timeout(300);assert A.locator('.sl').count()==(7 if tel else 0) and A.locator('#cal .ev').count()==18,A.locator('#cal .ev').count()
    A.click('#mnPro summary');assert A.is_visible('#bOvg') and A.is_visible('#bCop');A.click('#tit');assert A.is_hidden('#bOvg')
    if tel:A.click('#tb-mais');assert A.is_visible('#dkR');A.click('#dkF');assert A.is_visible('#fZ');A.keyboard.press('Escape')
+   # ao reabrir já desbloqueada, a entrada passa sozinha, sem pedir o PIN; e uma tecla salta-a
+   A.goto('about:blank');A.goto(B+"agenda/");A.wait_for_timeout(700);assert A.is_visible('#agPorta') and A.is_hidden('#agPin') and A.is_visible('#agOla');A.wait_for_timeout(4000);assert A.is_hidden('#agPorta') and A.is_visible('#hjT')
+   A.goto('about:blank');A.goto(B+"agenda/");A.wait_for_timeout(700);A.keyboard.press('Enter');A.wait_for_timeout(1700);assert A.is_hidden('#agPorta')
    A.click('#tb-clientes');A.locator('#clN button').first.click();assert A.input_value('#cN');A.keyboard.press('Escape');assert A.evaluate('document.documentElement.scrollWidth<=innerWidth')
    for q,t in(('2027-01-05T16:40:00','A seguir, João Faria'),('2027-01-05T21:30:00','O dia está feito'),('2027-01-10T09:00:00','Hoje, nada marcado')):
     A.clock.set_fixed_time(q);A.click('#tb-clientes');A.click('#tb-hoje');A.wait_for_timeout(900);assert A.inner_text('#hjT')==t,A.inner_text('#hjT')

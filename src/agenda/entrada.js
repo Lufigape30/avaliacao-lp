@@ -1,7 +1,7 @@
 /* Entrada da Agenda LP: três anéis do tempo (o dia, a semana e o ano), cada um com um ponto de luz na posição de agora.
    Nenhum dado da agenda é usado antes do PIN. Ao entrar, os anéis alinham-se e dão lugar ao ecrã Hoje. */
 (function(){const G=document.getElementById('agPorta'),cv=document.getElementById('agAro'),$=i=>document.getElementById(i);if(!G||!cv)return;
-  const c=cv.getContext('2d'),calmo=matchMedia('(prefers-reduced-motion: reduce)');let raf=0,t0=0,abre=0,W=0,H=0,D=1;
+  const c=cv.getContext('2d'),calmo=matchMedia('(prefers-reduced-motion: reduce)');let raf=0,t0=0,abre=0,intro=0,W=0,H=0,D=1;
   const A=[{r:1,h:.05,n:24,f:d=>(d.getHours()*60+d.getMinutes())/1440+.5,tx:1.12,ty:.34,v:.05},{r:.76,h:.045,n:7,f:d=>((d.getDay()+6)%7+d.getHours()/24)/7,tx:.72,ty:-.62,v:-.07},{r:.53,h:.04,n:12,f:d=>(d.getMonth()+d.getDate()/31)/12,tx:1.34,ty:.92,v:.09}];
   const suave=x=>x<0?0:x>1?1:x*x*(3-2*x);
   function mede(){D=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D}
@@ -15,9 +15,12 @@
     Q.sort((a,b)=>a.z-b.z).forEach(q=>q.f())}
   function passo(t){raf=0;if(G.hidden)return;if(!t0)t0=t;desenha(t);if(!calmo.matches)raf=requestAnimationFrame(passo)}
   function textos(){const d=new Date(),h=d.getHours();$('agOla').innerHTML=(h<6?'Boa noite':h<13?'Bom dia':h<20?'Boa tarde':'Boa noite')+',<br><em>Luís.</em>';const s=d.toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'});$('agDia').textContent=s[0].toUpperCase()+s.slice(1)+'  ·  '+d.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})}
-  function mostra(){if(G.hidden)return;abre=0;t0=0;G.classList.remove('ok');textos();if(!raf)raf=requestAnimationFrame(passo)}
+  function mostra(){if(G.hidden)return;abre=0;t0=0;if(!intro)G.classList.remove('so');G.classList.remove('ok');textos();if(!raf)raf=requestAnimationFrame(passo)}
   setInterval(()=>{if(!G.hidden)textos()},15000);new MutationObserver(mostra).observe(G,{attributes:true,attributeFilter:['hidden']});addEventListener('resize',()=>{if(!G.hidden&&!raf)raf=requestAnimationFrame(passo)});
-  const i=$('agPin'),toque=matchMedia('(pointer: coarse)').matches;if(toque)i.inputMode='none';
-  $('agTec').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;if(k==='x')i.value=i.value.slice(0,-1);else if(i.value.length<12)i.value+=k;if(!toque)i.focus()});
+  const i=$('agPin'),toque=matchMedia('(pointer: coarse)').matches;if(toque&&i)i.inputMode='none';
+  if($('agTec'))$('agTec').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;if(k==='x')i.value=i.value.slice(0,-1);else if(i.value.length<12)i.value+=k;if(!toque)i.focus()});
   /* espera pelo alinhamento dos anéis antes de mostrar a agenda */
-  window.AG_ENTRADA={abre:()=>new Promise(r=>{if(G.hidden||calmo.matches)return r();abre=performance.now();G.classList.add('ok');setTimeout(r,900)})};mostra()})();
+  const abreAneis=()=>new Promise(r=>{if(G.hidden||calmo.matches)return r();abre=performance.now();G.classList.add('ok');setTimeout(r,900)});
+  /* sem PIN a pedir (já desbloqueada, ou a versão do Claude): a entrada passa sozinha enquanto a agenda carrega; um toque ou uma tecla salta-a */
+  const so=()=>new Promise(r=>{intro=1;G.classList.add('so');G.hidden=false;mostra();let f=0;const fim=()=>{if(f++)return;clearTimeout(z);removeEventListener('keydown',tecla,true);G.removeEventListener('click',fim);abreAneis().then(()=>{r();setTimeout(()=>{intro=0},50)})},tecla=e=>{e.preventDefault();e.stopPropagation();fim()},z=setTimeout(fim,calmo.matches?1100:1900);G.addEventListener('click',fim);addEventListener('keydown',tecla,true)});
+  window.AG_ENTRADA={abre:abreAneis,intro:so};mostra()})();

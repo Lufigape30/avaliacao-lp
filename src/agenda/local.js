@@ -97,7 +97,9 @@ async function acao(a,b){const m=t=>{const q=g('ligM');if(q)q.textContent=t};if(
 let erradas=0;function porta(){bloqueada=true;const G=g('agPorta');G.hidden=false;const tem=V.temCofre();g('agPt').textContent=tem?'Introduz o teu PIN':'Cria primeiro o teu PIN';g('agPs').textContent=tem?'É o mesmo da app de avaliação.':'A agenda usa o PIN e o cofre da app de avaliação. Cria-o lá, neste aparelho, e volta aqui.';g('agPf').hidden=!tem;g('agPl').hidden=tem;g('agPin').value='';if(tem)g('agPin').focus()}
 async function entra(e){e.preventDefault();const i=g('agPin'),b=g('agPb'),p=i.value.trim();if(!p||b.disabled)return;b.disabled=true;g('agPs').textContent='A abrir…';let ok=false;try{ok=await V.abrir(p)}catch(x){}i.value='';
   if(ok){erradas=0;b.disabled=false;await dentroApp();return}erradas++;const s=erradas>=5?30*Math.min(8,2**(erradas-5)):0;g('agPs').textContent=s?`PIN errado. Espera ${s} segundos.`:'PIN errado. Tenta de novo.';setTimeout(()=>{b.disabled=false;i.focus()},s*1000)}
-async function dentroApp(){bloqueada=false;const anel=window.AG_ENTRADA&&AG_ENTRADA.abre();let p={};try{p=JSON.parse(sessionStorage.getItem('ag-pend')||'{}');sessionStorage.removeItem('ag-pend')}catch(e){}
+async function dentroApp(jaAberta){bloqueada=false;let p={};try{p=JSON.parse(sessionStorage.getItem('ag-pend')||'{}')}catch(e){}
+  // já desbloqueada: a entrada aparece na mesma, sem pedir o PIN. Só não atrasa quem volta da Google ou traz uma captura, nem uma aula a decorrer
+  const anel=window.AG_ENTRADA&&(jaAberta&&!p.code&&!p.erro&&!p.sb&&!location.hash&&!localStorage.getItem('ag-aula-viva')?AG_ENTRADA.intro():AG_ENTRADA.abre());try{sessionStorage.removeItem('ag-pend')}catch(e){}
   try{const M=new Map();(await V.lerLista()).forEach(x=>{if(!x||!x.nome||x.origem==='pc')return;const k=x.nome.toLowerCase(),c=M.get(k);if(!c||x.data>c.data)M.set(k,x)});CL=[...M.values()].map(x=>({nome:x.nome,reav:x.agendada||x.reav||''}));const en=await V.ler('entre');(en&&en.pt||[]).filter(z=>!z.del&&z.estado!=='terminado').forEach(z=>{if(!M.has(z.nome.toLowerCase()))CL.push({nome:z.nome,reav:''})})}catch(e){}
   if(p.sb&&p.sb.at){S=p.sb;await V.gravar('ag-sessao',S)}
   let msg='';if(p.erro)msg='A autorização da Google foi cancelada.';else if(p.code){let st='';try{st=sessionStorage.getItem('ag-estado')||'';sessionStorage.removeItem('ag-estado')}catch(e){}
@@ -109,6 +111,6 @@ setInterval(()=>{let m=15;try{m=+(localStorage.getItem('lp-idle')??15)}catch(e){
 const LOCAL=window.AG_LOCAL={ocr,toca,par:{estado:()=>fn({a:'par-estado'}),convida:cfg=>fn({a:'par-convite',cfg}),retira:()=>fn({a:'par-retira'}),atualiza:cfg=>{if(cfg.conj&&cfg.nome)fn({a:'par-atualiza',cfg}).catch(()=>{})}},ligacoes,bloquear,aberto,erros:ERROS,clientes:()=>CL,pronto:a=>app=a,avisar:t=>app&&app.aviso(t)};
 window.claude={use:async n=>({mcp,db,sample,desktop,user:{id:async()=>'eu'}})[n]||null};
 document.addEventListener('DOMContentLoaded',async()=>{g('agPf').onsubmit=entra;g('ligModal').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)acao(b.dataset.l,b);else if(e.target===g('ligModal'))acao('x')});
-  if(await V.retomar().catch(()=>false))dentroApp();else porta();
+  if(await V.retomar().catch(()=>false))dentroApp(true);else porta();
   if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})});
 })();

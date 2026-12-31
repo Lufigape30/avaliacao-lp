@@ -40,7 +40,9 @@ a{color:var(--gold)}.b:hover{border-color:var(--gold);background:color-mix(in sr
 .apP{display:grid;gap:10px;justify-items:center;text-align:center}.apP h1{font:500 15px/1.4 Montserrat,sans-serif;color:#d6ccbb}#agPf{display:grid;gap:14px;justify-items:center}#agPin{width:236px;height:46px;border:0;border-bottom:1px solid rgba(231,206,151,.35);background:none;color:#e7ce97;text-align:center;font-size:26px;letter-spacing:.42em;padding:0 0 0 .42em;outline:0}#agPin:focus{border-color:#e7ce97}
 .apK{display:grid;grid-template-columns:repeat(3,64px);gap:10px 22px}.apK button{width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.09);background:linear-gradient(#1d1c1b,#131314);color:#f2eee6;font-size:25px;padding:0;transition:border-color .2s,transform .1s}.apK button:hover{border-color:rgba(231,206,151,.6)}.apK button:active{transform:scale(.94)}.apK .ap2{border:0;background:none;font-size:14px;color:#b3a893}.apK .apG{background:linear-gradient(#ecd49e,#b99358);color:#0b0b0c;border:0}.apG:disabled{opacity:.45}#agPs{font-size:14px;color:#b3a893;min-height:3em;max-width:270px}
 #agPorta.ok .apE,#agPorta.ok .apP,#agPorta.ok .apT,#agPorta.ok .apD{opacity:0}#agPorta.ok{animation:apS .3s .65s forwards}@keyframes apS{to{opacity:0}}
+#agPorta.so{grid-template-columns:minmax(0,1fr);cursor:pointer}#agPorta.so .apP,#agPorta.so .apX{display:none}@media (min-width:980px) and (min-aspect-ratio:5/4){#agPorta.so #agAro{left:60%}}
 @media not all and (min-width:980px) and (min-aspect-ratio:5/4){#agPorta{grid-template-columns:minmax(0,560px);justify-content:center;align-content:space-between;gap:18px;padding:calc(env(safe-area-inset-top) + 96px) 6vw calc(env(safe-area-inset-bottom) + 10px)}#agAro{left:auto;right:-22vw;top:6vh;width:min(94vw,640px);height:min(94vw,52vh);transform:none;opacity:.8;-webkit-mask-image:linear-gradient(90deg,transparent 18%,#000 55%);mask-image:linear-gradient(90deg,transparent 18%,#000 55%)}.apD{display:none}.apT{left:6vw}.apO{font-size:clamp(48px,14.5vw,92px)}.apX{margin-top:16px;max-width:21ch;font-size:16px}.apK{grid-template-columns:repeat(3,68px)}.apK button{width:68px;height:68px}}
+@media not all and (min-width:980px) and (min-aspect-ratio:5/4){#agPorta.so{align-content:end;padding-bottom:16vh}#agPorta.so #agAro{right:auto;left:50%;top:40%;width:min(92vw,560px);height:min(92vw,52vh);transform:translate(-50%,-50%);opacity:1;-webkit-mask-image:none;mask-image:none}}
 @media (max-height:720px) and (max-width:979px){.apK{gap:6px 20px;grid-template-columns:repeat(3,56px)}.apK button{width:56px;height:56px}.apO{font-size:44px}#agPs{min-height:1.5em}}
 @media (orientation:landscape) and (max-height:600px){#agPorta{grid-template-columns:minmax(0,1fr) 230px;align-content:center;padding:10px 6vw}#agAro{left:50%;right:auto;top:50%;width:36vw;height:92vh;transform:translate(-50%,-50%)}.apT{display:none}.apO{font-size:40px}.apX{font-size:14px}.apK{gap:4px 16px;grid-template-columns:repeat(3,48px)}.apK button{width:48px;height:48px;font-size:20px}#agPf{gap:6px}#agPin{height:38px}}
 </style>
@@ -199,7 +201,9 @@ async function acao(a,b){const m=t=>{const q=g('ligM');if(q)q.textContent=t};if(
 let erradas=0;function porta(){bloqueada=true;const G=g('agPorta');G.hidden=false;const tem=V.temCofre();g('agPt').textContent=tem?'Introduz o teu PIN':'Cria primeiro o teu PIN';g('agPs').textContent=tem?'É o mesmo da app de avaliação.':'A agenda usa o PIN e o cofre da app de avaliação. Cria-o lá, neste aparelho, e volta aqui.';g('agPf').hidden=!tem;g('agPl').hidden=tem;g('agPin').value='';if(tem)g('agPin').focus()}
 async function entra(e){e.preventDefault();const i=g('agPin'),b=g('agPb'),p=i.value.trim();if(!p||b.disabled)return;b.disabled=true;g('agPs').textContent='A abrir…';let ok=false;try{ok=await V.abrir(p)}catch(x){}i.value='';
   if(ok){erradas=0;b.disabled=false;await dentroApp();return}erradas++;const s=erradas>=5?30*Math.min(8,2**(erradas-5)):0;g('agPs').textContent=s?`PIN errado. Espera ${s} segundos.`:'PIN errado. Tenta de novo.';setTimeout(()=>{b.disabled=false;i.focus()},s*1000)}
-async function dentroApp(){bloqueada=false;const anel=window.AG_ENTRADA&&AG_ENTRADA.abre();let p={};try{p=JSON.parse(sessionStorage.getItem('ag-pend')||'{}');sessionStorage.removeItem('ag-pend')}catch(e){}
+async function dentroApp(jaAberta){bloqueada=false;let p={};try{p=JSON.parse(sessionStorage.getItem('ag-pend')||'{}')}catch(e){}
+  // já desbloqueada: a entrada aparece na mesma, sem pedir o PIN. Só não atrasa quem volta da Google ou traz uma captura, nem uma aula a decorrer
+  const anel=window.AG_ENTRADA&&(jaAberta&&!p.code&&!p.erro&&!p.sb&&!location.hash&&!localStorage.getItem('ag-aula-viva')?AG_ENTRADA.intro():AG_ENTRADA.abre());try{sessionStorage.removeItem('ag-pend')}catch(e){}
   try{const M=new Map();(await V.lerLista()).forEach(x=>{if(!x||!x.nome||x.origem==='pc')return;const k=x.nome.toLowerCase(),c=M.get(k);if(!c||x.data>c.data)M.set(k,x)});CL=[...M.values()].map(x=>({nome:x.nome,reav:x.agendada||x.reav||''}));const en=await V.ler('entre');(en&&en.pt||[]).filter(z=>!z.del&&z.estado!=='terminado').forEach(z=>{if(!M.has(z.nome.toLowerCase()))CL.push({nome:z.nome,reav:''})})}catch(e){}
   if(p.sb&&p.sb.at){S=p.sb;await V.gravar('ag-sessao',S)}
   let msg='';if(p.erro)msg='A autorização da Google foi cancelada.';else if(p.code){let st='';try{st=sessionStorage.getItem('ag-estado')||'';sessionStorage.removeItem('ag-estado')}catch(e){}
@@ -211,14 +215,14 @@ setInterval(()=>{let m=15;try{m=+(localStorage.getItem('lp-idle')??15)}catch(e){
 const LOCAL=window.AG_LOCAL={ocr,toca,par:{estado:()=>fn({a:'par-estado'}),convida:cfg=>fn({a:'par-convite',cfg}),retira:()=>fn({a:'par-retira'}),atualiza:cfg=>{if(cfg.conj&&cfg.nome)fn({a:'par-atualiza',cfg}).catch(()=>{})}},ligacoes,bloquear,aberto,erros:ERROS,clientes:()=>CL,pronto:a=>app=a,avisar:t=>app&&app.aviso(t)};
 window.claude={use:async n=>({mcp,db,sample,desktop,user:{id:async()=>'eu'}})[n]||null};
 document.addEventListener('DOMContentLoaded',async()=>{g('agPf').onsubmit=entra;g('ligModal').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)acao(b.dataset.l,b);else if(e.target===g('ligModal'))acao('x')});
-  if(await V.retomar().catch(()=>false))dentroApp();else porta();
+  if(await V.retomar().catch(()=>false))dentroApp(true);else porta();
   if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})});
 })();
 </script>
 <script>/* Entrada da Agenda LP: três anéis do tempo (o dia, a semana e o ano), cada um com um ponto de luz na posição de agora.
    Nenhum dado da agenda é usado antes do PIN. Ao entrar, os anéis alinham-se e dão lugar ao ecrã Hoje. */
 (function(){const G=document.getElementById('agPorta'),cv=document.getElementById('agAro'),$=i=>document.getElementById(i);if(!G||!cv)return;
-  const c=cv.getContext('2d'),calmo=matchMedia('(prefers-reduced-motion: reduce)');let raf=0,t0=0,abre=0,W=0,H=0,D=1;
+  const c=cv.getContext('2d'),calmo=matchMedia('(prefers-reduced-motion: reduce)');let raf=0,t0=0,abre=0,intro=0,W=0,H=0,D=1;
   const A=[{r:1,h:.05,n:24,f:d=>(d.getHours()*60+d.getMinutes())/1440+.5,tx:1.12,ty:.34,v:.05},{r:.76,h:.045,n:7,f:d=>((d.getDay()+6)%7+d.getHours()/24)/7,tx:.72,ty:-.62,v:-.07},{r:.53,h:.04,n:12,f:d=>(d.getMonth()+d.getDate()/31)/12,tx:1.34,ty:.92,v:.09}];
   const suave=x=>x<0?0:x>1?1:x*x*(3-2*x);
   function mede(){D=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D}
@@ -232,12 +236,15 @@ document.addEventListener('DOMContentLoaded',async()=>{g('agPf').onsubmit=entra;
     Q.sort((a,b)=>a.z-b.z).forEach(q=>q.f())}
   function passo(t){raf=0;if(G.hidden)return;if(!t0)t0=t;desenha(t);if(!calmo.matches)raf=requestAnimationFrame(passo)}
   function textos(){const d=new Date(),h=d.getHours();$('agOla').innerHTML=(h<6?'Boa noite':h<13?'Bom dia':h<20?'Boa tarde':'Boa noite')+',<br><em>Luís.</em>';const s=d.toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'});$('agDia').textContent=s[0].toUpperCase()+s.slice(1)+'  ·  '+d.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})}
-  function mostra(){if(G.hidden)return;abre=0;t0=0;G.classList.remove('ok');textos();if(!raf)raf=requestAnimationFrame(passo)}
+  function mostra(){if(G.hidden)return;abre=0;t0=0;if(!intro)G.classList.remove('so');G.classList.remove('ok');textos();if(!raf)raf=requestAnimationFrame(passo)}
   setInterval(()=>{if(!G.hidden)textos()},15000);new MutationObserver(mostra).observe(G,{attributes:true,attributeFilter:['hidden']});addEventListener('resize',()=>{if(!G.hidden&&!raf)raf=requestAnimationFrame(passo)});
-  const i=$('agPin'),toque=matchMedia('(pointer: coarse)').matches;if(toque)i.inputMode='none';
-  $('agTec').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;if(k==='x')i.value=i.value.slice(0,-1);else if(i.value.length<12)i.value+=k;if(!toque)i.focus()});
+  const i=$('agPin'),toque=matchMedia('(pointer: coarse)').matches;if(toque&&i)i.inputMode='none';
+  if($('agTec'))$('agTec').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;if(k==='x')i.value=i.value.slice(0,-1);else if(i.value.length<12)i.value+=k;if(!toque)i.focus()});
   /* espera pelo alinhamento dos anéis antes de mostrar a agenda */
-  window.AG_ENTRADA={abre:()=>new Promise(r=>{if(G.hidden||calmo.matches)return r();abre=performance.now();G.classList.add('ok');setTimeout(r,900)})};mostra()})();
+  const abreAneis=()=>new Promise(r=>{if(G.hidden||calmo.matches)return r();abre=performance.now();G.classList.add('ok');setTimeout(r,900)});
+  /* sem PIN a pedir (já desbloqueada, ou a versão do Claude): a entrada passa sozinha enquanto a agenda carrega; um toque ou uma tecla salta-a */
+  const so=()=>new Promise(r=>{intro=1;G.classList.add('so');G.hidden=false;mostra();let f=0;const fim=()=>{if(f++)return;clearTimeout(z);removeEventListener('keydown',tecla,true);G.removeEventListener('click',fim);abreAneis().then(()=>{r();setTimeout(()=>{intro=0},50)})},tecla=e=>{e.preventDefault();e.stopPropagation();fim()},z=setTimeout(fim,calmo.matches?1100:1900);G.addEventListener('click',fim);addEventListener('keydown',tecla,true)});
+  window.AG_ENTRADA={abre:abreAneis,intro:so};mostra()})();
 </script>
 <style>#v-aulas{max-width:1320px;margin:auto}#v-aulas h3{font-family:var(--serif);font-size:26px;font-weight:600}.dois #tb-aulas{display:none}
 .auG{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin:0 0 34px}
