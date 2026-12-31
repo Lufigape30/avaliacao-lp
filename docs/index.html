@@ -1615,38 +1615,42 @@ body.hoje #secnav,body.hoje main,body.hoje .abar,body.hoje #vCli,body.hoje #vPT,
 @keyframes hjIn{from{opacity:0;transform:translateY(14px)}}
 @media (max-width:980px){.hjG{grid-template-columns:minmax(0,1fr);gap:34px}}
 @media (max-width:640px){.hjW{padding:24px 16px 60px}.hjS{margin:18px 0 22px}.hjS kbd,.hjNv i{display:none}.hjNv{padding:0 16px}.hjL{grid-template-columns:54px minmax(0,1fr)}.hjD{grid-template-columns:minmax(0,1fr)}.hjD .hjH{display:flex;gap:10px;align-items:baseline;padding:6px 0 8px}.hjD article{padding:22px 20px}.hjB button{flex:1 1 auto}.hjDe,.hjFim{margin-left:0}.hjLv{padding-left:0}.hjRa{border-radius:22px}.hjR{flex-wrap:wrap;padding-right:14px}.hjQ{width:100%;padding:0 0 12px 20px}.hjQ button{flex:1}}
+
+/* ===== v73: entrada ===== */
+#lpGate{background:radial-gradient(ellipse 60% 75% at 52% 52%,#1d1710 0,#0b0a09 60%,#08080a 100%)}#lpGate #gFx{opacity:.35}
+#lpGate .gTel{flex-direction:row;align-items:center;gap:14px;font:500 13px Montserrat,sans-serif;letter-spacing:.02em;text-transform:none;color:#b3a893}#lpGate .gTel::before{content:none}#lpGate .gTel.tl{top:calc(env(safe-area-inset-top) + 24px);left:max(28px,5vw)}#lpGate .gTel.tr{top:calc(env(safe-area-inset-top) + 34px);right:max(28px,5vw)}#lpGate .gTel img{width:42px;height:42px;border-radius:50%}#gDate::first-letter{text-transform:uppercase}
+.gPalco{position:fixed;z-index:1;pointer-events:none;left:50%;top:50%;width:min(38vw,540px);height:min(84vh,820px);transform:translate(-42%,-50%);transition:transform .8s cubic-bezier(.3,.7,.2,1),opacity .6s}.gPalco canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.1s}#lpGate.g3d .gPalco canvas{opacity:1}
+.gPalco i{position:absolute;left:50%;top:50%;width:min(92%,62vh);aspect-ratio:1;border-radius:50%;border:1px solid rgba(231,206,151,.2);background:radial-gradient(circle,rgba(231,206,151,.13),transparent 68%);transform:translate(-50%,-50%);animation:gResp 4.5s ease-in-out infinite alternate}@keyframes gResp{from{scale:.97;opacity:.55}to{scale:1.03;opacity:1}}
+#lpGate .gIn{width:min(1280px,90vw);display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:min(32vw,430px);align-items:center;padding:20px 0;min-height:0;margin:auto}
+#lpGate .gL{align-items:flex-start;text-align:left}#lpGate .gR{padding:0}#lpGate .gR::before{content:none}
+#lpGate .gTit{margin:0;font-size:clamp(56px,6.7vw,108px);line-height:.98;white-space:nowrap;letter-spacing:-.01em;min-height:1.96em;color:#f6efe3}#lpGate .gTit em{font-weight:500;color:#e7ce97;-webkit-text-fill-color:#e7ce97}#lpGate.said .gCar{display:none}
+#lpGate .gBrief{margin:28px 0 0;max-width:27ch;min-height:4.5em;font-size:clamp(17px,1.45vw,21px);line-height:1.5;color:#d6ccbb;transition:opacity .7s}#lpGate.intro .gBrief:empty{opacity:0}#lpGate .gBrief b{color:#f3e2bb}
+#lpGate.intro .gPin{opacity:1;transform:none;pointer-events:auto}#lpGate .gPin{margin:0;transition:opacity .4s}#lpGate .gMsg{font-size:15px;color:#d6ccbb}#lpGate .gMsg.err{color:#f0a398}#lpGate .gPad button small{display:none}#lpGate .gPad button{font-weight:400}#lpGate .gPad .gK{font-size:14px;letter-spacing:0;text-transform:none;color:#b3a893}#lpGate .gLinks button{min-height:44px;font-size:14px;letter-spacing:0;color:#b3a893}#lpGate .gRec{font-size:14.5px;line-height:1.5;text-align:left}
+#lpGate .gSair{letter-spacing:0;text-transform:none}
+#lpGate.ok .gPin,#lpGate.ok .gL{opacity:0;transition:opacity .45s}#lpGate.ok .gPalco{transform:translate(-42%,-50%) scale(1.06)}
+#lpGate.out{animation:gSai .75s cubic-bezier(.4,0,.2,1) forwards}@keyframes gSai{to{opacity:0;transform:scale(1.02)}}
+@media not all and (min-width:980px) and (min-aspect-ratio:5/4){
+ #lpGate .gIn{width:min(560px,88vw);display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:20px;min-height:100dvh;padding:calc(env(safe-area-inset-top) + 108px) 0 calc(env(safe-area-inset-bottom) + 18px);box-sizing:border-box}
+ #lpGate .gTit{font-size:clamp(48px,14.5vw,92px)}#lpGate .gBrief{margin-top:16px;max-width:19ch;font-size:clamp(16px,4.2vw,20px);min-height:6em}
+ .gPalco,#lpGate.ok .gPalco{left:auto;right:-6vw;top:9vh;width:56vw;height:52vh;transform:none;-webkit-mask-image:linear-gradient(#000 62%,transparent 96%);mask-image:linear-gradient(#000 62%,transparent 96%)}
+ #lpGate .gTel.tr{display:none}#lpGate .gTel.tl{left:6vw}
+}
+@media (orientation:landscape) and (max-height:600px){#lpGate .gIn{width:min(900px,88vw);display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24vw;min-height:0;padding:12px 0;align-items:center}#lpGate .gTit{font-size:clamp(34px,13vh,60px)}#lpGate .gBrief{margin-top:12px;font-size:14.5px;min-height:0}.gPalco,#lpGate.ok .gPalco{left:50%;right:auto;top:50%;width:26vw;height:92vh;transform:translate(-45%,-50%);-webkit-mask-image:none;mask-image:none}#lpGate .gTel{display:none}}
+@media (prefers-reduced-motion:reduce){.gPalco,.gPalco canvas,#lpGate .gPin,#lpGate .gL{transition:none!important}}
+@media (max-width:640px) and (orientation:portrait){#lpGate .gSair{top:calc(env(safe-area-inset-top) + 23px);right:6vw;min-height:44px;font-size:13px}}
 </style>
 </head>
 <body>
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
-<div class="gAur" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gTel tl" aria-hidden="true"><b>LP·OS</b><span>v72 · ONLINE</span><span id="gClk">--:--:--</span></div>
-<div class="gTel tr"><span id="gDate" aria-hidden="true"></span><span aria-hidden="true">TORRES VEDRAS</span></div>
-<div class="gTel bl" aria-hidden="true"><span>PROTOCOLO</span><b>PAR-Q+ 2025 · ACSM 2026</b></div>
-<div class="gTel br" aria-hidden="true"><span>ENCRIPTAÇÃO</span><b>PBKDF2 · SHA-256</b></div>
-<div class="gScan" aria-hidden="true"></div>
+<div class="gPalco" aria-hidden="true"><i></i><canvas id="gCorpo"></canvas></div>
+<div class="gTel tl"><img id="gImg" alt="LP"><span>v73 · ONLINE</span></div>
+<div class="gTel tr" aria-hidden="true"><span id="gDate"></span><span id="gClk"></span></div>
 <div class="gBye" id="gBye" hidden><span>Avaliação · LP</span><b>Até já, Luís.</b><p>Sessão fechada e dados guardados.<br>Já podes fechar esta janela.</p><button type="button" id="gVoltar">Voltar a entrar</button></div>
-<div class="gGrant" id="gGrant" aria-live="assertive"><small>Identidade confirmada</small><b>ACESSO AUTORIZADO</b><span id="gGrantT"></span></div>
 <div class="gIn">
  <div class="gL">
- <div class="gCore"><svg class="gHud" viewBox="0 0 240 240" aria-hidden="true">
-   <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e2b4"/><stop offset="1" stop-color="#9c7a42"/></linearGradient>
-   <linearGradient id="hs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3cb93" stop-opacity="0"/><stop offset="1" stop-color="#e3cb93" stop-opacity=".55"/></linearGradient></defs>
-   <g class="h1"><circle cx="120" cy="120" r="114" fill="none" stroke="rgba(227,203,147,.18)" stroke-width="1"/><circle cx="120" cy="120" r="114" fill="none" stroke="url(#hg)" stroke-width="2" stroke-dasharray="60 120 18 80 6 70" stroke-linecap="round"/></g>
-   <g class="h2"><circle cx="120" cy="120" r="102" fill="none" stroke="rgba(227,203,147,.55)" stroke-width="6" stroke-dasharray="1.2 6.8"/></g>
-   <g class="h3"><circle cx="120" cy="120" r="92" fill="none" stroke="rgba(227,203,147,.35)" stroke-width="1.2" stroke-dasharray="140 30 40 30 70 268"/><circle cx="120" cy="28" r="2.6" fill="#f3e2b4"/></g>
-   <g class="h4"><path d="M120 120 L120 6 A114 114 0 0 1 200.6 39.4 Z" fill="url(#hs)" opacity=".35"/></g>
-   <g class="h5" font-family="Montserrat,sans-serif" font-size="6.5" letter-spacing="2" fill="rgba(227,203,147,.7)"><text x="120" y="236" text-anchor="middle">LP · SISTEMA ATIVO</text></g>
-  </svg><div class="gOrb" id="gOrb" aria-hidden="true">
-  <span class="oA"></span><span class="oB"></span><span class="oC"></span><span class="gRing"></span><img id="gImg" alt="LP">
- </div></div>
- <div class="gWave" id="gWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
- <p class="gHi" id="gHi"><span class="gAi">Assistente LP</span></p>
  <h1 id="gT" class="gTit" aria-live="polite"><span id="gT1"></span><i class="gCar" id="gCar"></i></h1>
  <p class="gBrief" id="gBrief" aria-live="polite"></p>
- <p class="gSub">Avaliação <em>física</em> <b>·</b> Luís Pereira</p>
- <div class="gStats" id="gStats" hidden></div>
  </div>
  <div class="gR">
  <div class="gPin">
@@ -1656,7 +1660,6 @@ body.hoje #secnav,body.hoje main,body.hoje .abar,body.hoje #vCli,body.hoje #vPT,
   <div class="gLinks"><button type="button" id="gForgot">Esqueci o PIN</button></div>
   <div class="gRec" id="gRec" hidden></div>
  </div>
- <p class="gFoot">Acesso privado · dados guardados só para ti</p>
  <button type="button" class="gSair" id="gSair" aria-label="Sair da app">Sair</button>
  </div>
 </div>
@@ -7384,6 +7387,23 @@ const hjLogo=()=>{clearTimeout(HJ.t);HJ.t=setTimeout(()=>hjUI(),60)};
 setInterval(()=>{if(!document.hidden)hjUI()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)hjUI()});
 LP.on('registo:aberto',hjLogo);
 window.view=view;window.__lpHoje={dia:hjDia,precisa:hjPrecisa,ui:hjUI};
+/* v73: a entrada tem o mesmo corpo 3D do resto da app, a rodar devagar com um varrimento de luz. É um corpo de referência:
+   nenhum dado de cliente é usado antes do PIN. Só desenha com a entrada à vista; com movimento reduzido fica parado. */
+(function(){const G=$('lpGate'),cv=$('gCorpo');if(!G||!cv||window.__lpComp||typeof ec3Pronto!=='function')return;
+  let E=null,M=null,raf=0,ang=-.42,ant=0,t0=0;const calmo=matchMedia('(prefers-reduced-motion: reduce)');
+  function carrega(d){if(!d||M)return!!M;const m=ecMed({sexo:'m',altura:178,peso:76,per:{}});M=m&&ec3Corpo(m);E=M&&ecGL(cv);if(!E){M=null;return false}const {gl,b}=E,pe=(k,a,t)=>{gl.bindBuffer(t||gl.ARRAY_BUFFER,b[k]);gl.bufferData(t||gl.ARRAY_BUFFER,a,gl.STATIC_DRAW)};
+    pe('p',M.pos);pe('n',M.nor);pe('ro',M.roupa);pe('i',M.idx,gl.ELEMENT_ARRAY_BUFFER);cv.addEventListener('webglcontextlost',()=>{E=null;G.classList.remove('g3d')},{once:true});return true}
+  function desenha(t){const W=cv.clientWidth,Hc=cv.clientHeight;if(!E||W<20||Hc<20)return;const dpr=Math.min(1.6,devicePixelRatio||1),w=Math.round(W*dpr),h=Math.round(Hc*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+    const {gl,P,b}=E,H=M.H,asp=w/h,fov=.5,dist=H*.55/Math.tan(fov/2)*Math.max(1,.5/asp)+H*.06,cam=[0,H*.52,dist],V=m4.mul(m4.per(fov,asp,10,dist*3),m4.look(cam,[0,H*.5,0])),u=k=>gl.getUniformLocation(P,k);
+    gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.useProgram(P);
+    gl.uniformMatrix4fv(u('M'),false,m4.rotY(ang));gl.uniformMatrix4fv(u('V'),false,V);gl.uniform3fv(u('cam'),cam);gl.uniform3fv(u('ouro'),[.86,.68,.4]);gl.uniform1f(u('H'),H);gl.uniform1f(u('claro'),0);gl.uniform4fv(u('faixa'),M.faixa||[0,0,0,0]);
+    const ok=G.classList.contains('ok');if(ok&&!t0)t0=t;if(!ok)t0=0;gl.uniform1f(u('scan'),calmo.matches?-999:ok?H*Math.min(1.2,(t-t0)/600):H*(1.25-((t/5200)%1)*1.6));
+    [['p','p',3],['n','n',3],['r','ro',1]].forEach(([a,k,n])=>{const l=gl.getAttribLocation(P,a);if(l<0)return;gl.bindBuffer(gl.ARRAY_BUFFER,b[k]);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,0,0)});
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.i);gl.drawElements(gl.TRIANGLES,M.idx.length,gl.UNSIGNED_SHORT,0)}
+  function passo(t){raf=0;if(G.hidden||!E)return;const dt=Math.min(.05,(t-(ant||t))/1000);ant=t;if(!calmo.matches)ang+=dt*(G.classList.contains('ok')?2.2:.3);desenha(t);if(!calmo.matches)raf=requestAnimationFrame(passo)}
+  const anda=()=>{if(!raf&&!G.hidden&&E){ant=0;raf=requestAnimationFrame(passo)}};
+  const liga=()=>{if(G.hidden)return;if(E)return anda();ec3Pronto().then(d=>{try{if(carrega(d)){desenha(0);G.classList.add('g3d');anda()}}catch(e){console.warn('entrada 3D',e)}})};
+  new MutationObserver(liga).observe(G,{attributes:true,attributeFilter:['hidden']});addEventListener('resize',()=>{if(calmo.matches)anda()});liga()})();
 /* v19: fontes e versões */
 var FONTES_REV='2026-12-28';
 var FONTES=[
@@ -7490,19 +7510,15 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
  const recCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(8));return [...r].map(x=>A[x%A.length]).join('').replace(/(.{4})/,'$1-')};
  let mode='enter',pin='',first='',fails=0,until=0;const MAX=6;
  let talkId=0;
- function brief(){const h=new Date().getHours(),sau=h<6?'Boa noite':h<13?'Bom dia':h<20?'Boa tarde':'Boa noite';
-   let L=[];try{L=(window.__lpList&&window.__lpList())||[]}catch(e){}
-   if(!L.length){const z=window.__lpV&&window.__lpV.temCofre()&&window.__lpV.resumo();if(z&&z.n){const hj=new Date().toISOString().slice(0,10),lm=new Date(Date.now()+7*864e5).toISOString().slice(0,10),at=z.r.filter(d=>d<hj).length,se=z.r.filter(d=>d>=hj&&d<=lm).length;
-       return `${sau}. Acompanhas <b>${z.c}</b> ${z.c===1?'cliente':'clientes'} e tens <b>${z.n}</b> ${z.n===1?'avaliação':'avaliações'} registadas${at?`, <b>${at}</b> com reavaliação em atraso`:''}${se?`, <b>${se}</b> esta semana`:''}. Os dados estão encriptados até introduzires o PIN.`}
-     return `${sau}. Está tudo pronto para a primeira avaliação.`}
-   const cl=new Map();L.forEach(x=>{const k=String(x.nome||'').toLowerCase();if(!cl.has(k)||x.data>cl.get(k).data)cl.set(k,x)});
-   const hoje=new Date().toISOString().slice(0,10),lim=new Date(Date.now()+7*864e5).toISOString().slice(0,10);
-   const due=[...cl.values()].filter(x=>x.reav&&x.reav<=lim).sort((a,b)=>a.reav<b.reav?-1:1),atr=due.filter(x=>x.reav<hoje);
-   let t=`${sau}. Acompanhas <b>${cl.size}</b> ${cl.size===1?'cliente':'clientes'} e tens <b>${L.length}</b> ${L.length===1?'avaliação':'avaliações'} registadas.`;
-   if(atr.length)t+=` ${atr.length===1?`<b>1</b> reavaliação já passou do prazo`:`<b>${atr.length}</b> reavaliações já passaram do prazo`}.`;
-   const prox=due.filter(x=>x.reav>=hoje);if(prox.length)t+=` Esta semana: <b>${prox.length}</b> ${prox.length===1?'reavaliação':'reavaliações'}.`;
-   else if(!atr.length)t+=' Sem reavaliações nos próximos 7 dias.';
-   return t}
+ const sauda=()=>{const h=new Date().getHours();return h<6?'Boa noite':h<13?'Bom dia':h<20?'Boa tarde':'Boa noite'};
+ const titulo=()=>st.get()?`${sauda()},<br><em>Luís.</em>`:'Bem-vindo,<br><em>Luís.</em>';
+ /* só números: nenhum nome de cliente aparece antes do PIN */
+ function brief(){let L=[];try{L=(window.__lpList&&window.__lpList())||[]}catch(e){}const dia=n=>{const d=new Date(Date.now()+n*864e5);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)},hj=dia(0),lm=dia(7);let R=null;
+   if(L.length){const cl=new Map();L.forEach(x=>{const k=String(x.nome||'').toLowerCase();if(!cl.has(k)||x.data>cl.get(k).data)cl.set(k,x)});R=[...cl.values()].map(x=>x.reav).filter(Boolean)}
+   else{const z=window.__lpV&&window.__lpV.temCofre()&&window.__lpV.resumo();if(z&&z.n)R=z.r}
+   if(!R)return st.get()?'Está tudo pronto para a primeira avaliação.':'Cria o teu PIN para começares.';
+   const at=R.filter(d=>d<hj).length,se=R.filter(d=>d>=hj&&d<=lm).length;
+   return `O teu dia está preparado.${se?` Tens <b>${se}</b> ${se===1?'reavaliação':'reavaliações'} esta semana.`:''}${at?` <b>${at}</b> ${at===1?'passou do prazo':'passaram do prazo'}.`:''}`}
  function typeHTML(el,html,speed,id){return new Promise(res=>{const tmp=document.createElement('div');tmp.innerHTML=html;
    const seg=[...tmp.childNodes].map(c=>c.nodeType===3?{tag:null,t:c.textContent}:{tag:c.tagName.toLowerCase(),t:c.textContent});
    el.innerHTML='';const red=matchMedia('(prefers-reduced-motion: reduce)').matches;if(red){el.innerHTML=html;return res()}
@@ -7512,24 +7528,19 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
      j=Math.min(sg.t.length,j+1+(Math.random()<.25?1:0));node.textContent=sg.t.slice(0,j);const ch=sg.t[j-1]||'';
      if(j>=sg.t.length){i++;j=0;node=null}
      setTimeout(step,speed*(/[.,:]/.test(ch)?7:1)*(.6+Math.random()*.8))})()})}
- function skipIntro(){if(!G.classList.contains('intro'))return;talkId++;const first=!st.get();$g('gT1').innerHTML=first?'Bem-vindo, <em>Luís</em>.':'Bem-vindo de volta, <em>Luís</em>.';$g('gBrief').innerHTML=brief();G.classList.remove('intro','talk');G.classList.add('said')}
+ function skipIntro(){if(!G.classList.contains('intro'))return;talkId++;$g('gT1').innerHTML=titulo();$g('gBrief').innerHTML=brief();G.classList.remove('intro','talk');G.classList.add('said')}
  const DEST='hoje';
  const diaHoje=()=>new Date().toISOString().slice(0,10);
  function introFeita(){try{const m=localStorage.getItem('lp-intro-modo')||'dia';if(m==='nunca')return true;if(m==='sempre')return false;return localStorage.getItem('lp-intro-dia')===diaHoje()}catch(e){return false}}
  async function hi(){const id=++talkId,first=!st.get();
-   if(introFeita()&&!first){$g('gT1').innerHTML='Bem-vindo de volta, <em>Luís</em>.';$g('gBrief').innerHTML=brief();G.classList.remove('intro','talk');G.classList.add('said','quick');return}
+   if(introFeita()&&!first){$g('gT1').innerHTML=titulo();$g('gBrief').innerHTML=brief();G.classList.remove('intro','talk');G.classList.add('said','quick');return}
    try{localStorage.setItem('lp-intro-dia',diaHoje())}catch(e){}G.classList.remove('quick','said');G.classList.add('intro','talk');$g('gBrief').innerHTML='';$g('gT1').innerHTML='';
    await new Promise(r=>setTimeout(r,700));
-   await typeHTML($g('gT1'),first?'Bem-vindo, <em>Luís</em>.':'Bem-vindo de volta, <em>Luís</em>.',55,id);
-   await new Promise(r=>setTimeout(r,350));await typeHTML($g('gBrief'),brief(),18,id);
+   await typeHTML($g('gT1'),titulo(),48,id);
+   $g('gBrief').innerHTML=brief();
    if(id!==talkId)return;G.classList.remove('talk','intro');G.classList.add('said')}
  function chime(){try{const A=new (window.AudioContext||window.webkitAudioContext)(),t=A.currentTime;[[523.25,0],[783.99,.12],[1046.5,.24]].forEach(([f,d])=>{const o=A.createOscillator(),g=A.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(A.destination);g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.12,t+d+.03);g.gain.exponentialRampToValueAtTime(.001,t+d+.9);o.start(t+d);o.stop(t+d+1)})}catch(e){}}
- setInterval(()=>{const d=new Date();if($g('gClk'))$g('gClk').textContent=d.toLocaleTimeString('pt-PT');if($g('gDate'))$g('gDate').textContent=d.toLocaleDateString('pt-PT').replace(/\//g,'.')},1000);
- function stats(){try{const L=(window.__lpList&&window.__lpList())||[];if(!L.length){const z=window.__lpV&&window.__lpV.temCofre()&&window.__lpV.resumo();$g('gStats').innerHTML=z&&z.n?`<span><b>${z.n}</b>${z.n===1?'avaliação':'avaliações'}</span><span><b>${z.c}</b>${z.c===1?'cliente':'clientes'}</span><span><b>🔒</b>encriptado</span>`:'';return}
-   const cl=new Map();L.forEach(x=>{const k=String(x.nome||'').toLowerCase();if(!cl.has(k)||x.data>cl.get(k).data)cl.set(k,x)});
-   const hoje=new Date().toISOString().slice(0,10),lim=new Date(Date.now()+7*864e5).toISOString().slice(0,10);
-   const due=[...cl.values()].filter(x=>{const r=x.reav||'';return r&&r<=lim}).length;
-   $g('gStats').innerHTML=`<span><b>${L.length}</b>${L.length===1?'avaliação':'avaliações'}</span><span><b>${cl.size}</b>${cl.size===1?'cliente':'clientes'}</span>${due?`<span><b>${due}</b>${due===1?'reavaliação':'reavaliações'} esta semana</span>`:''}`}catch(e){}}
+ setInterval(()=>{const d=new Date();if($g('gClk'))$g('gClk').textContent=d.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});if($g('gDate'))$g('gDate').textContent=d.toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'})},1000);
  function dots(){const n=mode==='enter'?((st.get()||{}).len||4):Math.max(4,pin.length);$g('gDots').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<pin.length?'f':''}"></i>`).join('')}
  function msg(t,err){const m=$g('gMsg');m.textContent=t;m.classList.toggle('err',!!err)}
  function pad(){const k=[['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ']];
@@ -7541,12 +7552,8 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
    if(m==='new'){msg('Cria um PIN de 4 a 6 dígitos para entrar na app');$g('gForgot').hidden=true}
    if(m==='confirm'){msg('Confirma o PIN')}
    dots()}
- async function entrar(){G.classList.add('ok');setSes(true);try{window.dispatchEvent(new Event('lp-desbloqueado'))}catch(e){}try{window.__lpFS&&window.__lpFS()}catch(e){}msg('Identidade confirmada');talkId++;
-   const h=new Date().getHours(),sau=h<6?'Boa noite':h<13?'Bom dia':h<20?'Boa tarde':'Boa noite';
-   const tmp=document.createElement('div');tmp.innerHTML=brief();const resumo=tmp.textContent.replace(/^(Bom dia|Boa tarde|Boa noite)\.\s*/,'');
-   setTimeout(()=>{G.classList.add('granted');chime();typeHTML($g('gGrantT'),'Bem-vindo de volta, Luís.',38,talkId);
-     },250);
-   setTimeout(async()=>{try{await window.__lpPronto}catch(e){}try{window.__lpGo&&window.__lpGo(DEST)}catch(e){}G.classList.add('out');setTimeout(()=>{G.hidden=true;G.classList.remove('out','ok','granted');$g('gGrantT').textContent='';document.body.style.overflow=''},900)},G.classList.contains('quick')?1100:2000)}
+ async function entrar(){G.classList.add('ok');setSes(true);try{window.dispatchEvent(new Event('lp-desbloqueado'))}catch(e){}try{window.__lpFS&&window.__lpFS()}catch(e){}msg('Bem-vindo, Luís');skipIntro();chime();
+   setTimeout(async()=>{try{await window.__lpPronto}catch(e){}try{window.__lpGo&&window.__lpGo(DEST)}catch(e){}G.classList.add('out');setTimeout(()=>{G.hidden=true;G.classList.remove('out','ok');document.body.style.overflow=''},750)},700)}
  async function submit(){if(Date.now()<until){msg(`Aguarda ${Math.ceil((until-Date.now())/1000)} s`,1);return}
    if(pin.length<4){msg('O PIN tem pelo menos 4 dígitos',1);shake();return}
    if(mode==='new'){first=pin;setMode('confirm');return}
@@ -7579,7 +7586,7 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
   const need=grid?I.offsetHeight:[...I.children].reduce((a,c)=>a+c.offsetHeight,0)+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+24,w=I.offsetWidth,sc=Math.min(1,(vh-12)/need,(vw-12)/w);
   if(sc<1){I.style.minHeight='0';const h=I.offsetHeight;I.style.transform=`scale(${sc.toFixed(3)})`;const dy=h*(1-sc)/2;I.style.margin=`${-dy}px auto`;I.style.alignSelf='center';I.style.justifySelf='center'}}
  addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));if(window.visualViewport)visualViewport.addEventListener('resize',fit);new ResizeObserver(fit).observe(G.querySelector('.gIn'));
- function lock(){try{window.dispatchEvent(new Event('lp-lock'));document.activeElement&&document.activeElement.blur()}catch(e){};try{window.__lpV&&window.__lpV.fechar()}catch(e){}scrollTo(0,0);setSes(false);pin='';G.hidden=false;document.body.style.overflow='hidden';$g('gPad').style.display='';$g('gRec').hidden=true;hi();stats();setMode(st.get()?'enter':'new');fx()}
+ function lock(){try{window.dispatchEvent(new Event('lp-lock'));document.activeElement&&document.activeElement.blur()}catch(e){};try{window.__lpV&&window.__lpV.fechar()}catch(e){}scrollTo(0,0);setSes(false);pin='';G.hidden=false;document.body.style.overflow='hidden';$g('gPad').style.display='';$g('gRec').hidden=true;hi();setMode(st.get()?'enter':'new');fx()}
  window.lpLock=lock;
  // v43.4: Sair — fecha a janela da app (instalada); se o navegador não deixar, mostra a despedida
  $g('gSair').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen()}catch(e){}pin='';try{window.close()}catch(e){}
@@ -7600,7 +7607,7 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
  // arranque
  (function setIcon(n){if(window.__lpIcon){$g('gImg').src=window.__lpIcon}else if(n<200)setTimeout(()=>setIcon(n+1),40)})(0)
  pad();
- if(ses()){G.hidden=true}else{document.body.style.overflow='hidden';hi();setMode(st.get()?'enter':'new');fx();stats();setTimeout(stats,1500);setTimeout(stats,4000)}
+ if(ses()){G.hidden=true}else{document.body.style.overflow='hidden';hi();setMode(st.get()?'enter':'new');fx()}
 })();
 </script>
 

@@ -17,7 +17,7 @@ CORPO='''
   sem+=bl(0,1080,1320,'#d94040','#c00','18:00 - 22:00<br>Luís Pereira - (Sem título)')+bl(0,840,1080,'#48af73','#0b9444','14:00 - 18:00<br>Luís Pereira')+bl(0,960,990,'#40a040','#008000','16:00 - 16:3',110,95)+bl(1,1140,1170,'#8d62ad','#662d91','19:00 - 19:30 - Luís Pereira - B')+bl(2,960,1020,'#80809f','#55557f','16:00 - 17:00<br>Marta Sequeira (PT)')+bl(3,600,840,'#757575','#464646','10:00 - 14:00<br>Horário Bloqueado')
   S1=img(sem,1766,821,'sem')
   def abre(*f):
-    A.click('#bOvg');A.set_input_files('#ovF',list(f));A.wait_for_selector('#ovB, #ovR .av',timeout=90000);A.wait_for_timeout(200)
+    A.click('#mnPro summary');A.click('#bOvg');A.set_input_files('#ovF',list(f));A.wait_for_selector('#ovB, #ovR .av',timeout=90000);A.wait_for_timeout(200)
   nomes=lambda:[q.input_value() for q in A.locator('[data-on]').all()]
   abre(S1);t=A.inner_text('#box');assert A.input_value('[data-ow]')=='2027-01-04' and 'seg 4/1 · 16:00–16:30' in t and 'qua 6/1 · 16:00–17:00' in t and 'tinhas 18:30–22:00' in t and 'Rui Antunes' in t and '1 já estava certa' in t,t
   assert 'Marta Sequeira' in nomes(),nomes();A.click('#ovG');A.wait_for_timeout(2500)

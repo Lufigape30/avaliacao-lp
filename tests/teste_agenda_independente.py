@@ -68,7 +68,7 @@ try:
   if A.is_visible('#agPorta'):A.fill('#agPin','2580');A.keyboard.press('Enter');A.wait_for_timeout(2500)
   assert 'Ligar o Google Agenda' in A.inner_text('#ligBox'),A.inner_text('#ligBox');A.click('#ligBox [data-l=google]');A.wait_for_timeout(3000)
   assert 'code=' not in A.url and st['google'] and 'Google Agenda ligado' in A.inner_text('#ligM'),(A.url,A.inner_text('#ligBox'));A.click('#ligBox [data-l=x]');A.wait_for_timeout(600)
-  assert A.locator('.ev').count()==2 and 'Ligado ao Google' in A.inner_text('#sync');assert 'Maria Freitas' in A.inner_text('#rever') and 'em atraso' in A.inner_text('#rever')
+  assert A.is_visible('#v-hoje');A.click('#tb-agenda');A.wait_for_timeout(300);assert A.locator('.ev').count()==2 and 'Ligado ao Google' in A.inner_text('#sync');assert 'Maria Freitas' in A.inner_text('#rever') and 'em atraso' in A.inner_text('#rever')
   def marca(n,h,d='2027-01-05'):
     A.click('#bNovo');A.wait_for_timeout(200);A.fill('#fN',n);A.fill('#fD',d);A.fill('#fI',h);A.click('#fS');A.wait_for_timeout(900)
   T=lambda:sorted((e['summary'],(e['start'].get('dateTime') or e['start']['date'])[:16]) for e in EV.values())
@@ -81,13 +81,13 @@ try:
   A.locator('.ev:has-text("Olga")').click();A.fill('#fI','12:30');A.click('#fS');A.wait_for_timeout(700);A.locator('.ev:has-text("Rita")').click();A.click('#fX');A.wait_for_timeout(700);assert A.locator('.ev:has-text("Rita")').count()==0
   A.evaluate("sessionStorage.removeItem('lp-sk')");A.goto('about:blank');A.goto(B+'agenda/');A.wait_for_timeout(500)
   if A.is_visible('#agPorta'):A.fill('#agPin','2580');A.keyboard.press('Enter');A.wait_for_timeout(2500)
-  assert A.locator('.ev:has-text("Olga")').count()==1 and '3 por enviar' in A.inner_text('#sync'),A.inner_text('#sync')
+  A.click('#tb-agenda');A.wait_for_timeout(300);assert A.locator('.ev:has-text("Olga")').count()==1 and '3 por enviar' in A.inner_text('#sync'),A.inner_text('#sync')
   st['rede']=True;A.click('#sync');A.wait_for_timeout(1500);assert ('PT – Olga','2027-01-05T12:30') in T() and not any('Rita' in t[0] for t in T()) and len([1 for t in T() if 'Olga' in t[0]])==1,T();assert 'Ligado ao Google' in A.inner_text('#sync')
   # dia inteiro <-> com hora
   A.click('#bNovo');A.click('#fT [data-t=bloq]');A.check('#fG');A.fill('#fD','2027-01-08');A.click('#fS');A.wait_for_timeout(800);x=[e for e in EV.values() if 'Bloqueado' in e['summary']][0];assert x['start']=={'date':'2027-01-08'} and x['end']=={'date':'2027-01-09'}
   A.click('.ad button');A.uncheck('#fG');A.fill('#fI','10:00');A.click('#fS');A.wait_for_timeout(800);assert 'dateTime' in x['start'] and 'date' not in x['start'] and '11:00' in x['end']['dateTime'],x
   # IA pela nuvem
-  A.click('#bLer');A.wait_for_timeout(300);A.fill('#lT','sábado cycling às 11h');A.click('#lG');A.wait_for_timeout(900);A.click('#lS');A.wait_for_timeout(1200);assert ('Aula: Cycling','2027-01-09T11:00') in T();assert not any('imagens' in f and f['imagens'] for f in FN)
+  A.click('#mnPro summary');A.click('#bLer');A.wait_for_timeout(300);A.fill('#lT','sábado cycling às 11h');A.click('#lG');A.wait_for_timeout(900);A.click('#lS');A.wait_for_timeout(1200);assert ('Aula: Cycling','2027-01-09T11:00') in T();assert not any('imagens' in f and f['imagens'] for f in FN)
   # agenda a dois: outra agenda do Google, com internet e sem ela, sem misturar com a profissional
   A.click('#mDois');A.click('#bDef');A.wait_for_timeout(600);assert 'eu@x' not in A.inner_text('#kC');A.fill('#kN','Ana');A.click('#kG');A.wait_for_timeout(1200);D=lambda:[(e['summary'],e['start'].get('dateTime','')[:16]) for e in EV.values() if e.get('_cal')=='fam@group']
   def par(h):A.click('#dNovo');A.click('[data-gq=par]');A.fill('#gD','2027-01-05');A.fill('#gI',h);A.click('#gS');A.wait_for_timeout(1500)

@@ -12,19 +12,15 @@
  const recCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(8));return [...r].map(x=>A[x%A.length]).join('').replace(/(.{4})/,'$1-')};
  let mode='enter',pin='',first='',fails=0,until=0;const MAX=6;
  let talkId=0;
- function brief(){const h=new Date().getHours(),sau=h<6?'Boa noite':h<13?'Bom dia':h<20?'Boa tarde':'Boa noite';
-   let L=[];try{L=(window.__lpList&&window.__lpList())||[]}catch(e){}
-   if(!L.length){const z=window.__lpV&&window.__lpV.temCofre()&&window.__lpV.resumo();if(z&&z.n){const hj=new Date().toISOString().slice(0,10),lm=new Date(Date.now()+7*864e5).toISOString().slice(0,10),at=z.r.filter(d=>d<hj).length,se=z.r.filter(d=>d>=hj&&d<=lm).length;
-       return `${sau}. Acompanhas <b>${z.c}</b> ${z.c===1?'cliente':'clientes'} e tens <b>${z.n}</b> ${z.n===1?'avaliação':'avaliações'} registadas${at?`, <b>${at}</b> com reavaliação em atraso`:''}${se?`, <b>${se}</b> esta semana`:''}. Os dados estão encriptados até introduzires o PIN.`}
-     return `${sau}. Está tudo pronto para a primeira avaliação.`}
-   const cl=new Map();L.forEach(x=>{const k=String(x.nome||'').toLowerCase();if(!cl.has(k)||x.data>cl.get(k).data)cl.set(k,x)});
-   const hoje=new Date().toISOString().slice(0,10),lim=new Date(Date.now()+7*864e5).toISOString().slice(0,10);
-   const due=[...cl.values()].filter(x=>x.reav&&x.reav<=lim).sort((a,b)=>a.reav<b.reav?-1:1),atr=due.filter(x=>x.reav<hoje);
-   let t=`${sau}. Acompanhas <b>${cl.size}</b> ${cl.size===1?'cliente':'clientes'} e tens <b>${L.length}</b> ${L.length===1?'avaliação':'avaliações'} registadas.`;
-   if(atr.length)t+=` ${atr.length===1?`<b>1</b> reavaliação já passou do prazo`:`<b>${atr.length}</b> reavaliações já passaram do prazo`}.`;
-   const prox=due.filter(x=>x.reav>=hoje);if(prox.length)t+=` Esta semana: <b>${prox.length}</b> ${prox.length===1?'reavaliação':'reavaliações'}.`;
-   else if(!atr.length)t+=' Sem reavaliações nos próximos 7 dias.';
-   return t}
+ const sauda=()=>{const h=new Date().getHours();return h<6?'Boa noite':h<13?'Bom dia':h<20?'Boa tarde':'Boa noite'};
+ const titulo=()=>st.get()?`${sauda()},<br><em>Luís.</em>`:'Bem-vindo,<br><em>Luís.</em>';
+ /* só números: nenhum nome de cliente aparece antes do PIN */
+ function brief(){let L=[];try{L=(window.__lpList&&window.__lpList())||[]}catch(e){}const dia=n=>{const d=new Date(Date.now()+n*864e5);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)},hj=dia(0),lm=dia(7);let R=null;
+   if(L.length){const cl=new Map();L.forEach(x=>{const k=String(x.nome||'').toLowerCase();if(!cl.has(k)||x.data>cl.get(k).data)cl.set(k,x)});R=[...cl.values()].map(x=>x.reav).filter(Boolean)}
+   else{const z=window.__lpV&&window.__lpV.temCofre()&&window.__lpV.resumo();if(z&&z.n)R=z.r}
+   if(!R)return st.get()?'Está tudo pronto para a primeira avaliação.':'Cria o teu PIN para começares.';
+   const at=R.filter(d=>d<hj).length,se=R.filter(d=>d>=hj&&d<=lm).length;
+   return `O teu dia está preparado.${se?` Tens <b>${se}</b> ${se===1?'reavaliação':'reavaliações'} esta semana.`:''}${at?` <b>${at}</b> ${at===1?'passou do prazo':'passaram do prazo'}.`:''}`}
  function typeHTML(el,html,speed,id){return new Promise(res=>{const tmp=document.createElement('div');tmp.innerHTML=html;
    const seg=[...tmp.childNodes].map(c=>c.nodeType===3?{tag:null,t:c.textContent}:{tag:c.tagName.toLowerCase(),t:c.textContent});
    el.innerHTML='';const red=matchMedia('(prefers-reduced-motion: reduce)').matches;if(red){el.innerHTML=html;return res()}
@@ -34,24 +30,19 @@
      j=Math.min(sg.t.length,j+1+(Math.random()<.25?1:0));node.textContent=sg.t.slice(0,j);const ch=sg.t[j-1]||'';
      if(j>=sg.t.length){i++;j=0;node=null}
      setTimeout(step,speed*(/[.,:]/.test(ch)?7:1)*(.6+Math.random()*.8))})()})}
- function skipIntro(){if(!G.classList.contains('intro'))return;talkId++;const first=!st.get();$g('gT1').innerHTML=first?'Bem-vindo, <em>Luís</em>.':'Bem-vindo de volta, <em>Luís</em>.';$g('gBrief').innerHTML=brief();G.classList.remove('intro','talk');G.classList.add('said')}
+ function skipIntro(){if(!G.classList.contains('intro'))return;talkId++;$g('gT1').innerHTML=titulo();$g('gBrief').innerHTML=brief();G.classList.remove('intro','talk');G.classList.add('said')}
  const DEST='hoje';
  const diaHoje=()=>new Date().toISOString().slice(0,10);
  function introFeita(){try{const m=localStorage.getItem('lp-intro-modo')||'dia';if(m==='nunca')return true;if(m==='sempre')return false;return localStorage.getItem('lp-intro-dia')===diaHoje()}catch(e){return false}}
  async function hi(){const id=++talkId,first=!st.get();
-   if(introFeita()&&!first){$g('gT1').innerHTML='Bem-vindo de volta, <em>Luís</em>.';$g('gBrief').innerHTML=brief();G.classList.remove('intro','talk');G.classList.add('said','quick');return}
+   if(introFeita()&&!first){$g('gT1').innerHTML=titulo();$g('gBrief').innerHTML=brief();G.classList.remove('intro','talk');G.classList.add('said','quick');return}
    try{localStorage.setItem('lp-intro-dia',diaHoje())}catch(e){}G.classList.remove('quick','said');G.classList.add('intro','talk');$g('gBrief').innerHTML='';$g('gT1').innerHTML='';
    await new Promise(r=>setTimeout(r,700));
-   await typeHTML($g('gT1'),first?'Bem-vindo, <em>Luís</em>.':'Bem-vindo de volta, <em>Luís</em>.',55,id);
-   await new Promise(r=>setTimeout(r,350));await typeHTML($g('gBrief'),brief(),18,id);
+   await typeHTML($g('gT1'),titulo(),48,id);
+   $g('gBrief').innerHTML=brief();
    if(id!==talkId)return;G.classList.remove('talk','intro');G.classList.add('said')}
  function chime(){try{const A=new (window.AudioContext||window.webkitAudioContext)(),t=A.currentTime;[[523.25,0],[783.99,.12],[1046.5,.24]].forEach(([f,d])=>{const o=A.createOscillator(),g=A.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(A.destination);g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.12,t+d+.03);g.gain.exponentialRampToValueAtTime(.001,t+d+.9);o.start(t+d);o.stop(t+d+1)})}catch(e){}}
- setInterval(()=>{const d=new Date();if($g('gClk'))$g('gClk').textContent=d.toLocaleTimeString('pt-PT');if($g('gDate'))$g('gDate').textContent=d.toLocaleDateString('pt-PT').replace(/\//g,'.')},1000);
- function stats(){try{const L=(window.__lpList&&window.__lpList())||[];if(!L.length){const z=window.__lpV&&window.__lpV.temCofre()&&window.__lpV.resumo();$g('gStats').innerHTML=z&&z.n?`<span><b>${z.n}</b>${z.n===1?'avaliação':'avaliações'}</span><span><b>${z.c}</b>${z.c===1?'cliente':'clientes'}</span><span><b>🔒</b>encriptado</span>`:'';return}
-   const cl=new Map();L.forEach(x=>{const k=String(x.nome||'').toLowerCase();if(!cl.has(k)||x.data>cl.get(k).data)cl.set(k,x)});
-   const hoje=new Date().toISOString().slice(0,10),lim=new Date(Date.now()+7*864e5).toISOString().slice(0,10);
-   const due=[...cl.values()].filter(x=>{const r=x.reav||'';return r&&r<=lim}).length;
-   $g('gStats').innerHTML=`<span><b>${L.length}</b>${L.length===1?'avaliação':'avaliações'}</span><span><b>${cl.size}</b>${cl.size===1?'cliente':'clientes'}</span>${due?`<span><b>${due}</b>${due===1?'reavaliação':'reavaliações'} esta semana</span>`:''}`}catch(e){}}
+ setInterval(()=>{const d=new Date();if($g('gClk'))$g('gClk').textContent=d.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});if($g('gDate'))$g('gDate').textContent=d.toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'})},1000);
  function dots(){const n=mode==='enter'?((st.get()||{}).len||4):Math.max(4,pin.length);$g('gDots').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<pin.length?'f':''}"></i>`).join('')}
  function msg(t,err){const m=$g('gMsg');m.textContent=t;m.classList.toggle('err',!!err)}
  function pad(){const k=[['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ']];
@@ -63,12 +54,8 @@
    if(m==='new'){msg('Cria um PIN de 4 a 6 dígitos para entrar na app');$g('gForgot').hidden=true}
    if(m==='confirm'){msg('Confirma o PIN')}
    dots()}
- async function entrar(){G.classList.add('ok');setSes(true);try{window.dispatchEvent(new Event('lp-desbloqueado'))}catch(e){}try{window.__lpFS&&window.__lpFS()}catch(e){}msg('Identidade confirmada');talkId++;
-   const h=new Date().getHours(),sau=h<6?'Boa noite':h<13?'Bom dia':h<20?'Boa tarde':'Boa noite';
-   const tmp=document.createElement('div');tmp.innerHTML=brief();const resumo=tmp.textContent.replace(/^(Bom dia|Boa tarde|Boa noite)\.\s*/,'');
-   setTimeout(()=>{G.classList.add('granted');chime();typeHTML($g('gGrantT'),'Bem-vindo de volta, Luís.',38,talkId);
-     },250);
-   setTimeout(async()=>{try{await window.__lpPronto}catch(e){}try{window.__lpGo&&window.__lpGo(DEST)}catch(e){}G.classList.add('out');setTimeout(()=>{G.hidden=true;G.classList.remove('out','ok','granted');$g('gGrantT').textContent='';document.body.style.overflow=''},900)},G.classList.contains('quick')?1100:2000)}
+ async function entrar(){G.classList.add('ok');setSes(true);try{window.dispatchEvent(new Event('lp-desbloqueado'))}catch(e){}try{window.__lpFS&&window.__lpFS()}catch(e){}msg('Bem-vindo, Luís');skipIntro();chime();
+   setTimeout(async()=>{try{await window.__lpPronto}catch(e){}try{window.__lpGo&&window.__lpGo(DEST)}catch(e){}G.classList.add('out');setTimeout(()=>{G.hidden=true;G.classList.remove('out','ok');document.body.style.overflow=''},750)},700)}
  async function submit(){if(Date.now()<until){msg(`Aguarda ${Math.ceil((until-Date.now())/1000)} s`,1);return}
    if(pin.length<4){msg('O PIN tem pelo menos 4 dígitos',1);shake();return}
    if(mode==='new'){first=pin;setMode('confirm');return}
@@ -101,7 +88,7 @@
   const need=grid?I.offsetHeight:[...I.children].reduce((a,c)=>a+c.offsetHeight,0)+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+24,w=I.offsetWidth,sc=Math.min(1,(vh-12)/need,(vw-12)/w);
   if(sc<1){I.style.minHeight='0';const h=I.offsetHeight;I.style.transform=`scale(${sc.toFixed(3)})`;const dy=h*(1-sc)/2;I.style.margin=`${-dy}px auto`;I.style.alignSelf='center';I.style.justifySelf='center'}}
  addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));if(window.visualViewport)visualViewport.addEventListener('resize',fit);new ResizeObserver(fit).observe(G.querySelector('.gIn'));
- function lock(){try{window.dispatchEvent(new Event('lp-lock'));document.activeElement&&document.activeElement.blur()}catch(e){};try{window.__lpV&&window.__lpV.fechar()}catch(e){}scrollTo(0,0);setSes(false);pin='';G.hidden=false;document.body.style.overflow='hidden';$g('gPad').style.display='';$g('gRec').hidden=true;hi();stats();setMode(st.get()?'enter':'new');fx()}
+ function lock(){try{window.dispatchEvent(new Event('lp-lock'));document.activeElement&&document.activeElement.blur()}catch(e){};try{window.__lpV&&window.__lpV.fechar()}catch(e){}scrollTo(0,0);setSes(false);pin='';G.hidden=false;document.body.style.overflow='hidden';$g('gPad').style.display='';$g('gRec').hidden=true;hi();setMode(st.get()?'enter':'new');fx()}
  window.lpLock=lock;
  // v43.4: Sair — fecha a janela da app (instalada); se o navegador não deixar, mostra a despedida
  $g('gSair').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen()}catch(e){}pin='';try{window.close()}catch(e){}
@@ -122,5 +109,5 @@
  // arranque
  (function setIcon(n){if(window.__lpIcon){$g('gImg').src=window.__lpIcon}else if(n<200)setTimeout(()=>setIcon(n+1),40)})(0)
  pad();
- if(ses()){G.hidden=true}else{document.body.style.overflow='hidden';hi();setMode(st.get()?'enter':'new');fx();stats();setTimeout(stats,1500);setTimeout(stats,4000)}
+ if(ses()){G.hidden=true}else{document.body.style.overflow='hidden';hi();setMode(st.get()?'enter':'new');fx()}
 })();

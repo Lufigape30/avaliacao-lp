@@ -58,5 +58,6 @@
 55-v69-mapa-3d-avaliacao.js
 56-v71-figura-3d-em-todo-o-lado.js
 57-v72-hoje.js
+58-v73-entrada-3d.js
 20-v19-fontes-e-versoes.js
 21-v28-ecra-inteiro-ajustado.js

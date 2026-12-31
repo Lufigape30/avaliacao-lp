@@ -9,7 +9,7 @@ try:
   pg.goto("http://localhost:8795/index.html");pg.wait_for_timeout(2000)
   pg.fill("#nome","Ana Silva");pg.check("#sx_f",force=True);pg.fill("#altura","165");pg.fill("#peso","70");pg.wait_for_timeout(300)
   # PDF
-  pg.set_input_files("#fImp",FICH+"/inbody.pdf");pg.wait_for_timeout(4000)
+  pg.set_input_files("#fImp",FICH+"/inbody.pdf");pg.wait_for_function("setModal.classList.contains('on')&&(document.getElementById('ex_peso')||{}).value&&(document.querySelector('.exV img')||{}).naturalWidth>100",timeout=60000);pg.wait_for_timeout(700)
   vals=pg.evaluate("['data','aparelho','peso','mg','mgKg','mm','smm','aguaL','visc','tmb'].map(k=>k+'='+(document.getElementById('ex_'+k)||{}).value).join(' ')");print("PDF:",vals)
   pg.locator("#setBox").screenshot(path="/tmp/exconf.png")
   # v61: visor com zoom, ecrã inteiro e a imagem a ocupar a coluna maior
@@ -28,7 +28,7 @@ try:
   pg.set_input_files("#fImp",FICH+"/tanita.csv");pg.wait_for_timeout(1500)
   print("CSV:",pg.evaluate("['data','aparelho','peso','mg','musc','agua','visc','osso','tmb','idMet'].map(k=>k+'='+(document.getElementById('ex_'+k)||{}).value).join(' ')"))
   # telemóvel: o relatório fica preso em cima enquanto se desliza pelos campos
-  pg.evaluate("setModal.classList.remove('on')");pg.set_viewport_size({"width":390,"height":844});pg.set_input_files("#fImp",FICH+"/inbody.pdf");pg.wait_for_timeout(4000)
+  pg.evaluate("setModal.classList.remove('on')");pg.set_viewport_size({"width":390,"height":844});pg.set_input_files("#fImp",FICH+"/inbody.pdf");pg.wait_for_function("setModal.classList.contains('on')&&(document.getElementById('ex_peso')||{}).value&&(document.querySelector('.exV img')||{}).naturalWidth>100",timeout=60000);pg.wait_for_timeout(700)
   h=pg.evaluate("document.querySelector('.exP').getBoundingClientRect().height");assert 300<h<400,h
   pg.evaluate("document.querySelector('.exG').scrollTop=600");pg.wait_for_timeout(200);top=pg.evaluate("document.querySelector('.exP').getBoundingClientRect().top-document.querySelector('.exG').getBoundingClientRect().top");assert abs(top)<3,top
   pg.locator("#setBox").screenshot(path="/tmp/exconf_tel.png");pg.evaluate("setModal.classList.remove('on')")
