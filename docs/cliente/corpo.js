@@ -13,8 +13,8 @@ const EC_FS='precision mediump float;varying vec3 vN,vW;varying float vR;uniform
  'vec3 tec=mix(vec3(.05,.045,.04),vec3(.3,.27,.23),pc)+vec3(.075,.066,.056)*di*(1.+pc)+ouro*(fr*.7+sc*.3);'+
  /* v82: acabamento único em toda a app — corpo sólido com luz de estúdio (principal à esquerda, enchimento à direita, contraluz) */
  'if(pc>.5){vec3 n2=dot(N,Vd)<0.?-N:N;float k=dot(n2,normalize(vec3(-.5,.55,.75)))*.5+.5,f2=max(dot(n2,normalize(vec3(.8,.1,.35))),0.),lz=.2+.74*k*k+.16*f2,r2=pow(1.-max(dot(n2,Vd),0.),3.);float r3=pow(1.-max(dot(n2,Vd),0.),2.2),lg=step(2.5,claro);vec3 lu=vec3(1.,.86,.62);'+
- /* v83: contraste afinado por fundo. Escuro (claro=2): calções médios e luz de recorte nas orlas. Claro (3): pele mais funda, orlas sombreadas, calções escuros */
- 'pele=mix(vec3(.88,.79,.68)*lz+lu*(r2*.45+sc*.4),vec3(.87,.775,.67)*lz*(1.-.34*r3),lg);tec=mix(vec3(.385,.385,.39)*(.62+.5*k*k+.15*f2)+lu*(r2*.4+sc*.25),vec3(.25,.215,.175)*(.35+.9*k*k+.2*f2),lg);}'+
+ /* v84: pele clara europeia (sombra avermelhada, luz rosada) e calções azul-petróleo, iguais nos dois fundos. No claro (claro=3) as orlas escurecem; no escuro (2) recebem luz */
+ 'vec3 pl=mix(vec3(.5,.325,.235),vec3(.93,.775,.655),smoothstep(.14,1.02,lz));pele=mix(pl*.97+lu*(r2*.36+sc*.4),pl*(1.-.36*r3),lg);vec3 ca=vec3(.18,.385,.445)*(.6+.62*k*k+.15*f2);tec=mix(ca+vec3(.7,.9,.95)*r2*.3+lu*sc*.25,ca*(1.-.2*r3),lg);}'+
  'gl_FragColor=vec4(mix(pele,tec,rp)+ouro*min(cs,1.)*.35,1.);}';
 const EC_LVS='attribute vec3 p;uniform mat4 M,V;void main(){gl_Position=V*(M*vec4(p,1.));}',EC_LFS='precision mediump float;uniform vec4 cor;void main(){gl_FragColor=cor;}';
 /* v82: o mesmo acabamento e a mesma nitidez em todos os sítios onde a figura aparece */
