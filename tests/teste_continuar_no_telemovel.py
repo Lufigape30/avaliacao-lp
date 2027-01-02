@@ -56,7 +56,7 @@ try:
   A=cA.new_page();A.on("pageerror",lambda e:errs.append("A:"+str(e)))
   A.goto(BASE+"index.html#access_token=AT&refresh_token=RT&expires_in=3600");A.wait_for_timeout(1500)
   for _ in range(2):
-    for k in "2580":A.keyboard.press(k)
+    for k in "258036":A.keyboard.press(k)
     A.keyboard.press("Enter");A.wait_for_timeout(400)
   A.wait_for_timeout(2500);A.click("#gRecOk");A.wait_for_timeout(3000)
   A.evaluate("""(()=>{const D=k=>new Date(Date.now()+k*864e5).toISOString().slice(0,10);__lpList().push({nome:'Maria Freitas',data:D(0),nasc:'1990-05-10',idade:36,sexo:'f',tel:'912000222',peso:64,altura:165,ativ:'1.55',obj:'Hipertrofia',

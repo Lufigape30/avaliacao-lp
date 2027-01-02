@@ -29,6 +29,8 @@
   temCofre:()=>!!meta(),aberto:()=>!!DEK&&!fechado,
   async criar(pin,rec){if(!DEK)DEK=await novaDEK();const ps=b64(rnd(16)),rs=b64(rnd(16));PK=await kek(pin,ps);
     setMeta({v:1,it:IT,ps,pw:await wrap(DEK,PK),rs,rw:await wrap(DEK,await kek(rec,rs))});await guardarSessao();gen++;fechado=false;return true},
+  // v85: troca só o PIN; a chave dos dados e o código de recuperação (local e da nuvem) ficam iguais
+  async trocarPin(pin){const m=meta();if(!m||!DEK||fechado)return false;const ps=b64(rnd(16)),w=await kek(pin,ps);m.pw=await wrap(DEK,w);m.ps=ps;setMeta(m);PK=w;await guardarSessao();return true},
   async abrir(pin){const m=meta();if(!m)return false;const w=await kek(pin,m.ps);DEK=await unwrap(m.pw,w);PK=w;await guardarSessao();gen++;fechado=false;return true},
   async abrirRec(rec){const m=meta();if(!m)return false;try{DEK=await unwrap(m.rw,await kek(rec,m.rs));PK=null;gen++;fechado=false;return true}catch(e){return false}},
   async retomar(){if(DEK&&!fechado)return true;let s=null;try{s=sessionStorage.getItem(SK)}catch(e){}if(!s||!meta())return false;

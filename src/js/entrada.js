@@ -6,11 +6,16 @@
  const st={get:()=>{try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){return null}},set:v=>{try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}}};
  const ses=()=>{try{return +sessionStorage.getItem(S)||0}catch(e){return 0}},setSes=v=>{try{v?sessionStorage.setItem(S,String(Date.now())):sessionStorage.removeItem(S)}catch(e){}};
  const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
- async function H(txt,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(txt),'PBKDF2',false,['deriveBits']);
-   return b64(await crypto.subtle.deriveBits({name:'PBKDF2',salt:ub64(salt),iterations:150000,hash:'SHA-256'},k,256))}
+ /* v85: PIN novo com 6 a 10 números; 600 000 voltas (o PIN antigo passa a elas na primeira entrada certa) */
+ const MIN=6,ITN=600000;
+ async function H(txt,salt,it){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(txt),'PBKDF2',false,['deriveBits']);
+   return b64(await crypto.subtle.deriveBits({name:'PBKDF2',salt:ub64(salt),iterations:it||150000,hash:'SHA-256'},k,256))}
  const salt=()=>b64(crypto.getRandomValues(new Uint8Array(16)));
  const recCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(8));return [...r].map(x=>A[x%A.length]).join('').replace(/(.{4})/,'$1-')};
- let mode='enter',pin='',first='',fails=0,until=0;const MAX=6;
+ let mode='enter',pin='',first='',fails=0,until=0;const MAX=10;
+ /* tentativas erradas contam mesmo que a página seja recarregada; a espera cresce: 30 s, 2 min, 10 min, 30 min */
+ const TK='lp-pin-f';try{const t=JSON.parse(localStorage.getItem(TK)||'null');if(t){fails=t.f||0;until=Math.min(t.u||0,Date.now()+18e5)}}catch(e){}
+ const errou=()=>{fails++;const w=fails%5?0:[30,120,600,1800][Math.min(3,fails/5-1)]*1e3;if(w)until=Date.now()+w;try{localStorage.setItem(TK,JSON.stringify({f:fails,u:until}))}catch(e){}return w},certo=()=>{fails=0;until=0;try{localStorage.removeItem(TK)}catch(e){}};
  let talkId=0;
  const sauda=()=>{const h=new Date().getHours();return h<6?'Boa noite':h<13?'Bom dia':h<20?'Boa tarde':'Boa noite'};
  const titulo=()=>st.get()?`${sauda()},<br><em>Luís.</em>`:'Bem-vindo,<br><em>Luís.</em>';
@@ -43,7 +48,7 @@
    if(id!==talkId)return;G.classList.remove('talk','intro');G.classList.add('said')}
  function chime(){try{const A=new (window.AudioContext||window.webkitAudioContext)(),t=A.currentTime;[[523.25,0],[783.99,.12],[1046.5,.24]].forEach(([f,d])=>{const o=A.createOscillator(),g=A.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(A.destination);g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.12,t+d+.03);g.gain.exponentialRampToValueAtTime(.001,t+d+.9);o.start(t+d);o.stop(t+d+1)})}catch(e){}}
  setInterval(()=>{const d=new Date();if($g('gClk'))$g('gClk').textContent=d.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});if($g('gDate'))$g('gDate').textContent=d.toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'})},1000);
- function dots(){const n=mode==='enter'?((st.get()||{}).len||4):Math.max(4,pin.length);$g('gDots').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<pin.length?'f':''}"></i>`).join('')}
+ function dots(){const n=mode==='enter'?((st.get()||{}).len||4):Math.max(MIN,pin.length);$g('gDots').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<pin.length?'f':''}"></i>`).join('')}
  function msg(t,err){const m=$g('gMsg');m.textContent=t;m.classList.toggle('err',!!err)}
  function pad(){const k=[['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ']];
    $g('gPad').innerHTML=k.map(([d,l])=>`<button type="button" data-k="${d}" aria-label="${d}">${d}<small>${l||'&nbsp;'}</small></button>`).join('')+
@@ -51,27 +56,29 @@
  function shake(){const d=$g('gDots');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}}
  function setMode(m){mode=m;pin='';try{document.activeElement&&document.activeElement.blur()}catch(e){};const s=st.get();
    if(m==='enter'){msg('Introduz o teu PIN');$g('gForgot').hidden=false}
-   if(m==='new'){msg('Cria um PIN de 4 a 6 dígitos para entrar na app');$g('gForgot').hidden=true}
+   if(m==='new'){msg('Cria um PIN de 6 a 10 números e toca na seta');$g('gForgot').hidden=true}
    if(m==='confirm'){msg('Confirma o PIN')}
    dots()}
  async function entrar(){G.classList.add('ok');setSes(true);try{window.dispatchEvent(new Event('lp-desbloqueado'))}catch(e){}try{window.__lpFS&&window.__lpFS()}catch(e){}msg('Bem-vindo, Luís');skipIntro();chime();
    setTimeout(async()=>{try{await window.__lpPronto}catch(e){}try{window.__lpGo&&window.__lpGo(DEST)}catch(e){}G.classList.add('out');setTimeout(()=>{G.hidden=true;G.classList.remove('out','ok');document.body.style.overflow=''},750)},700)}
- async function submit(){if(Date.now()<until){msg(`Aguarda ${Math.ceil((until-Date.now())/1000)} s`,1);return}
-   if(pin.length<4){msg('O PIN tem pelo menos 4 dígitos',1);shake();return}
+ async function submit(){if(Date.now()<until){(x=>msg(`Aguarda ${x>90?Math.ceil(x/60)+' min':x+' s'}`,1))(Math.ceil((until-Date.now())/1000));return}
+   const alvo=mode==='enter'?4:MIN;if(pin.length<alvo){msg(`O PIN tem pelo menos ${alvo} números`,1);shake();return}
+   if(mode==='new'&&(/^(\d)\1+$/.test(pin)||'01234567890123456789'.includes(pin)||'98765432109876543210'.includes(pin))){msg('Esse é fácil de adivinhar. Escolhe outro.',1);pin='';dots();shake();return}
    if(mode==='new'){first=pin;setMode('confirm');return}
    if(mode==='confirm'){if(pin!==first){msg('Os PINs não coincidem. Começa de novo.',1);shake();setTimeout(()=>setMode('new'),900);return}
-     const sl=salt(),rc=recCode(),rs=salt();msg('A proteger os dados…');st.set({v:1,len:pin.length,salt:sl,hash:await H(pin,sl),rsalt:rs,rhash:await H(rc,rs)});
+     {const V=window.__lpV,a=st.get();if(a&&V&&V.temCofre()&&V.aberto()){msg('A mudar o PIN…');const sl=salt(),h=await H(pin,sl,ITN);if(await V.trocarPin(pin)){st.set({...a,len:pin.length,salt:sl,it:ITN,hash:h});certo();entrar();return}}}
+     const sl=salt(),rc=recCode(),rs=salt();msg('A proteger os dados…');st.set({v:1,len:pin.length,salt:sl,it:ITN,hash:await H(pin,sl,ITN),rsalt:rs,rhash:await H(rc,rs)});
      try{window.__lpV&&await window.__lpV.criar(pin,rc)}catch(e){}
      $g('gRec').hidden=false;$g('gRec').innerHTML=`<div>Código de recuperação. Guarda-o fora da app (por exemplo, numa nota no telemóvel): é a única forma de mudar o PIN se o esqueceres.</div><code>${rc}</code><button type="button" id="gRecOk">Já guardei, entrar</button>`;
      $g('gRecOk').onclick=()=>{$g('gRec').hidden=true;entrar()};msg('PIN criado');$g('gPad').style.display='none';return}
    const s=st.get();if(!s){setMode('new');return}
-   if(await H(pin,s.salt)===s.hash){fails=0;const V=window.__lpV;
+   if(await H(pin,s.salt,s.it)===s.hash){certo();const V=window.__lpV;if(s.it!==ITN){s.hash=await H(pin,s.salt,ITN);s.it=ITN;st.set(s)}
      if(V&&!V.temCofre()){msg('A ativar a encriptação…');const rc=recCode();await V.criar(pin,rc);s.rsalt=salt();s.rhash=await H(rc,s.rsalt);st.set(s);
        $g('gRec').hidden=false;$g('gRec').innerHTML=`<div><b>Os teus dados passam a estar encriptados.</b> Este é o teu novo código de recuperação (o anterior deixa de valer). Guarda-o fora da app: sem ele e sem o PIN, ninguém consegue ler os dados, nem tu.</div><code>${rc}</code><button type="button" id="gRecOk">Já guardei, entrar</button>`;
-       $g('gRecOk').onclick=()=>{$g('gRec').hidden=true;if(CHG){CHG=false;$g('gPad').style.display='';setMode('new');msg('Escolhe o novo PIN (4 a 6 dígitos)');return}entrar()};$g('gPad').style.display='none';return}
+       $g('gRecOk').onclick=()=>{$g('gRec').hidden=true;if(CHG){CHG=false;$g('gPad').style.display='';setMode('new');msg('Escolhe o novo PIN: 6 a 10 números e a seta');return}entrar()};$g('gPad').style.display='none';return}
      if(V){try{msg('A abrir os dados…');await V.abrir(pin)}catch(e){msg('Não foi possível abrir os dados encriptados',1);return}}
-     if(CHG){CHG=false;setMode('new');msg('Escolhe o novo PIN (4 a 6 dígitos)');return}entrar()}
-   else{fails++;pin='';dots();shake();if(fails>=5){until=Date.now()+30e3;fails=0;msg('Demasiadas tentativas. Aguarda 30 segundos.',1)}else msg('PIN incorreto',1)}}
+     if(CHG){CHG=false;setMode('new');msg('Escolhe o novo PIN: 6 a 10 números e a seta');return}entrar()}
+   else{const w=errou();pin='';dots();shake();msg(w?`Demasiadas tentativas. Aguarda ${w<6e4?'30 segundos':w/6e4+' minutos'}.`:'PIN incorreto',1)}}
  function key(k){try{window.__lpFS&&window.__lpFS()}catch(e){}if(G.classList.contains('intro')){skipIntro()}if(G.hidden||$g('gPad').style.display==='none')return;const b=$g('gPad').querySelector(`[data-k="${k}"]`);if(b){b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),130)}
    if(k==='del'){pin=pin.slice(0,-1);dots();return}if(k==='ok'){submit();return}
    if(/^\d$/.test(k)&&pin.length<MAX){pin+=k;dots();const s=st.get();if(mode==='enter'&&s&&pin.length===s.len)setTimeout(submit,120)}}

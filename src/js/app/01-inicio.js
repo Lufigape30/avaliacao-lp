@@ -487,6 +487,11 @@ function showSites(){
     `Pregas do lado direito, em mm. Mede cada uma 2–3 vezes e usa a média. ${met()==='jp3'?(sexo()==='m'?'Homem: peitoral, abdominal e coxa.':'Mulher: tricipital, suprailíaca e coxa.'):met()==='dw'?'Durnin-Womersley: bicipital, tricipital, subescapular e suprailíaca. Indicada para adultos de todas as idades e para quem tem mais gordura.':'Sete locais de Jackson-Pollock.'}`;
 }
 
+/* v85: erro de cada método em pontos percentuais (1 erro-padrão: cerca de 2 em cada 3 pessoas ficam dentro do intervalo), arredondado para cima.
+   Pregas: Jackson & Pollock 1978 (erro de 0,0077 g/ml, perto de 3,4 pp); mulheres 3,4–3,8 pp (Jackson et al. 2009); Durnin & Womersley com precisão semelhante (Peterson et al. 2003).
+   RFM: dispersão de 4,2 (H) e 4,9 (M) em intervalo interquartil, perto de 3,1 e 3,6 pp (Woolcott & Bergman 2018). Bioimpedância: 3,1 a 7,5 pp conforme o aparelho (estudo de 15 aparelhos contra 4 compartimentos, 2023). */
+const MGERR={jp3:{m:3.5,f:4},jp7:{m:3.5,f:4},dw:{m:4,f:4},rfm:{m:3.5,f:4},bio:{m:5,f:5}};
+function mgInt(mg,m,s){const e=MGERR[m]&&MGERR[m][s==='f'?'f':'m'];if(!e||mg==null||!isFinite(mg))return null;const a=Math.max(2,Math.round(mg-e)),b=Math.round(mg+e);return{a,b,e,t:`entre ${a} e ${b}%`}}
 function pctGordura(){
   const s=sexo(),a=n('idade'),m=met();
   if(m==='bio')return n('bio');
@@ -544,6 +549,7 @@ function calc(){
   $('who').textContent=`${R.nome} · ${!$('sx_m').checked&&!$('sx_f').checked?'sexo por indicar':s==='m'?'Masculino':'Feminino'}${a?`, ${a} anos`:''} · ${R.data?new Date(R.data+'T12:00').toLocaleDateString('pt-PT'):''}${DIST?' · à distância':''}`;
   $('hMg').textContent=mg!=null?f1(mg)+'%':'–';
   $('hMgC').textContent=mg!=null?cls.mg(mg,s)[1]:'preenche as pregas';
+  {const I=mgInt(mg,met(),s),el=$('hMgI');el.hidden=!I;if(I)el.textContent='Provável '+I.t}
   $('hMm').textContent=f1(mm);
   $('hGet').textContent=f0(get);
 

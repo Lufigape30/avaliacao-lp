@@ -1,5 +1,9 @@
 /* Excel */
-let xlsxP=null;const getXlsx=()=>xlsxP||(xlsxP=loadJs('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js').catch(e=>{xlsxP=null;throw e}));
+/* v85: um ficheiro Excel preparado para atacar mexe nas propriedades de base do JavaScript (CVE-2023-30533): se acontecer, desfaz e recusa o ficheiro */
+function xlsxSeguro(){if(XLSX.__seg)return;const P=[Object.prototype,Array.prototype,String.prototype],ler=XLSX.read,foto=()=>P.map(p=>new Map(Reflect.ownKeys(p).map(k=>[k,Object.getOwnPropertyDescriptor(p,k)])));
+  XLSX.read=function(){const a=foto();let r,e0=null;try{r=ler.apply(this,arguments)}catch(e){e0=e}let mau=false;P.forEach((p,i)=>{for(const k of Reflect.ownKeys(p)){const d=a[i].get(k),n=Object.getOwnPropertyDescriptor(p,k);if(!d){delete p[k];mau=true}else if('value' in d&&d.value!==n.value&&k!=='length'){Object.defineProperty(p,k,d);mau=true}}});
+    if(mau)throw new Error('Ficheiro recusado por segurança');if(e0)throw e0;return r};XLSX.__seg=1}
+let xlsxP=null;const getXlsx=()=>xlsxP||(xlsxP=loadJs('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js').then(xlsxSeguro).catch(e=>{xlsxP=null;throw e}));
 $('bXls').addEventListener('click',async()=>{
   if(!LIST.length){say('Ainda não há avaliações para exportar.');return}
   const dl=await window.claude?.use?.('downloads');if(!dl){say('Neste ecrã não é possível descarregar ficheiros.');return}

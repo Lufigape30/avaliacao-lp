@@ -205,7 +205,7 @@ function extTabela(rows){// cabeçalho na 1.ª linha útil, usa a linha mais rec
   const out={};for(const [k,,,re,[lo,hi]] of EXF){const i=H.findIndex(h=>re.test(h)&&(k!=='agua'||/%/.test(h))&&(k!=='aguaL'||!/%/.test(h))&&(k!=='musc'||!EXF[4][3].test(h))&&(k!=='mgKg'||!/(%|percent)/i.test(h)));if(i>=0){const v=numPT(best[i]);if(v!=null&&v>=lo&&v<=hi)out[k]=v}}
   if(bd){const t=extTexto(bd);if(t.data)out.data=t.data;else if(/^\d{5}(\.\d+)?$/.test(bd)){const d=new Date(Math.round((+bd-25569)*864e5));out.data=d.toISOString().slice(0,10)}}
   const ap=extTexto(H.join(' ')+' '+best.join(' ')).aparelho;if(ap)out.aparelho=ap;return out}
-async function extPdf(f){const lib=await getPdf(),doc=await lib.getDocument({data:await f.arrayBuffer()}).promise;let txt='';
+async function extPdf(f){const lib=await getPdf(),doc=await lib.getDocument({isEvalSupported:false,data:await f.arrayBuffer()}).promise;let txt='';
   for(let p=1;p<=Math.min(doc.numPages,4);p++){const pg=await doc.getPage(p),tc=await pg.getTextContent(),L=new Map();
     tc.items.forEach(it=>{const y=Math.round(it.transform[5]/3);L.set(y,(L.get(y)||[]).concat([[it.transform[4],it.str]]))});
     txt+=[...L.entries()].sort((a,b)=>b[0]-a[0]).map(([,v])=>v.sort((a,b)=>a[0]-b[0]).map(z=>z[1]).join(' ')).join('\n')+'\n'}
@@ -313,7 +313,7 @@ async function medIA(txt,imgs){let s=null;try{s=await window.claude?.use?.('samp
 ${txt?'TEXTO DO DOCUMENTO:\n'+txt.slice(0,24000):''}`;
   try{if(imgs&&imgs.length){const lim=await s.limits();if(!lim||!lim.images)return null}const v=await s.json(pedido,{images:imgs&&imgs.length?imgs:undefined,modelTier:'complex'});return v&&typeof v==='object'?v:null}catch(e){if(e&&e.code==='rate_limited')say('Limite de pedidos ao Claude: tenta daqui a pouco ou preenche à mão.');return null}}
 async function medImportar(f){if(!f)return;say('A ler o documento…');let txt='',imgs=[],prev='';
-  try{if(/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)){const lib=await getPdf(),doc=await lib.getDocument({data:await f.arrayBuffer()}).promise;
+  try{if(/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)){const lib=await getPdf(),doc=await lib.getDocument({isEvalSupported:false,data:await f.arrayBuffer()}).promise;
       for(let p=1;p<=Math.min(doc.numPages,8);p++){const pg=await doc.getPage(p),tc=await pg.getTextContent();txt+=tc.items.map(i=>i.str+(i.hasEOL?'\n':' ')).join('')+'\n'}
       if(txt.replace(/\s/g,'').length<200){txt='';for(let p=1;p<=Math.min(doc.numPages,3);p++){const pg=await doc.getPage(p),vp=pg.getViewport({scale:1.8}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;imgs.push(await new Promise(r=>cv.toBlob(r,'image/jpeg',.85)));if(p===1)prev=cv.toDataURL('image/jpeg',.6)}}}
     else if(/^image\//.test(f.type)){imgs=[f];prev=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)})}

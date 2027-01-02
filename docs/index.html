@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
-<head>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:;style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;media-src 'self' data: blob:;font-src 'self' data:;connect-src 'self' data: blob: https://muhrztjesbjvwcnhidcy.supabase.co;worker-src 'self' blob:;frame-src 'self' blob:;object-src 'none';base-uri 'none';form-action 'none'"><meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
 <script>/* v47: tema escuro por omissão (a marca é preto e dourado); “Seguir o aparelho” nas Definições */try{if((localStorage.getItem('lp-tema')||'escuro')==='escuro')document.documentElement.style.colorScheme='dark'}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1655,13 +1655,14 @@ body.hoje #secnav,body.hoje main,body.hoje .abar,body.hoje #vCli,body.hoje #vPT,
 .cliT{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:end;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.cliT label{font-size:14px;font-weight:600}.cliT input{width:100%;margin-top:6px;min-height:46px;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;background:transparent;color:inherit;padding:0 14px;font:inherit;font-weight:500;font-size:16px}.cliT button{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:inherit;font:inherit;font-weight:600;font-size:14px;cursor:pointer}.cliT small{grid-column:1/-1;font-size:13px;color:var(--mut,#a39d92)}
 .cliHb span{display:inline-flex;gap:5px;margin-left:10px;vertical-align:1px}.cliHb i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--gold)}.cliHb i.on{background:var(--gold)}
 .bm3V{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;color:#d9d2c4}.bm3V dl{display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:center;margin:0}.bm3V dt{font-size:13px;color:#a39d92}.bm3V dd{margin:2px 0 0;font-size:18px;font-weight:600}
+.hero .hInt{grid-column:1;justify-self:start;margin:-2px 0 -6px;padding:6px 0;min-height:32px;border:0;background:none;color:var(--ink,#f3f0ea);opacity:.85;font:inherit;font-size:13.5px;font-weight:500;text-align:left;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px;cursor:pointer}.hero .hInt[hidden]{display:none}
 </style>
 </head>
 <body>
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gPalco" aria-hidden="true"><i></i><canvas id="gCorpo"></canvas></div>
-<div class="gTel tl"><img id="gImg" alt="LP"><span>v84 · ONLINE</span></div>
+<div class="gTel tl"><img id="gImg" alt="LP"><span>v85 · ONLINE</span></div>
 <div class="gTel tr" aria-hidden="true"><span id="gDate"></span><span id="gClk"></span></div>
 <div class="gBye" id="gBye" hidden><span>Avaliação · LP</span><b>Até já, Luís.</b><p>Sessão fechada e dados guardados.<br>Já podes fechar esta janela.</p><button type="button" id="gVoltar">Voltar a entrar</button></div>
 <div class="gIn">
@@ -1939,7 +1940,7 @@ window.claude={use:async n=>LOCAL[n]||null};
 <p id="valMsg" style="display:none;margin:-8px 0 14px;font-size:13px;color:var(--warn)"></p>
 <div id="cohMsg" hidden></div>
 <div class="hero">
-<div><small>% massa gorda</small><b id="hMg">–</b><span id="hMgC"></span></div>
+<div><small>% massa gorda</small><b id="hMg">–</b><span id="hMgC"></span><button type="button" class="hInt" id="hMgI" hidden aria-label="O que significa a margem de erro"></button></div>
 <div><small>Massa magra</small><b id="hMm">–</b><span>kg</span></div>
 <div><small>Gasto diário</small><b id="hGet">–</b><span>kcal estimadas</span></div>
 </div>
@@ -2039,6 +2040,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   temCofre:()=>!!meta(),aberto:()=>!!DEK&&!fechado,
   async criar(pin,rec){if(!DEK)DEK=await novaDEK();const ps=b64(rnd(16)),rs=b64(rnd(16));PK=await kek(pin,ps);
     setMeta({v:1,it:IT,ps,pw:await wrap(DEK,PK),rs,rw:await wrap(DEK,await kek(rec,rs))});await guardarSessao();gen++;fechado=false;return true},
+  // v85: troca só o PIN; a chave dos dados e o código de recuperação (local e da nuvem) ficam iguais
+  async trocarPin(pin){const m=meta();if(!m||!DEK||fechado)return false;const ps=b64(rnd(16)),w=await kek(pin,ps);m.pw=await wrap(DEK,w);m.ps=ps;setMeta(m);PK=w;await guardarSessao();return true},
   async abrir(pin){const m=meta();if(!m)return false;const w=await kek(pin,m.ps);DEK=await unwrap(m.pw,w);PK=w;await guardarSessao();gen++;fechado=false;return true},
   async abrirRec(rec){const m=meta();if(!m)return false;try{DEK=await unwrap(m.rw,await kek(rec,m.rs));PK=null;gen++;fechado=false;return true}catch(e){return false}},
   async retomar(){if(DEK&&!fechado)return true;let s=null;try{s=sessionStorage.getItem(SK)}catch(e){}if(!s||!meta())return false;
@@ -2795,6 +2798,11 @@ function showSites(){
     `Pregas do lado direito, em mm. Mede cada uma 2–3 vezes e usa a média. ${met()==='jp3'?(sexo()==='m'?'Homem: peitoral, abdominal e coxa.':'Mulher: tricipital, suprailíaca e coxa.'):met()==='dw'?'Durnin-Womersley: bicipital, tricipital, subescapular e suprailíaca. Indicada para adultos de todas as idades e para quem tem mais gordura.':'Sete locais de Jackson-Pollock.'}`;
 }
 
+/* v85: erro de cada método em pontos percentuais (1 erro-padrão: cerca de 2 em cada 3 pessoas ficam dentro do intervalo), arredondado para cima.
+   Pregas: Jackson & Pollock 1978 (erro de 0,0077 g/ml, perto de 3,4 pp); mulheres 3,4–3,8 pp (Jackson et al. 2009); Durnin & Womersley com precisão semelhante (Peterson et al. 2003).
+   RFM: dispersão de 4,2 (H) e 4,9 (M) em intervalo interquartil, perto de 3,1 e 3,6 pp (Woolcott & Bergman 2018). Bioimpedância: 3,1 a 7,5 pp conforme o aparelho (estudo de 15 aparelhos contra 4 compartimentos, 2023). */
+const MGERR={jp3:{m:3.5,f:4},jp7:{m:3.5,f:4},dw:{m:4,f:4},rfm:{m:3.5,f:4},bio:{m:5,f:5}};
+function mgInt(mg,m,s){const e=MGERR[m]&&MGERR[m][s==='f'?'f':'m'];if(!e||mg==null||!isFinite(mg))return null;const a=Math.max(2,Math.round(mg-e)),b=Math.round(mg+e);return{a,b,e,t:`entre ${a} e ${b}%`}}
 function pctGordura(){
   const s=sexo(),a=n('idade'),m=met();
   if(m==='bio')return n('bio');
@@ -2852,6 +2860,7 @@ function calc(){
   $('who').textContent=`${R.nome} · ${!$('sx_m').checked&&!$('sx_f').checked?'sexo por indicar':s==='m'?'Masculino':'Feminino'}${a?`, ${a} anos`:''} · ${R.data?new Date(R.data+'T12:00').toLocaleDateString('pt-PT'):''}${DIST?' · à distância':''}`;
   $('hMg').textContent=mg!=null?f1(mg)+'%':'–';
   $('hMgC').textContent=mg!=null?cls.mg(mg,s)[1]:'preenche as pregas';
+  {const I=mgInt(mg,met(),s),el=$('hMgI');el.hidden=!I;if(I)el.textContent='Provável '+I.t}
   $('hMm').textContent=f1(mm);
   $('hGet').textContent=f0(get);
 
@@ -3347,7 +3356,7 @@ async function gerarPDF(x,ret){
     ['Perímetro da anca',x.anca?f1(x.anca)+' cm':'–','',''],
     ['Relação cintura/altura',x.rca?x.rca.toFixed(2).replace('.',','):'–',x.rca?cls.rca(x.rca)[1]:'–','Ashwell (2012): <0,50 saudável; 0,50–0,59 aumentado; >=0,60 elevado'],
     ['Relação cintura/anca',x.rcq?x.rcq.toFixed(2).replace('.',','):'–',x.rcq?cls.rcq(x.rcq,x.sexo)[1]:'–',fem?'OMS (M): >=0,85 risco aumentado':'OMS (H): >=0,90 risco aumentado'],
-    ['Massa gorda',x.mg!=null?f1(x.mg)+' % ('+f1(x.mgKg)+' kg)':'–',x.mg!=null?cls.mg(x.mg,x.sexo)[1]:'–',fem?'ACE (M): atleta 14–20; fitness 21–24; aceitável 25–31; >=32 elevada':'ACE (H): atleta 6–13; fitness 14–17; aceitável 18–24; >=25 elevada'],
+    ['Massa gorda',x.mg!=null?f1(x.mg)+' % ('+f1(x.mgKg)+' kg)'+(I=>I?`; margem ±${f1(I.e)} pp (${I.a}–${I.b} %)`:'')(mgInt(x.mg,x.met,x.sexo)):'–',x.mg!=null?cls.mg(x.mg,x.sexo)[1]:'–',fem?'ACE (M): atleta 14–20; fitness 21–24; aceitável 25–31; >=32 elevada':'ACE (H): atleta 6–13; fitness 14–17; aceitável 18–24; >=25 elevada'],
     ['Massa magra',x.mm!=null?f1(x.mm)+' kg':'–','',''],
     ...(x.ffmi!=null?[['Índice de massa magra (FFMI)',f1(x.ffmi)+' kg/m²',cls.ffmi(x.ffmi,x.sexo)[1],fem?'Baixo <15 (ESPEN 2015); mediana 15,4 (Schutz 2002)':'Baixo <17 (ESPEN 2015); mediana 18,9 (Schutz 2002)']]:[]),
     ...(x.rfm!=null?[['%MG pela cintura (RFM)',f1(x.rfm)+' %',cls.mg(x.rfm,x.sexo)[1],'Woolcott & Bergman (2018): estimativa com altura e cintura']]:[]),
@@ -3734,7 +3743,11 @@ $('fBak').addEventListener('change',async e=>{const f=e.target.files[0];e.target
     const k=docId(x);if(m.has(k)){if((x.guardado||0)<=(m.get(k).guardado||0))continue;u++}else n++;await gravar(x);m.set(k,x)}
   hist();compare();fotosUI.k='';calc();say(`Cópia reposta: ${n} nova(s), ${u} atualizada(s)${semFoto?`, ${semFoto} foto(s) não repostas`:''}.`)});
 /* Excel */
-let xlsxP=null;const getXlsx=()=>xlsxP||(xlsxP=loadJs('lib/xlsx.full.min.js').catch(e=>{xlsxP=null;throw e}));
+/* v85: um ficheiro Excel preparado para atacar mexe nas propriedades de base do JavaScript (CVE-2023-30533): se acontecer, desfaz e recusa o ficheiro */
+function xlsxSeguro(){if(XLSX.__seg)return;const P=[Object.prototype,Array.prototype,String.prototype],ler=XLSX.read,foto=()=>P.map(p=>new Map(Reflect.ownKeys(p).map(k=>[k,Object.getOwnPropertyDescriptor(p,k)])));
+  XLSX.read=function(){const a=foto();let r,e0=null;try{r=ler.apply(this,arguments)}catch(e){e0=e}let mau=false;P.forEach((p,i)=>{for(const k of Reflect.ownKeys(p)){const d=a[i].get(k),n=Object.getOwnPropertyDescriptor(p,k);if(!d){delete p[k];mau=true}else if('value' in d&&d.value!==n.value&&k!=='length'){Object.defineProperty(p,k,d);mau=true}}});
+    if(mau)throw new Error('Ficheiro recusado por segurança');if(e0)throw e0;return r};XLSX.__seg=1}
+let xlsxP=null;const getXlsx=()=>xlsxP||(xlsxP=loadJs('lib/xlsx.full.min.js').then(xlsxSeguro).catch(e=>{xlsxP=null;throw e}));
 $('bXls').addEventListener('click',async()=>{
   if(!LIST.length){say('Ainda não há avaliações para exportar.');return}
   const dl=await window.claude?.use?.('downloads');if(!dl){say('Neste ecrã não é possível descarregar ficheiros.');return}
@@ -4245,7 +4258,7 @@ let AS=[],AI=0,AT=null;
 function aprSlides(){calc();const r=R,S=[],nm=esc(String(r.nome||'').trim().split(/\s+/)[0]||''),prev=r.mud&&r.mud.length;
   const k=(lab,v,u,c,dec)=>v==null?'':`<div class="ak ${c?c[0]:''}"><small>${lab}</small><b data-n="${v}" data-d="${dec==null?1:dec}">0</b><i>${u}</i>${c?`<em>${esc(c[1])}</em>`:''}</div>`;
   S.push(`<div class="as capa"><span class="lvl">${dPT(r.data)}</span><h1>${nm&&nm!=='Sem'?nm+', ':''}${prev?'vamos ver o teu progresso.':'este é o teu ponto de partida.'}</h1><p>O teu corpo, a tua aptidão${prev?', o que mudou':''} e o caminho até ao teu objetivo.</p><div class="aLogo">LP</div></div>`);
-  if(r.mg!=null||r.peso!=null)S.push(`<div class="as"><span class="lvl">COMPOSIÇÃO CORPORAL</span><h2>Do que é feito o teu peso</h2><div class="akg">${k('% massa gorda',r.mg,'%',r.mg!=null&&cls.mg(r.mg,r.sexo))}${k('Massa magra',r.mm,'kg')}${k('Peso',r.peso,'kg')}${k('Cintura',r.cintura,'cm',r.cintura&&cls.cin(r.cintura,r.sexo),0)}${k('IMC',r.imc,'',r.imc&&cls.imc(r.imc))}</div>${r.mm!=null&&r.peso?`<div class="abar2"><span style="--w:${(r.mm/r.peso*100).toFixed(1)}%"><b>Massa magra ${Math.round(r.mm/r.peso*100)}%</b></span><i>Gorda ${Math.round(100-r.mm/r.peso*100)}%</i></div><p class="anote">Massa magra é tudo o que não é gordura: músculos, ossos, órgãos e água.</p>`:''}</div>`);
+  if(r.mg!=null||r.peso!=null)S.push(`<div class="as"><span class="lvl">COMPOSIÇÃO CORPORAL</span><h2>Do que é feito o teu peso</h2><div class="akg">${k('% massa gorda',r.mg,'%',r.mg!=null&&cls.mg(r.mg,r.sexo))}${k('Massa magra',r.mm,'kg')}${k('Peso',r.peso,'kg')}${k('Cintura',r.cintura,'cm',r.cintura&&cls.cin(r.cintura,r.sexo),0)}${k('IMC',r.imc,'',r.imc&&cls.imc(r.imc))}</div>${(I=>I?`<p class="anote">A massa gorda é uma estimativa: o valor real estará provavelmente ${I.t}. Para veres a tua evolução, medimos sempre da mesma forma.</p>`:'')(mgInt(r.mg,r.met,r.sexo))}${r.mm!=null&&r.peso?`<div class="abar2"><span style="--w:${(r.mm/r.peso*100).toFixed(1)}%"><b>Massa magra ${Math.round(r.mm/r.peso*100)}%</b></span><i>Gorda ${Math.round(100-r.mm/r.peso*100)}%</i></div><p class="anote">Massa magra é tudo o que não é gordura: músculos, ossos, órgãos e água.</p>`:''}</div>`);
   const cats=r.testes&&r.testes.cats||[];
   if(cats.length)S.push(`<div class="as"><span class="lvl">APTIDÃO FÍSICA</span><h2>Como o teu corpo responde</h2><div class="acol">${cats.length>=3&&$('radar').innerHTML?`<div class="arad">${$('radar').innerHTML}</div>`:''}<div class="acats">${cats.map(c=>`<div class="acat"><span>${esc(c.nome)}</span><div><i style="--w:${Math.max(4,Math.min(100,c.avg/5*100)).toFixed(0)}%" class="${dotC(Math.round(c.avg))}"></i></div><b>${f1(c.avg)}<small>/5</small></b></div>`).join('')}</div></div></div>`);
   if(prev)S.push(`<div class="as"><span class="lvl">EVOLUÇÃO</span><h2>O que mudou mesmo</h2><div class="amud">${r.mud.map(m=>`<div class="am ${m.cls}"><span>${esc(m.l)}</span><b>${m.txt}</b><em>${m.real===true?'✓ mudança real':m.real===false?'≈ dentro do erro de medição':''}</em></div>`).join('')}</div><p class="anote">Só marcamos "real" quando a diferença ultrapassa o erro de medição publicado para cada medida.</p></div>`);
@@ -4625,7 +4638,7 @@ function extTabela(rows){// cabeçalho na 1.ª linha útil, usa a linha mais rec
   const out={};for(const [k,,,re,[lo,hi]] of EXF){const i=H.findIndex(h=>re.test(h)&&(k!=='agua'||/%/.test(h))&&(k!=='aguaL'||!/%/.test(h))&&(k!=='musc'||!EXF[4][3].test(h))&&(k!=='mgKg'||!/(%|percent)/i.test(h)));if(i>=0){const v=numPT(best[i]);if(v!=null&&v>=lo&&v<=hi)out[k]=v}}
   if(bd){const t=extTexto(bd);if(t.data)out.data=t.data;else if(/^\d{5}(\.\d+)?$/.test(bd)){const d=new Date(Math.round((+bd-25569)*864e5));out.data=d.toISOString().slice(0,10)}}
   const ap=extTexto(H.join(' ')+' '+best.join(' ')).aparelho;if(ap)out.aparelho=ap;return out}
-async function extPdf(f){const lib=await getPdf(),doc=await lib.getDocument({data:await f.arrayBuffer()}).promise;let txt='';
+async function extPdf(f){const lib=await getPdf(),doc=await lib.getDocument({isEvalSupported:false,data:await f.arrayBuffer()}).promise;let txt='';
   for(let p=1;p<=Math.min(doc.numPages,4);p++){const pg=await doc.getPage(p),tc=await pg.getTextContent(),L=new Map();
     tc.items.forEach(it=>{const y=Math.round(it.transform[5]/3);L.set(y,(L.get(y)||[]).concat([[it.transform[4],it.str]]))});
     txt+=[...L.entries()].sort((a,b)=>b[0]-a[0]).map(([,v])=>v.sort((a,b)=>a[0]-b[0]).map(z=>z[1]).join(' ')).join('\n')+'\n'}
@@ -4733,7 +4746,7 @@ async function medIA(txt,imgs){let s=null;try{s=await window.claude?.use?.('samp
 ${txt?'TEXTO DO DOCUMENTO:\n'+txt.slice(0,24000):''}`;
   try{if(imgs&&imgs.length){const lim=await s.limits();if(!lim||!lim.images)return null}const v=await s.json(pedido,{images:imgs&&imgs.length?imgs:undefined,modelTier:'complex'});return v&&typeof v==='object'?v:null}catch(e){if(e&&e.code==='rate_limited')say('Limite de pedidos ao Claude: tenta daqui a pouco ou preenche à mão.');return null}}
 async function medImportar(f){if(!f)return;say('A ler o documento…');let txt='',imgs=[],prev='';
-  try{if(/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)){const lib=await getPdf(),doc=await lib.getDocument({data:await f.arrayBuffer()}).promise;
+  try{if(/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)){const lib=await getPdf(),doc=await lib.getDocument({isEvalSupported:false,data:await f.arrayBuffer()}).promise;
       for(let p=1;p<=Math.min(doc.numPages,8);p++){const pg=await doc.getPage(p),tc=await pg.getTextContent();txt+=tc.items.map(i=>i.str+(i.hasEOL?'\n':' ')).join('')+'\n'}
       if(txt.replace(/\s/g,'').length<200){txt='';for(let p=1;p<=Math.min(doc.numPages,3);p++){const pg=await doc.getPage(p),vp=pg.getViewport({scale:1.8}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;imgs.push(await new Promise(r=>cv.toBlob(r,'image/jpeg',.85)));if(p===1)prev=cv.toDataURL('image/jpeg',.6)}}}
     else if(/^image\//.test(f.type)){imgs=[f];prev=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)})}
@@ -4884,13 +4897,18 @@ function pulsoHist(c){const P=ENT.resp.filter(z=>z.k===c.k&&!z.del).sort((a,b)=>
   <p class="rgN">Escala de 1 a 5 em que 5 é sempre o melhor (mais energia, melhor sono, menos stress, menos dores). Inspirado no índice de Hooper (Hooper &amp; Mackinnon, 1995).</p><div class="mbtns"><button class="pri" data-x>Fechar</button></div>`;$('setModal').classList.add('on')}
 function pulsoReceber(x,quando){const e=ENT.env.find(z=>z.id===x.tok),k=x.k||(e&&e.k);if(!k)return null;const c=clientesAtivos().find(z=>z.k===k),nome=(c&&c.nome)||(e&&e.nome)||x.nome;
   const ok=v=>{v=+v;return isFinite(v)?v:null};
-  ENT.resp.push({id:'p'+rndU(6),k,nome,data:new Date(quando).toISOString().slice(0,10),en:ok(x.en),so:ok(x.so),st:ok(x.st),dor:ok(x.dor),dorTxt:String(x.dorTxt||'').slice(0,200),hab:x.hab==null||x.hab===''?null:ok(x.hab),conf:ok(x.conf),nota:String(x.nota||'').slice(0,500),msin:x.msin==null?null:ok(x.msin),mvaso:x.mvaso==null?null:ok(x.mvaso),mdum:/^\d{4}-\d{2}-\d{2}$/.test(x.mdum||'')?x.mdum:null,tok:x.tok,upd:Date.now()});
+  ENT.resp.push({id:rcvId('p'),k,nome,data:new Date(quando).toISOString().slice(0,10),en:ok(x.en),so:ok(x.so),st:ok(x.st),dor:ok(x.dor),dorTxt:String(x.dorTxt||'').slice(0,200),hab:x.hab==null||x.hab===''?null:ok(x.hab),conf:ok(x.conf),nota:String(x.nota||'').slice(0,500),msin:x.msin==null?null:ok(x.msin),mvaso:x.mvaso==null?null:ok(x.mvaso),mdum:/^\d{4}-\d{2}-\d{2}$/.test(x.mdum||'')?x.mdum:null,tok:x.tok,upd:Date.now()});
   if(e){e.resp=quando;e.upd=Date.now()}acesso('Recebeu pulso',nome);return nome}
 
 /* ---------- receber tudo o que chega pelos convites ---------- */
-preReceber=async function(){try{await entSync()}catch(e){}let r=await sbReq('/rest/v1/pre_respostas?select=id,cifra,criado&order=id.asc');if(!r.ok)return 0;const rows=await r.json();if(!rows.length)return 0;
+/* v85: cada linha recebida tem um id fixo (o do servidor). Duas verificações ao mesmo tempo, dois separadores ou dois aparelhos nunca guardam a mesma resposta duas vezes */
+let RCV='',RCVP=null;const rcvId=p=>RCV?p+RCV:p+rndU(6);
+preReceber=function(){if(RCVP)return RCVP;const f=()=>preReceberUma();RCVP=(navigator.locks&&navigator.locks.request?navigator.locks.request('lp-receber',f):f()).finally(()=>{RCVP=null;RCV=''});return RCVP};
+async function preReceberUma(){try{await entSync()}catch(e){}let r=await sbReq('/rest/v1/pre_respostas?select=id,cifra,criado&order=id.asc');if(!r.ok)return 0;const rows=await r.json();if(!rows.length)return 0;
   await preLista();await entLer();let n=0;const np=[],nm=[],nd=[],na=[];
-  for(const w of rows){let x;try{x=await abrirPreCifra(w.cifra)}catch(e){continue}const q=Date.parse(w.criado)||Date.now();
+  const V=window.__lpV,feitas=new Set(await V.ler('recebidas')||[]),apaga=w=>sbReq('/rest/v1/pre_respostas?id=eq.'+w.id,{method:'DELETE'});
+  for(const w of rows){/* número e hora: um número repetido nunca faz perder uma resposta nova */RCV='r'+w.id+'-'+(Date.parse(w.criado)||0).toString(36);if(feitas.has(RCV)||['resp','acomp'].some(c=>ENT[c].some(z=>String(z.id).endsWith(RCV)&&String(z.id).length===RCV.length+1))){await apaga(w);continue}
+    let x;try{x=await abrirPreCifra(w.cifra)}catch(e){continue}const q=Date.parse(w.criado)||Date.now();
     const NT=typeof notifNova==='function'?notifNova:()=>{};
     if(x.tipo==='pulso'){const nn=pulsoReceber(x,q);if(nn){np.push(nn);NT('pulso',nn)}await entGravar()}
     else if(x.tipo==='acomp'){const nn=acompReceber(x,q);if(nn){na.push(nn);NT('acomp',nn,ENT.acomp.at(-1).id)}await entGravar()}
@@ -4898,9 +4916,9 @@ preReceber=async function(){try{await entSync()}catch(e){}let r=await sbReq('/re
     else if(x.tipo==='med'){const nn=cartaReceber(x,q);if(nn){nm.push(nn);NT('med',nn)}await entGravar()}
     else if(x.tipo==='ses'){try{await sesReceber(x,q)}catch(e){say('Não foi possível aplicar os valores do telemóvel.')}}
     else{x.recebido=q;PRE.push(x);n++;await preGuardar();acesso(x.tipo==='dist'?'Recebeu avaliação à distância':'Recebeu pré-avaliação',x.nome);if(x.tipo==='dist')nd.push(x.nome);NT(x.tipo==='dist'?'dist':'pre',x.nome||'')}
-    await sbReq('/rest/v1/pre_respostas?id=eq.'+w.id,{method:'DELETE'})}
+    feitas.add(RCV);await V.gravar('recebidas',[...feitas].slice(-400));await apaga(w)}RCV='';
   const m=[];if(nd.length){m.push(nd.length===1?`Avaliação à distância de ${nd[0]||'um cliente'} recebida.`:`${nd.length} avaliações à distância recebidas.`);n-=nd.length}if(n)m.push(n===1?`Nova pré-avaliação de ${PRE.at(-1).nome||'um cliente'}.`:`${n} novas pré-avaliações.`);if(np.length)m.push(np.length===1?`Nova resposta de ${np[0]}.`:`${np.length} novas respostas de clientes.`);if(na.length)m.push(na.length===1?`${na[0]} enviou o acompanhamento em casa: está em “Entre avaliações”.`:`${na.length} acompanhamentos em casa recebidos.`);if(nm.length)m.push(`Parecer médico de ${nm.join(', ')} recebido: está na ficha de saúde.`);
-  if(m.length)say(m.join(' '));try{await entSync()}catch(e){}return n+nd.length+np.length+nm.length+na.length};
+  if(m.length)say(m.join(' '));try{await entSync()}catch(e){}return n+nd.length+np.length+nm.length+na.length}
 
 /* ---------- ponte com o médico ---------- */
 function cartaDados(){const M=[];PARQ.forEach((q,i)=>{if($('q'+(i+1)).checked)M.push('PAR-Q+: “Sim” a “'+q+'”')});
@@ -5848,7 +5866,7 @@ async function acompEnviado(c,L){acesso('Criou link de acompanhamento em casa',c
     `Olá ${c.pn}! Como tem corrido o treino? Responde a este acompanhamento rápido (5 min, só perguntas, sem testes) para eu ajustar o teu plano aos teus horários e a como te sentes. — Luís`,c.x.tel)}
 function acompReceber(x,q){const C=clientesAtivos(),c=C.find(z=>z.k===(x.k||kNome(x.nome)));const k=c?c.k:(x.k||kNome(x.nome));if(!k||!x.ac)return null;
   if(ENT.acomp.some(z=>z.tok&&z.tok===x.tok))return null;
-  ENT.acomp.push({id:'a'+rndU(6),k,nome:(c&&c.nome)||x.nome,data:x.data||new Date(q).toISOString().slice(0,10),ac:x.ac,tok:x.tok,visto:false,upd:Date.now()});
+  ENT.acomp.push({id:rcvId('a'),k,nome:(c&&c.nome)||x.nome,data:x.data||new Date(q).toISOString().slice(0,10),ac:x.ac,tok:x.tok,visto:false,upd:Date.now()});
   acesso('Recebeu acompanhamento em casa',(c&&c.nome)||x.nome);return (c&&c.nome)||x.nome}
 
 /* análise: sinais (o que pede atenção) e sugestões para o plano, com regras simples e explicáveis */
@@ -6127,7 +6145,7 @@ function ptDetalhe(k){const p=ptDe(k);if(!p)return;PTF.sel=k;const kk=ptPacote(p
      ${LIST.some(x=>kNome(x.nome)===k)?'<button type="button" data-pt="ficha">Ver ficha</button>':''}</div></div></div>
     <h4 class="ptH4">Dados</h4><div class="ptFm">
      <label>Tipo<select id="ptMo"><option value="pessoal"${p.modo!=='externo'?' selected':''}>Pessoal (meu cliente)</option><option value="externo"${p.modo==='externo'?' selected':''}>Externo (ginásio, estúdio, clínica)</option></select></label>
-     <label id="ptLoW"${p.modo==='externo'?'':' hidden'}>Local<input id="ptLo" list="ptLoL" value="${esc(p.local||'')}" placeholder="Ex.: Fitness Factory Torres Vedras"><datalist id="ptLoL">${[...new Set(ptL().map(z=>z.local).filter(Boolean))].map(l=>`<option value="${esc(l)}">`).join('')}</datalist></label>
+     <label id="ptLoW"${p.modo==='externo'?'':' hidden'}>Local<input id="ptLo" list="ptLoL" value="${esc(p.local||'')}" placeholder="Ex.: Torres Vedras"><datalist id="ptLoL">${[...new Set(ptL().map(z=>z.local).filter(Boolean))].map(l=>`<option value="${esc(l)}">`).join('')}</datalist></label>
      <label>Estado<select id="ptEs"><option value="ativo"${p.estado==='ativo'||!p.estado?' selected':''}>Ativo</option><option value="pausa"${p.estado==='pausa'?' selected':''}>Em pausa</option><option value="terminado"${p.estado==='terminado'?' selected':''}>Terminado</option></select></label>
      <label>Objetivo<input id="ptOb" value="${esc(p.obj||'')}" placeholder="${esc(v.ult&&v.ult.obj||'Ex.: força e perda de gordura')}"></label>
      <label>Telemóvel<input id="ptTe" inputmode="tel" value="${esc(p.tel||'')}" placeholder="${esc(v.ult&&v.ult.tel||'9xx xxx xxx')}"></label>
@@ -6162,7 +6180,7 @@ function ptForm(tit,html,ok){$('setBox').innerHTML=`<span class="lvl">SALA PT</s
 function ptNovo(){const C=clientesAtivos().filter(c=>!ptDe(c.k)),T=[...new Map(LIST.filter(x=>x.origem!=='pc'&&!ptDe(kNome(x.nome))).map(x=>[kNome(x.nome),x.nome])).values()].sort((a,b)=>a.localeCompare(b,'pt'));
   ptForm('Novo cliente PT',`<label>Nome<input id="pnN" list="pnL" autocomplete="off" placeholder="Escolhe da lista ou escreve um nome novo"><datalist id="pnL">${T.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></label>
    <label>Tipo<select id="pnM"><option value="pessoal">Pessoal (meu cliente)</option><option value="externo">Externo (ginásio, estúdio, clínica)</option></select></label>
-   <label id="pnLW" hidden>Local<input id="pnLo" list="ptLoL2" placeholder="Ex.: Fitness Factory Torres Vedras"><datalist id="ptLoL2">${[...new Set(ptL().map(z=>z.local).filter(Boolean))].map(l=>`<option value="${esc(l)}">`).join('')}</datalist></label>
+   <label id="pnLW" hidden>Local<input id="pnLo" list="ptLoL2" placeholder="Ex.: Torres Vedras"><datalist id="ptLoL2">${[...new Set(ptL().map(z=>z.local).filter(Boolean))].map(l=>`<option value="${esc(l)}">`).join('')}</datalist></label>
    <label>Pacote (n.º de sessões)<input id="pnS" type="number" min="1" max="200" placeholder="Ex.: 12 (opcional)"></label><label>Validade do pacote<input id="pnV" type="date"></label>
    <p class="ptN">${C.length} cliente(s) com avaliação recente ainda fora da Sala PT. Podes juntar os restantes depois.</p>`,async()=>{const n=$('pnN').value.trim();if(!n){say('Escreve o nome do cliente.');return}const k=kNome(n);if(ptDe(k)){say('Esse cliente já está na Sala PT.');return}
     const p={id:'p'+rndU(6),k,nome:(LIST.find(x=>kNome(x.nome)===k)||{}).nome||n,modo:$('pnM').value,local:$('pnM').value==='externo'?$('pnLo').value.trim():'',estado:'ativo',inicio:ptHoje(),horario:[],pacotes:[],sessoes:[],faltaConta:true};
@@ -7624,9 +7642,20 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cl-pt]');i
 {const _d=abrirDef;abrirDef=function(){const r=_d.apply(this,arguments);const n=$('setBox').querySelector('[data-nuvem]');if(n&&SB.disponivel()){n.insertAdjacentHTML('afterend','<button type="button" data-cli-ls>App do cliente</button>');$('setBox').querySelector('[data-cli-ls]').onclick=e=>{e.stopPropagation();cliLista()}}return r};$('bSet').onclick=()=>abrirDef()}
 {const _r=revogarPartilhas;revogarPartilhas=async function(nome){const n=await _r(nome);if(n<0)return n;const z=ENT&&cliDe(kNome(nome));if(!z)return n;return await cliTirar(z)?n+1:-1}}
 window.__lpCli={receber:()=>preReceber(),abrir:cliAbrir,quem:cliLista,exemplo:cliExemplo,cifra:cliCifra,retrato:cliRetrato,envia:cliEnvia,lista:()=>cliL()};
+/* v85: explica a margem de erro da % de massa gorda e convida a trocar um PIN curto */
+$('hMgI').onclick=()=>{const I=mgInt(R&&R.mg,R&&R.met,R&&R.sexo);if(!I)return;const m=MDC.mg.v,bio=R.met==='bio';
+  $('setBox').innerHTML=`<span class="lvl">MARGEM DE ERRO</span><h3 id="setT">${f1(R.mg)}%, provavelmente ${I.t}</h3><p>Nenhum método de ginásio mede a gordura diretamente: todos a estimam. Com este, o erro típico é de ±${f1(I.e).replace(/,0$/,'')} pontos, e cerca de 2 em cada 3 pessoas ficam dentro deste intervalo.</p>${bio?'<p>Na bioimpedância o erro muda muito de aparelho para aparelho (de 3 a 7,5 pontos nos que foram estudados). Um profissional de ginásio costuma errar menos do que uma balança de casa.</p>':''}<p><b>Para acompanhar a evolução</b>, repete sempre o mesmo método: assim, uma diferença a partir de ${m} pontos já é, em princípio, mudança real.</p><div class="mbtns"><button type="button" class="pri" data-x>Percebi</button></div>`;$('setModal').classList.add('on')};
+/* PIN com menos de 6 números: lembra no máximo uma vez por semana, sem bloquear o trabalho */
+function pinCurto(){try{const s=JSON.parse(localStorage.getItem('lp-pin-v1')||'null'),u=+localStorage.getItem('lp-pin-aviso')||0;if(!s||!s.len||s.len>=6||Date.now()-u<6048e5||$('setModal').classList.contains('on'))return;localStorage.setItem('lp-pin-aviso',Date.now());
+  $('setBox').innerHTML=`<span class="lvl">SEGURANÇA</span><h3 id="setT">O teu PIN tem ${s.len} números</h3><p>Com 6 ou mais, os dados de saúde dos teus clientes ficam muito mais difíceis de abrir se perderes este aparelho. Demora menos de um minuto: escreves o PIN atual e escolhes o novo.</p><p>O teu <b>código de recuperação continua o mesmo</b>. Cada aparelho tem o seu PIN: muda-o em todos.</p><div class="mbtns"><button type="button" data-x>Mais tarde</button><button type="button" class="pri" data-pin>Mudar agora</button></div>`;$('setModal').classList.add('on')}catch(e){}}
+addEventListener('lp-desbloqueado',()=>setTimeout(pinCurto,4500));
 /* v19: fontes e versões */
 var FONTES_REV='2026-12-28';
 var FONTES=[
+ ['Margem de erro da massa gorda','Generalized equations for predicting body density of men (erro-padrão de 0,0077 g/ml na validação)','Jackson & Pollock, Br J Nutr 40(3):497–504','1978','https://doi.org/10.1079/BJN19780152'],
+ ['Margem de erro da massa gorda','Cross-validation of generalised body composition equations (TIGER): erro de 3,4–3,8 pp em mulheres','Jackson et al., Br J Nutr 101(6):871–878','2009','https://doi.org/10.1017/S0007114508047764'],
+ ['Margem de erro da massa gorda','Skinfold-thickness prediction equations with a 4-compartment model: precisão semelhante entre equações','Peterson et al., Am J Clin Nutr 77(5):1186–1191','2003','https://doi.org/10.1093/ajcn/77.5.1186'],
+ ['Margem de erro da massa gorda','Quinze aparelhos de bioimpedância contra um modelo de 4 compartimentos: erro de 3,1 a 7,5 pp','Br J Nutr (PMC10404482)','2023','https://pmc.ncbi.nlm.nih.gov/articles/PMC10404482'],
  ['Ciclo e menopausa','Fases da vida reprodutiva (STRAW+10): transição precoce, tardia e pós-menopausa','Harlow SD et al. · Menopause / J Clin Endocrinol Metab','2012','https://doi.org/10.1097/gme.0b013e31824d8f40'],
  ['Ciclo e menopausa','Desempenho ao longo do ciclo menstrual: efeito trivial e individual','McNulty KL et al. · Sports Medicine','2020','https://doi.org/10.1007/s40279-020-01319-3'],
  ['Ciclo e menopausa','Consenso do COI sobre défice energético relativo no desporto (REDs)','Mountjoy M et al. · Br J Sports Med','2023','https://doi.org/10.1136/bjsports-2023-106994'],
@@ -7724,11 +7753,16 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
  const st={get:()=>{try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){return null}},set:v=>{try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}}};
  const ses=()=>{try{return +sessionStorage.getItem(S)||0}catch(e){return 0}},setSes=v=>{try{v?sessionStorage.setItem(S,String(Date.now())):sessionStorage.removeItem(S)}catch(e){}};
  const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
- async function H(txt,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(txt),'PBKDF2',false,['deriveBits']);
-   return b64(await crypto.subtle.deriveBits({name:'PBKDF2',salt:ub64(salt),iterations:150000,hash:'SHA-256'},k,256))}
+ /* v85: PIN novo com 6 a 10 números; 600 000 voltas (o PIN antigo passa a elas na primeira entrada certa) */
+ const MIN=6,ITN=600000;
+ async function H(txt,salt,it){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(txt),'PBKDF2',false,['deriveBits']);
+   return b64(await crypto.subtle.deriveBits({name:'PBKDF2',salt:ub64(salt),iterations:it||150000,hash:'SHA-256'},k,256))}
  const salt=()=>b64(crypto.getRandomValues(new Uint8Array(16)));
  const recCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(8));return [...r].map(x=>A[x%A.length]).join('').replace(/(.{4})/,'$1-')};
- let mode='enter',pin='',first='',fails=0,until=0;const MAX=6;
+ let mode='enter',pin='',first='',fails=0,until=0;const MAX=10;
+ /* tentativas erradas contam mesmo que a página seja recarregada; a espera cresce: 30 s, 2 min, 10 min, 30 min */
+ const TK='lp-pin-f';try{const t=JSON.parse(localStorage.getItem(TK)||'null');if(t){fails=t.f||0;until=Math.min(t.u||0,Date.now()+18e5)}}catch(e){}
+ const errou=()=>{fails++;const w=fails%5?0:[30,120,600,1800][Math.min(3,fails/5-1)]*1e3;if(w)until=Date.now()+w;try{localStorage.setItem(TK,JSON.stringify({f:fails,u:until}))}catch(e){}return w},certo=()=>{fails=0;until=0;try{localStorage.removeItem(TK)}catch(e){}};
  let talkId=0;
  const sauda=()=>{const h=new Date().getHours();return h<6?'Boa noite':h<13?'Bom dia':h<20?'Boa tarde':'Boa noite'};
  const titulo=()=>st.get()?`${sauda()},<br><em>Luís.</em>`:'Bem-vindo,<br><em>Luís.</em>';
@@ -7761,7 +7795,7 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
    if(id!==talkId)return;G.classList.remove('talk','intro');G.classList.add('said')}
  function chime(){try{const A=new (window.AudioContext||window.webkitAudioContext)(),t=A.currentTime;[[523.25,0],[783.99,.12],[1046.5,.24]].forEach(([f,d])=>{const o=A.createOscillator(),g=A.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(A.destination);g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.12,t+d+.03);g.gain.exponentialRampToValueAtTime(.001,t+d+.9);o.start(t+d);o.stop(t+d+1)})}catch(e){}}
  setInterval(()=>{const d=new Date();if($g('gClk'))$g('gClk').textContent=d.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});if($g('gDate'))$g('gDate').textContent=d.toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'})},1000);
- function dots(){const n=mode==='enter'?((st.get()||{}).len||4):Math.max(4,pin.length);$g('gDots').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<pin.length?'f':''}"></i>`).join('')}
+ function dots(){const n=mode==='enter'?((st.get()||{}).len||4):Math.max(MIN,pin.length);$g('gDots').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<pin.length?'f':''}"></i>`).join('')}
  function msg(t,err){const m=$g('gMsg');m.textContent=t;m.classList.toggle('err',!!err)}
  function pad(){const k=[['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ']];
    $g('gPad').innerHTML=k.map(([d,l])=>`<button type="button" data-k="${d}" aria-label="${d}">${d}<small>${l||'&nbsp;'}</small></button>`).join('')+
@@ -7769,27 +7803,29 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
  function shake(){const d=$g('gDots');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}}
  function setMode(m){mode=m;pin='';try{document.activeElement&&document.activeElement.blur()}catch(e){};const s=st.get();
    if(m==='enter'){msg('Introduz o teu PIN');$g('gForgot').hidden=false}
-   if(m==='new'){msg('Cria um PIN de 4 a 6 dígitos para entrar na app');$g('gForgot').hidden=true}
+   if(m==='new'){msg('Cria um PIN de 6 a 10 números e toca na seta');$g('gForgot').hidden=true}
    if(m==='confirm'){msg('Confirma o PIN')}
    dots()}
  async function entrar(){G.classList.add('ok');setSes(true);try{window.dispatchEvent(new Event('lp-desbloqueado'))}catch(e){}try{window.__lpFS&&window.__lpFS()}catch(e){}msg('Bem-vindo, Luís');skipIntro();chime();
    setTimeout(async()=>{try{await window.__lpPronto}catch(e){}try{window.__lpGo&&window.__lpGo(DEST)}catch(e){}G.classList.add('out');setTimeout(()=>{G.hidden=true;G.classList.remove('out','ok');document.body.style.overflow=''},750)},700)}
- async function submit(){if(Date.now()<until){msg(`Aguarda ${Math.ceil((until-Date.now())/1000)} s`,1);return}
-   if(pin.length<4){msg('O PIN tem pelo menos 4 dígitos',1);shake();return}
+ async function submit(){if(Date.now()<until){(x=>msg(`Aguarda ${x>90?Math.ceil(x/60)+' min':x+' s'}`,1))(Math.ceil((until-Date.now())/1000));return}
+   const alvo=mode==='enter'?4:MIN;if(pin.length<alvo){msg(`O PIN tem pelo menos ${alvo} números`,1);shake();return}
+   if(mode==='new'&&(/^(\d)\1+$/.test(pin)||'01234567890123456789'.includes(pin)||'98765432109876543210'.includes(pin))){msg('Esse é fácil de adivinhar. Escolhe outro.',1);pin='';dots();shake();return}
    if(mode==='new'){first=pin;setMode('confirm');return}
    if(mode==='confirm'){if(pin!==first){msg('Os PINs não coincidem. Começa de novo.',1);shake();setTimeout(()=>setMode('new'),900);return}
-     const sl=salt(),rc=recCode(),rs=salt();msg('A proteger os dados…');st.set({v:1,len:pin.length,salt:sl,hash:await H(pin,sl),rsalt:rs,rhash:await H(rc,rs)});
+     {const V=window.__lpV,a=st.get();if(a&&V&&V.temCofre()&&V.aberto()){msg('A mudar o PIN…');const sl=salt(),h=await H(pin,sl,ITN);if(await V.trocarPin(pin)){st.set({...a,len:pin.length,salt:sl,it:ITN,hash:h});certo();entrar();return}}}
+     const sl=salt(),rc=recCode(),rs=salt();msg('A proteger os dados…');st.set({v:1,len:pin.length,salt:sl,it:ITN,hash:await H(pin,sl,ITN),rsalt:rs,rhash:await H(rc,rs)});
      try{window.__lpV&&await window.__lpV.criar(pin,rc)}catch(e){}
      $g('gRec').hidden=false;$g('gRec').innerHTML=`<div>Código de recuperação. Guarda-o fora da app (por exemplo, numa nota no telemóvel): é a única forma de mudar o PIN se o esqueceres.</div><code>${rc}</code><button type="button" id="gRecOk">Já guardei, entrar</button>`;
      $g('gRecOk').onclick=()=>{$g('gRec').hidden=true;entrar()};msg('PIN criado');$g('gPad').style.display='none';return}
    const s=st.get();if(!s){setMode('new');return}
-   if(await H(pin,s.salt)===s.hash){fails=0;const V=window.__lpV;
+   if(await H(pin,s.salt,s.it)===s.hash){certo();const V=window.__lpV;if(s.it!==ITN){s.hash=await H(pin,s.salt,ITN);s.it=ITN;st.set(s)}
      if(V&&!V.temCofre()){msg('A ativar a encriptação…');const rc=recCode();await V.criar(pin,rc);s.rsalt=salt();s.rhash=await H(rc,s.rsalt);st.set(s);
        $g('gRec').hidden=false;$g('gRec').innerHTML=`<div><b>Os teus dados passam a estar encriptados.</b> Este é o teu novo código de recuperação (o anterior deixa de valer). Guarda-o fora da app: sem ele e sem o PIN, ninguém consegue ler os dados, nem tu.</div><code>${rc}</code><button type="button" id="gRecOk">Já guardei, entrar</button>`;
-       $g('gRecOk').onclick=()=>{$g('gRec').hidden=true;if(CHG){CHG=false;$g('gPad').style.display='';setMode('new');msg('Escolhe o novo PIN (4 a 6 dígitos)');return}entrar()};$g('gPad').style.display='none';return}
+       $g('gRecOk').onclick=()=>{$g('gRec').hidden=true;if(CHG){CHG=false;$g('gPad').style.display='';setMode('new');msg('Escolhe o novo PIN: 6 a 10 números e a seta');return}entrar()};$g('gPad').style.display='none';return}
      if(V){try{msg('A abrir os dados…');await V.abrir(pin)}catch(e){msg('Não foi possível abrir os dados encriptados',1);return}}
-     if(CHG){CHG=false;setMode('new');msg('Escolhe o novo PIN (4 a 6 dígitos)');return}entrar()}
-   else{fails++;pin='';dots();shake();if(fails>=5){until=Date.now()+30e3;fails=0;msg('Demasiadas tentativas. Aguarda 30 segundos.',1)}else msg('PIN incorreto',1)}}
+     if(CHG){CHG=false;setMode('new');msg('Escolhe o novo PIN: 6 a 10 números e a seta');return}entrar()}
+   else{const w=errou();pin='';dots();shake();msg(w?`Demasiadas tentativas. Aguarda ${w<6e4?'30 segundos':w/6e4+' minutos'}.`:'PIN incorreto',1)}}
  function key(k){try{window.__lpFS&&window.__lpFS()}catch(e){}if(G.classList.contains('intro')){skipIntro()}if(G.hidden||$g('gPad').style.display==='none')return;const b=$g('gPad').querySelector(`[data-k="${k}"]`);if(b){b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),130)}
    if(k==='del'){pin=pin.slice(0,-1);dots();return}if(k==='ok'){submit();return}
    if(/^\d$/.test(k)&&pin.length<MAX){pin+=k;dots();const s=st.get();if(mode==='enter'&&s&&pin.length===s.len)setTimeout(submit,120)}}

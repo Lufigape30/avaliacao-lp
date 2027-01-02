@@ -1,6 +1,10 @@
 /* v19: fontes e versões */
 var FONTES_REV='2026-12-28';
 var FONTES=[
+ ['Margem de erro da massa gorda','Generalized equations for predicting body density of men (erro-padrão de 0,0077 g/ml na validação)','Jackson & Pollock, Br J Nutr 40(3):497–504','1978','https://doi.org/10.1079/BJN19780152'],
+ ['Margem de erro da massa gorda','Cross-validation of generalised body composition equations (TIGER): erro de 3,4–3,8 pp em mulheres','Jackson et al., Br J Nutr 101(6):871–878','2009','https://doi.org/10.1017/S0007114508047764'],
+ ['Margem de erro da massa gorda','Skinfold-thickness prediction equations with a 4-compartment model: precisão semelhante entre equações','Peterson et al., Am J Clin Nutr 77(5):1186–1191','2003','https://doi.org/10.1093/ajcn/77.5.1186'],
+ ['Margem de erro da massa gorda','Quinze aparelhos de bioimpedância contra um modelo de 4 compartimentos: erro de 3,1 a 7,5 pp','Br J Nutr (PMC10404482)','2023','https://pmc.ncbi.nlm.nih.gov/articles/PMC10404482'],
  ['Ciclo e menopausa','Fases da vida reprodutiva (STRAW+10): transição precoce, tardia e pós-menopausa','Harlow SD et al. · Menopause / J Clin Endocrinol Metab','2012','https://doi.org/10.1097/gme.0b013e31824d8f40'],
  ['Ciclo e menopausa','Desempenho ao longo do ciclo menstrual: efeito trivial e individual','McNulty KL et al. · Sports Medicine','2020','https://doi.org/10.1007/s40279-020-01319-3'],
  ['Ciclo e menopausa','Consenso do COI sobre défice energético relativo no desporto (REDs)','Mountjoy M et al. · Br J Sports Med','2023','https://doi.org/10.1136/bjsports-2023-106994'],

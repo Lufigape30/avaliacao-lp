@@ -114,6 +114,9 @@ for f in sorted(os.listdir(FF)):
     w=f.split('-')[-2];st=f.split('-')[-1].split('.')[0]
     css+=f"@font-face{{font-family:'{fam}';font-style:{st};font-weight:{w};font-display:swap;src:url(fonts/{f}) format('woff2')}}\n"
 import re as _re
+# v85: só corre código desta app; só fala com a nuvem dela. 'unsafe-eval' fica de fora de propósito
+CSP="default-src 'self';script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:;style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;media-src 'self' data: blob:;font-src 'self' data:;connect-src 'self' data: blob: https://muhrztjesbjvwcnhidcy.supabase.co;worker-src 'self' blob:;frame-src 'self' blob:;object-src 'none';base-uri 'none';form-action 'none'"
+assert s.count('<head>')==1;s=s.replace('<head>','<head><meta http-equiv="Content-Security-Policy" content="'+CSP+'"><meta name="referrer" content="no-referrer">',1)
 s,_n=_re.subn(r'<link rel="icon" type="image/png" href="data:[^"]+">','<link rel="icon" type="image/png" href="icones/icon-192.png">',s);assert _n==1
 s=s.replace('<link rel="preconnect" href="https://fonts.googleapis.com">\n','')
 s,n=_re.subn(r'<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet">','<style>'+css.replace('\\','\\\\')+'</style>',s);assert n==1

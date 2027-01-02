@@ -8,7 +8,7 @@ SEED="""async()=>{const L=__lpList(),r=registo(),V=__lpV,N=Array(7).fill(false),
  L.push(mk('Marta Velha','2026-10-07',{},{t_flex:'14',t_grip:'27',t_sr:'22'}),mk('Nora Nova','2026-10-07',{ordT:'n'},{t_flex:'12',t_grip:'25',t_step:'105'}),mk('Olga Sim','2026-10-07',{pq:[true,...Array(6).fill(false)],pqR:[true,...Array(6).fill(false)]},{t_grip:'25'}),mk('Paula Antiga','2025-06-01',{},{t_grip:'25'}));
  await V.guardarLista(L);return L.length}"""
 def pin(A):
-  for k in "2580":A.keyboard.press(k)
+  for k in "258036":A.keyboard.press(k)
   A.keyboard.press("Enter");A.wait_for_timeout(500)
 F=lambda A:A.evaluate("[...document.querySelectorAll('#fxT [data-fx]')].map(b=>b.dataset.fx)")
 at=lambda A:A.evaluate("document.querySelector('section.card.cpOn').id")

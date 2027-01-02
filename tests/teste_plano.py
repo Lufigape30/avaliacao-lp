@@ -10,7 +10,7 @@ try:
   b=p.chromium.launch();errs=[];c=b.new_context(viewport={"width":1280,"height":860});c.add_init_script("try{localStorage.setItem('lp-intro-modo','nunca');localStorage.setItem('lp-modo','full');localStorage.setItem('lp-cockpit','0');localStorage.setItem('lp-fs','0')}catch(e){}")
   A=c.new_page();A.on("pageerror",lambda e:errs.append(str(e)));A.goto("http://localhost:8804/index.html");A.wait_for_timeout(1500)
   for _ in range(2):
-    for k in "2580":A.keyboard.press(k)
+    for k in "258036":A.keyboard.press(k)
     A.keyboard.press("Enter");A.wait_for_timeout(400)
   A.wait_for_timeout(2500);A.click("#gRecOk");A.wait_for_timeout(3500)
   def pl(**k):A.evaluate(SET,{**BASE,**k});return A.evaluate("()=>{const p=planoGerar();return{...p,VOL:p.VOL,S:p.S.map(s=>({...s,E:s.E.map(i=>({p:i.p,k:i.k,id:i.id,ns:i.ns,rep:i.rep,alt:i.alt,pausa:i.pausa,par:i.parN,ev:i.e.ev||[],g:!!i.e.g,m:i.e.m||[]}))})),pay:planoPayload(p,'x')}}")

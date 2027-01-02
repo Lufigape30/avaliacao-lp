@@ -61,5 +61,6 @@
 58-v73-entrada-3d.js
 59-v75-fluxo.js
 60-v76-app-cliente.js
+61-v85-rigor-e-pin.js
 20-v19-fontes-e-versoes.js
 21-v28-ecra-inteiro-ajustado.js

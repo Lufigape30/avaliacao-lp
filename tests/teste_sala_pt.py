@@ -50,7 +50,7 @@ try:
     cA=b.new_context(viewport={"width":vw[0],"height":vw[1]},accept_downloads=True);cA.add_init_script("try{localStorage.setItem('lp-intro-modo','nunca');localStorage.setItem('lp-modo','full');localStorage.setItem('lp-cockpit','0')}catch(e){}");cA.route(SBU,sb)
     A=cA.new_page();A.on("pageerror",lambda e:errs.append("A:"+str(e)));A.goto(BASE+"index.html#access_token=AT&refresh_token=RT&expires_in=3600");A.wait_for_timeout(1500)
     for _ in range(2):
-      for k in "2580":A.keyboard.press(k)
+      for k in "258036":A.keyboard.press(k)
       A.keyboard.press("Enter");A.wait_for_timeout(400)
     A.wait_for_timeout(2500)
     if A.query_selector("#gRecOk"):A.click("#gRecOk");A.wait_for_timeout(3500)
@@ -97,7 +97,7 @@ try:
   A.wait_for_timeout(4500);assert '__entre' in DB,"Sala PT sincronizada com a nuvem"
   B=cA.new_page();B.on("pageerror",lambda e:errs.append("B:"+str(e)));B.set_viewport_size({"width":int(os.environ.get("PTW","390")),"height":844});A.close();B.goto(BASE+"index.html");B.wait_for_timeout(1500)
   for _ in range(2):
-    for k in "2580":B.keyboard.press(k)
+    for k in "258036":B.keyboard.press(k)
     B.keyboard.press("Enter");B.wait_for_timeout(400)
   B.wait_for_timeout(2500);(B.click("#tCl"),B.click("#tPT"));B.wait_for_timeout(900);assert len(B.evaluate("__lpPT.L()"))==4,B.evaluate("__lpPT.L().length");B.screenshot(path="/tmp/pt_tel.png",full_page=True)
   B.click("#bNotif");B.wait_for_timeout(300);t=B.inner_text("#ntP");assert "Sala PT" in t,t;B.screenshot(path="/tmp/pt_nt.png");cA.close()

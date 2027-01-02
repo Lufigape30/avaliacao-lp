@@ -53,7 +53,7 @@ try:
   A=cA.new_page();A.on("pageerror",lambda e:errs.append("A:"+str(e)))
   A.goto(BASE+"index.html#access_token=AT&refresh_token=RT&expires_in=3600");A.wait_for_timeout(1500)
   for _ in range(2):
-    for k in "2580":A.keyboard.press(k)
+    for k in "258036":A.keyboard.press(k)
     A.keyboard.press("Enter");A.wait_for_timeout(400)
   A.wait_for_timeout(2500);A.click("#gRecOk");A.wait_for_timeout(4000)
   print("errs0",errs);print("nuvem:",A.evaluate("typeof sincronizar"))

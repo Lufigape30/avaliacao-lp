@@ -46,7 +46,7 @@ try:
   cA=b.new_context(viewport={"width":1280,"height":860});cA.add_init_script("try{localStorage.setItem('lp-intro-modo','nunca');localStorage.setItem('lp-modo','full');localStorage.setItem('lp-cockpit','0')}catch(e){}");cA.route(SBU,sb)
   A=cA.new_page();A.on("pageerror",lambda e:errs.append("A:"+str(e)));A.goto(BASE+"index.html#access_token=AT&refresh_token=RT&expires_in=3600");A.wait_for_timeout(1500)
   for _ in range(2):
-    for k in "2580":A.keyboard.press(k)
+    for k in "258036":A.keyboard.press(k)
     A.keyboard.press("Enter");A.wait_for_timeout(400)
   A.wait_for_timeout(2500);A.click("#gRecOk");A.wait_for_timeout(4000)
   fecha=lambda:A.evaluate("document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'))")

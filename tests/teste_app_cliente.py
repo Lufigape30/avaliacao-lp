@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 import os,subprocess,time,json,urllib.parse,datetime,hashlib
 DOCS=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),"docs")
 srv=subprocess.Popen(["python3","-m","http.server","8876"],cwd=DOCS,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
-BASE="http://localhost:8876/";SBU="https://muhrztjesbjvwcnhidcy.supabase.co/**";CLI={};PRE=[];DB={};clk=[0];OFF=[False];HOJE=datetime.date.today();D=lambda n:(HOJE+datetime.timedelta(days=n)).isoformat()
+import itertools;NID=itertools.count(100);BASE="http://localhost:8876/";SBU="https://muhrztjesbjvwcnhidcy.supabase.co/**";CLI={};PRE=[];DB={};clk=[0];OFF=[False];HOJE=datetime.date.today();D=lambda n:(HOJE+datetime.timedelta(days=n)).isoformat()
 now=lambda:datetime.datetime.now(datetime.UTC).isoformat()[:19]+'Z'
 def J(r,o,st=200):r.fulfill(status=st,content_type='application/json',body=json.dumps(o))
 def sb(route):
@@ -17,7 +17,7 @@ def sb(route):
         return J(route,c and {'cifra':c['cifra'],'pub':c['pub'],'atualizado':c['atualizado']})
     if P.endswith('/cli_enviar'):
         if H(b['t']) not in CLI:return J(route,False)
-        PRE.append({'id':len(PRE)+100,'cifra':b['c'],'criado':now()});return J(route,True)
+        PRE.append({'id':next(NID),'cifra':b['c'],'criado':now()});return J(route,True)
     if P=='/rest/v1/cli_acessos':
         i=qs.get('h',['eq.'])[0][3:]
         if q.method=='POST':
@@ -50,7 +50,7 @@ try:
   A=c.new_page();A.on("pageerror",lambda e:errs.append("A:"+str(e)))
   A.goto(BASE+"index.html#access_token=AT&refresh_token=RT&expires_in=3600");A.wait_for_timeout(1500)
   for _ in range(2):
-    for k in "2580":A.keyboard.press(k)
+    for k in "258036":A.keyboard.press(k)
     A.keyboard.press("Enter");A.wait_for_timeout(400)
   A.wait_for_timeout(2500);A.click("#gRecOk");A.wait_for_timeout(3500)
   A.evaluate("""([a,b2,c,nm])=>{const r=registo(),L=__lpList(),mk=(d,o,q)=>Object.assign(JSON.parse(JSON.stringify(r)),{id:'x'+d,nome:nm,sexo:'f',nasc:'1990-05-04',altura:165,obj:'Perda de gordura',data:d,consPC:true,cons:{dados:true,verdade:true}},o,{campos:Object.assign({},r.campos,q)});
@@ -82,7 +82,8 @@ try:
   assert "confiante" in C.inner_text("#qC"),"com registos, o hábito não se volta a perguntar"
   C.click("[data-q='8']");C.wait_for_timeout(330);C.fill("#qN","Dormi pouco");C.fill("#qD","Joelho direito");C.screenshot(path="/tmp/k5.png");C.click("#qE");C.wait_for_timeout(1000);assert "já recebeu" in C.inner_text("#app") and len(PRE)==1
   assert "Joelho" not in json.dumps(PRE)
-  A.keyboard.press("Escape");A.evaluate("__lpCli.receber()");A.wait_for_timeout(1500);assert not PRE
+  A.keyboard.press("Escape");cp=[dict(x) for x in PRE];A.evaluate("Promise.all([__lpCli.receber(),__lpCli.receber()])");A.wait_for_timeout(1500);assert not PRE
+  PRE.extend(cp);A.evaluate("__lpCli.receber()");A.wait_for_timeout(1200);assert not PRE # apagar falhou à primeira: volta a chegar e não duplica
   R=A.evaluate("__lpV.ler('entre')")["resp"];assert len(R)==1 and R[0]["nome"]==NM and R[0]["dorTxt"]=="Joelho direito" and R[0]["conf"]==8 and R[0]["hab"]==2,R
   A.evaluate("document.getElementById('ficha')&&history.back()");A.wait_for_timeout(700);A.locator(f"#hist [data-ficha='{NM}']").first.click();A.wait_for_timeout(1200);assert "3 dias nos últimos 7" in A.inner_text(".cliHb");A.locator("#fiPul").screenshot(path="/tmp/k_fi.png")
   h=list(CLI)[0];an=CLI[h]["cifra"];A.evaluate("n=>__lpCli.abrir(n)",NM);A.wait_for_timeout(900);assert "Abriu" in A.inner_text("#cliE"),A.inner_text("#cliE");A.locator("#setBox").screenshot(path="/tmp/k_gerir.png")

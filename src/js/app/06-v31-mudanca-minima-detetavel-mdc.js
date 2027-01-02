@@ -241,7 +241,7 @@ async function gerarPDF(x,ret){
     ['Perímetro da anca',x.anca?f1(x.anca)+' cm':'–','',''],
     ['Relação cintura/altura',x.rca?x.rca.toFixed(2).replace('.',','):'–',x.rca?cls.rca(x.rca)[1]:'–','Ashwell (2012): <0,50 saudável; 0,50–0,59 aumentado; >=0,60 elevado'],
     ['Relação cintura/anca',x.rcq?x.rcq.toFixed(2).replace('.',','):'–',x.rcq?cls.rcq(x.rcq,x.sexo)[1]:'–',fem?'OMS (M): >=0,85 risco aumentado':'OMS (H): >=0,90 risco aumentado'],
-    ['Massa gorda',x.mg!=null?f1(x.mg)+' % ('+f1(x.mgKg)+' kg)':'–',x.mg!=null?cls.mg(x.mg,x.sexo)[1]:'–',fem?'ACE (M): atleta 14–20; fitness 21–24; aceitável 25–31; >=32 elevada':'ACE (H): atleta 6–13; fitness 14–17; aceitável 18–24; >=25 elevada'],
+    ['Massa gorda',x.mg!=null?f1(x.mg)+' % ('+f1(x.mgKg)+' kg)'+(I=>I?`; margem ±${f1(I.e)} pp (${I.a}–${I.b} %)`:'')(mgInt(x.mg,x.met,x.sexo)):'–',x.mg!=null?cls.mg(x.mg,x.sexo)[1]:'–',fem?'ACE (M): atleta 14–20; fitness 21–24; aceitável 25–31; >=32 elevada':'ACE (H): atleta 6–13; fitness 14–17; aceitável 18–24; >=25 elevada'],
     ['Massa magra',x.mm!=null?f1(x.mm)+' kg':'–','',''],
     ...(x.ffmi!=null?[['Índice de massa magra (FFMI)',f1(x.ffmi)+' kg/m²',cls.ffmi(x.ffmi,x.sexo)[1],fem?'Baixo <15 (ESPEN 2015); mediana 15,4 (Schutz 2002)':'Baixo <17 (ESPEN 2015); mediana 18,9 (Schutz 2002)']]:[]),
     ...(x.rfm!=null?[['%MG pela cintura (RFM)',f1(x.rfm)+' %',cls.mg(x.rfm,x.sexo)[1],'Woolcott & Bergman (2018): estimativa com altura e cintura']]:[]),

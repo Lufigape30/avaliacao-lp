@@ -13,7 +13,7 @@ SEED="""async()=>{const L=__lpList(),r=registo(),V=__lpV,mk=(n,d,o)=>Object.assi
   P('joão faria','João Faria',[s('a1','2026-12-30','09:00','feita',{rpe:7}),s('a2','2027-01-02','09:00','marcada')]),P('ana duarte','Ana Duarte',[s('b1','2026-12-30','11:30','marcada'),s('b2','2026-12-31','10:00','marcada')]),
   P('marta ribeiro','Marta Ribeiro',[s('c0','2026-12-23','18:00','feita',{nota:'joelho esquerdo sensível'}),s('c1','2026-12-30','18:00','marcada'),s('c2','2027-01-06','18:00','marcada')])]});return L.length}"""
 def pin(A):
-  for k in "2580":A.keyboard.press(k)
+  for k in "258036":A.keyboard.press(k)
   A.keyboard.press("Enter");A.wait_for_timeout(500)
 try:
  with sync_playwright() as p:

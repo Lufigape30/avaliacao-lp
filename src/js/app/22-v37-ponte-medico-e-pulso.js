@@ -89,13 +89,18 @@ function pulsoHist(c){const P=ENT.resp.filter(z=>z.k===c.k&&!z.del).sort((a,b)=>
   <p class="rgN">Escala de 1 a 5 em que 5 é sempre o melhor (mais energia, melhor sono, menos stress, menos dores). Inspirado no índice de Hooper (Hooper &amp; Mackinnon, 1995).</p><div class="mbtns"><button class="pri" data-x>Fechar</button></div>`;$('setModal').classList.add('on')}
 function pulsoReceber(x,quando){const e=ENT.env.find(z=>z.id===x.tok),k=x.k||(e&&e.k);if(!k)return null;const c=clientesAtivos().find(z=>z.k===k),nome=(c&&c.nome)||(e&&e.nome)||x.nome;
   const ok=v=>{v=+v;return isFinite(v)?v:null};
-  ENT.resp.push({id:'p'+rndU(6),k,nome,data:new Date(quando).toISOString().slice(0,10),en:ok(x.en),so:ok(x.so),st:ok(x.st),dor:ok(x.dor),dorTxt:String(x.dorTxt||'').slice(0,200),hab:x.hab==null||x.hab===''?null:ok(x.hab),conf:ok(x.conf),nota:String(x.nota||'').slice(0,500),msin:x.msin==null?null:ok(x.msin),mvaso:x.mvaso==null?null:ok(x.mvaso),mdum:/^\d{4}-\d{2}-\d{2}$/.test(x.mdum||'')?x.mdum:null,tok:x.tok,upd:Date.now()});
+  ENT.resp.push({id:rcvId('p'),k,nome,data:new Date(quando).toISOString().slice(0,10),en:ok(x.en),so:ok(x.so),st:ok(x.st),dor:ok(x.dor),dorTxt:String(x.dorTxt||'').slice(0,200),hab:x.hab==null||x.hab===''?null:ok(x.hab),conf:ok(x.conf),nota:String(x.nota||'').slice(0,500),msin:x.msin==null?null:ok(x.msin),mvaso:x.mvaso==null?null:ok(x.mvaso),mdum:/^\d{4}-\d{2}-\d{2}$/.test(x.mdum||'')?x.mdum:null,tok:x.tok,upd:Date.now()});
   if(e){e.resp=quando;e.upd=Date.now()}acesso('Recebeu pulso',nome);return nome}
 
 /* ---------- receber tudo o que chega pelos convites ---------- */
-preReceber=async function(){try{await entSync()}catch(e){}let r=await sbReq('/rest/v1/pre_respostas?select=id,cifra,criado&order=id.asc');if(!r.ok)return 0;const rows=await r.json();if(!rows.length)return 0;
+/* v85: cada linha recebida tem um id fixo (o do servidor). Duas verificações ao mesmo tempo, dois separadores ou dois aparelhos nunca guardam a mesma resposta duas vezes */
+let RCV='',RCVP=null;const rcvId=p=>RCV?p+RCV:p+rndU(6);
+preReceber=function(){if(RCVP)return RCVP;const f=()=>preReceberUma();RCVP=(navigator.locks&&navigator.locks.request?navigator.locks.request('lp-receber',f):f()).finally(()=>{RCVP=null;RCV=''});return RCVP};
+async function preReceberUma(){try{await entSync()}catch(e){}let r=await sbReq('/rest/v1/pre_respostas?select=id,cifra,criado&order=id.asc');if(!r.ok)return 0;const rows=await r.json();if(!rows.length)return 0;
   await preLista();await entLer();let n=0;const np=[],nm=[],nd=[],na=[];
-  for(const w of rows){let x;try{x=await abrirPreCifra(w.cifra)}catch(e){continue}const q=Date.parse(w.criado)||Date.now();
+  const V=window.__lpV,feitas=new Set(await V.ler('recebidas')||[]),apaga=w=>sbReq('/rest/v1/pre_respostas?id=eq.'+w.id,{method:'DELETE'});
+  for(const w of rows){/* número e hora: um número repetido nunca faz perder uma resposta nova */RCV='r'+w.id+'-'+(Date.parse(w.criado)||0).toString(36);if(feitas.has(RCV)||['resp','acomp'].some(c=>ENT[c].some(z=>String(z.id).endsWith(RCV)&&String(z.id).length===RCV.length+1))){await apaga(w);continue}
+    let x;try{x=await abrirPreCifra(w.cifra)}catch(e){continue}const q=Date.parse(w.criado)||Date.now();
     const NT=typeof notifNova==='function'?notifNova:()=>{};
     if(x.tipo==='pulso'){const nn=pulsoReceber(x,q);if(nn){np.push(nn);NT('pulso',nn)}await entGravar()}
     else if(x.tipo==='acomp'){const nn=acompReceber(x,q);if(nn){na.push(nn);NT('acomp',nn,ENT.acomp.at(-1).id)}await entGravar()}
@@ -103,9 +108,9 @@ preReceber=async function(){try{await entSync()}catch(e){}let r=await sbReq('/re
     else if(x.tipo==='med'){const nn=cartaReceber(x,q);if(nn){nm.push(nn);NT('med',nn)}await entGravar()}
     else if(x.tipo==='ses'){try{await sesReceber(x,q)}catch(e){say('Não foi possível aplicar os valores do telemóvel.')}}
     else{x.recebido=q;PRE.push(x);n++;await preGuardar();acesso(x.tipo==='dist'?'Recebeu avaliação à distância':'Recebeu pré-avaliação',x.nome);if(x.tipo==='dist')nd.push(x.nome);NT(x.tipo==='dist'?'dist':'pre',x.nome||'')}
-    await sbReq('/rest/v1/pre_respostas?id=eq.'+w.id,{method:'DELETE'})}
+    feitas.add(RCV);await V.gravar('recebidas',[...feitas].slice(-400));await apaga(w)}RCV='';
   const m=[];if(nd.length){m.push(nd.length===1?`Avaliação à distância de ${nd[0]||'um cliente'} recebida.`:`${nd.length} avaliações à distância recebidas.`);n-=nd.length}if(n)m.push(n===1?`Nova pré-avaliação de ${PRE.at(-1).nome||'um cliente'}.`:`${n} novas pré-avaliações.`);if(np.length)m.push(np.length===1?`Nova resposta de ${np[0]}.`:`${np.length} novas respostas de clientes.`);if(na.length)m.push(na.length===1?`${na[0]} enviou o acompanhamento em casa: está em “Entre avaliações”.`:`${na.length} acompanhamentos em casa recebidos.`);if(nm.length)m.push(`Parecer médico de ${nm.join(', ')} recebido: está na ficha de saúde.`);
-  if(m.length)say(m.join(' '));try{await entSync()}catch(e){}return n+nd.length+np.length+nm.length+na.length};
+  if(m.length)say(m.join(' '));try{await entSync()}catch(e){}return n+nd.length+np.length+nm.length+na.length}
 
 /* ---------- ponte com o médico ---------- */
 function cartaDados(){const M=[];PARQ.forEach((q,i)=>{if($('q'+(i+1)).checked)M.push('PAR-Q+: “Sim” a “'+q+'”')});

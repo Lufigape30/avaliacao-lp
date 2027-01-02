@@ -22,17 +22,17 @@ try:
   pg.evaluate("lpChangePin()");pg.wait_for_timeout(600)
   for k in "2580":pg.keyboard.press(k)
   pg.wait_for_timeout(2500);print("msg:",pg.inner_text("#gMsg"))
-  for k in "4321":pg.keyboard.press(k)
+  for k in "432198":pg.keyboard.press(k)
   pg.keyboard.press("Enter");pg.wait_for_timeout(300)
-  for k in "4321":pg.keyboard.press(k)
-  pg.keyboard.press("Enter");pg.wait_for_timeout(3000);rc2=pg.inner_text("#gRec code");pg.click("#gRecOk");pg.wait_for_timeout(3500)
+  for k in "432198":pg.keyboard.press(k)
+  pg.keyboard.press("Enter");pg.wait_for_timeout(5500);assert pg.is_hidden("#lpGate") and not pg.is_visible("#gRec")
   pg.evaluate("lpLock()");pg.wait_for_timeout(800)
-  for k in "2580":pg.keyboard.press(k)
+  for k in "258000":pg.keyboard.press(k)
   pg.wait_for_timeout(2500);print("PIN antigo:",pg.inner_text("#gMsg"))
-  for k in "4321":pg.keyboard.press(k)
+  for k in "432198":pg.keyboard.press(k)
   pg.wait_for_timeout(4000);print("com PIN novo:",pg.evaluate("__lpList().map(x=>x.nome)"))
-  # código antigo já não serve; o novo sim
-  pg.evaluate("lpLock()");pg.wait_for_timeout(800);pg.click("#gForgot");pg.fill("#gRecIn",rc);pg.click("#gRecGo");pg.wait_for_timeout(2500);print("código antigo:",pg.inner_text("#gMsg"))
-  pg.fill("#gRecIn",rc2);pg.click("#gRecGo");pg.wait_for_timeout(2500);print("código novo:",pg.inner_text("#gMsg"))
+  assert pg.evaluate("__lpList().length")==1
+  # v85: mudar o PIN não muda o código de recuperação
+  pg.evaluate("lpLock()");pg.wait_for_timeout(800);pg.click("#gForgot");pg.fill("#gRecIn",rc);pg.click("#gRecGo");pg.wait_for_timeout(2500);assert "6 a 10" in pg.inner_text("#gMsg"),pg.inner_text("#gMsg")
   print("ERRS",errs);assert not errs
 finally: srv.kill()

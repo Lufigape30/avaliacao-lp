@@ -45,7 +45,7 @@ try:
   cA=ctx(b,"if(!localStorage.getItem('lp-pin-v1')&&!localStorage.getItem('lp-cofre-v1'))localStorage.setItem('lp-avaliacoes-v1',JSON.stringify([{nome:'Ana Silva',data:'2026-11-01',reav:'2026-12-01',mg:28,peso:60,guardado:1},{nome:'Rui Costa',data:'2026-12-10',reav:'2026-12-28',mg:20,peso:80,guardado:2}]))")
   A=cA.new_page();A.on("pageerror",lambda e:errs.append("A:"+str(e)))
   A.goto(URL);A.wait_for_timeout(1500)
-  rcA=novo_pin(A,"2580");print("A rec:",rcA)
+  rcA=novo_pin(A,"258036");print("A rec:",rcA)
   print("A lista:",L(A))
   st=A.evaluate("({plain:localStorage.getItem('lp-avaliacoes-v1'),cofre:!!localStorage.getItem('lp-cofre-v1'),res:localStorage.getItem('lp-resumo')})");print("A storage:",st)
   raw=A.evaluate("new Promise(r=>{const q=indexedDB.open('lp-cofre');q.onsuccess=()=>{const g=q.result.transaction('kv').objectStore('kv').get('lista');g.onsuccess=()=>r(String(g.result).slice(0,40))}})");assert "Ana" not in raw
@@ -54,7 +54,7 @@ try:
   A.reload();A.wait_for_timeout(2000);print("A após reload:",L(A))
   # bloquear e ver o ecrã de entrada
   A.evaluate("lpLock()");A.wait_for_timeout(1200);brief=A.inner_text("#gBrief");print("A brief bloqueado:",brief);print("nomes visíveis no bloqueio?", 'Ana' in brief or 'Rui' in brief, "| lista exposta:",L(A))
-  pin(A,"2580",False);A.wait_for_timeout(3500);print("A após PIN:",L(A))
+  pin(A,"258036",False);A.wait_for_timeout(3500);print("A após PIN:",L(A))
   # RGPD: exportar e apagar Ana
   A.click("#tCl");A.wait_for_timeout(400)
   A.click("[data-rgpd='Ana Silva']");A.wait_for_timeout(300);print("RGPD modal:",A.inner_text("#setBox .rgN")[:120])
@@ -69,7 +69,7 @@ try:
   cB=ctx(b,"if(!localStorage.getItem('lp-pin-v1')&&!localStorage.getItem('lp-cofre-v1'))localStorage.setItem('lp-avaliacoes-v1',JSON.stringify([{nome:'Zé Gomes',data:'2026-10-10',reav:'2027-03-01',mg:18,peso:75,guardado:3}]))")
   B=cB.new_page();B.on("pageerror",lambda e:errs.append("B:"+str(e)))
   B.goto("about:blank");B.goto(URL+"#access_token=AT1&refresh_token=RT1&expires_in=3600");B.wait_for_timeout(1500)
-  novo_pin(B,"1357");B.wait_for_timeout(2500)
+  novo_pin(B,"135736");B.wait_for_timeout(2500)
   B.click("#bSet");B.click("[data-nuvem]");B.wait_for_timeout(400);print("B nuvem:",B.inner_text("#setBox")[:260].replace("\n"," "))
   B.fill("#sbRec","XXXX-0000");B.click("[data-sb=juntar]");B.wait_for_timeout(2500);print("B código errado ->",B.inner_text("#msg"))
   B.fill("#sbRec",rcA);B.click("[data-sb=juntar]");B.wait_for_timeout(5000)
@@ -78,7 +78,7 @@ try:
   A.evaluate("sincronizar()");A.wait_for_timeout(3000);print("A lista após sync:",sorted(L(A)))
   # B esquece PIN: recuperação com código do A
   B.evaluate("lpLock()");B.wait_for_timeout(800);B.click("#gForgot");B.fill("#gRecIn",rcA);B.click("#gRecGo");B.wait_for_timeout(2500)
-  pin(B,"9999");B.wait_for_timeout(300);pin(B,"9999");B.wait_for_timeout(2500);B.click("#gRecOk");B.wait_for_timeout(3500);print("B após recuperar PIN:",sorted(L(B)))
+  pin(B,"999936");B.wait_for_timeout(300);pin(B,"999936");B.wait_for_timeout(6000);assert B.is_hidden("#lpGate");print("B após recuperar PIN:",sorted(L(B)))
   # apagar no B propaga ao A
   B.evaluate("document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'))");B.click("#tCl");B.wait_for_timeout(400);B.click("[data-rgpd='Zé Gomes']");B.click("[data-rg=del]");B.fill("#rgIn","zé");B.click("[data-rg=ok]");B.wait_for_timeout(5000);print("B após apagar:",sorted(L(B)))
   A.evaluate("sincronizar()");A.wait_for_timeout(2500);assert sorted(L(A))==["Rui Costa|2026-12-10"]

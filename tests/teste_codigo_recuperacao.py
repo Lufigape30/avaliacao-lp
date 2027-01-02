@@ -48,7 +48,7 @@ try:
  with sync_playwright() as p:
   b=p.chromium.launch();errs=[]
   cA=ctx(b,"if(!localStorage.getItem('lp-pin-v1')&&!localStorage.getItem('lp-cofre-v1'))localStorage.setItem('lp-avaliacoes-v1',JSON.stringify([{nome:'Rui Costa',data:'2026-12-10',reav:'2026-12-28',mg:20,peso:80,guardado:2}]))")
-  A=cA.new_page();A.on("pageerror",lambda e:errs.append("A:"+str(e)));rcA=entra(A,"2580");assert "__chave" in DB
+  A=cA.new_page();A.on("pageerror",lambda e:errs.append("A:"+str(e)));rcA=entra(A,"258036");assert "__chave" in DB
   fp=json.loads(DB['__chave']['cifra'])['fp']
   # 1) A (ligado) cria código novo: o antigo deixa de valer, a chave dos dados é a mesma
   nuvem(A);A.click("[data-rc=novo]");A.wait_for_timeout(2500);rc2=A.inner_text("#rcCod");assert rc2!=rcA and len(rc2)==9
@@ -56,13 +56,13 @@ try:
   c=json.loads(DB['__chave']['cifra']);assert c['fp']==fp
   # 2) B junta-se com o código novo; com o antigo já não
   cB=ctx(b,"if(!localStorage.getItem('lp-pin-v1')&&!localStorage.getItem('lp-cofre-v1'))localStorage.setItem('lp-avaliacoes-v1',JSON.stringify([{nome:'Zé Gomes',data:'2026-10-10',mg:18,peso:75,guardado:3}]))")
-  B=cB.new_page();B.on("pageerror",lambda e:errs.append("B:"+str(e)));entra(B,"1357");nuvem(B)
+  B=cB.new_page();B.on("pageerror",lambda e:errs.append("B:"+str(e)));entra(B,"135736");nuvem(B)
   assert "Não tenho o código" in B.inner_text("#setBox")
   B.fill("#sbRec",rcA);B.click("[data-sb=juntar]");B.wait_for_timeout(2500);assert "errado" in B.inner_text("#msg")
   B.fill("#sbRec",rc2);B.click("[data-sb=juntar]");B.wait_for_timeout(5000);assert sorted(L(B))==["Rui Costa|2026-12-10","Zé Gomes|2026-10-10"],L(B)
   # 3) C, sem código, recomeça a nuvem a partir dele
   cC=ctx(b,"if(!localStorage.getItem('lp-pin-v1')&&!localStorage.getItem('lp-cofre-v1'))localStorage.setItem('lp-avaliacoes-v1',JSON.stringify([{nome:'Ana Silva',data:'2026-11-01',mg:28,peso:60,guardado:1}]))")
-  C=cC.new_page();C.on("pageerror",lambda e:errs.append("C:"+str(e)));entra(C,"4444");nuvem(C)
+  C=cC.new_page();C.on("pageerror",lambda e:errs.append("C:"+str(e)));entra(C,"444436");nuvem(C)
   C.click(".rcAj summary");assert C.is_disabled("[data-rc=reset]");C.fill("#rcConf","recomeçar");assert not C.is_disabled("[data-rc=reset]")
   C.click("[data-rc=reset]");C.wait_for_timeout(5000);rc3=C.inner_text("#rcCod");assert len(rc3)==9
   fp3=json.loads(DB['__chave']['cifra'])['fp'];assert fp3!=fp;assert len([k for k in DB if not k.startswith('__')])==1,list(DB)

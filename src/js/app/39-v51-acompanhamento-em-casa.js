@@ -14,7 +14,7 @@ async function acompEnviado(c,L){acesso('Criou link de acompanhamento em casa',c
     `Olá ${c.pn}! Como tem corrido o treino? Responde a este acompanhamento rápido (5 min, só perguntas, sem testes) para eu ajustar o teu plano aos teus horários e a como te sentes. — Luís`,c.x.tel)}
 function acompReceber(x,q){const C=clientesAtivos(),c=C.find(z=>z.k===(x.k||kNome(x.nome)));const k=c?c.k:(x.k||kNome(x.nome));if(!k||!x.ac)return null;
   if(ENT.acomp.some(z=>z.tok&&z.tok===x.tok))return null;
-  ENT.acomp.push({id:'a'+rndU(6),k,nome:(c&&c.nome)||x.nome,data:x.data||new Date(q).toISOString().slice(0,10),ac:x.ac,tok:x.tok,visto:false,upd:Date.now()});
+  ENT.acomp.push({id:rcvId('a'),k,nome:(c&&c.nome)||x.nome,data:x.data||new Date(q).toISOString().slice(0,10),ac:x.ac,tok:x.tok,visto:false,upd:Date.now()});
   acesso('Recebeu acompanhamento em casa',(c&&c.nome)||x.nome);return (c&&c.nome)||x.nome}
 
 /* análise: sinais (o que pede atenção) e sugestões para o plano, com regras simples e explicáveis */
