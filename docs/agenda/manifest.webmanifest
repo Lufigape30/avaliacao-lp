@@ -5,7 +5,7 @@
  "description": "Agenda profissional – Luís Pereira",
  "lang": "pt-PT",
  "start_url": "./",
- "scope": "./",
+ "scope": "../",
  "display": "fullscreen",
  "display_override": [
   "fullscreen",

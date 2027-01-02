@@ -17,6 +17,7 @@ App de avaliação física do Luís Pereira (personal trainer). Funciona no tabl
 | `tools/` | `montar.py` (junta os módulos) e `tablet.py` (gera a versão instalável) |
 | `docs/` | Versão publicada no GitHub Pages (gerada, não editar à mão) |
 | `src/agenda/` | Agenda LP independente (sai para `docs/agenda/`); `supabase/agenda.sql` e `supabase/functions/agenda-lp` são a parte da nuvem |
+| `src/js/app/62-v87-sessoes.js` | Conta de sessões e pacotes, igual nas duas apps. A Agenda só publica as sessões do Google (`agenda:sessoes`, encriptado); só a Avaliação grava na Sala PT |
 | `src/agenda/aulas/` | Preparador de aulas: biblioteca de exercícios, motor (gera, mede e confere) e ecrãs. As coreografias e as músicas são do utilizador e nunca entram neste repositório |
 | `tests/` | Testes automáticos (Playwright) |
 

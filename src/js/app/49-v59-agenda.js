@@ -3,10 +3,11 @@
    de PT na Sala PT. O pedido só avança com a app desbloqueada, e nada se grava sem confirmação. */
 const AGENDA_URL=/(^|\.)claude/.test(location.hostname)||!SB.disponivel()?'https://claude.ai/artifact/MDvZULce4GUoL9mZvr4a1i':'agenda/';
 {const c=$('bNotif');if(c)c.insertAdjacentHTML('beforebegin',`<a class="lockBtn agB" id="bAgenda" href="${AGENDA_URL}" target="_blank" rel="noopener" title="Abrir a Agenda LP"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg><span>Agenda</span></a>`)}
+const HASH0=location.hash||'';
 const agNorm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
 function agLer(){const h=location.hash||'';if(!h.startsWith('#agenda='))return null;history.replaceState(history.state,'',location.pathname+location.search);
   try{const b=h.slice(8,60000).replace(/-/g,'+').replace(/_/g,'/'),o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))));
-    if(!o||!['aval','ficha','sessoes','pre'].includes(o.t))return null;const nome=v=>typeof v==='string'?v.trim().slice(0,80):'';
+    if(!o||!['aval','ficha','sessoes','pre','pt','ligar'].includes(o.t))return null;const nome=v=>typeof v==='string'?v.trim().slice(0,80):'';
     if(o.t!=='sessoes')return nome(o.n)?{t:o.t,n:nome(o.n)}:null;
     const s=(Array.isArray(o.s)?o.s:[]).slice(0,120).filter(z=>Array.isArray(z)&&nome(z[0])&&/^\d{4}-\d\d-\d\d$/.test(z[1])&&/^([01]\d|2[0-3]):[0-5]\d$/.test(z[2])).map(z=>({n:nome(z[0]),d:z[1],h:z[2],m:Math.min(300,Math.max(10,Math.round(+z[3])||60)),e:['feita','falta','desmarcou'].includes(z[4])?z[4]:'marcada'}));
     return s.length?{t:'sessoes',s}:null}catch(e){return null}}
@@ -16,7 +17,7 @@ function agNomes(n){const k=agNorm(n),N=[...new Map([...LIST.filter(x=>x.origem!
 const agUlt=n=>LIST.filter(x=>x.origem!=='pc'&&agNorm(x.nome)===agNorm(n)).sort((a,b)=>a.data<b.data?1:-1)[0];
 function agCaixa(tit,txt,bts){$('setBox').innerHTML=`<span class="lvl">AGENDA LP</span><h3 id="setT">${esc(tit)}</h3>${txt}<div class="mbtns">${bts.map((b,i)=>`<button type="button" data-ag="${i}"${b[2]?' class="pri"':''}>${esc(b[0])}</button>`).join('')}</div>`;$('setModal').classList.add('on');
   $('setBox').querySelectorAll('[data-ag]').forEach(b=>b.onclick=()=>{$('setModal').classList.remove('on');bts[+b.dataset.ag][1]()})}
-function agAbre(t,n){const u=agUlt(n);if(t==='pre'){abrirPreNovo(u?u.nome:n,u&&u.tel||'');return}if(t==='ficha'){if(u){view('cli');abrirFicha(u.nome);return}const p=ptL().find(p=>agNorm(p.nome)===agNorm(n));if(p){view('pt');setTimeout(()=>{PTF.tab='res';ptDetalhe(p.k)},300);return}
+function agAbre(t,n){if(t==='pt'){agSala(n);return}const u=agUlt(n);if(t==='pre'){abrirPreNovo(u?u.nome:n,u&&u.tel||'');return}if(t==='ficha'){if(u){view('cli');abrirFicha(u.nome);return}const p=ptL().find(p=>agNorm(p.nome)===agNorm(n));if(p){view('pt');setTimeout(()=>{PTF.tab='res';ptDetalhe(p.k)},300);return}
     agCaixa(`${n} ainda não está nesta app`,'<p>Não há avaliações nem Sala PT com este nome.</p>',[['Fechar',()=>{}],['Fazer a 1.ª avaliação',()=>agAbre('aval',n),1]]);return}
   if(u)reavaliar(u);else{limparTudo();view('av');$('nome').value=n;$('nome').dispatchEvent(new Event('input',{bubbles:true}));say(`Primeira avaliação de ${n}.`)}scrollTo(0,0)}
 function agPessoa(t,n){const q=agNomes(n);if(q.igual||!q.perto.length)return agAbre(t,q.igual||n);
@@ -32,7 +33,7 @@ async function agGrava(L){if(!L.length)return;ENT.pt=ENT.pt||[];for(const z of L
     if(!p){const u=agUlt(z.n),nm=u?u.nome:z.n;p={id:'p'+rndU(6),k:kNome(nm),nome:nm,modo:'pessoal',local:'',estado:'ativo',inicio:z.d<ptHoje()?z.d:ptHoje(),horario:[],pacotes:[],sessoes:[],faltaConta:true};ENT.pt.push(p)}
     p.sessoes=p.sessoes||[];if(z.x){z.x.h=z.h;z.x.dur=z.m;if(z.e!=='marcada')z.x.estado=z.e}else{const k=ptPacote(p);p.sessoes.push({id:'s'+rndU(6),data:z.d,h:z.h,dur:z.m,tipo:'presencial',estado:z.e,rpe:null,nota:'',pac:k&&k.id})}p.upd=Date.now()}
   await entGravar();ptSyncLogo();acesso('Recebeu sessões da Agenda LP',`${L.length} sessões`);view('pt');say(`${L.length} ${L.length===1?'sessão guardada':'sessões guardadas'} na Sala PT.`)}
-(function(){let P=agLer();const corre=()=>{const o=P;if(!o)return;P=null;const vai=()=>o.t==='sessoes'?agSessoes(o.s):agPessoa(o.t,o.n);
+(function(){let P=agLer();const corre=()=>{const o=P;if(!o)return;P=null;const vai=()=>o.t==='sessoes'?agSessoes(o.s):o.t==='ligar'||o.t==='pt'?agSala(o.t==='pt'?o.n:''):agPessoa(o.t,o.n);
     // não apaga uma avaliação por terminar: primeiro pergunta
     const meio=sujo&&$('nome').value.trim(),rasc=$('draft').classList.contains('on');
     if(o.t==='aval'&&(meio||rasc))agCaixa('Tens uma avaliação por terminar','<p>Se avançares para outro cliente, o que não guardaste perde-se.</p>',[['Voltar a essa',()=>{view('av');if(!meio)$('dRec').click()},1],[`Avançar para ${o.n}`,vai]]);else vai()};

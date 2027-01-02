@@ -62,5 +62,7 @@
 59-v75-fluxo.js
 60-v76-app-cliente.js
 61-v85-rigor-e-pin.js
+62-v87-sessoes.js
+63-v87-uma-so-casa.js
 20-v19-fontes-e-versoes.js
 21-v28-ecra-inteiro-ajustado.js

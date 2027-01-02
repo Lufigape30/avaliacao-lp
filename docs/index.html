@@ -1656,13 +1656,19 @@ body.hoje #secnav,body.hoje main,body.hoje .abar,body.hoje #vCli,body.hoje #vPT,
 .cliHb span{display:inline-flex;gap:5px;margin-left:10px;vertical-align:1px}.cliHb i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--gold)}.cliHb i.on{background:var(--gold)}
 .bm3V{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;color:#d9d2c4}.bm3V dl{display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:center;margin:0}.bm3V dt{font-size:13px;color:#a39d92}.bm3V dd{margin:2px 0 0;font-size:18px;font-weight:600}
 .hero .hInt{grid-column:1;justify-self:start;margin:-2px 0 -6px;padding:6px 0;min-height:32px;border:0;background:none;color:var(--ink,#f3f0ea);opacity:.85;font:inherit;font-size:13.5px;font-weight:500;text-align:left;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px;cursor:pointer}.hero .hInt[hidden]{display:none}
+
+/* v87: ligação à Agenda */
+.agF{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 0 18px;padding:12px 16px;border-radius:14px;border:1px solid var(--line)}.agF p{margin:0;font-size:14px;line-height:1.45}.agF.at{border-color:rgba(205,176,122,.55)}.agF button{flex:none}
+#agPx{position:fixed;z-index:45;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 24px);display:flex;align-items:center;gap:12px;padding:14px 16px 14px 20px;border-radius:18px;background:#16140f;border:1px solid rgba(205,176,122,.5);color:#f2eee6;box-shadow:0 18px 50px rgba(0,0,0,.45)}#agPx p{margin:0;font-size:14px;line-height:1.45}#agPx button{flex:none;min-height:44px}#agPx [data-n]{background:none;border:0;color:#cfc6b4;font:inherit;font-size:13.5px;cursor:pointer}
+@media(max-width:640px){#agPx{flex-wrap:wrap;width:auto;left:12px;right:12px;transform:none}#agPx p{flex:1 0 100%}}
+.agF .pri,#agPx .pri{min-height:44px;padding:0 20px;border:0;border-radius:22px;background:var(--goldg);color:#0b0b0c;font:600 14px Montserrat,sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
 <div id="lpGate" role="dialog" aria-modal="true" aria-labelledby="gT">
 <canvas id="gFx" aria-hidden="true"></canvas>
 <div class="gPalco" aria-hidden="true"><i></i><canvas id="gCorpo"></canvas></div>
-<div class="gTel tl"><img id="gImg" alt="LP"><span>v86 · ONLINE</span></div>
+<div class="gTel tl"><img id="gImg" alt="LP"><span>v87 · ONLINE</span></div>
 <div class="gTel tr" aria-hidden="true"><span id="gDate"></span><span id="gClk"></span></div>
 <div class="gBye" id="gBye" hidden><span>Avaliação · LP</span><b>Até já, Luís.</b><p>Sessão fechada e dados guardados.<br>Já podes fechar esta janela.</p><button type="button" id="gVoltar">Voltar a entrar</button></div>
 <div class="gIn">
@@ -6047,10 +6053,8 @@ const ptDur=m=>m>=60?`${Math.floor(m/60)} h${m%60?' '+m%60:''}`:`${m} min`;
 const ptLocal=p=>p.modo==='externo'?(p.local||'Externo'):'Pessoal';
 const ptSyncLogo=()=>{clearTimeout(ptSyncLogo.t);ptSyncLogo.t=setTimeout(()=>{try{entSync().catch(()=>{})}catch(e){}},3000)};
 const ptGrava=async p=>{p.upd=Date.now();await entGravar();ptSyncLogo();ptUI()};
-function ptPacote(p){const P=(p.pacotes||[]).filter(z=>!z.del).sort((a,b)=>a.inicio<b.inicio?-1:1);if(!P.length)return null;
-  const uso=z=>(z.usadas0||0)+(p.sessoes||[]).filter(s=>s.pac===z.id&&(s.estado==='feita'||(s.estado==='falta'&&p.faltaConta!==false))).length;
-  const A=P.map(z=>({...z,usadas:uso(z),rest:Math.max(0,z.total-uso(z)),exp:z.validade&&z.validade<ptHoje()}));
-  return A.find(z=>z.rest>0&&!z.exp)||A[A.length-1]}
+/* a conta é a mesma na Agenda LP: ver 62-v87-sessoes.js */
+function ptPacote(p){return LPSES.pacote(p,ptHoje())}
 function ptAval(p){const R=LIST.filter(x=>kNome(x.nome)===p.k&&x.origem!=='pc').sort((a,b)=>a.data<b.data?1:-1),u=R[0];
   if(!u)return {ult:null,prox:p.inicio||ptHoje(),atraso:true,nunca:true};const prox=u.agendada||u.reav||addDays(u.data,56);return {ult:u,prox,atraso:prox<ptHoje(),R}}
 function ptProx(p){return (p.sessoes||[]).filter(s=>s.estado==='marcada'&&(s.data>ptHoje()||s.data===ptHoje())).sort((a,b)=>(a.data+a.h)<(b.data+b.h)?-1:1)[0]||null}
@@ -6155,7 +6159,7 @@ function ptDetalhe(k){const p=ptDe(k);if(!p)return;PTF.sel=k;const kk=ptPacote(p
       ${(p.horario||[]).length?'<button type="button" class="lk" data-pt="gerar">Gerar sessões das próximas 4 semanas</button>':''}</div>
      <label class="ptNt">Notas<textarea id="ptNo" rows="2">${esc(p.notas||'')}</textarea></label></div>`
    :T==='ses'?`<div class="ptSs"><button type="button" class="pri" data-pt="ses+">+ Sessão</button>${(p.horario||[]).length?'<button type="button" data-pt="gerar">Gerar do horário (4 semanas)</button>':''}</div>
-    ${S.length?[['Próximas',S.filter(s=>s.estado==='marcada'&&s.data>=ptHoje()).reverse()],['Histórico',S.filter(s=>!(s.estado==='marcada'&&s.data>=ptHoje()))]].filter(z=>z[1].length).map(([tt,Z])=>`<h4 class="ptH4">${tt} <small>(${Z.length})</small></h4><table class="ptTa"><thead><tr><th>Data</th><th>Hora</th><th>Estado</th><th>Esforço</th><th></th></tr></thead><tbody>${Z.slice(0,60).map(s=>`<tr class="e-${s.estado}"><td>${PTWD[ptDia(s.data)]} ${dPT(s.data)}<small>${ptDur(s.dur||60)} · ${s.tipo}${s.nota?' · '+esc(s.nota):''}</small></td><td>${esc(s.h||'')}</td>
+    ${S.length?[['Próximas',S.filter(s=>s.estado==='marcada'&&s.data>=ptHoje()).reverse()],['Histórico',S.filter(s=>!(s.estado==='marcada'&&s.data>=ptHoje()))]].filter(z=>z[1].length).map(([tt,Z])=>`<h4 class="ptH4">${tt} <small>(${Z.length})</small></h4><table class="ptTa"><thead><tr><th>Data</th><th>Hora</th><th>Estado</th><th>Esforço</th><th></th></tr></thead><tbody>${Z.slice(0,60).map(s=>`<tr class="e-${s.estado}"><td>${PTWD[ptDia(s.data)]} ${dPT(s.data)}<small>${ptDur(s.dur||60)} · ${s.tipo}${s.gid?' · Agenda':''}${s.nota?' · '+esc(s.nota):''}</small></td><td>${esc(s.h||'')}</td>
       <td><select data-pt="est-s" data-id="${s.id}" aria-label="Estado">${Object.entries(PTE).map(([e,[t]])=>`<option value="${e}"${s.estado===e?' selected':''}>${t}</option>`).join('')}</select></td>
       <td>${s.estado==='feita'?`<select data-pt="rpe" data-id="${s.id}" aria-label="Esforço da sessão (0 a 10)"><option value="">–</option>${[...Array(11).keys()].map(i=>`<option${s.rpe===i?' selected':''}>${i}</option>`).join('')}</select>`:''}</td>
       <td><button type="button" class="lk" data-pt="ses" data-id="${s.id}">Editar</button></td></tr>`).join('')}</tbody></table>`).join(''):'<p class="ptVz">Ainda sem sessões. Marca a primeira ou gera a partir do horário fixo.</p>'}`
@@ -6169,7 +6173,7 @@ function ptDetalhe(k){const p=ptDe(k);if(!p)return;PTF.sel=k;const kk=ptPacote(p
   $('setModal').classList.add('on');
   const g=id=>$(id),grav=()=>{p.modo=g('ptMo').value;p.local=p.modo==='externo'?g('ptLo').value.trim():'';p.estado=g('ptEs').value;p.obj=g('ptOb').value.trim();p.tel=g('ptTe').value.trim();p.faltaConta=g('ptFc').checked;p.notas=g('ptNo').value;ptGrava(p)};
   if(T==='res'){['ptMo','ptLo','ptEs','ptOb','ptTe','ptFc','ptNo'].forEach(i=>g(i).addEventListener('change',()=>{if(i==='ptMo')g('ptLoW').hidden=g('ptMo').value!=='externo';grav()}))}}
-const ptTel=p=>{const v=ptAval(p);return String(p.tel||(v.ult&&v.ult.tel)||'').replace(/\D/g,'').replace(/^(9\d{8})$/,'351$1')};
+const ptTel=p=>{const v=ptAval(p);return String(p.tel||(v.ult&&v.ult.tel)||agTel(p)||'').replace(/\D/g,'').replace(/^(9\d{8})$/,'351$1')};
 const ptWa=(p,txt)=>{const t=ptTel(p);return t?`https://wa.me/${t}?text=${encodeURIComponent(txt||ptLembreteTxt(p))}`:''};
 const ptPorPagar=p=>(p.pacotes||[]).filter(z=>!z.del&&z.preco&&!z.pago);
 const ptAcBtn=(p,a)=>{if(!a[3])return '';if(a[3]==='wa'){const u=ptWa(p);return u?`<a class="ptAB" target="_blank" rel="noopener" href="${u}">${a[4]}</a>`:''}return `<button type="button" class="ptAB" data-pt="${a[3]}" data-k="${esc(p.k)}">${a[4]}</button>`};
@@ -6653,10 +6657,11 @@ window.__lpMassa={pdf:compPDFCli};
    de PT na Sala PT. O pedido só avança com a app desbloqueada, e nada se grava sem confirmação. */
 const AGENDA_URL=/(^|\.)claude/.test(location.hostname)||!SB.disponivel()?'https://claude.ai/artifact/MDvZULce4GUoL9mZvr4a1i':'agenda/';
 {const c=$('bNotif');if(c)c.insertAdjacentHTML('beforebegin',`<a class="lockBtn agB" id="bAgenda" href="${AGENDA_URL}" target="_blank" rel="noopener" title="Abrir a Agenda LP"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg><span>Agenda</span></a>`)}
+const HASH0=location.hash||'';
 const agNorm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
 function agLer(){const h=location.hash||'';if(!h.startsWith('#agenda='))return null;history.replaceState(history.state,'',location.pathname+location.search);
   try{const b=h.slice(8,60000).replace(/-/g,'+').replace(/_/g,'/'),o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))));
-    if(!o||!['aval','ficha','sessoes','pre'].includes(o.t))return null;const nome=v=>typeof v==='string'?v.trim().slice(0,80):'';
+    if(!o||!['aval','ficha','sessoes','pre','pt','ligar'].includes(o.t))return null;const nome=v=>typeof v==='string'?v.trim().slice(0,80):'';
     if(o.t!=='sessoes')return nome(o.n)?{t:o.t,n:nome(o.n)}:null;
     const s=(Array.isArray(o.s)?o.s:[]).slice(0,120).filter(z=>Array.isArray(z)&&nome(z[0])&&/^\d{4}-\d\d-\d\d$/.test(z[1])&&/^([01]\d|2[0-3]):[0-5]\d$/.test(z[2])).map(z=>({n:nome(z[0]),d:z[1],h:z[2],m:Math.min(300,Math.max(10,Math.round(+z[3])||60)),e:['feita','falta','desmarcou'].includes(z[4])?z[4]:'marcada'}));
     return s.length?{t:'sessoes',s}:null}catch(e){return null}}
@@ -6666,7 +6671,7 @@ function agNomes(n){const k=agNorm(n),N=[...new Map([...LIST.filter(x=>x.origem!
 const agUlt=n=>LIST.filter(x=>x.origem!=='pc'&&agNorm(x.nome)===agNorm(n)).sort((a,b)=>a.data<b.data?1:-1)[0];
 function agCaixa(tit,txt,bts){$('setBox').innerHTML=`<span class="lvl">AGENDA LP</span><h3 id="setT">${esc(tit)}</h3>${txt}<div class="mbtns">${bts.map((b,i)=>`<button type="button" data-ag="${i}"${b[2]?' class="pri"':''}>${esc(b[0])}</button>`).join('')}</div>`;$('setModal').classList.add('on');
   $('setBox').querySelectorAll('[data-ag]').forEach(b=>b.onclick=()=>{$('setModal').classList.remove('on');bts[+b.dataset.ag][1]()})}
-function agAbre(t,n){const u=agUlt(n);if(t==='pre'){abrirPreNovo(u?u.nome:n,u&&u.tel||'');return}if(t==='ficha'){if(u){view('cli');abrirFicha(u.nome);return}const p=ptL().find(p=>agNorm(p.nome)===agNorm(n));if(p){view('pt');setTimeout(()=>{PTF.tab='res';ptDetalhe(p.k)},300);return}
+function agAbre(t,n){if(t==='pt'){agSala(n);return}const u=agUlt(n);if(t==='pre'){abrirPreNovo(u?u.nome:n,u&&u.tel||'');return}if(t==='ficha'){if(u){view('cli');abrirFicha(u.nome);return}const p=ptL().find(p=>agNorm(p.nome)===agNorm(n));if(p){view('pt');setTimeout(()=>{PTF.tab='res';ptDetalhe(p.k)},300);return}
     agCaixa(`${n} ainda não está nesta app`,'<p>Não há avaliações nem Sala PT com este nome.</p>',[['Fechar',()=>{}],['Fazer a 1.ª avaliação',()=>agAbre('aval',n),1]]);return}
   if(u)reavaliar(u);else{limparTudo();view('av');$('nome').value=n;$('nome').dispatchEvent(new Event('input',{bubbles:true}));say(`Primeira avaliação de ${n}.`)}scrollTo(0,0)}
 function agPessoa(t,n){const q=agNomes(n);if(q.igual||!q.perto.length)return agAbre(t,q.igual||n);
@@ -6682,7 +6687,7 @@ async function agGrava(L){if(!L.length)return;ENT.pt=ENT.pt||[];for(const z of L
     if(!p){const u=agUlt(z.n),nm=u?u.nome:z.n;p={id:'p'+rndU(6),k:kNome(nm),nome:nm,modo:'pessoal',local:'',estado:'ativo',inicio:z.d<ptHoje()?z.d:ptHoje(),horario:[],pacotes:[],sessoes:[],faltaConta:true};ENT.pt.push(p)}
     p.sessoes=p.sessoes||[];if(z.x){z.x.h=z.h;z.x.dur=z.m;if(z.e!=='marcada')z.x.estado=z.e}else{const k=ptPacote(p);p.sessoes.push({id:'s'+rndU(6),data:z.d,h:z.h,dur:z.m,tipo:'presencial',estado:z.e,rpe:null,nota:'',pac:k&&k.id})}p.upd=Date.now()}
   await entGravar();ptSyncLogo();acesso('Recebeu sessões da Agenda LP',`${L.length} sessões`);view('pt');say(`${L.length} ${L.length===1?'sessão guardada':'sessões guardadas'} na Sala PT.`)}
-(function(){let P=agLer();const corre=()=>{const o=P;if(!o)return;P=null;const vai=()=>o.t==='sessoes'?agSessoes(o.s):agPessoa(o.t,o.n);
+(function(){let P=agLer();const corre=()=>{const o=P;if(!o)return;P=null;const vai=()=>o.t==='sessoes'?agSessoes(o.s):o.t==='ligar'||o.t==='pt'?agSala(o.t==='pt'?o.n:''):agPessoa(o.t,o.n);
     // não apaga uma avaliação por terminar: primeiro pergunta
     const meio=sujo&&$('nome').value.trim(),rasc=$('draft').classList.contains('on');
     if(o.t==='aval'&&(meio||rasc))agCaixa('Tens uma avaliação por terminar','<p>Se avançares para outro cliente, o que não guardaste perde-se.</p>',[['Voltar a essa',()=>{view('av');if(!meio)$('dRec').click()},1],[`Avançar para ${o.n}`,vai]]);else vai()};
@@ -7345,7 +7350,7 @@ function hjDia(){const H=today(),L=ENT&&ENT.pt?ptL().filter(p=>p.estado!=='termi
   const S=L.flatMap(p=>(p.sessoes||[]).filter(s=>s.data===H&&s.estado!=='desmarcou').map(s=>({t:'pt',h:s.h||'',s,p,nome:p.nome,k:p.k,
     st:s.estado==='feita'?'feita':s.estado==='falta'?'falta':hjMin(s.h)+(s.dur||60)<now?'registar':'vem'})));
   const vis=new Set();LIST.filter(x=>x.origem!=='pc'&&x.data===H).forEach(x=>{const k=kNome(x.nome);if(!vis.has(k)){vis.add(k);S.push({t:'av',h:'',x,nome:x.nome,k,st:'feita'})}});
-  const G=new Set(LIST.filter(x=>x.agendada===H).map(x=>kNome(x.nome)));G.forEach(k=>{const u=hjUlt(k);if(u&&u.agendada===H&&!vis.has(k))S.push({t:'av',h:'',x:u,nome:u.nome,k,st:'vem'})});
+  const G=new Set(LIST.filter(x=>x.agendada===H).map(x=>kNome(x.nome)));G.forEach(k=>{const u=hjUlt(k);if(u&&u.agendada===H&&!vis.has(k))S.push({t:'av',h:u.agG&&u.agH||'',x:u,nome:u.nome,k,st:'vem'})});
   S.sort((a,b)=>(a.h||'99')<(b.h||'99')?-1:1);return {S,prox:S.find(z=>z.st==='vem'&&z.h)||S.find(z=>z.st==='vem')||null}}
 /* o que precisa de ti: uma linha por pessoa, a mais importante; quanto menor o número, mais urgente */
 function hjPrecisa(){const C=[],H=today(),mete=(o,k,nome,de,txt,ac,q)=>C.push({o,k:k||kNome(nome),nome,de,txt,ac,q:q||''});
@@ -7373,7 +7378,7 @@ function hjDestaque(z){const p=z.p,av=z.t==='pt'?ptAval(p):null,dev=z.t==='av'||
   const A=z.t==='av'?[ava+' class="pri">Começar avaliação</button>',fic+'>Ver a ficha</button>']:ja?[ses+' class="pri">Registar sessão</button>',dev?ava+'>Fazer avaliação</button>':fic+'>Ver a ficha</button>']:dev?[ava+' class="pri">Começar avaliação</button>',fic+'>Ver a ficha</button>']:[fic+' class="pri">Ver a ficha</button>',ses+'>Editar sessão</button>'];
   return `<div class="hjL hjD"><div class="hjH"><b>${z.h||'Hoje'}</b>${z.h?`<small>${hjQuando(z)}</small>`:''}</div><article><span class="hjEy">${z.t==='av'?'Reavaliação':`Treino · ${ptDur(z.s.dur||60)}${z.s.tipo==='online'?' · online':p.modo==='externo'?' · '+esc(ptLocal(p)):''}`}</span><h3>${esc(z.nome)}</h3>${F.length?`<p>${F.slice(0,3).join(' ')}</p>`:''}<div class="hjB">${A.join('')}</div></article></div>`}
 function hjLinha(z){const sub=z.t==='av'?(z.st==='feita'?'Avaliação guardada':'Reavaliação marcada'):`Treino · ${ptDur(z.s.dur||60)}${z.s.rpe!=null?` · esforço ${z.s.rpe} em 10`:''}`;
-  const f=z.st==='feita'?'<span class="hjOk">Feito ✓</span>':z.st==='falta'?'<span class="hjFa">Faltou</span>':z.st==='registar'?`<span class="hjQ"><button type="button" data-pt="est" data-v="feita" data-k="${esc(z.k)}" data-id="${z.s.id}">Feita</button><button type="button" data-pt="est" data-v="falta" data-k="${esc(z.k)}" data-id="${z.s.id}">Faltou</button></span>`:'';
+  const f=z.st==='feita'?`<span class="hjOk">Feito ✓</span>${z.s&&z.s.gid&&z.s.rpe==null?`<span class="hjQ"><button type="button" data-pt="est" data-v="falta" data-k="${esc(z.k)}" data-id="${z.s.id}">Faltou</button></span>`:''}`:z.st==='falta'?'<span class="hjFa">Faltou</span>':z.st==='registar'?`<span class="hjQ"><button type="button" data-pt="est" data-v="feita" data-k="${esc(z.k)}" data-id="${z.s.id}">Feita</button><button type="button" data-pt="est" data-v="falta" data-k="${esc(z.k)}" data-id="${z.s.id}">Faltou</button></span>`:'';
   return `<div class="hjL"><div class="hjH">${z.h||'—'}</div><div class="hjR ${z.st}"><button type="button" class="hjN" data-hj="ficha" data-k="${esc(z.k)}"><b>${esc(z.nome)}</b><small>${sub}</small></button>${f}</div></div>`}
 function hjUI(entra){const w=$('hjW');if(!w||!document.body.classList.contains('hoje'))return;
   if(entra){w.classList.remove('ent');void w.offsetWidth;w.classList.add('ent');Promise.all([entLer().catch(()=>{}),notifLer().catch(()=>{})]).then(()=>hjUI())}
@@ -7649,6 +7654,104 @@ $('hMgI').onclick=()=>{const I=mgInt(R&&R.mg,R&&R.met,R&&R.sexo);if(!I)return;co
 function pinCurto(){try{const s=JSON.parse(localStorage.getItem('lp-pin-v1')||'null'),u=+localStorage.getItem('lp-pin-aviso')||0;if(!s||!s.len||s.len>=6||Date.now()-u<6048e5||$('setModal').classList.contains('on'))return;localStorage.setItem('lp-pin-aviso',Date.now());
   $('setBox').innerHTML=`<span class="lvl">SEGURANÇA</span><h3 id="setT">O teu PIN tem ${s.len} números</h3><p>Com 6 ou mais, os dados de saúde dos teus clientes ficam muito mais difíceis de abrir se perderes este aparelho. Demora menos de um minuto: escreves o PIN atual e escolhes o novo.</p><p>O teu <b>código de recuperação continua o mesmo</b>. Cada aparelho tem o seu PIN: muda-o em todos.</p><div class="mbtns"><button type="button" data-x>Mais tarde</button><button type="button" class="pri" data-pin>Mudar agora</button></div>`;$('setModal').classList.add('on')}catch(e){}}
 addEventListener('lp-desbloqueado',()=>setTimeout(pinCurto,4500));
+/* v87: um só registo de sessões e pacotes para as duas apps. Este ficheiro entra tal e qual na Avaliação e na Agenda, para que
+   os números sejam sempre iguais. Cada app escreve só o que é seu: a Agenda publica as sessões que estão no Google
+   ("sessoes", encriptado no cofre e na nuvem) e a Avaliação é a única que grava na Sala PT. A Agenda faz a mesma conta em memória.
+   Regras: uma sessão PT que já passou conta como feita, salvo falta ou desmarcação; o que foi mudado à mão na Sala PT não é
+   desfeito; nada anterior à ligação é importado; nomes sem correspondência exata esperam por confirmação. */
+const LPSES=(()=>{
+  const nk=s=>String(s||'').replace(/^\s*\d+\s*[ºª°.]?\s+/,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
+  const hash=s=>{let a=5381,b=52711;for(const c of s){const x=c.codePointAt(0);a=(a*33^x)>>>0;b=(b*31^x)>>>0}return a.toString(36)+b.toString(36)};
+  const mais=(d,h,m)=>{const[y,mo,da]=d.split('-').map(Number),[H,M]=String(h||'0:0').split(':').map(Number),t=new Date(Date.UTC(y,mo-1,da,H,M+(+m||60)));return t.toISOString().slice(0,16)};
+  const conta=(p,z)=>(z.usadas0||0)+(p.sessoes||[]).filter(s=>s.pac===z.id&&(s.estado==='feita'||s.estado==='falta'&&p.faltaConta!==false)).length;
+  function pacote(p,hoje){const P=(p.pacotes||[]).filter(z=>!z.del).sort((a,b)=>a.inicio<b.inicio?-1:1);if(!P.length)return null;
+    const A=P.map(z=>{const u=conta(p,z);return{...z,usadas:u,rest:Math.max(0,z.total-u),exp:!!(z.validade&&z.validade<hoje)}});return A.find(z=>z.rest>0&&!z.exp)||A[A.length-1]}
+  /* sessões dadas depois de o pacote acabar: entram no seguinte */
+  const fora=p=>(p.sessoes||[]).filter(s=>s.gid&&!s.pac&&(s.estado==='feita'||s.estado==='falta'&&p.faltaConta!==false)).length;
+  const acha=(pt,n)=>{const k=nk(n),V=pt.filter(p=>!p.del);return V.find(p=>nk(p.nome)===k)||V.find(p=>(p.ag||[]).some(a=>nk(a)===k))||null};
+  const novo=(nome,hoje,id)=>({id:id||'pa'+hash(nk(nome)),k:String(nome).toLowerCase(),nome,modo:'pessoal',local:'',estado:'ativo',inicio:hoje,horario:[],pacotes:[],sessoes:[],faltaConta:true});
+  /* pt: lista da Sala PT (é alterada); D: o que a Agenda publicou; o.nomes: clientes com avaliação; o.ign: nomes a ignorar */
+  function junta(pt,D,o){const mud=new Set(),lig=new Map(),H=o.agora.slice(0,10),ign=new Set((o.ign||[]).map(nk)),em=+D.em||0,toca=p=>{mud.add(p)};
+    const quem=n=>{const k=nk(n);if(!k||ign.has(k))return null;let p=acha(pt,n);if(p)return p;if(pt.some(q=>q.del&&nk(q.nome)===k))return null;
+      const x=(o.nomes||[]).find(m=>nk(m)===k);if(x){p=novo(x,H);if(pt.some(q=>q.id===p.id))p.id+='b';pt.push(p);toca(p);return p}
+      const L=lig.get(k)||{n,q:0,perto:[]};if(!L.q)L.perto=[...new Set([...pt.filter(q=>!q.del).map(q=>q.nome),...(o.nomes||[])])].filter(m=>{const a=nk(m);return a.startsWith(k+' ')||k.startsWith(a+' ')}).slice(0,8);L.q++;lig.set(k,L);return null};
+    for(const z of D.packs||[]){const p=quem(z.nome);if(!p)continue;const id='ka'+hash(nk(z.nome)+z.t0);if((p.pacotes||[]).some(q=>q.id===id||!q.del))continue;
+      p.pacotes=[...(p.pacotes||[]),{id,nome:`Pacote ${z.n} sessões`,total:z.n,inicio:z.t0.slice(0,10),validade:'',usadas0:z.ja||0}];p.faltaConta=z.falta!==false;toca(p)}
+    const G=new Map();for(const s of D.S||[]){const p=quem(s[1]);if(p&&p.estado!=='terminado'&&!(em<(p.gem||0))){if(!G.has(p))G.set(p,[]);G.get(p).push(s)}}
+    for(const[p,L]of G){const S=p.sessoes=p.sessoes||[];for(const[gid,,d,h,m,e]of L){const fim=mais(d,h,m),E=e==='marcada'&&fim<=o.agora?'feita':e==='conf'?'marcada':e;
+        let z=S.find(q=>q.gid===gid);if(!z){const liv=S.filter(q=>!q.gid&&q.data===d);z=liv.find(q=>q.h===h)||(liv.length===1&&liv[0].estado==='marcada'&&L.filter(q=>q[2]===d).length===1?liv[0]:null);
+          if(!z){if(fim<=(D.lig||''))continue;z={id:'g'+gid,tipo:'presencial',estado:'marcada',rpe:null,nota:''};S.push(z)}z.gid=gid;z.g=[z.data===d?d:'',z.h===h?h:'',+z.dur===+m?m:0,z.estado==='marcada'?'marcada':E];toca(p)}
+        const g=z.g||['','',0,''];if(g[0]!==d){z.data=d;toca(p)}if(g[1]!==h){z.h=h;toca(p)}if(+g[2]!==+m){z.dur=m;toca(p)}
+        if(g[3]!==E){const antes=z.estado;z.estado=E;toca(p);
+          /* o pacote escolhe-se quando a sessão passa a contar: o mais antigo ainda com sessões */
+          if(E!=='marcada'&&antes==='marcada'){const P=(p.pacotes||[]).filter(k=>!k.del&&k.inicio<=d&&!(k.validade&&k.validade<d)).sort((a,b)=>a.inicio<b.inicio?-1:1);z.pac=null;const k=P.find(k=>conta(p,k)<k.total);z.pac=k?k.id:null}}
+        z.g=[d,h,m,E]}}
+    /* apagadas no Google: saem, a não ser que tenham sido mexidas à mão */
+    if(D.de)for(const p of pt){if(p.del||em<(p.gem||0))continue;const vive=new Set((D.S||[]).map(s=>s[0])),n=(p.sessoes||[]).length;
+      p.sessoes=(p.sessoes||[]).filter(z=>!(z.gid&&!vive.has(z.gid)&&z.data>=D.de&&z.data<=D.a&&z.g&&z.estado===z.g[3]&&z.rpe==null&&!z.nota));if(p.sessoes.length!==n)toca(p)}
+    for(const p of mud)p.gem=em;
+    return{mudou:[...mud],porLigar:[...lig.values()]}}
+  return{nk,hash,pacote,conta,fora,acha,novo,junta,mais}})();
+/* v87: a Avaliação e a Agenda LP como uma só casa. Passar de uma para a outra na mesma janela, sem repetir o PIN nem perder a
+   avaliação a meio; a Sala PT atualiza-se com as sessões da Agenda; a reavaliação marca-se na Agenda, com uma hora livre proposta. */
+const AG_IRMA=AGENDA_URL==='agenda/';
+let AGD=null,AGP=[],AGQ='';
+/* ---------- passar para a Agenda ---------- */
+async function agVai(o,u){const V=window.__lpV;if(V&&V.temCofre()&&V.aberto()){if(sujo&&!DEMO&&$('nome').value.trim())dSet({ts:Date.now(),x:registo()});await V.espera()}
+  try{sessionStorage.setItem('lp-troca',String(Date.now()))}catch(e){}
+  location.href=(u||AGENDA_URL)+(o?'#marcar='+b64u(new TextEncoder().encode(JSON.stringify(o))):'')}
+if(AG_IRMA&&!window.__lpComp){const b=$('bAgenda');b.removeAttribute('target');b.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();agVai()};
+  const _ag=agendar;agendar=async function(nome,d){agVai({t:LIST.some(x=>x.origem!=='pc'&&kNome(x.nome)===kNome(nome))?'reav':'aval',n:nome,d:d<today()?today():d})};
+  /* de volta da Agenda: a avaliação que ficou a meio reabre sozinha */
+  let veio=0;try{veio=Date.now()-(+sessionStorage.getItem('lp-troca')||0)<15e3?1:0;sessionStorage.removeItem('lp-troca')}catch(e){}
+  if(veio){const _mr=mostrarRascunho;mostrarRascunho=function(d){_mr(d);let v='';try{v=sessionStorage.getItem('lp-vista')}catch(e){}if(v==='av'&&d&&d.x&&Date.now()-d.ts<36e5&&!/^#agenda=/.test(HASH0))$('dRec').click()}}}
+/* ---------- receber as sessões ---------- */
+const agAgora=()=>`${today()}T${new Date().toTimeString().slice(0,5)}`;
+async function agIngere(){const V=window.__lpV;if(!AG_IRMA||!V||!V.aberto()||window.__lpComp||agIngere.p)return;agIngere.p=1;try{const dd=await V.ler('ag-dados'),l=dd&&dd.sessoes;if(l&&(!AGD||l.upd>AGD.upd))AGD={v:l.v,upd:l.upd};const D=AGD&&AGD.v;if(!D)return;
+    await entLer();const nomes=[...new Map(LIST.filter(x=>x.origem!=='pc').map(x=>[kNome(x.nome),x.nome])).values()],ign=ENT.tag.filter(t=>/^ag-ign:/.test(t.id)&&t.v).map(t=>t.id.slice(7));
+    const r=LPSES.junta(ENT.pt,D,{agora:agAgora(),nomes,ign});AGP=r.porLigar;AGQ=D.em?new Date(D.em).toLocaleString('pt-PT',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+    /* um acerto automático nunca passa à frente do que escreveste noutro aparelho */
+    if(r.mudou.length){r.mudou.forEach(p=>p.upd=(p.upd||0)+1);await entGravar();ptSyncLogo()}
+    for(const x of LIST.filter(x=>x.origem!=='pc')){const u=hjUlt(kNome(x.nome));if(u!==x)continue;const k=LPSES.nk(x.nome),A=(D.A||[]).filter(z=>LPSES.nk(z[1])===k&&z[2]>x.data&&z[4]!=='desmarcou').sort((a,b)=>a[2]<b[2]?-1:1)[0];
+      if(A){if(x.agendada!==A[2]||x.agG!==A[0]){x.agendada=A[2];x.agG=A[0];x.agH=A[3];x.guardado=Date.now();await gravar(x);r.mudou.push(x)}}
+      else if(x.agG&&x.agendada>=D.de&&x.agendada<=D.a&&x.agendada>=today()){delete x.agendada;delete x.agG;delete x.agH;x.guardado=Date.now();await gravar(x);r.mudou.push(x)}}
+    if(r.mudou.length||AGP.length!==agIngere.n){agIngere.n=AGP.length;const B=document.body.classList,m=$('setModal').classList.contains('on');if(B.contains('pt')&&!m)ptUI();if(B.contains('hoje')&&!m)hjUI();if(r.mudou.some(x=>x.agG))hist()}
+  }catch(e){console.warn('agenda',e)}finally{agIngere.p=0}}
+if(AG_IRMA&&!window.__lpComp){const _es=entSync;entSync=async function(){const V=window.__lpV;await _es.apply(this,arguments);try{const r=await sbReq('/rest/v1/registos?select=cifra&id=eq.agenda:sessoes');if(r.ok){const q=await r.json();if(q[0]&&q[0].cifra){const x=await V.dec(q[0].cifra);if(x&&x.v&&(!AGD||x.upd>AGD.upd))AGD=x}}}catch(e){}await agIngere()};
+  Promise.resolve(window.__lpPronto).then(()=>setTimeout(agIngere,700));addEventListener('lp-desbloqueado',()=>setTimeout(agIngere,2200));
+  addEventListener('lp-lock',()=>{AGD=null;AGP=[];agIngere.n=0});addEventListener('visibilitychange',()=>{if(!document.hidden)agIngere()});addEventListener('pageshow',e=>{if(e.persisted)location.reload()});setInterval(()=>{if(!document.hidden)agIngere()},6e4)}
+/* ---------- Sala PT: o que falta ligar e de onde vêm as sessões ---------- */
+if(AG_IRMA){const _ui=ptUI;ptUI=function(){_ui();const w=$('ptW'),h=w&&w.querySelector('.ptHd');if(!h||!AGD)return;
+    h.insertAdjacentHTML('afterend',`<div class="agF${AGP.length?' at':''}"><p>${AGP.length?`<b>${AGP.length===1?'1 nome da Agenda':`${AGP.length} nomes da Agenda`}</b> sem cliente correspondente: ${esc(AGP.slice(0,3).map(z=>z.n).join(', '))}${AGP.length>3?'…':''}`:`As sessões PT vêm da Agenda${AGQ?`, lida a ${AGQ}`:''}.`}</p>${AGP.length?'<button type="button" class="pri" data-agl>Ligar</button>':'<button type="button" class="lk" data-agi0>Abrir a Agenda</button>'}</div>`)};
+  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-agl],[data-agi0],[data-agm]');if(!t)return;if(t.dataset.agm!=null){agVai({t:'pt',n:t.dataset.agm});return}t.dataset.agi0!=null?agVai():agLigar()});
+  const _se=ptSessao;ptSessao=function(k,id,d){_se(k,id,d);const p=ptDe(k),s=id&&p&&(p.sessoes||[]).find(z=>z.id===id),c=$('psC'),F=$('setBox').querySelector('.ptFm');if(!F)return;
+    if(s&&s.gid){['psD','psH','psU'].forEach(i=>$(i).disabled=true);if($('psX'))$('psX').remove();c.remove();F.insertAdjacentHTML('afterbegin','<p class="ptN">Esta sessão vem da Agenda: o dia, a hora e a duração mudam-se lá.</p>')}
+    else if(c){c.textContent='Marcar antes na Agenda';c.onclick=()=>agVai({t:'pt',n:(p||ptDe($('psK').value)||{}).nome||'',d:$('psD').value,h:$('psH').value})}};
+  /* ao renovar, as sessões dadas depois de o pacote acabar entram já no novo */
+  const _pf=ptPacoteForm;ptPacoteForm=function(k,id){_pf(k,id);const p=ptDe(k),n=!id&&p?LPSES.fora(p):0;if(!n||!(p.pacotes||[]).some(z=>!z.del))return;$('pkU').value=n;$('pkU').closest('label').insertAdjacentHTML('afterend',`<p class="ptN">${n===1?'1 sessão dada':`${n} sessões dadas`} depois de o pacote anterior acabar: ${n===1?'entra':'entram'} neste.</p>`);
+    const ok=$('ptOk').onclick;$('ptOk').onclick=async()=>{const A=p.sessoes.filter(s=>s.gid&&!s.pac&&['feita','falta'].includes(s.estado));A.forEach(s=>s.pac='antes');return ok()}}}
+function agLigar(){const V=ptL().filter(p=>p.estado!=='terminado').map(p=>p.nome),T=[...new Set([...V,...LIST.filter(x=>x.origem!=='pc').map(x=>x.nome)])].sort((a,b)=>a.localeCompare(b,'pt'));
+  ptForm('Quem são na Sala PT?',`<p class="ptN">Estes nomes estão na Agenda, mas não são iguais a nenhum cliente. Escolhe uma vez; a app lembra-se.</p>${AGP.map((z,i)=>{const o=z.perto.filter(n=>T.includes(n)),r=T.filter(n=>!o.includes(n));return `<label>${esc(z.n)} <small>(${z.q} ${z.q===1?'registo':'registos'})</small><select data-agn="${i}"><option value="">Decidir depois</option>${o.map(n=>`<option value="c:${esc(n)}">É ${esc(n)}</option>`).join('')}<option value="n">Cliente novo: ${esc(z.n)}</option><option value="i">Não é cliente da Sala PT</option>${r.length?`<optgroup label="Outro cliente">${r.map(n=>`<option value="c:${esc(n)}">${esc(n)}</option>`).join('')}</optgroup>`:''}</select></label>`}).join('')}`,async()=>{const L=AGP.slice();let n=0;
+    for(const s of $('setBox').querySelectorAll('[data-agn]')){const z=L[+s.dataset.agn],v=s.value;if(!v)continue;n++;if(v==='i'){const id='ag-ign:'+LPSES.nk(z.n),t=ENT.tag.find(q=>q.id===id);if(t)Object.assign(t,{v:1,upd:Date.now()});else ENT.tag.push({id,v:1,upd:Date.now()});continue}
+      const nm=v==='n'?z.n.replace(/^\s*\d+\s*[ºª°.]?\s+/,''):v.slice(2);let p=LPSES.acha(ENT.pt,nm);if(!p){p=LPSES.novo(nm,ptHoje(),'p'+rndU(6));ENT.pt.push(p)}if(LPSES.nk(p.nome)!==LPSES.nk(z.n))p.ag=[...new Set([...(p.ag||[]),z.n])];p.upd=Date.now()}
+    if(n){await entGravar();ptSyncLogo();await agIngere()}$('setModal').classList.remove('on');ptUI();if(n)say(`${n} ${n===1?'nome ligado':'nomes ligados'} à Sala PT.`)})}
+/* ---------- telemóvel e horário escritos na Agenda servem aqui ---------- */
+const agCli=n=>AGD&&AGD.v&&(AGD.v.C||[]).find(c=>LPSES.nk(c[0])===LPSES.nk(n));
+function agTel(p){const c=[p.nome,...(p.ag||[])].map(agCli).find(c=>c&&c[1]);return c?c[1]:''}
+if(AG_IRMA){
+  const _d=ptDetalhe;ptDetalhe=function(k){const r=_d.apply(this,arguments),p=ptDe(k),i=$('ptTe');if(!p||!i)return r;const c=[p.nome,...(p.ag||[])].map(agCli).find(Boolean);if(c){if(c[1]&&!p.tel)i.placeholder=c[1];
+      const q=$('setBox').querySelector('.ptHo');if(q&&c[2]&&!(p.horario||[]).length)q.insertAdjacentHTML('beforeend',`<p class="ptN">Na Agenda: ${esc(c[2])}.</p>`)}
+    const b=$('setBox').querySelector('[data-pt="ses+k"]');if(b){b.removeAttribute('data-pt');b.dataset.agm=p.nome;b.textContent='Marcar na Agenda'}return r}}
+/* ---------- terminada a avaliação: propor a seguinte ---------- */
+if(AG_IRMA)addEventListener('lp-saved',e=>{const x=e.detail;if(!x||x.agendada>=today()||window.__lpComp)return;const d=x.reav||addDays(x.data,56);if(d<today())return;
+  clearTimeout(agProx.t);agProx.t=setTimeout(()=>agProx(x,d),900)});
+function agProx(x,d){if(document.querySelector('.modal.on')||document.body.classList.contains('comp'))return;const o=$('agPx');if(o)o.remove();
+  document.body.insertAdjacentHTML('beforeend',`<div id="agPx" role="status"><p><b>Avaliação guardada.</b> Próxima de ${esc(hjPn(x.nome))}: ${PTWDL[ptDia(d)]}, ${dPT(d)}.</p><button type="button" class="pri" data-s>Ver horas livres</button><button type="button" data-n aria-label="Agora não">Agora não</button></div>`);
+  const b=$('agPx');b.querySelector('[data-s]').onclick=()=>agVai({t:'reav',n:x.nome,d});b.querySelector('[data-n]').onclick=()=>b.remove();setTimeout(()=>b.remove(),30000)}
+/* pedidos da Agenda: abrir o pacote de um cliente ou ligar nomes */
+async function agSala(n){await entLer();await agIngere();view('pt');setTimeout(()=>{if(!n){if(AGP.length)agLigar();return}const p=LPSES.acha(ptL(),n);if(p){PTF.tab='pac';ptDetalhe(p.k);return}
+    if(AGP.some(z=>LPSES.nk(z.n)===LPSES.nk(n)&&z.perto.length)){agLigar();return}
+    agCaixa(`${n} ainda não está na Sala PT`,'<p>Junta-o para criares o pacote. As sessões da Agenda passam a contar sozinhas.</p>',[['Fechar',()=>{}],['Juntar e criar pacote',async()=>{const q=LPSES.novo(n.replace(/^\s*\d+\s*[ºª°.]?\s+/,''),ptHoje(),'p'+rndU(6));ENT.pt.push(q);acesso('Juntou cliente à Sala PT',q.nome);await ptGrava(q);await agIngere();ptPacoteForm(q.k)},1]])},350)}
 /* v19: fontes e versões */
 var FONTES_REV='2026-12-28';
 var FONTES=[

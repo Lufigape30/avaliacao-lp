@@ -1,4 +1,4 @@
-const C='avaliacao-lp-0221649c54';
+const C='avaliacao-lp-e9f48ff270';
 const FILES=['./','index.html','manifest.webmanifest','lib/jspdf.umd.min.js','lib/jspdf.plugin.autotable.min.js','lib/xlsx.full.min.js','lib/pdf.min.js','icones/icon-192.png','icones/icon-512.png','icones/maskable-512.png','icones/apple-touch-icon.png','fonts/cormorant-garamond-latin-500-italic.woff2','fonts/cormorant-garamond-latin-500-normal.woff2','fonts/cormorant-garamond-latin-600-italic.woff2','fonts/cormorant-garamond-latin-600-normal.woff2','fonts/cormorant-garamond-latin-700-italic.woff2','fonts/cormorant-garamond-latin-700-normal.woff2','fonts/montserrat-latin-300-normal.woff2','fonts/montserrat-latin-400-normal.woff2','fonts/montserrat-latin-500-normal.woff2','fonts/montserrat-latin-600-normal.woff2','fonts/montserrat-latin-700-normal.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('avaliacao-lp-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});

@@ -16,10 +16,8 @@ const ptDur=m=>m>=60?`${Math.floor(m/60)} h${m%60?' '+m%60:''}`:`${m} min`;
 const ptLocal=p=>p.modo==='externo'?(p.local||'Externo'):'Pessoal';
 const ptSyncLogo=()=>{clearTimeout(ptSyncLogo.t);ptSyncLogo.t=setTimeout(()=>{try{entSync().catch(()=>{})}catch(e){}},3000)};
 const ptGrava=async p=>{p.upd=Date.now();await entGravar();ptSyncLogo();ptUI()};
-function ptPacote(p){const P=(p.pacotes||[]).filter(z=>!z.del).sort((a,b)=>a.inicio<b.inicio?-1:1);if(!P.length)return null;
-  const uso=z=>(z.usadas0||0)+(p.sessoes||[]).filter(s=>s.pac===z.id&&(s.estado==='feita'||(s.estado==='falta'&&p.faltaConta!==false))).length;
-  const A=P.map(z=>({...z,usadas:uso(z),rest:Math.max(0,z.total-uso(z)),exp:z.validade&&z.validade<ptHoje()}));
-  return A.find(z=>z.rest>0&&!z.exp)||A[A.length-1]}
+/* a conta é a mesma na Agenda LP: ver 62-v87-sessoes.js */
+function ptPacote(p){return LPSES.pacote(p,ptHoje())}
 function ptAval(p){const R=LIST.filter(x=>kNome(x.nome)===p.k&&x.origem!=='pc').sort((a,b)=>a.data<b.data?1:-1),u=R[0];
   if(!u)return {ult:null,prox:p.inicio||ptHoje(),atraso:true,nunca:true};const prox=u.agendada||u.reav||addDays(u.data,56);return {ult:u,prox,atraso:prox<ptHoje(),R}}
 function ptProx(p){return (p.sessoes||[]).filter(s=>s.estado==='marcada'&&(s.data>ptHoje()||s.data===ptHoje())).sort((a,b)=>(a.data+a.h)<(b.data+b.h)?-1:1)[0]||null}
@@ -124,7 +122,7 @@ function ptDetalhe(k){const p=ptDe(k);if(!p)return;PTF.sel=k;const kk=ptPacote(p
       ${(p.horario||[]).length?'<button type="button" class="lk" data-pt="gerar">Gerar sessões das próximas 4 semanas</button>':''}</div>
      <label class="ptNt">Notas<textarea id="ptNo" rows="2">${esc(p.notas||'')}</textarea></label></div>`
    :T==='ses'?`<div class="ptSs"><button type="button" class="pri" data-pt="ses+">+ Sessão</button>${(p.horario||[]).length?'<button type="button" data-pt="gerar">Gerar do horário (4 semanas)</button>':''}</div>
-    ${S.length?[['Próximas',S.filter(s=>s.estado==='marcada'&&s.data>=ptHoje()).reverse()],['Histórico',S.filter(s=>!(s.estado==='marcada'&&s.data>=ptHoje()))]].filter(z=>z[1].length).map(([tt,Z])=>`<h4 class="ptH4">${tt} <small>(${Z.length})</small></h4><table class="ptTa"><thead><tr><th>Data</th><th>Hora</th><th>Estado</th><th>Esforço</th><th></th></tr></thead><tbody>${Z.slice(0,60).map(s=>`<tr class="e-${s.estado}"><td>${PTWD[ptDia(s.data)]} ${dPT(s.data)}<small>${ptDur(s.dur||60)} · ${s.tipo}${s.nota?' · '+esc(s.nota):''}</small></td><td>${esc(s.h||'')}</td>
+    ${S.length?[['Próximas',S.filter(s=>s.estado==='marcada'&&s.data>=ptHoje()).reverse()],['Histórico',S.filter(s=>!(s.estado==='marcada'&&s.data>=ptHoje()))]].filter(z=>z[1].length).map(([tt,Z])=>`<h4 class="ptH4">${tt} <small>(${Z.length})</small></h4><table class="ptTa"><thead><tr><th>Data</th><th>Hora</th><th>Estado</th><th>Esforço</th><th></th></tr></thead><tbody>${Z.slice(0,60).map(s=>`<tr class="e-${s.estado}"><td>${PTWD[ptDia(s.data)]} ${dPT(s.data)}<small>${ptDur(s.dur||60)} · ${s.tipo}${s.gid?' · Agenda':''}${s.nota?' · '+esc(s.nota):''}</small></td><td>${esc(s.h||'')}</td>
       <td><select data-pt="est-s" data-id="${s.id}" aria-label="Estado">${Object.entries(PTE).map(([e,[t]])=>`<option value="${e}"${s.estado===e?' selected':''}>${t}</option>`).join('')}</select></td>
       <td>${s.estado==='feita'?`<select data-pt="rpe" data-id="${s.id}" aria-label="Esforço da sessão (0 a 10)"><option value="">–</option>${[...Array(11).keys()].map(i=>`<option${s.rpe===i?' selected':''}>${i}</option>`).join('')}</select>`:''}</td>
       <td><button type="button" class="lk" data-pt="ses" data-id="${s.id}">Editar</button></td></tr>`).join('')}</tbody></table>`).join(''):'<p class="ptVz">Ainda sem sessões. Marca a primeira ou gera a partir do horário fixo.</p>'}`
@@ -138,7 +136,7 @@ function ptDetalhe(k){const p=ptDe(k);if(!p)return;PTF.sel=k;const kk=ptPacote(p
   $('setModal').classList.add('on');
   const g=id=>$(id),grav=()=>{p.modo=g('ptMo').value;p.local=p.modo==='externo'?g('ptLo').value.trim():'';p.estado=g('ptEs').value;p.obj=g('ptOb').value.trim();p.tel=g('ptTe').value.trim();p.faltaConta=g('ptFc').checked;p.notas=g('ptNo').value;ptGrava(p)};
   if(T==='res'){['ptMo','ptLo','ptEs','ptOb','ptTe','ptFc','ptNo'].forEach(i=>g(i).addEventListener('change',()=>{if(i==='ptMo')g('ptLoW').hidden=g('ptMo').value!=='externo';grav()}))}}
-const ptTel=p=>{const v=ptAval(p);return String(p.tel||(v.ult&&v.ult.tel)||'').replace(/\D/g,'').replace(/^(9\d{8})$/,'351$1')};
+const ptTel=p=>{const v=ptAval(p);return String(p.tel||(v.ult&&v.ult.tel)||agTel(p)||'').replace(/\D/g,'').replace(/^(9\d{8})$/,'351$1')};
 const ptWa=(p,txt)=>{const t=ptTel(p);return t?`https://wa.me/${t}?text=${encodeURIComponent(txt||ptLembreteTxt(p))}`:''};
 const ptPorPagar=p=>(p.pacotes||[]).filter(z=>!z.del&&z.preco&&!z.pago);
 const ptAcBtn=(p,a)=>{if(!a[3])return '';if(a[3]==='wa'){const u=ptWa(p);return u?`<a class="ptAB" target="_blank" rel="noopener" href="${u}">${a[4]}</a>`:''}return `<button type="button" class="ptAB" data-pt="${a[3]}" data-k="${esc(p.k)}">${a[4]}</button>`};

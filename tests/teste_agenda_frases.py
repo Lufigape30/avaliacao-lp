@@ -65,13 +65,9 @@ try:
    # lembretes de amanhã
    A.click('#tb-hoje');A.wait_for_timeout(1200);a=A.locator('.lbs a');assert a.count()==1,a.count();u=urllib.parse.unquote(a.first.get_attribute('href'));assert u.startswith('https://wa.me/?text=Olá aos dois!') and 'amanhã, quarta, 6/1, às 11:30' in u,u
    A.evaluate("document.querySelector('.lbs a').addEventListener('click',e=>e.preventDefault())");a.first.click();A.wait_for_timeout(900);assert 'Aberto' in A.locator('.lbs a').first.inner_text()
-   # pack: conta pela agenda
-   A.click('#tb-clientes');A.wait_for_timeout(500);A.click('[data-ac=novocli][data-id="Ana Duarte"]');A.fill('#cP','10');A.fill('#cJ','7');A.fill('#cT','912 345 678');A.click('#cS');A.wait_for_timeout(1500);c=lambda:A.locator('.cl:has-text("Ana Duarte")').inner_text()
-   assert '7 de 10' in c() and 'Restam 3' in c(),c()
-   A.clock.set_fixed_time('2027-01-08T11:05:00');A.click('#sync');A.wait_for_timeout(1500);assert '8 de 10' in c() and 'Restam 2' in c() and 'Falar da renovação' in c(),c()
-   u=A.locator('.cl:has-text("Ana Duarte") a[href*="wa.me"]').get_attribute('href');assert 'wa.me/351912345678' in u,u
-   A.click('.cl:has-text("Ana Duarte") [data-ac=edcli]');assert A.input_value('#cJ')=='8';A.fill('#cP','8');A.click('#cS');A.wait_for_timeout(900);assert 'Terminou' in c();A.click('.cl:has-text("Ana Duarte") [data-ac=pack]');A.wait_for_timeout(900);assert '0 de 8' in c(),c()
-   A.screenshot(path=f'/tmp/fr_cli{w}.png');assert A.evaluate('document.documentElement.scrollWidth<=innerWidth')
+   # telemóvel na ficha: o lembrete vai direto; os pacotes tratam-se na Sala PT (teste_uma_so_casa)
+   A.click('#tb-clientes');A.wait_for_timeout(500);A.click('[data-ac=novocli][data-id="Casal Duarte"]');assert A.locator('#cP').count()==0 and 'Sala PT' in A.inner_text('#box');A.fill('#cT','912 345 678');A.click('#cS');A.wait_for_timeout(900)
+   A.click('#tb-hoje');A.wait_for_timeout(900);assert 'wa.me/351912345678' in A.locator('.lbs a').first.get_attribute('href');A.clock.set_fixed_time('2027-01-08T11:05:00');A.click('#sync');A.wait_for_timeout(1200);assert A.evaluate('document.documentElement.scrollWidth<=innerWidth')
    # acabar uma série a partir de um dia
    EV['ser']={'id':'ser','status':'confirmed','summary':'PT – Tiago Melo','start':{'dateTime':'2026-11-07T12:00:00Z'},'end':{'dateTime':'2026-11-07T13:00:00Z'},'recurrence':['RRULE:FREQ=WEEKLY;COUNT=20'],'organizer':{'self':True}}
    EV['ser_9']={'id':'ser_9','status':'confirmed','summary':'PT – Tiago Melo','start':{'dateTime':'2027-01-09T12:00:00Z'},'end':{'dateTime':'2027-01-09T13:00:00Z'},'recurringEventId':'ser','organizer':{'self':True}}
